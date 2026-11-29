@@ -1,59 +1,736 @@
+
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
   <meta charset="UTF-8">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Get the page of About Us">
-  <meta property="og:site_name" content="WEBSHIA Pathshala">
-  <meta name="application-name" content="WEBSHIA Pathshala">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="about.css">
+  <title>About Us | WEBSHIA Pathshala</title>
+  <meta name="description" content="Learn about WEBSHIA Pathshala, our mission, vision and commitment to making learning simple and accessible for students.">
+
   <link rel="icon" type="image/png" href="logo.png">
-  <title>WEBSHIA Pathshala | About Us</title>
-  </head>
 
+  <style>
+    :root {
+      --primary: #c99a32;
+      --primary-dark: #a87916;
+      --bg: #ffffff;
+      --surface: #fffaf0;
+      --text: #252525;
+      --muted: #666666;
+      --border: #e9e2d4;
+      --header: #ffffff;
+      --shadow: 0 5px 20px rgba(0,0,0,0.06);
+    }
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "WEBSHIA Pathshala",
-  "url": "https://webshiapathshala.github.io/"
-}
-</script>
- 
-   </head>
+    body.dark-mode {
+      --bg: #151515;
+      --surface: #242424;
+      --text: #f2f2f2;
+      --muted: #bbbbbb;
+      --border: #383838;
+      --header: #1c1c1c;
+      --shadow: 0 5px 20px rgba(0,0,0,0.25);
+    }
 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1150px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .logo img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle,
+    .menu-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a,
+    .drop-btn {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .drop-btn:hover {
+      color: var(--primary);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .drop-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 25px;
+      left: 0;
+      min-width: 210px;
+      background: var(--header);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 14px;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--surface);
+    }
+
+    /* ABOUT HERO */
+
+    .about-hero {
+      padding: 85px 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top right, rgba(201,154,50,0.14), transparent 35%),
+        var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary-dark);
+      background: rgba(201,154,50,0.13);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(34px, 6vw, 55px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .about-hero h1 span {
+      color: var(--primary);
+    }
+
+    .about-hero p {
+      max-width: 700px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    /* COMMON SECTION */
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 65px 20px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading span {
+      color: var(--primary-dark);
+      font-weight: bold;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+      margin-top: 8px;
+    }
+
+    .section-heading p {
+      max-width: 650px;
+      margin: 10px auto 0;
+      color: var(--muted);
+    }
+
+    /* INTRODUCTION */
+
+    .intro-box {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .intro-box p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    /* STORY */
+
+    .story-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-box {
+      max-width: 850px;
+      margin: auto;
+      padding: 30px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .story-box p {
+      color: var(--muted);
+    }
+
+    /* MISSION AND VISION */
+
+    .purpose-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .purpose-card {
+      padding: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .purpose-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .purpose-icon {
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(201,154,50,0.15);
+      font-size: 27px;
+      margin-bottom: 18px;
+    }
+
+    .purpose-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .purpose-card p {
+      color: var(--muted);
+    }
+
+    /* WHAT WE OFFER */
+
+    .offer-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .offer-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+
+    .offer-item .check {
+      color: var(--primary-dark);
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .offer-item h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .offer-item p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* STUDENT MESSAGE */
+
+    .student-message {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .message-box {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .message-box p {
+      color: var(--muted);
+      font-size: 17px;
+      margin: 15px 0 25px;
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .home-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      background: var(--header);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .site-footer p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 5px 0;
+    }
+
+    .footer-brand {
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 750px) {
+      .header-inner {
+        gap: 12px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 12px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links > a,
+      .dropdown {
+        width: 100%;
+        padding: 10px 0;
+      }
+
+      .dropdown-content {
+        position: static;
+        width: 100%;
+        margin-top: 10px;
+        box-shadow: none;
+      }
+
+      .purpose-grid,
+      .offer-list {
+        grid-template-columns: 1fr;
+      }
+
+      .about-hero {
+        padding: 65px 18px;
+      }
+
+      .container {
+        padding: 48px 18px;
+      }
+
+      .section-heading h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
 
 <body>
-  <nav class="navbar">
-    <h2 class="logo">WEBSHIA Pathshala </h2>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="logo">
+        <img src="logo1.png" alt="WEBSHIA Pathshala Logo">
+        <span>WEBSHIA Pathshala</span>
+      </a>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          🌙
+        </button>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+          <button class="drop-btn" type="button">Chapters ▾</button>
+
+          <div class="dropdown-content">
+            <a href="How-I-Taught-My-Grandmother-To-Read.html">How I Taught My Grandmother</a>
+            <a href="Bharat-Our-Land.html">Bharat Our Land</a>
+            <a href="The-Pot-Maker.html">The Pot Maker</a>
+            <a href="Gifts-Of-Grace.html">Gifts Of Grace</a>
+            <a href="Winds-Of-Change.html">Winds Of Change</a>
+          </div>
+        </div>
+
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </nav>
+
     </div>
-  </nav>
-  <h1>About<br>WEBSHIA Pathshala</h1>
+  </header>
 
-<p>Welcome to <strong>WEBSHIA Pathshala</strong>, your trusted online learning companion for NCERT solutions, chapter summaries, and exam-ready study notes.</p>
+  <main>
 
-<p>Our goal is to make learning simple, clear, and accessible for every student. Many students find textbook language difficult to understand, so we provide accurate question-answers and easy explanations written in simple English to help them prepare confidently for their school exams.</p>
+    <!-- HERO -->
+    <section class="about-hero">
+      <span class="eyebrow">GET TO KNOW US</span>
 
-<h2>What We Offer</h2>
-<ul>
-  <li><strong>NCERT Solutions:</strong> Step-by-step and easy-to-learn answers for textbook exercises.</li>
-  <li><strong>Chapter Summaries:</strong> Quick overviews of poems and prose chapters for fast revision.</li>
-  <li><strong>Free Study Material:</strong> 100% free access to notes anytime, anywhere on mobile or desktop.</li>
-</ul>
+      <h1>About <span>WEBSHIA</span><br>Pathshala</h1>
 
-<p>Thank you for visiting <strong>WEBSHIA Pathshala</strong> and making us a part of your learning journey!</p>
+      <p>
+        A learning space created with one simple idea —
+        making education easier to understand, explore and learn.
+      </p>
+    </section>
 
-  <footer style="margin-top: 40px; padding: 20px; background-color: #f4f4f4; text-align: center; font-size: 17px; color: #555; border-top: 1px solid #ddd;">
-  <p class="disclaimer"><strong>Disclaimer:</strong> All study materials, summaries, and question-answers provided on <strong>WEBSHIA Pathshala</strong> are created solely for educational and reference purposes. We are not affiliated with, endorsed by, or connected to NCERT or any government body. Textbook names and chapters belong to their respective copyright owners.</p>
-  <p class="disclaimer">&copy; 2026 WEBSHIA Pathshala. All Rights Reserved.</p>
-</footer>
+    <!-- INTRODUCTION -->
+    <section class="container">
+      <div class="section-heading">
+        <span>WHO WE ARE</span>
+        <h2>Welcome to WEBSHIA Pathshala</h2>
+      </div>
+
+      <div class="intro-box">
+        <p>
+          WEBSHIA Pathshala is an educational platform designed to help
+          students explore their studies in a simple and organized way.
+          Our aim is to make useful learning content easier to find and understand.
+        </p>
+
+        <p>
+          We believe that learning should not feel complicated.
+          With clear explanations, chapter-wise content and a student-friendly
+          approach, we want to make the learning journey more convenient.
+        </p>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="story-section">
+      <div class="container">
+        <div class="section-heading">
+          <span>OUR STORY</span>
+          <h2>Why WEBSHIA Pathshala?</h2>
+        </div>
+
+        <div class="story-box">
+          <p>
+            Every learning journey begins with curiosity. WEBSHIA Pathshala
+            was created around the idea of bringing educational content
+            together in one accessible place.
+          </p>
+
+          <p>
+            We want students to spend less time searching for study material
+            and more time understanding what they learn. This platform is
+            built to grow with learners and their educational needs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION AND VISION -->
+    <section class="container">
+      <div class="section-heading">
+        <span>OUR PURPOSE</span>
+        <h2>Mission & Vision</h2>
+        <p>
+          The ideas that guide the purpose and direction of our platform.
+        </p>
+      </div>
+
+      <div class="purpose-grid">
+
+        <article class="purpose-card">
+          <div class="purpose-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>
+            Our mission is to make educational resources easy to access
+            and learning content easier to understand. We aim to support
+            students with organized and helpful study material.
+          </p>
+        </article>
+
+        <article class="purpose-card">
+          <div class="purpose-icon">🌟</div>
+          <h3>Our Vision</h3>
+          <p>
+            Our vision is to develop WEBSHIA Pathshala into a useful
+            learning destination where students can explore knowledge,
+            build understanding and keep learning.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- WHAT WE OFFER -->
+    <section class="story-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>EXPLORE OUR PLATFORM</span>
+          <h2>What You'll Find Here</h2>
+          <p>
+            Learning resources arranged to make your study experience easier.
+          </p>
+        </div>
+
+        <div class="offer-list">
+
+          <div class="offer-item">
+            <span class="check">✓</span>
+            <div>
+              <h3>Chapter-wise Content</h3>
+              <p>Explore study material organized by chapters.</p>
+            </div>
+          </div>
+
+          <div class="offer-item">
+            <span class="check">✓</span>
+            <div>
+              <h3>Question & Answers</h3>
+              <p>Find helpful questions and answers for revision.</p>
+            </div>
+          </div>
+
+          <div class="offer-item">
+            <span class="check">✓</span>
+            <div>
+              <h3>Easy Explanations</h3>
+              <p>Learn topics through clear and student-friendly content.</p>
+            </div>
+          </div>
+
+          <div class="offer-item">
+            <span class="check">✓</span>
+            <div>
+              <h3>Accessible Learning</h3>
+              <p>Explore learning resources through a simple website.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- MESSAGE TO STUDENTS -->
+    <section class="student-message">
+      <div class="container">
+        <div class="message-box">
+          <div class="section-heading">
+            <span>A MESSAGE FOR YOU</span>
+            <h2>Keep Learning, Keep Growing!</h2>
+          </div>
+
+          <p>
+            Dear Students, every small step you take in learning brings
+            you closer to your goals. Stay curious, keep asking questions
+            and never stop exploring new ideas. Thank you for being a part
+            of the WEBSHIA Pathshala learning community.
+          </p>
+
+          <a href="index.html" class="home-btn">Explore Learning →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p class="footer-brand">WEBSHIA Pathshala</p>
+    <p>A simple space for learning and knowledge.</p>
+    <p>© <span id="year"></span> WEBSHIA Pathshala. All Rights Reserved.</p>
+    <p>Educational content is provided for learning purposes.</p>
+  </footer>
+
+  <script>
+    // MOBILE MENU
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", function () {
+      navLinks.classList.toggle("active");
+
+      menuBtn.textContent =
+        navLinks.classList.contains("active") ? "✕" : "☰";
+    });
+
+    // DARK / LIGHT MODE
+    const themeToggle = document.getElementById("themeToggle");
+
+    function updateThemeIcon() {
+      themeToggle.textContent =
+        document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    }
+
+    const savedTheme = localStorage.getItem("webshia-theme");
+
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-mode");
+    }
+
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
+
+      const isDark =
+        document.body.classList.contains("dark-mode");
+
+      localStorage.setItem(
+        "webshia-theme",
+        isDark ? "dark" : "light"
+      );
+
+      updateThemeIcon();
+    });
+
+    // CURRENT YEAR
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
-
 </html>
