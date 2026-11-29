@@ -1,55 +1,772 @@
-<!DOCTYPE html>
-<html>
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-   <meta name="description" content="Get the page of Contact Us">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact Us | WEBSHIA Pathshala</title>
+
+  <meta name="description" content="Contact WEBSHIA Pathshala for questions, suggestions, feedback, corrections and educational content requests.">
   <meta property="og:site_name" content="WEBSHIA Pathshala">
   <meta name="application-name" content="WEBSHIA Pathshala">
 
-  <link rel="stylesheet" href="contact.css">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>WEBSHIA Pathshala | About Us</title>
-  </head>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "WEBSHIA Pathshala",
+    "url": "https://webshiapathshala.github.io/"
+  }
+  </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "WEBSHIA Pathshala",
-  "url": "https://webshiapathshala.github.io/"
-}
-</script>
-  
+  <style>
+    :root {
+      --primary: #c99a32;
+      --primary-dark: #a87916;
+      --bg: #ffffff;
+      --surface: #fffaf0;
+      --text: #252525;
+      --muted: #666666;
+      --border: #e9e2d4;
+      --header: #ffffff;
+      --shadow: 0 5px 20px rgba(0,0,0,0.06);
+    }
+
+    body.dark-mode {
+      --bg: #151515;
+      --surface: #242424;
+      --text: #f2f2f2;
+      --muted: #bbbbbb;
+      --border: #383838;
+      --header: #1c1c1c;
+      --shadow: 0 5px 20px rgba(0,0,0,0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1150px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .logo img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle,
+    .menu-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a,
+    .drop-btn {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .drop-btn:hover {
+      color: var(--primary);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .drop-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 25px;
+      left: 0;
+      min-width: 210px;
+      background: var(--header);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 14px;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--surface);
+    }
+
+    /* HERO */
+
+    .contact-hero {
+      padding: 80px 20px 75px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top right, rgba(201,154,50,0.15), transparent 35%),
+        var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary-dark);
+      background: rgba(201,154,50,0.13);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .contact-hero h1 {
+      font-size: clamp(35px, 6vw, 55px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .contact-hero h1 span {
+      color: var(--primary);
+    }
+
+    .contact-hero p {
+      max-width: 680px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    /* MAIN CONTAINER */
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 65px 20px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading span {
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+      margin-top: 8px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 10px auto 0;
+    }
+
+    /* CONTACT CARDS */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .contact-card {
+      padding: 30px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .contact-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      background: rgba(201,154,50,0.15);
+      border-radius: 13px;
+      font-size: 27px;
+      margin-bottom: 18px;
+    }
+
+    .contact-card h3 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .contact-link {
+      color: var(--primary-dark);
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    /* REASONS TO CONTACT */
+
+    .reasons-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .reason-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .reason-icon {
+      font-size: 24px;
+    }
+
+    .reason-item h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .reason-item p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* RESPONSE INFO */
+
+    .response-box {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      padding: 35px 25px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+
+    .response-icon {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .response-box h2 {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .response-box p {
+      color: var(--muted);
+    }
+
+    .response-time {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 8px 18px;
+      color: var(--primary-dark);
+      background: rgba(201,154,50,0.14);
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* CTA */
+
+    .contact-cta {
+      text-align: center;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-cta p {
+      max-width: 650px;
+      margin: 12px auto 25px;
+      color: var(--muted);
+    }
+
+    .home-btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .home-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      background: var(--header);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .site-footer p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 6px 0;
+    }
+
+    .footer-brand {
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 16px !important;
+    }
+
+    .disclaimer {
+      max-width: 850px;
+      margin: 10px auto !important;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 750px) {
+      .header-inner {
+        gap: 12px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 12px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links > a,
+      .dropdown {
+        width: 100%;
+        padding: 10px 0;
+      }
+
+      .dropdown-content {
+        position: static;
+        width: 100%;
+        margin-top: 10px;
+        box-shadow: none;
+      }
+
+      .contact-grid,
+      .reasons-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-hero {
+        padding: 60px 18px;
+      }
+
+      .container {
+        padding: 48px 18px;
+      }
+
+      .section-heading h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <nav class="navbar">
-    <h2 class="logo">WEBSHIA Pathshala </h2>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="logo">
+        <img src="logo1.png" alt="WEBSHIA Pathshala Logo">
+        <span>WEBSHIA Pathshala</span>
+      </a>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          🌙
+        </button>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+          <button class="drop-btn" type="button">Chapters ▾</button>
+
+          <div class="dropdown-content">
+            <a href="How-I-Taught-My-Grandmother-To-Read.html">How I Taught My Grandmother</a>
+            <a href="Bharat-Our-Land.html">Bharat Our Land</a>
+            <a href="The-Pot-Maker.html">The Pot Maker</a>
+            <a href="Gifts-Of-Grace.html">Gifts Of Grace</a>
+            <a href="Winds-Of-Change.html">Winds Of Change</a>
+          </div>
+        </div>
+
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </nav>
+
     </div>
-  </nav>
-  <h1>Contact Us</h1>
+  </header>
 
-<p>Have a question, suggestion, or found a mistake in any chapter's answers? We would love to hear from you!</p>
+  <main>
 
-<p>If you want us to upload solutions for a specific chapter or subject on <strong>WEBSHIA Pathshala</strong>, feel free to reach out using the details below:</p>
+    <!-- CONTACT HERO -->
+    <section class="contact-hero">
+      <span class="eyebrow">WE ARE HERE TO LISTEN</span>
 
-<ul>
-  <li><strong>Email:</strong>  tracex2009@gmail.com</li>
-  <li><strong>Website:</strong>
-  <a href="https://webshiapathshala.github.io/">https://webshiapathshala.github.io/</a></li>
-</ul>
+      <h1>Get in <span>Touch</span></h1>
 
-<p>We try our best to reply to all student queries and feedback within 24–48 hours.</p>
- <footer style="margin-top: 40px; padding: 20px; background-color: #f4f4f4; text-align: center; font-size: 17px; color:black; border-top: 1px solid #ddd;">
-  <p class="disclaimer"><strong>Disclaimer:</strong> All study materials, summaries, and question-answers provided on <strong>WEBSHIA Pathshala</strong> are created solely for educational and reference purposes. We are not affiliated with, endorsed by, or connected to NCERT or any government body. Textbook names and chapters belong to their respective copyright owners.</p>
-  <p class="disclaimer">&copy; 2026 WEBSHIA Pathshala. All Rights Reserved.</p>
-</footer>
+      <p>
+        Have a question, suggestion or feedback?
+        We'd love to hear from you. Your ideas help us make
+        WEBSHIA Pathshala better for every learner.
+      </p>
+    </section>
+
+    <!-- CONTACT INFORMATION -->
+    <section class="container">
+
+      <div class="section-heading">
+        <span>CONTACT INFORMATION</span>
+        <h2>Let's Connect With Us</h2>
+        <p>
+          Choose a contact option below to reach WEBSHIA Pathshala.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <article class="contact-card">
+          <div class="contact-icon">✉️</div>
+
+          <h3>Email Us</h3>
+
+          <p>
+            For questions, suggestions, corrections or educational
+            content requests, send us an email.
+          </p>
+
+          <a
+            class="contact-link"
+            href="mailto:tracex2009@gmail.com">
+            tracex2009@gmail.com
+          </a>
+        </article>
+
+        <article class="contact-card">
+          <div class="contact-icon">🌐</div>
+
+          <h3>Visit Our Website</h3>
+
+          <p>
+            Explore our educational platform and discover
+            available study resources.
+          </p>
+
+          <a
+            class="contact-link"
+            href="https://webshiapathshala.github.io/"
+            target="_blank"
+            rel="noopener noreferrer">
+            Visit WEBSHIA Pathshala →
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- REASONS TO CONTACT -->
+    <section class="reasons-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>HOW CAN WE HELP?</span>
+          <h2>What Can You Contact Us For?</h2>
+          <p>
+            We welcome genuine feedback and suggestions from our visitors.
+          </p>
+        </div>
+
+        <div class="reasons-grid">
+
+          <div class="reason-item">
+            <div class="reason-icon">❓</div>
+            <div>
+              <h3>General Questions</h3>
+              <p>Ask us about the website or available learning resources.</p>
+            </div>
+          </div>
+
+          <div class="reason-item">
+            <div class="reason-icon">💡</div>
+            <div>
+              <h3>Suggestions & Ideas</h3>
+              <p>Share ideas that could improve the learning experience.</p>
+            </div>
+          </div>
+
+          <div class="reason-item">
+            <div class="reason-icon">📚</div>
+            <div>
+              <h3>Chapter Requests</h3>
+              <p>Suggest a chapter or subject you'd like us to cover.</p>
+            </div>
+          </div>
+
+          <div class="reason-item">
+            <div class="reason-icon">📝</div>
+            <div>
+              <h3>Corrections & Feedback</h3>
+              <p>Tell us if you find an error or something that needs improvement.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPONSE TIME -->
+    <section class="container">
+
+      <div class="response-box">
+        <div class="response-icon">⏰</div>
+
+        <h2>We Value Your Message</h2>
+
+        <p>
+          We try our best to review and respond to student queries
+          and feedback as soon as possible.
+          Thank you for your patience and support.
+        </p>
+
+        <span class="response-time">
+          Expected response time: 24–48 hours
+        </span>
+      </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="contact-cta">
+      <div class="container">
+
+        <div class="section-heading">
+          <span>THANK YOU</span>
+          <h2>Your Voice Matters!</h2>
+        </div>
+
+        <p>
+          Every question, suggestion and helpful correction makes
+          WEBSHIA Pathshala a better learning space.
+          We appreciate your support.
+        </p>
+
+        <a href="index.html" class="home-btn">
+          Back to Home →
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <p class="footer-brand">WEBSHIA Pathshala</p>
+
+    <p>A simple space for learning and knowledge.</p>
+
+    <p class="disclaimer">
+      <strong>Disclaimer:</strong>
+      All study materials, summaries and question-answers provided
+      on WEBSHIA Pathshala are created solely for educational and
+      reference purposes. We are not affiliated with, endorsed by,
+      or connected to NCERT or any government body. Textbook names
+      and chapters belong to their respective copyright owners.
+    </p>
+
+    <p>
+      &copy; <span id="year"></span> WEBSHIA Pathshala.
+      All Rights Reserved.
+    </p>
+
+  </footer>
+
+  <script>
+    // MOBILE MENU
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", function () {
+      navLinks.classList.toggle("active");
+
+      menuBtn.textContent =
+        navLinks.classList.contains("active") ? "✕" : "☰";
+    });
+
+    // DARK / LIGHT MODE
+    const themeToggle = document.getElementById("themeToggle");
+
+    function updateThemeIcon() {
+      themeToggle.textContent =
+        document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    }
+
+    const savedTheme = localStorage.getItem("webshia-theme");
+
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-mode");
+    }
+
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
+
+      const isDark =
+        document.body.classList.contains("dark-mode");
+
+      localStorage.setItem(
+        "webshia-theme",
+        isDark ? "dark" : "light"
+      );
+
+      updateThemeIcon();
+    });
+
+    // CURRENT YEAR
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
-
 </html>

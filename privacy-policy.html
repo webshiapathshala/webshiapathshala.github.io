@@ -1,63 +1,750 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-   <meta name="description" content="Get the page of Privacy-Policy">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Privacy Policy | WEBSHIA Pathshala</title>
+
+  <meta name="description" content="Read the Privacy Policy of WEBSHIA Pathshala to understand how visitor information, cookies and third-party services are handled.">
   <meta property="og:site_name" content="WEBSHIA Pathshala">
   <meta name="application-name" content="WEBSHIA Pathshala">
+  <meta name="theme-color" content="#c99a32">
 
-  <link rel="stylesheet" href="privacy-policy.css">
   <link rel="icon" type="image/png" href="logo.png">
-  <title>WEBSHIA Pathshala | Privacy-Policy</title>
-  </head>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "WEBSHIA Pathshala",
+    "url": "https://webshiapathshala.github.io/"
+  }
+  </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "WEBSHIA Pathshala",
-  "url":"https://webshiapathshala.github.io/"
-}
-</script>
-  
+  <style>
+    :root {
+      --primary: #c99a32;
+      --primary-dark: #a87916;
+      --bg: #ffffff;
+      --surface: #fffaf0;
+      --text: #252525;
+      --muted: #666666;
+      --border: #e9e2d4;
+      --header: #ffffff;
+      --shadow: 0 5px 20px rgba(0,0,0,0.06);
+    }
+
+    body.dark-mode {
+      --bg: #151515;
+      --surface: #242424;
+      --text: #f2f2f2;
+      --muted: #bbbbbb;
+      --border: #383838;
+      --header: #1c1c1c;
+      --shadow: 0 5px 20px rgba(0,0,0,0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a {
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1150px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .logo img {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle,
+    .menu-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a,
+    .drop-btn {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover,
+    .drop-btn:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .drop-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 25px;
+      left: 0;
+      min-width: 220px;
+      background: var(--header);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 14px;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--surface);
+    }
+
+    /* HERO */
+
+    .policy-hero {
+      padding: 75px 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top right, rgba(201,154,50,0.15), transparent 35%),
+        var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary-dark);
+      background: rgba(201,154,50,0.14);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .policy-hero h1 {
+      font-size: clamp(34px, 6vw, 52px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .policy-hero h1 span {
+      color: var(--primary);
+    }
+
+    .policy-hero p {
+      max-width: 700px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* MAIN LAYOUT */
+
+    .policy-container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 55px 20px 70px;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* TABLE OF CONTENTS */
+
+    .toc {
+      position: sticky;
+      top: 100px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 22px;
+    }
+
+    .toc h3 {
+      font-size: 17px;
+      margin-bottom: 15px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .toc a:last-child {
+      border-bottom: none;
+    }
+
+    .toc a:hover {
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    /* POLICY CONTENT */
+
+    .policy-content {
+      min-width: 0;
+    }
+
+    .last-updated {
+      display: inline-block;
+      padding: 7px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .policy-intro {
+      padding: 23px;
+      background: var(--surface);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      margin-bottom: 28px;
+    }
+
+    .policy-intro p {
+      color: var(--muted);
+    }
+
+    .policy-section {
+      padding: 25px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 100px;
+    }
+
+    .policy-section h2 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-number {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(201,154,50,0.15);
+      color: var(--primary-dark);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .policy-section p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .policy-section ul {
+      padding-left: 25px;
+      color: var(--muted);
+    }
+
+    .policy-section li {
+      margin-bottom: 8px;
+    }
+
+    /* CONTACT CARD */
+
+    .contact-card {
+      margin-top: 28px;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+    }
+
+    .contact-card h2 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .email-link {
+      display: inline-block;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      background: var(--header);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .site-footer p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 6px auto;
+    }
+
+    .footer-brand {
+      color: var(--primary-dark) !important;
+      font-weight: bold;
+      font-size: 16px !important;
+    }
+
+    .disclaimer {
+      max-width: 850px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 750px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 12px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links > a,
+      .dropdown {
+        width: 100%;
+        padding: 10px 0;
+      }
+
+      .dropdown-content {
+        position: static;
+        width: 100%;
+        margin-top: 10px;
+        box-shadow: none;
+      }
+
+      .policy-hero {
+        padding: 58px 18px;
+      }
+
+      .policy-container {
+        grid-template-columns: 1fr;
+        padding: 35px 18px 50px;
+      }
+
+      .toc {
+        position: static;
+      }
+
+      .policy-section h2 {
+        font-size: 19px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-   <nav class="navbar">
-    <h2 class="logo">WEBSHIA Pathshala </h2>
-    <div class="nav-links">
-      <a href="index.html">Home</a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="logo">
+        <img src="logo1.png" alt="WEBSHIA Pathshala Logo">
+        <span>WEBSHIA Pathshala</span>
+      </a>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+          🌙
+        </button>
+
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+          <button class="drop-btn" type="button">Chapters ▾</button>
+
+          <div class="dropdown-content">
+            <a href="How-I-Taught-My-Grandmother-To-Read.html">How I Taught My Grandmother</a>
+            <a href="Bharat-Our-Land.html">Bharat Our Land</a>
+            <a href="The-Pot-Maker.html">The Pot Maker</a>
+            <a href="Gifts-Of-Grace.html">Gifts Of Grace</a>
+            <a href="Winds-Of-Change.html">Winds Of Change</a>
+          </div>
+        </div>
+
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </nav>
+
     </div>
-  </nav>
-  
-  <h1>Privacy Policy for WEBSHIA Pathshala</h1>
+  </header>
 
-<p>At <strong>WEBSHIA Pathshala</strong> (accessible from https://github.io), one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by WEBSHIA Pathshala and how we use it.</p>
+  <main>
 
-<h2>Information We Collect</h2>
-<p>We do not require visitors to register or provide personal information (such as name, address, or phone number) to read study materials on our website. If you contact us directly via email, we may receive your email address and the contents of your message solely to reply to your query.</p>
+    <!-- HERO -->
+    <section class="policy-hero">
+      <span class="eyebrow">YOUR PRIVACY MATTERS</span>
 
-<h2>Log Files and Cookies</h2>
-<p>Like most standard websites, WEBSHIA Pathshala uses log files and browser cookies to analyze trends, understand user preferences, and improve website performance. This information is non-personal and does not identify individual users.</p>
+      <h1>Privacy <span>Policy</span></h1>
 
-<h2>Third-Party Services and Advertisements</h2>
-<p>In the future, we may use third-party services such as Google Analytics or Google AdSense to display relevant ads and improve user experience. These third-party ad servers may use cookies or web beacons to measure the effectiveness of their advertisements. WEBSHIA Pathshala has no control over cookies used by third-party advertisers.</p>
+      <p>
+        Your privacy is important to us. This page explains what
+        information may be collected when you visit WEBSHIA Pathshala
+        and how that information is used.
+      </p>
+    </section>
 
-<h2>Children's Information</h2>
-<p>Our website provides educational content for school students. We do not knowingly collect any personal identifiable information from children under the age of 13. If you believe a child has provided personal information on our website, please contact us immediately and we will remove it promptly.</p>
+    <!-- POLICY CONTENT -->
+    <div class="policy-container">
 
-<h2>Consent</h2>
-<p>By using our website, you hereby consent to our Privacy Policy and agree to its terms.</p>
+      <!-- TABLE OF CONTENTS -->
+      <aside class="toc">
+        <h3>On This Page</h3>
 
-<h2>Contact Us</h2>
-<p>If you have any questions about our Privacy Policy, please contact us at: <strong>tracex2009@gmail.com</strong></p>
-<footer style="margin-top: 40px; padding: 20px; background-color: #f4f4f4; text-align: center; font-size: 17px; color:black; border-top: 1px solid #ddd;">
-  <p class="disclaimer"><strong>Disclaimer:</strong> All study materials, summaries, and question-answers provided on <strong>WEBSHIA Pathshala</strong> are created solely for educational and reference purposes. We are not affiliated with, endorsed by, or connected to NCERT or any government body. Textbook names and chapters belong to their respective copyright owners.</p>
-  <p class="disclaimer">&copy; 2026 WEBSHIA Pathshala. All Rights Reserved.</p>
-</footer>
+        <a href="#introduction">Introduction</a>
+        <a href="#information">Information We Collect</a>
+        <a href="#cookies">Log Files and Cookies</a>
+        <a href="#third-party">Third-Party Services</a>
+        <a href="#children">Children's Information</a>
+        <a href="#consent">Consent</a>
+        <a href="#changes">Policy Updates</a>
+        <a href="#contact">Contact Us</a>
+      </aside>
+
+      <!-- MAIN POLICY -->
+      <article class="policy-content">
+
+        <div class="last-updated">
+          <strong>Privacy Policy</strong> · WEBSHIA Pathshala
+        </div>
+
+        <div class="policy-intro" id="introduction">
+          <p>
+            At <strong>WEBSHIA Pathshala</strong>, accessible at
+            <a href="https://webshiapathshala.github.io/">
+              webshiapathshala.github.io
+            </a>,
+            protecting the privacy of our visitors is important to us.
+            This Privacy Policy explains the types of information that
+            may be collected and how it may be used.
+          </p>
+        </div>
+
+        <section class="policy-section" id="information">
+          <h2>
+            <span class="section-number">01</span>
+            Information We Collect
+          </h2>
+
+          <p>
+            We do not require visitors to register or provide personal
+            information such as their name, address or phone number
+            to read study materials on our website.
+          </p>
+
+          <p>
+            If you contact us directly through email, we may receive
+            your email address and the contents of your message.
+            This information is used to understand and respond to
+            your query or feedback.
+          </p>
+        </section>
+
+        <section class="policy-section" id="cookies">
+          <h2>
+            <span class="section-number">02</span>
+            Log Files and Cookies
+          </h2>
+
+          <p>
+            Like many websites, WEBSHIA Pathshala may use log files
+            and browser cookies to understand website usage, analyze
+            trends and improve website performance.
+          </p>
+
+          <p>
+            Cookies are small files stored by your browser.
+            You can manage or disable cookies through your browser
+            settings. Some website features may behave differently
+            when cookies are disabled.
+          </p>
+        </section>
+
+        <section class="policy-section" id="third-party">
+          <h2>
+            <span class="section-number">03</span>
+            Third-Party Services and Advertisements
+          </h2>
+
+          <p>
+            We may use third-party services in the future, such as
+            Google Analytics or Google AdSense, to understand website
+            traffic or display advertisements.
+          </p>
+
+          <p>
+            These services may use cookies, web beacons or similar
+            technologies according to their own privacy policies.
+            WEBSHIA Pathshala does not control the data practices
+            of independent third-party services.
+          </p>
+        </section>
+
+        <section class="policy-section" id="children">
+          <h2>
+            <span class="section-number">04</span>
+            Children's Information
+          </h2>
+
+          <p>
+            WEBSHIA Pathshala provides educational content for
+            school students. We do not knowingly collect personal
+            information from children under the age of 13.
+          </p>
+
+          <p>
+            If you believe that a child has provided personal
+            information to us, please contact us so that we can
+            review the matter and take appropriate action.
+          </p>
+        </section>
+
+        <section class="policy-section" id="consent">
+          <h2>
+            <span class="section-number">05</span>
+            Consent
+          </h2>
+
+          <p>
+            By using our website, you acknowledge that you have
+            read this Privacy Policy and understand the practices
+            described in it.
+          </p>
+        </section>
+
+        <section class="policy-section" id="changes">
+          <h2>
+            <span class="section-number">06</span>
+            Changes to This Privacy Policy
+          </h2>
+
+          <p>
+            We may update this Privacy Policy when our website,
+            features or practices change. Any updates will be
+            published on this page.
+          </p>
+
+          <p>
+            Visitors are encouraged to review this page periodically
+            to stay informed about our privacy practices.
+          </p>
+        </section>
+
+        <section class="contact-card" id="contact">
+          <h2>07 · Contact Us</h2>
+
+          <p>
+            If you have any questions, concerns or suggestions
+            about this Privacy Policy, you can contact us through
+            the email address below.
+          </p>
+
+          <a class="email-link" href="mailto:tracex2009@gmail.com">
+            ✉ tracex2009@gmail.com
+          </a>
+        </section>
+
+      </article>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <p class="footer-brand">WEBSHIA Pathshala</p>
+
+    <p>A simple space for learning and knowledge.</p>
+
+    <p class="disclaimer">
+      <strong>Disclaimer:</strong>
+      All study materials, summaries and question-answers provided
+      on WEBSHIA Pathshala are created solely for educational and
+      reference purposes. We are not affiliated with, endorsed by,
+      or connected to NCERT or any government body. Textbook names
+      and chapters belong to their respective copyright owners.
+    </p>
+
+    <p>
+      © <span id="year"></span> WEBSHIA Pathshala.
+      All Rights Reserved.
+    </p>
+
+  </footer>
+
+  <script>
+    // MOBILE MENU
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", function () {
+      navLinks.classList.toggle("active");
+
+      const isOpen = navLinks.classList.contains("active");
+
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+      menuBtn.setAttribute("aria-expanded", isOpen);
+    });
+
+    // DARK / LIGHT MODE
+    const themeToggle = document.getElementById("themeToggle");
+
+    function updateThemeIcon() {
+      themeToggle.textContent =
+        document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    }
+
+    const savedTheme = localStorage.getItem("webshia-theme");
+
+    if (savedTheme === "dark") {
+      document.body.classList.add("dark-mode");
+    }
+
+    updateThemeIcon();
+
+    themeToggle.addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
+
+      const isDark =
+        document.body.classList.contains("dark-mode");
+
+      localStorage.setItem(
+        "webshia-theme",
+        isDark ? "dark" : "light"
+      );
+
+      updateThemeIcon();
+    });
+
+    // CURRENT YEAR
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
-
 </html>
