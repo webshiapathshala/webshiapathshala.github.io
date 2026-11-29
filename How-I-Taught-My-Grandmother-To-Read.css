@@ -668,3 +668,56 @@ a:focus-visible {
   font-size: 13px;
   line-height: 1.8;
 }
+
+/* LISTEN AND RESPOND */
+
+.section-subtitle {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.question-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.question-card h3 {
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.question {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 14px 0;
+}
+
+.question p {
+  line-height: 1.8;
+}
+
+.question details {
+  margin-top: 10px;
+}
+
+.question summary {
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.answer {
+  color: var(--text);
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.answer-note {
+  color: var(--text-muted);
+  font-size: 13px;
+}

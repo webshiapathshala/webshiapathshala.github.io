@@ -60,7 +60,7 @@
   <!-- MAIN -->
   <main class="container">
 
-    <div class="study-label">✦ AI STUDY MODE</div>
+    
 
     <section class="chapter-intro">
       <p class="class-name">CLASS 9 • ENGLISH • KAVERI</p>
@@ -469,26 +469,90 @@
 </section>
 
 
+
 <!-- LISTEN AND RESPOND -->
-<section class="content-section">
+<section class="content-section" id="listen-and-respond">
+
   <h2>Listen and Respond</h2>
 
-  <p>
-    This activity is based on an audio about digital literacy.
-    The exact answers must be taken from the audio recording.
+  <p class="section-subtitle">
+    Listen to the speaker talking about digital literacy
+    and complete the sentences.
   </p>
 
-  <p><b>Questions to complete:</b></p>
-  <ol>
-    <li>Literacy these days includes the ability to use ______.</li>
-    <li>Digital literacy is also about protecting ______.</li>
-    <li>Digital literacy enables the elderly to ______.</li>
-    <li>Safe internet use helps us recognise ______ and ______.</li>
-    <li>The National Digital Literacy Mission imparts ______.</li>
-  </ol>
+  <div class="question-card">
+    <h3>Exercise I</h3>
 
-  <p><b>Note:</b> Audio ke bina exact answers confirm nahi kiye ja sakte.</p>
+    <p>
+      Complete the following sentences with one to three
+      exact words that you hear.
+    </p>
+
+    <div class="question">
+      <p>
+        <strong>Q1.</strong> Literacy these days includes the
+        ability to use ____________.
+      </p>
+      <details>
+        <summary>Show Answer</summary>
+        <p class="answer">digital tools</p>
+      </details>
+    </div>
+
+    <div class="question">
+      <p>
+        <strong>Q2.</strong> Digital literacy is also about
+        protecting ____________.
+      </p>
+      <details>
+        <summary>Show Answer</summary>
+        <p class="answer">personal data</p>
+      </details>
+    </div>
+
+    <div class="question">
+      <p>
+        <strong>Q3.</strong> Digital literacy enables the
+        elderly to ____________.
+      </p>
+      <details>
+        <summary>Show Answer</summary>
+        <p class="answer">stay connected</p>
+      </details>
+    </div>
+
+    <div class="question">
+      <p>
+        <strong>Q4.</strong> Digital literacy encourages
+        using the internet safely by helping us recognise
+        ____________ and ____________.
+      </p>
+      <details>
+        <summary>Show Answer</summary>
+        <p class="answer">
+          misinformation and cyber threats
+        </p>
+        <p class="answer-note">
+          The listening transcript also mentions scams.
+        </p>
+      </details>
+    </div>
+
+    <div class="question">
+      <p>
+        <strong>Q5.</strong> The National Digital Literacy
+        Mission helps people across the country by
+        imparting ____________.
+      </p>
+      <details>
+        <summary>Show Answer</summary>
+        <p class="answer">IT training</p>
+      </details>
+    </div>
+
+  </div>
 </section>
+
 
 
 <!-- SPEAKING ACTIVITY -->
@@ -706,7 +770,7 @@
 <style>
   #ai-btn {
     position: fixed; bottom: 20px; right: 20px;
-    background: #2563eb; color: white; border: none;
+    background:white; color: goldenrod; border: none;
     padding: 12px 18px; border-radius: 50px;
     font-size: 15px; font-weight: bold; cursor: pointer;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 1000;
@@ -718,7 +782,7 @@
     font-family: Arial, sans-serif; z-index: 1000; border: 1px solid #e5e7eb;
   }
   #ai-header {
-    background: #2563eb; color: white; padding: 12px;
+    background:goldenrod; color: white; padding: 12px;
     font-weight: bold; display: flex; justify-content: space-between;
   }
   #ai-messages {
@@ -726,11 +790,11 @@
     background: #f9fafb; font-size: 14px;
   }
   .msg-bot {
-    background: #e0e7ff; color: #1e3a8a; padding: 8px 12px;
+    background: #e0e7ff; color:black; padding: 8px 12px;
     border-radius: 10px; margin-bottom: 8px; line-height: 1.4;
   }
   .msg-user {
-    background: #2563eb; color: white; padding: 8px 12px;
+    background:gold; color: white; padding: 8px 12px;
     border-radius: 10px; margin-bottom: 8px; text-align: right;
   }
   #ai-suggestions {
@@ -738,12 +802,12 @@
     background: #f1f5f9; border-top: 1px solid #e5e7eb;
   }
   .chip {
-    background: white; color: #2563eb; border: 1px solid #2563eb;
+    background: white; color:black; border: 1px solid goldenrod;
     padding: 5px 10px; border-radius: 15px; font-size: 12px;
     cursor: pointer; white-space: nowrap; font-weight: bold;
   }
   .chip:hover {
-    background: #2563eb; color: white;
+    background:goldenrod; color: white;
   }
   #ai-input-area {
     display: flex; border-top: 1px solid #e5e7eb;
@@ -752,7 +816,7 @@
     flex: 1; border: none; padding: 10px; outline: none; font-size: 14px;
   }
   #ai-send {
-    background: #2563eb; color: white; border: none;
+    background:goldenrod; color: white; border: none;
     padding: 0 15px; cursor: pointer; font-weight: bold;
   }
 </style>
