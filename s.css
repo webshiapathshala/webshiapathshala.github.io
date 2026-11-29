@@ -721,3 +721,115 @@ a:focus-visible {
   color: var(--text-muted);
   font-size: 13px;
 }
+/* Default (Light Mode) Colors */
+:root {
+  --adj-bg: #f1f5f9;
+  --adj-border: #cbd5e1;
+  --adj-label: #475569;
+  --adj-btn-bg: #ffffff;
+  --adj-btn-text: #0f172a;
+  --adj-btn-border: #cbd5e1;
+  --adj-btn-hover-bg: #2563eb;
+  --adj-btn-hover-text: #ffffff;
+  --adj-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Dark Mode Colors (Jab body/html par dark class ya attribute lage) */
+body.dark,
+body.dark-mode,
+[data-theme="dark"],
+@media (prefers-color-scheme: dark) {
+  :root {
+    --adj-bg: #1e293b;
+    --adj-border: #334155;
+    --adj-label: #94a3b8;
+    --adj-btn-bg: #0f172a;
+    --adj-btn-text: #f8fafc;
+    --adj-btn-border: #334155;
+    --adj-btn-hover-bg: #3b82f6;
+    --adj-btn-hover-text: #ffffff;
+    --adj-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Agar aapki website mein default dark hai aur light class lagti hai */
+body.light,
+body.light-mode,
+[data-theme="light"] {
+  --adj-bg: #f1f5f9;
+  --adj-border: #cbd5e1;
+  --adj-label: #475569;
+  --adj-btn-bg: #ffffff;
+  --adj-btn-text: #0f172a;
+  --adj-btn-border: #cbd5e1;
+  --adj-btn-hover-bg: #2563eb;
+  --adj-btn-hover-text: #ffffff;
+  --adj-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Default Light Mode Styling */
+.font-adjuster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 50px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  margin: 10px 0;
+  transition: all 0.3s ease;
+}
+
+.font-adjuster .font-label {
+  font-size: 13px;
+  color: #475569;
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.font-adjuster button {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dark Mode Styling (Jab page dark ho) */
+.font-adjuster.is-dark {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.font-adjuster.is-dark .font-label {
+  color: #94a3b8;
+}
+
+.font-adjuster.is-dark button {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+/* Hover & Disabled Effects (Dono modes ke liye) */
+.font-adjuster button:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.font-adjuster button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
