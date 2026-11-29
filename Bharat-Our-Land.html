@@ -28,6 +28,13 @@
 </head>
 
 <body>
+  <!-- Font Size Adjuster Widget -->
+  <div class="font-adjuster" role="region" aria-label="Font size controls">
+    <span class="font-label">Text Size:</span>
+    <button type="button" id="font-decrease" aria-label="Decrease font size" title="Decrease Text Size">A-</button>
+    <button type="button" id="font-reset" aria-label="Reset font size" title="Default Text Size">A</button>
+    <button type="button" id="font-increase" aria-label="Increase font size" title="Increase Text Size">A+</button>
+  </div>
 
   <!-- HEADER -->
   <header class="site-header">
@@ -617,7 +624,150 @@
     }
   );
 </script>
-
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const contentArea = document.querySelector(".container");
+    const btnDecrease = document.getElementById("font-decrease");
+    const btnReset = document.getElementById("font-reset");
+    const btnIncrease = document.getElementById("font-increase");
+    
+    // Container ke andar ke sabhi text elements ko target karein
+    const textElements = contentArea.querySelectorAll("p, h1, h2, h3, h4, td, th, li, span, a");
+    
+    // Har element ka original font-size (px mein) save karein
+    textElements.forEach((el) => {
+      const computedSize = parseFloat(window.getComputedStyle(el).fontSize);
+      el.dataset.baseSize = computedSize;
+    });
+    
+    const DEFAULT_SCALE = 1; // 100%
+    const MIN_SCALE = 0.85; // 85%
+    const MAX_SCALE = 1.4; // 140%
+    const STEP = 0.1; // 10% step
+    
+    let currentScale = parseFloat(localStorage.getItem("userFontScale")) || DEFAULT_SCALE;
+    
+    function updateFontSize(scale) {
+      // Decimal precision fix (e.g., 1.1000000000000003 ko 1.1 banayein)
+      scale = Math.round(scale * 100) / 100;
+      
+      textElements.forEach((el) => {
+        const baseSize = parseFloat(el.dataset.baseSize);
+        if (baseSize) {
+          el.style.fontSize = (baseSize * scale) + "px";
+        }
+      });
+      
+      localStorage.setItem("userFontScale", scale);
+      
+      btnDecrease.disabled = scale <= MIN_SCALE;
+      btnIncrease.disabled = scale >= MAX_SCALE;
+    }
+    
+    // Page load par saved size apply karein
+    updateFontSize(currentScale);
+    
+    btnDecrease.addEventListener("click", () => {
+      if (currentScale > MIN_SCALE) {
+        currentScale -= STEP;
+        updateFontSize(currentScale);
+      }
+    });
+    
+    btnReset.addEventListener("click", () => {
+      currentScale = DEFAULT_SCALE;
+      updateFontSize(currentScale);
+    });
+    
+    btnIncrease.addEventListener("click", () => {
+      if (currentScale < MAX_SCALE) {
+        currentScale += STEP;
+        updateFontSize(currentScale);
+      }
+    });
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const contentArea = document.querySelector(".container");
+    const adjusterBox = document.querySelector(".font-adjuster");
+    const btnDecrease = document.getElementById("font-decrease");
+    const btnReset = document.getElementById("font-reset");
+    const btnIncrease = document.getElementById("font-increase");
+    
+    // --- 1. AUTO LIGHT / DARK MODE DETECTOR ---
+    function syncAdjusterTheme() {
+      if (!adjusterBox) return;
+      const bgColor = window.getComputedStyle(document.body).backgroundColor;
+      const rgb = bgColor.match(/\d+/g);
+      if (rgb) {
+        // Brightness formula: agar background dark hai toh is-dark lagayein
+        const brightness = (parseInt(rgb[0]) * 299 + parseInt(rgb[1]) * 587 + parseInt(rgb[2]) * 114) / 1000;
+        if (brightness < 128) {
+          adjusterBox.classList.add("is-dark");
+        } else {
+          adjusterBox.classList.remove("is-dark");
+        }
+      }
+    }
+    
+    // Page load par aur jab bhi body ki class/style badle, theme sync karein
+    syncAdjusterTheme();
+    const observer = new MutationObserver(syncAdjusterTheme);
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class", "style", "data-theme"] });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] });
+    
+    // --- 2. FONT SIZE ADJUSTER ---
+    if (!contentArea) return;
+    const textElements = contentArea.querySelectorAll("p, h1, h2, h3, h4, td, th, li, span, a");
+    
+    textElements.forEach((el) => {
+      const computedSize = parseFloat(window.getComputedStyle(el).fontSize);
+      el.dataset.baseSize = computedSize;
+    });
+    
+    const DEFAULT_SCALE = 1;
+    const MIN_SCALE = 0.85;
+    const MAX_SCALE = 1.4;
+    const STEP = 0.1;
+    
+    let currentScale = parseFloat(localStorage.getItem("userFontScale")) || DEFAULT_SCALE;
+    
+    function updateFontSize(scale) {
+      scale = Math.round(scale * 100) / 100;
+      textElements.forEach((el) => {
+        const baseSize = parseFloat(el.dataset.baseSize);
+        if (baseSize) {
+          el.style.fontSize = (baseSize * scale) + "px";
+        }
+      });
+      localStorage.setItem("userFontScale", scale);
+      btnDecrease.disabled = scale <= MIN_SCALE;
+      btnIncrease.disabled = scale >= MAX_SCALE;
+    }
+    
+    updateFontSize(currentScale);
+    
+    btnDecrease.addEventListener("click", () => {
+      if (currentScale > MIN_SCALE) {
+        currentScale -= STEP;
+        updateFontSize(currentScale);
+      }
+    });
+    
+    btnReset.addEventListener("click", () => {
+      currentScale = DEFAULT_SCALE;
+      updateFontSize(currentScale);
+    });
+    
+    btnIncrease.addEventListener("click", () => {
+      if (currentScale < MAX_SCALE) {
+        currentScale += STEP;
+        updateFontSize(currentScale);
+      }
+    });
+  });
+</script>
 </body>
 </html>
 

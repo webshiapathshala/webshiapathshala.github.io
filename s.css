@@ -738,7 +738,8 @@ a:focus-visible {
 body.dark,
 body.dark-mode,
 [data-theme="dark"],
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) 
+{
   :root {
     --adj-bg: #1e293b;
     --adj-border: #334155;
@@ -823,8 +824,8 @@ body.light-mode,
 
 /* Hover & Disabled Effects (Dono modes ke liye) */
 .font-adjuster button:hover:not(:disabled) {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: goldenrod;
+  border-color: darkgoldenrod;
   color: #ffffff;
   transform: translateY(-1px);
 }
