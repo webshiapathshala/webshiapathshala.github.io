@@ -834,3 +834,109 @@ body.light-mode,
   opacity: 0.4;
   cursor: not-allowed;
 }
+/* Search Bar Styling (Default Light Mode) */
+.chapter-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 50px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  margin: 10px 0;
+  max-width: 100%;
+  transition: all 0.3s ease;
+}
+
+.chapter-search .search-icon {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.chapter-search input {
+  border: none;
+  background: transparent;
+  color: #0f172a;
+  font-size: 14px;
+  outline: none;
+  width: 150px;
+}
+
+.chapter-search input::placeholder {
+  color: #64748b;
+}
+
+.chapter-search .search-count {
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap;
+  min-width: 32px;
+  text-align: center;
+}
+
+.chapter-search button {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.chapter-search button:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.chapter-search button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Dark Mode Styling (Auto-synced) */
+.chapter-search.is-dark {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.chapter-search.is-dark input {
+  color: #f8fafc;
+}
+
+.chapter-search.is-dark input::placeholder {
+  color: #94a3b8;
+}
+
+.chapter-search.is-dark .search-count {
+  color: #94a3b8;
+}
+
+.chapter-search.is-dark button {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+/* Highlighted Text Styling */
+mark.search-highlight {
+  background-color: #fde047;
+  color: #0f172a;
+  padding: 1px 3px;
+  border-radius: 3px;
+}
+
+mark.search-highlight.active-match {
+  background-color: #f97316;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.4);
+}
