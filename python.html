@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn Python | WEBSHIA Pathshala</title>
+  <meta name="description" content="Learn Python programming from zero with easy Hindi and English lessons, examples and practice.">
+  <link rel="icon" href="logo.png">
+
+  <style>
+  /* Sticky Reading Progress Bar */
+#dashboardReadingProgress {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--border);
+  z-index: 9999;
+  border-radius: 0;
+  margin: 0;
+}
+
+#dashboardProgressFill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.1s linear;
+}
+  
+/* PYTHON DASHBOARD READING TOOLS */
+
+.reading-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 15px;
+  margin-bottom: 25px;
+}
+
+.topic-search {
+  flex: 1;
+  min-width: 190px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.font-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.font-controls button {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#dashboardFontSize {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#dashboardReadingProgress {
+  height: 5px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+#dashboardProgressFill {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  transition: width .15s;
+}
+
+.topic-card h3,
+.topic-card p {
+  font-size: var(--dashboard-font, 16px);
+}
+
+.topic-card.hidden-card {
+  display: none;
+}
+
+#searchMessage {
+  width: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  .reading-tools {
+    align-items: stretch;
+  }
+
+  .topic-search {
+    flex-basis: 100%;
+  }
+}
+
+    :root {
+      --gold:#c99a32;
+      --gold-dark:#a87916;
+      --bg:#fff;
+      --surface:#fffaf0;
+      --card:#fff;
+      --text:#252525;
+      --muted:#666;
+      --border:#e9e2d4;
+      --shadow:0 5px 20px rgba(0,0,0,.06);
+    }
+
+    body.dark-mode {
+      --bg:#151515;
+      --surface:#242424;
+      --card:#202020;
+      --text:#f2f2f2;
+      --muted:#bbb;
+      --border:#383838;
+      --shadow:0 5px 20px rgba(0,0,0,.25);
+    }
+
+    * { box-sizing:border-box; margin:0; padding:0; }
+
+    body {
+      font-family:Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      transition:.25s;
+    }
+
+    a { color:inherit; }
+
+    .header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      padding:15px 7%;
+      background:var(--card);
+      border-bottom:1px solid var(--border);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+
+    .brand {
+      font-size:21px;
+      font-weight:800;
+      text-decoration:none;
+      white-space:nowrap;
+    }
+
+    .brand span,.gold { color:var(--gold); }
+
+    .navigation {
+      display:flex;
+      align-items:center;
+      gap:20px;
+    }
+
+    .navigation a {
+      text-decoration:none;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .navigation a:hover { color:var(--gold); }
+
+    .theme-toggle {
+      border:1px solid var(--border);
+      background:var(--surface);
+      padding:8px 12px;
+      border-radius:9px;
+      cursor:pointer;
+      font-size:18px;
+    }
+
+    .hero {
+      text-align:center;
+      padding:65px 7%;
+      background:var(--surface);
+    }
+
+    .eyebrow {
+      color:var(--gold-dark);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:2px;
+    }
+
+    .hero h1 {
+      font-size:clamp(32px,5vw,48px);
+      line-height:1.2;
+      margin:12px 0;
+    }
+
+    .hero p {
+      max-width:650px;
+      color:var(--muted);
+      margin:0 auto 20px;
+    }
+
+    .main-btn {
+      display:inline-block;
+      padding:12px 22px;
+      background:var(--gold);
+      color:white;
+      text-decoration:none;
+      border-radius:9px;
+      font-weight:bold;
+    }
+
+    .container {
+      width:88%;
+      max-width:1150px;
+      margin:45px auto;
+    }
+
+    .section-heading { margin-bottom:22px; }
+
+    .section-heading h2 {
+      font-size:27px;
+      margin:5px 0;
+    }
+
+    .section-heading p { color:var(--muted); }
+
+    .progress-card {
+      background:var(--card);
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      border-radius:14px;
+      padding:20px;
+      margin-bottom:30px;
+    }
+
+    .progress-top {
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+      font-weight:bold;
+    }
+
+    .progress-track {
+      width:100%;
+      height:10px;
+      background:var(--border);
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .progress-fill {
+      height:100%;
+      width:0%;
+      background:var(--gold);
+      border-radius:20px;
+      transition:width .3s;
+    }
+
+    .topic-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .topic-card {
+      display:block;
+      padding:22px;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:15px;
+      text-decoration:none;
+      box-shadow:var(--shadow);
+      transition:transform .2s,border-color .2s;
+      position:relative;
+      min-height:205px;
+    }
+
+    a.topic-card:hover {
+      transform:translateY(-5px);
+      border-color:var(--gold);
+    }
+
+    .topic-card.locked {
+      opacity:.72;
+      cursor:not-allowed;
+    }
+
+    .topic-icon {
+      width:53px;
+      height:53px;
+      display:grid;
+      place-items:center;
+      border-radius:13px;
+      background:var(--surface);
+      font-size:29px;
+      margin-bottom:14px;
+    }
+
+    .topic-number {
+      color:var(--gold-dark);
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:1px;
+    }
+
+    .topic-card h3 {
+      font-size:18px;
+      margin:5px 0;
+    }
+
+    .topic-card p {
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .topic-bottom {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:15px;
+      font-size:12px;
+      font-weight:bold;
+    }
+
+    .topic-status { color:var(--gold-dark); }
+    .completed { color:#23844b; }
+
+    .level {
+      display:inline-block;
+      font-size:11px;
+      padding:4px 9px;
+      border-radius:20px;
+      background:var(--surface);
+      color:var(--muted);
+    }
+
+    .notice {
+      margin-top:25px;
+      padding:17px;
+      border-left:4px solid var(--gold);
+      border-radius:8px;
+      background:var(--surface);
+      color:var(--muted);
+    }
+
+    .footer {
+      background:var(--surface);
+      border-top:1px solid var(--border);
+      padding:30px 7%;
+      text-align:center;
+      color:var(--muted);
+    }
+
+    .footer a {
+      text-decoration:none;
+      margin:0 8px;
+    }
+
+    .footer a:hover { color:var(--gold); }
+
+    @media(max-width:850px) {
+      .topic-grid { grid-template-columns:repeat(2,1fr); }
+    }
+
+    @media(max-width:600px) {
+      .header { flex-wrap:wrap; padding:12px 5%; }
+      .navigation {
+        order:3;
+        width:100%;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:12px;
+      }
+      .navigation a { font-size:13px; }
+      .hero { padding:45px 5%; }
+      .container { width:92%; margin:30px auto; }
+      .topic-grid { grid-template-columns:1fr; }
+      .topic-card { min-height:auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- DASHBOARD READING TOOLS -->
+
+<section class="reading-tools">
+
+  <input
+    type="search"
+    class="topic-search"
+    id="topicSearch"
+    placeholder="🔍 Search Python topics..."
+    aria-label="Search Python topics"
+  >
+
+  <div class="font-controls">
+    <button id="fontDecrease" type="button">A−</button>
+
+    <span id="dashboardFontSize">16px</span>
+
+    <button id="fontIncrease" type="button">A+</button>
+  </div>
+
+  <p id="searchMessage">Search topics or adjust card text size.</p>
+
+</section>
+
+<!-- READING PROGRESS -->
+
+<div id="dashboardReadingProgress">
+  <div id="dashboardProgressFill"></div>
+</div>
+
+
+  <section class="progress-card">
+    <div class="progress-top">
+      <span>Your Learning Progress</span>
+      <span id="progressText">0 of 15 completed</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
+
+<header class="header">
+  <a href="index.html" class="brand">
+    WEBSHIA <span>Pathshala</span>
+  </a>
+
+  <nav class="navigation">
+    <a href="index.html">Home</a>
+    <a href="python.html">Python</a>
+    <a href="#topics">Topics</a>
+  </nav>
+
+  <button class="theme-toggle" id="themeToggle" type="button"
+    aria-label="Switch theme">🌙</button>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">WEBSHIA PROGRAMMING ACADEMY</p>
+  <h1>Learn <span class="gold">Python</span> Step by Step 🐍</h1>
+  <p>
+    Python ko zero se seekho! Easy Hindi + English explanations,
+    real-life examples, coding practice aur quizzes ke saath.
+  </p>
+  <a href="#topics" class="main-btn">Explore All Topics ↓</a>
+</section>
+
+<main class="container">
+  
+
+
+  <section id="topics">
+    <div class="section-heading">
+      <p class="eyebrow">YOUR LEARNING PATH</p>
+      <h2>Explore Python Topics</h2>
+      <p>Ek topic choose karo aur apni coding journey shuru karo.</p>
+    </div>
+
+    <div class="topic-grid" id="topicGrid">
+
+      <a class="topic-card" href="python-introduction.html" data-topic="1">
+        <div class="topic-icon">🐍</div>
+        <span class="topic-number">TOPIC 01</span>
+        <h3>Introduction to Python</h3>
+        <p>Python kya hai? Iska use kahan hota hai aur ise kyun seekhein?</p>
+        <div class="topic-bottom">
+          <span class="level">Beginner</span>
+          <span class="topic-status">Start Learning →</span>
+        </div>
+      </a>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">⚙️</div>
+        <span class="topic-number">TOPIC 02</span>
+        <h3>Python Setup</h3>
+        <p>Python environment aur coding setup ko samjho.</p>
+        <div class="topic-bottom">
+          <span class="level">Beginner</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">📦</div>
+        <span class="topic-number">TOPIC 03</span>
+        <h3>Variables</h3>
+        <p>Data ko variables mein store aur use karna seekho.</p>
+        <div class="topic-bottom">
+          <span class="level">Beginner</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">🔢</div>
+        <span class="topic-number">TOPIC 04</span>
+        <h3>Data Types</h3>
+        <p>Numbers, strings, Boolean aur data ke types samjho.</p>
+        <div class="topic-bottom">
+          <span class="level">Beginner</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">⌨️</div>
+        <span class="topic-number">TOPIC 05</span>
+        <h3>Input and Output</h3>
+        <p>User se input lena aur screen par output dikhana.</p>
+        <div class="topic-bottom">
+          <span class="level">Beginner</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">➕</div>
+        <span class="topic-number">TOPIC 06</span>
+        <h3>Operators</h3>
+        <p>Python mein calculations aur comparisons karna seekho.</p>
+        <div class="topic-bottom">
+          <span class="level">Beginner</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">🔀</div>
+        <span class="topic-number">TOPIC 07</span>
+        <h3>If-Else Statements</h3>
+        <p>Conditions ke basis par decisions lena seekho.</p>
+        <div class="topic-bottom">
+          <span class="level">Beginner</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">🔁</div>
+        <span class="topic-number">TOPIC 08</span>
+        <h3>Loops</h3>
+        <p>Ek kaam ko baar-baar karne ke liye loops use karo.</p>
+        <div class="topic-bottom">
+          <span class="level">Intermediate</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">🔤</div>
+        <span class="topic-number">TOPIC 09</span>
+        <h3>Strings</h3>
+        <p>Text ke saath kaam karna aur string methods seekho.</p>
+        <div class="topic-bottom">
+          <span class="level">Intermediate</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">🗂️</div>
+        <span class="topic-number">TOPIC 10</span>
+        <h3>Lists, Tuples and Sets</h3>
+        <p>Python collections mein multiple values store karo.</p>
+        <div class="topic-bottom">
+          <span class="level">Intermediate</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">📖</div>
+        <span class="topic-number">TOPIC 11</span>
+        <h3>Dictionaries</h3>
+        <p>Key-value pairs ke through data manage karo.</p>
+        <div class="topic-bottom">
+          <span class="level">Intermediate</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">🧩</div>
+        <span class="topic-number">TOPIC 12</span>
+        <h3>Functions</h3>
+        <p>Reusable code blocks banana aur use karna seekho.</p>
+        <div class="topic-bottom">
+          <span class="level">Intermediate</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">📚</div>
+        <span class="topic-number">TOPIC 13</span>
+        <h3>Modules</h3>
+        <p>Python modules aur libraries ka use samjho.</p>
+        <div class="topic-bottom">
+          <span class="level">Intermediate</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">📁</div>
+        <span class="topic-number">TOPIC 14</span>
+        <h3>File Handling</h3>
+        <p>Files ko read aur write karna seekho.</p>
+        <div class="topic-bottom">
+          <span class="level">Advanced</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="topic-card locked">
+        <div class="topic-icon">🚀</div>
+        <span class="topic-number">TOPIC 15</span>
+        <h3>OOP and Mini Projects</h3>
+        <p>Classes, objects aur practical projects banao.</p>
+        <div class="topic-bottom">
+          <span class="level">Advanced</span>
+          <span class="topic-status">Coming Soon</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="notice">
+      <strong>Learning tip:</strong>
+      Har topic ko order mein complete karo. Pehle concept samjho,
+      phir example run karo aur ant mein khud practice karo.
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <h3>WEBSHIA <span class="gold">Pathshala</span></h3>
+  <p>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </p>
+  <p>© 2026 WEBSHIA Pathshala. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// --------------------------------
+// PYTHON DASHBOARD SEARCH
+// --------------------------------
+
+const topicSearch = document.getElementById("topicSearch");
+const searchMessage = document.getElementById("searchMessage");
+
+const topicCards = [
+  ...document.querySelectorAll(".topic-card")
+];
+
+topicSearch.addEventListener("input", function () {
+  const query = this.value.trim().toLowerCase();
+  let visibleCount = 0;
+
+  topicCards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    const match = text.includes(query);
+
+    card.classList.toggle("hidden-card", !match);
+
+    if (match) visibleCount++;
+  });
+
+  if (query === "") {
+    searchMessage.textContent =
+      "Search topics or adjust card text size.";
+  } else {
+    searchMessage.textContent =
+      visibleCount + " topic(s) found.";
+  }
+});
+
+
+// --------------------------------
+// DASHBOARD FONT ADJUSTER
+// --------------------------------
+
+const fontDecrease = document.getElementById("fontDecrease");
+const fontIncrease = document.getElementById("fontIncrease");
+const dashboardFontSize =
+  document.getElementById("dashboardFontSize");
+
+let dashboardFont = Number(
+  localStorage.getItem("webshia-dashboard-font")
+) || 16;
+
+dashboardFont = Math.min(22, Math.max(13, dashboardFont));
+
+function updateDashboardFont() {
+  document.documentElement.style.setProperty(
+    "--dashboard-font",
+    dashboardFont + "px"
+  );
+
+  dashboardFontSize.textContent = dashboardFont + "px";
+
+  localStorage.setItem(
+    "webshia-dashboard-font",
+    dashboardFont
+  );
+}
+
+fontIncrease.addEventListener("click", () => {
+  if (dashboardFont < 22) {
+    dashboardFont++;
+    updateDashboardFont();
+  }
+});
+
+fontDecrease.addEventListener("click", () => {
+  if (dashboardFont > 13) {
+    dashboardFont--;
+    updateDashboardFont();
+  }
+});
+
+updateDashboardFont();
+
+
+// --------------------------------
+// DASHBOARD READING PROGRESS
+// --------------------------------
+
+const dashboardProgressFill =
+  document.getElementById("dashboardProgressFill");
+
+function updateDashboardProgress() {
+  const totalHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = totalHeight > 0
+    ? (window.scrollY / totalHeight) * 100
+    : 100;
+
+  dashboardProgressFill.style.width =
+    Math.min(100, Math.max(0, progress)) + "%";
+}
+
+window.addEventListener("scroll", updateDashboardProgress);
+window.addEventListener("resize", updateDashboardProgress);
+
+updateDashboardProgress();
+
+  // Shared website theme
+  const themeToggle = document.getElementById("themeToggle");
+
+  function applyTheme() {
+    const dark = localStorage.getItem("webshia-theme") === "dark";
+    document.body.classList.toggle("dark-mode", dark);
+    themeToggle.textContent = dark ? "☀️" : "🌙";
+  }
+
+  applyTheme();
+
+  themeToggle.addEventListener("click", () => {
+    const dark = !document.body.classList.contains("dark-mode");
+    localStorage.setItem("webshia-theme", dark ? "dark" : "light");
+    applyTheme();
+  });
+
+  // Lesson progress
+  function updateProgress() {
+    const completed = JSON.parse(
+      localStorage.getItem("webshia-python-completed") || "[]"
+    );
+
+    const count = completed.length;
+    const percent = Math.round((count / 15) * 100);
+
+    document.getElementById("progressText").textContent =
+      count + " of 15 completed";
+
+    document.getElementById("progressFill").style.width =
+      percent + "%";
+
+    document.querySelectorAll("[data-topic]").forEach(card => {
+      const topic = Number(card.dataset.topic);
+
+      if (completed.includes(topic)) {
+        card.querySelector(".topic-status").textContent = "✓ Completed";
+        card.querySelector(".topic-status").classList.add("completed");
+      }
+    });
+  }
+
+  updateProgress();
+</script>
+
+</body>
+</html>
