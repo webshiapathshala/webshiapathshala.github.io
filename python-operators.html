@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Operators | WEBSHIA Pathshala</title>
+
+
+<style>
+:root {
+  --primary:#c99a32;
+  --primary-dark:#a87916;
+  --bg:#fff;
+  --surface:#fffaf0;
+  --card:#fff;
+  --text:#252525;
+  --muted:#666;
+  --border:#e9e2d4;
+  --header:#fff;
+  --code:#171717;
+  --shadow:0 5px 22px rgba(0,0,0,.06);
+}
+body.dark-mode {
+  --bg:#151515;
+  --surface:#222;
+  --card:#242424;
+  --text:#f2f2f2;
+  --muted:#bbb;
+  --border:#383838;
+  --header:#1c1c1c;
+  --code:#101010;
+  --shadow:0 5px 22px rgba(0,0,0,.25);
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:100px}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:.3s;
+}
+a {color:inherit;text-decoration:none}
+button {font-family:inherit}
+.container {width:90%;max-width:1150px;margin:auto}
+
+/* READING PROGRESS */
+#readingProgress {
+  position:fixed;top:0;left:0;width:100%;height:5px;
+  background:var(--border);z-index:2000;
+}
+#progressFill {
+  height:100%;width:0;background:var(--primary);
+}
+
+/* HEADER */
+header {
+  position:sticky;top:5px;z-index:1000;
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+}
+.navbar {
+  min-height:75px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo {font-size:24px;font-weight:800}
+.logo span {color:var(--primary)}
+.nav-links {display:flex;align-items:center;gap:20px}
+.nav-links a {font-size:14px}
+.nav-links a:hover {color:var(--primary)}
+.theme-toggle {
+  width:43px;height:43px;border:1px solid var(--border);
+  border-radius:12px;background:var(--surface);
+  color:var(--text);font-size:20px;cursor:pointer;
+}
+.nav-right {display:flex;align-items:center;gap:18px}
+
+/* HERO */
+.hero {
+  background:var(--surface);text-align:center;
+  padding:65px 15px;
+}
+.tag {
+  color:var(--muted);font-size:12px;
+  font-weight:bold;letter-spacing:3px;
+}
+.hero h1 {
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.2;margin:15px 0;
+}
+.hero h1 span {color:var(--primary)}
+.hero p {
+  max-width:750px;margin:auto;color:var(--muted);
+  font-size:17px;
+}
+.hero-actions {
+  display:flex;justify-content:center;gap:12px;
+  flex-wrap:wrap;margin-top:25px;
+}
+.btn {
+  display:inline-block;padding:12px 21px;
+  border-radius:10px;font-weight:bold;
+  border:1px solid var(--primary);cursor:pointer;
+}
+.btn-primary {background:var(--primary);color:white}
+.btn-secondary {color:var(--primary);background:transparent}
+
+/* PAGE LAYOUT */
+.lesson-layout {
+  display:grid;grid-template-columns:260px minmax(0,1fr);
+  gap:28px;padding-top:35px;padding-bottom:65px;
+  align-items:start;
+}
+.sidebar {
+  position:sticky;top:100px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;padding:20px;
+  max-height:calc(100vh - 120px);overflow-y:auto;
+}
+.sidebar h3 {margin-bottom:12px;font-size:18px}
+.sidebar a {
+  display:block;padding:7px 9px;border-radius:7px;
+  color:var(--muted);font-size:13px;
+}
+.sidebar a:hover {background:var(--surface);color:var(--primary)}
+.lesson-content {min-width:0}
+.lesson-card {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:27px;margin-bottom:22px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:100px;
+}
+.lesson-card h2 {font-size:24px;margin-bottom:12px;line-height:1.35}
+.lesson-card h3 {font-size:18px;margin:18px 0 8px}
+.lesson-card p {color:var(--muted);margin:9px 0}
+.lesson-card ul,.lesson-card ol {
+  padding-left:23px;margin:10px 0;color:var(--muted);
+}
+.lesson-card li {margin:5px 0}
+.lesson-number {
+  color:var(--primary);font-size:12px;
+  font-weight:bold;letter-spacing:1px;margin-bottom:7px;
+}
+.note {
+  background:var(--surface);border-left:4px solid var(--primary);
+  padding:13px 15px;border-radius:8px;margin:15px 0;
+}
+.note strong {color:var(--text)}
+.code-label {
+  color:var(--primary);font-size:12px;
+  font-weight:bold;margin-top:15px;
+}
+pre {
+  background:var(--code);color:#b8f5b8;
+  padding:17px;border-radius:10px;overflow-x:auto;
+  margin:8px 0 14px;font-size:14px;line-height:1.7;
+}
+code {font-family:Consolas,monospace}
+.inline-code {
+  background:var(--surface);padding:2px 6px;
+  border-radius:5px;color:var(--primary);
+  font-family:monospace;
+}
+.example-output {
+  background:var(--surface);border:1px dashed var(--border);
+  padding:12px;border-radius:9px;color:var(--text);
+  margin-bottom:12px;
+}
+.two-column {
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.info-box {
+  padding:15px;background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;
+}
+.info-box h3 {margin:0 0 7px}
+.info-box p {margin:0;font-size:14px}
+
+/* QUIZ */
+.quiz-question {
+  padding:16px 0;border-bottom:1px solid var(--border);
+}
+.quiz-question p {color:var(--text);font-weight:bold}
+.quiz-options {display:grid;gap:8px;margin-top:10px}
+.quiz-options label {
+  display:flex;gap:9px;align-items:center;
+  background:var(--surface);padding:10px;
+  border-radius:8px;cursor:pointer;
+}
+.quiz-options input {accent-color:var(--primary)}
+#quizResult {
+  margin-top:18px;padding:15px;
+  border-radius:10px;background:var(--surface);
+  display:none;
+}
+.quiz-submit {
+  background:var(--primary);color:white;
+  border:0;border-radius:9px;padding:13px 20px;
+  font-weight:bold;margin-top:18px;cursor:pointer;
+}
+
+/* COMPLETION & NAV */
+.completion-box {
+  text-align:center;background:var(--surface);
+  border:1px solid var(--border);border-radius:15px;
+  padding:25px;margin-top:25px;
+}
+.complete-btn {
+  border:0;background:var(--primary);color:white;
+  padding:14px 22px;border-radius:10px;
+  font-weight:bold;font-size:15px;cursor:pointer;
+  margin-top:15px;
+}
+.complete-btn.done {background:#27834a}
+.completion-message {color:var(--muted);font-size:14px;margin-top:10px}
+.lesson-nav {
+  display:flex;justify-content:space-between;gap:12px;
+  margin-top:22px;flex-wrap:wrap;
+}
+
+/* FOOTER */
+footer {
+  border-top:1px solid var(--border);
+  background:var(--header);text-align:center;padding:28px 15px;
+  color:var(--muted);font-size:14px;
+}
+footer span {color:var(--primary);font-weight:bold}
+
+@media(max-width:850px) {
+  .lesson-layout {grid-template-columns:1fr}
+  .sidebar {position:relative;top:auto;max-height:none}
+  .sidebar-links {display:grid;grid-template-columns:1fr 1fr;gap:2px}
+}
+@media(max-width:600px) {
+  .navbar {padding:12px 0;flex-wrap:wrap}
+  .logo {font-size:21px}
+  .nav-right {gap:10px}
+  .nav-links {gap:12px}
+  .nav-links a {font-size:12px}
+  .hero {padding:48px 12px}
+  .hero p {font-size:15px}
+  .lesson-card {padding:19px}
+  .lesson-card h2 {font-size:21px}
+  .two-column {grid-template-columns:1fr}
+  .sidebar-links {grid-template-columns:1fr}
+  pre {font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="readingProgress"><div id="progressFill"></div></div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">WEBSHIA <span>Pathshala</span></a>
+
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="python.html">Python Course</a>
+        <a href="#lessonStart">Lesson</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="tag">PYTHON COURSE · TOPIC 06</div>
+    <h1>Python <span>Operators</span> ➕</h1>
+    <p>
+      Arithmetic, Comparison, Logical, Assignment aur Membership operators ko easy Hindi + English examples aur practice ke saath samjho.
+    </p>
+    <div class="hero-actions">
+      <a href="#lessonStart" class="btn btn-primary">Start Lesson ↓</a>
+      <a href="python.html" class="btn btn-secondary">Back to Course</a>
+    </div>
+  </div>
+</section>
+
+<main class="container lesson-layout" id="lessonStart">
+
+  <aside class="sidebar">
+    <h3>📚 Lesson Contents</h3>
+    <div class="sidebar-links">
+      <a href="#s1">01. What are Operators?</a>
+      <a href="#s2">02. Arithmetic Operators</a>
+      <a href="#s3">03. Assignment Operators</a>
+      <a href="#s4">04. Comparison Operators</a>
+      <a href="#s5">05. Logical Operators</a>
+      <a href="#s6">06. Membership & Identity</a>
+      <a href="#s7">07. Operator Precedence</a>
+      <a href="#s8">08. Practice Exercises</a>
+      <a href="#s9">09. MCQ Quiz</a>
+      <a href="#s10">10. Mini Project</a>
+    </div>
+  </aside>
+
+  <div class="lesson-content">
+    <!-- 01 -->
+    <section class="lesson-card" id="s1">
+      <div class="lesson-number">SUB-TOPIC 01</div>
+      <h2>What are Operators? (Operators kya hote hain?)</h2>
+      <p><strong>English:</strong> Operators are special symbols used to perform operations on variables and values.</p>
+      <p><strong>Hindi:</strong> Operators aise special symbols hote hain jo values ya variables par calculation, comparison ya logic apply karne ke kaam aate hain.</p>
+
+      <div class="note">
+        <strong>Example:</strong> <span class="inline-code">10 + 5</span> mein <span class="inline-code">+</span> ek <strong>Operator</strong> hai aur <span class="inline-code">10, 5</span> <strong>Operands</strong> kehlate hain.
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="lesson-card" id="s2">
+      <div class="lesson-number">SUB-TOPIC 02</div>
+      <h2>Arithmetic Operators (Math Calculations)</h2>
+      <p>Basic mathematical calculations ke liye in operators ka use hota hai:</p>
+
+      <ul>
+        <li><span class="inline-code">+</span> (Addition): Jodna</li>
+        <li><span class="inline-code">-</span> (Subtraction): Ghatana</li>
+        <li><span class="inline-code">*</span> (Multiplication): Guna karna</li>
+        <li><span class="inline-code">/</span> (Division): Bhag dena (decimal result deta hai)</li>
+        <li><span class="inline-code">//</span> (Floor Division): Bhag dene ke baad sirf integer hissa deta hai</li>
+        <li><span class="inline-code">%</span> (Modulus): Remainder (sheshphal) nikalta hai</li>
+        <li><span class="inline-code">**</span> (Exponentiation): Power nikalta hai</li>
+      </ul>
+
+      <pre><code>a = 10
+b = 3
+
+print("Add:", a + b)
+print("Division:", a / b)
+print("Floor Division:", a // b)
+print("Remainder (%):", a % b)
+print("Power (**):", a ** b)</code></pre>
+      <div class="example-output">Output:<br>Add: 13<br>Division: 3.3333333333333335<br>Floor Division: 3<br>Remainder (%): 1<br>Power (**): 1000</div>
+    </section>
+
+    <!-- 03 -->
+    <section class="lesson-card" id="s3">
+      <div class="lesson-number">SUB-TOPIC 03</div>
+      <h2>Assignment Operators</h2>
+      <p>Variables ko value assign karne aur update karne ke liye shortcut operators:</p>
+
+      <pre><code>x = 10
+x += 5   # x = x + 5
+print("After += 5:", x)
+
+x -= 3   # x = x - 3
+print("After -= 3:", x)
+
+x *= 2   # x = x * 2
+print("After *= 2:", x)</code></pre>
+      <div class="example-output">Output:<br>After += 5: 15<br>After -= 3: 12<br>After *= 2: 24</div>
+    </section>
+
+    <!-- 04 -->
+    <section class="lesson-card" id="s4">
+      <div class="lesson-number">SUB-TOPIC 04</div>
+      <h2>Comparison Operators</h2>
+      <p>Do values ki tulna (compare) karne ke liye use hote hain. Inka result hamesha <span class="inline-code">True</span> ya <span class="inline-code">False</span> aata hai:</p>
+
+      <ul>
+        <li><span class="inline-code">==</span> : Equal to (Barabar hai?)</li>
+        <li><span class="inline-code">!=</span> : Not equal to (Barabar nahi hai?)</li>
+        <li><span class="inline-code">&gt;</span> : Greater than (Bada hai?)</li>
+        <li><span class="inline-code">&lt;</span> : Less than (Chhota hai?)</li>
+        <li><span class="inline-code">&gt;=</span> : Greater than or equal to</li>
+        <li><span class="inline-code">&lt;=</span> : Less than or equal to</li>
+      </ul>
+
+      <pre><code>a = 15
+b = 20
+
+print(a == b)
+print(a != b)
+print(a < b)</code></pre>
+      <div class="example-output">Output:<br>False<br>True<br>True</div>
+    </section>
+
+    <!-- 05 -->
+    <section class="lesson-card" id="s5">
+      <div class="lesson-number">SUB-TOPIC 05</div>
+      <h2>Logical Operators (<span class="inline-code">and</span>, <span class="inline-code">or</span>, <span class="inline-code">not</span>)</h2>
+      <p>Multiple conditions ko ek saath check karne ke liye logical operators use hote hain:</p>
+
+      <div class="two-column">
+        <div class="info-box">
+          <h3><span class="inline-code">and</span> Operator</h3>
+          <p>Dono conditions <span class="inline-code">True</span> hone par hi <span class="inline-code">True</span> deta hai.</p>
+        </div>
+        <div class="info-box">
+          <h3><span class="inline-code">or</span> Operator</h3>
+          <p>Koi bhi ek condition <span class="inline-code">True</span> hone par <span class="inline-code">True</span> deta hai.</p>
+        </div>
+      </div>
+
+      <pre><code>age = 20
+has_id = True
+
+print(age >= 18 and has_id)
+print(age < 18 or has_id)
+print(not has_id)</code></pre>
+      <div class="example-output">Output:<br>True<br>True<br>False</div>
+    </section>
+
+    <!-- 06 -->
+    <section class="lesson-card" id="s6">
+      <div class="lesson-number">SUB-TOPIC 06</div>
+      <h2>Membership (<span class="inline-code">in</span>) & Identity (<span class="inline-code">is</span>)</h2>
+      <p>Kisi text ya list ke andar koi item maujood hai ya nahi, yeh check karne ke liye <span class="inline-code">in</span> aur <span class="inline-code">not in</span> ka use hota hai.</p>
+
+      <pre><code>text = "WEBSHIA Pathshala"
+
+print("Python" in text)
+print("WEBSHIA" in text)
+print("Java" not in text)</code></pre>
+      <div class="example-output">Output:<br>False<br>True<br>True</div>
+    </section>
+
+    <!-- 07 -->
+    <section class="lesson-card" id="s7">
+      <div class="lesson-number">SUB-TOPIC 07</div>
+      <h2>Operator Precedence (BODMAS Rule)</h2>
+      <p>Jab ek hi expression mein kai operators hon, toh Python pehle <span class="inline-code">()</span> brackets, phir <span class="inline-code">**</span> power, phir <span class="inline-code">* / // %</span> aur aakhir mein <span class="inline-code">+ -</span> solve karta hai.</p>
+
+      <pre><code>result = 10 + 5 * 2
+print("Without brackets:", result)
+
+result2 = (10 + 5) * 2
+print("With brackets:", result2)</code></pre>
+      <div class="example-output">Output:<br>Without brackets: 20<br>With brackets: 30</div>
+    </section>
+
+    <!-- 08 -->
+    <section class="lesson-card" id="s8">
+      <div class="lesson-number">SUB-TOPIC 08</div>
+      <h2>Practice Exercises</h2>
+      <ol>
+        <li><span class="inline-code">29</span> ko <span class="inline-code">5</span> se divide karke quotient (<span class="inline-code">//</span>) aur remainder (<span class="inline-code">%</span>) print karein.</li>
+        <li><span class="inline-code">2</span> ki power <span class="inline-code">8</span> (<span class="inline-code">2 ** 8</span>) calculate karein.</li>
+        <li>Check karein ki number <span class="inline-code">24</span> even hai ya nahi (<span class="inline-code">24 % 2 == 0</span>).</li>
+      </ol>
+      <a href="python.html" class="btn btn-primary" style="margin-top:10px;">Open Python Practice Lab</a>
+    </section>
+
+    <!-- 09 -->
+    <section class="lesson-card" id="s9">
+      <div class="lesson-number">SUB-TOPIC 09</div>
+      <h2>MCQ Quiz 🧠</h2>
+      <p>Sahi option select karke apna score check karein:</p>
+
+      <form id="quizForm">
+        <div class="quiz-question">
+          <p>1. <span class="inline-code">17 % 5</span> ka output kya hoga?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a"> 3</label>
+            <label><input type="radio" name="q1" value="b"> 2</label>
+            <label><input type="radio" name="q1" value="c"> 3.4</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. Python mein exponent (power) nikalne ke liye kaunsa operator use hota hai?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a"> ^</label>
+            <label><input type="radio" name="q2" value="b"> *</label>
+            <label><input type="radio" name="q2" value="c"> **</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>3. <span class="inline-code">True and False</span> ka result kya hota hai?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> True</label>
+            <label><input type="radio" name="q3" value="b"> False</label>
+          </div>
+        </div>
+
+        <button type="button" class="quiz-submit" onclick="checkQuiz()">Submit Quiz</button>
+      </form>
+      <div id="quizResult"></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="lesson-card" id="s10">
+      <div class="lesson-number">SUB-TOPIC 10</div>
+      <h2>Mini Project: Basic Arithmetic Calculator 🧮</h2>
+      <p>User se 2 numbers lekar unke sabhi basic operations dikhane wala program:</p>
+
+      <div class="code-label">PYTHON CODE</div>
+      <pre><code>num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+
+print("Addition      :", num1 + num2)
+print("Subtraction   :", num1 - num2)
+print("Multiplication:", num1 * num2)
+print("Division      :", num1 / num2)</code></pre>
+
+      <div class="example-output">Input: 12, 4<br>Output:<br>Addition      : 16.0<br>Subtraction   : 8.0<br>Multiplication: 48.0<br>Division      : 3.0</div>
+    </section>
+
+    <!-- COMPLETION -->
+    <div class="completion-box">
+      <h3>🎉 Topic 06 Completed!</h3>
+      <p class="completion-message" id="completionMsg">Is lesson ko complete mark karne ke liye niche click karein.</p>
+      <button class="complete-btn" id="completeBtn" onclick="markComplete()">Mark as Completed ✓</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="python-input-output.html" class="btn btn-secondary">← Previous: Input & Output</a>
+      <a href="python-conditions.html" class="btn btn-primary">Next: If, Else & Conditions →</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <span>WEBSHIA Pathshala</span> · Learn. Explore. Grow.</p>
+  </div>
+</footer>
+
+<script>
+  // Reading Progress Bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  });
+
+  // Dark Mode Toggle
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  });
+
+  // Quiz Logic
+  function checkQuiz() {
+    const answers = { q1: 'b', q2: 'c', q3: 'b' };
+    let score = 0;
+    const total = Object.keys(answers).length;
+
+    for (let q in answers) {
+      const selected = document.querySelector(`input[name="${q}"]:checked`);
+      if (selected && selected.value === answers[q]) {
+        score++;
+      }
+    }
+
+    const resultBox = document.getElementById('quizResult');
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `<strong>Aapka Score: ${score} / ${total}</strong> ${score === total ? '🎉 Shabash! Saare jawab sahi hain.' : '👍 Dobara try karein!'}`;
+  }
+
+  // Mark Lesson Completed
+  function markComplete() {
+    const btn = document.getElementById('completeBtn');
+    const msg = document.getElementById('completionMsg');
+    btn.classList.add('done');
+    btn.textContent = 'Completed! ✔';
+    msg.textContent = 'Badhai ho! Aapne Topic 06 (Python Operators) poora kar liya hai.';
+  }
+</script>
+
+</body>
+</html>

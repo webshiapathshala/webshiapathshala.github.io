@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Data Types | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn Python Data Types (String, Integer, Float, Boolean, List, Tuple, Set, Dictionary) and type conversion in Hindi and English.">
+
+<style>
+:root {
+  --primary:#c99a32;
+  --primary-dark:#a87916;
+  --bg:#fff;
+  --surface:#fffaf0;
+  --card:#fff;
+  --text:#252525;
+  --muted:#666;
+  --border:#e9e2d4;
+  --header:#fff;
+  --code:#171717;
+  --shadow:0 5px 22px rgba(0,0,0,.06);
+}
+body.dark-mode {
+  --bg:#151515;
+  --surface:#222;
+  --card:#242424;
+  --text:#f2f2f2;
+  --muted:#bbb;
+  --border:#383838;
+  --header:#1c1c1c;
+  --code:#101010;
+  --shadow:0 5px 22px rgba(0,0,0,.25);
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:100px}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:.3s;
+}
+a {color:inherit;text-decoration:none}
+button {font-family:inherit}
+.container {width:90%;max-width:1150px;margin:auto}
+
+/* READING PROGRESS */
+#readingProgress {
+  position:fixed;top:0;left:0;width:100%;height:5px;
+  background:var(--border);z-index:2000;
+}
+#progressFill {
+  height:100%;width:0;background:var(--primary);
+}
+
+/* HEADER */
+header {
+  position:sticky;top:5px;z-index:1000;
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+}
+.navbar {
+  min-height:75px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo {font-size:24px;font-weight:800}
+.logo span {color:var(--primary)}
+.nav-links {display:flex;align-items:center;gap:20px}
+.nav-links a {font-size:14px}
+.nav-links a:hover {color:var(--primary)}
+.theme-toggle {
+  width:43px;height:43px;border:1px solid var(--border);
+  border-radius:12px;background:var(--surface);
+  color:var(--text);font-size:20px;cursor:pointer;
+}
+.nav-right {display:flex;align-items:center;gap:18px}
+
+/* HERO */
+.hero {
+  background:var(--surface);text-align:center;
+  padding:65px 15px;
+}
+.tag {
+  color:var(--muted);font-size:12px;
+  font-weight:bold;letter-spacing:3px;
+}
+.hero h1 {
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.2;margin:15px 0;
+}
+.hero h1 span {color:var(--primary)}
+.hero p {
+  max-width:750px;margin:auto;color:var(--muted);
+  font-size:17px;
+}
+.hero-actions {
+  display:flex;justify-content:center;gap:12px;
+  flex-wrap:wrap;margin-top:25px;
+}
+.btn {
+  display:inline-block;padding:12px 21px;
+  border-radius:10px;font-weight:bold;
+  border:1px solid var(--primary);cursor:pointer;
+}
+.btn-primary {background:var(--primary);color:white}
+.btn-secondary {color:var(--primary);background:transparent}
+
+/* PAGE LAYOUT */
+.lesson-layout {
+  display:grid;grid-template-columns:260px minmax(0,1fr);
+  gap:28px;padding-top:35px;padding-bottom:65px;
+  align-items:start;
+}
+.sidebar {
+  position:sticky;top:100px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;padding:20px;
+  max-height:calc(100vh - 120px);overflow-y:auto;
+}
+.sidebar h3 {margin-bottom:12px;font-size:18px}
+.sidebar a {
+  display:block;padding:7px 9px;border-radius:7px;
+  color:var(--muted);font-size:13px;
+}
+.sidebar a:hover {background:var(--surface);color:var(--primary)}
+.lesson-content {min-width:0}
+.lesson-card {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:27px;margin-bottom:22px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:100px;
+}
+.lesson-card h2 {font-size:24px;margin-bottom:12px;line-height:1.35}
+.lesson-card h3 {font-size:18px;margin:18px 0 8px}
+.lesson-card p {color:var(--muted);margin:9px 0}
+.lesson-card ul,.lesson-card ol {
+  padding-left:23px;margin:10px 0;color:var(--muted);
+}
+.lesson-card li {margin:5px 0}
+.lesson-number {
+  color:var(--primary);font-size:12px;
+  font-weight:bold;letter-spacing:1px;margin-bottom:7px;
+}
+.note {
+  background:var(--surface);border-left:4px solid var(--primary);
+  padding:13px 15px;border-radius:8px;margin:15px 0;
+}
+.note strong {color:var(--text)}
+.code-label {
+  color:var(--primary);font-size:12px;
+  font-weight:bold;margin-top:15px;
+}
+pre {
+  background:var(--code);color:#b8f5b8;
+  padding:17px;border-radius:10px;overflow-x:auto;
+  margin:8px 0 14px;font-size:14px;line-height:1.7;
+}
+code {font-family:Consolas,monospace}
+.inline-code {
+  background:var(--surface);padding:2px 6px;
+  border-radius:5px;color:var(--primary);
+  font-family:monospace;
+}
+.example-output {
+  background:var(--surface);border:1px dashed var(--border);
+  padding:12px;border-radius:9px;color:var(--text);
+  margin-bottom:12px;
+}
+.two-column {
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.info-box {
+  padding:15px;background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;
+}
+.info-box h3 {margin:0 0 7px}
+.info-box p {margin:0;font-size:14px}
+
+/* QUIZ */
+.quiz-question {
+  padding:16px 0;border-bottom:1px solid var(--border);
+}
+.quiz-question p {color:var(--text);font-weight:bold}
+.quiz-options {display:grid;gap:8px;margin-top:10px}
+.quiz-options label {
+  display:flex;gap:9px;align-items:center;
+  background:var(--surface);padding:10px;
+  border-radius:8px;cursor:pointer;
+}
+.quiz-options input {accent-color:var(--primary)}
+#quizResult {
+  margin-top:18px;padding:15px;
+  border-radius:10px;background:var(--surface);
+  display:none;
+}
+.quiz-submit {
+  background:var(--primary);color:white;
+  border:0;border-radius:9px;padding:13px 20px;
+  font-weight:bold;margin-top:18px;cursor:pointer;
+}
+
+/* COMPLETION & NAV */
+.completion-box {
+  text-align:center;background:var(--surface);
+  border:1px solid var(--border);border-radius:15px;
+  padding:25px;margin-top:25px;
+}
+.complete-btn {
+  border:0;background:var(--primary);color:white;
+  padding:14px 22px;border-radius:10px;
+  font-weight:bold;font-size:15px;cursor:pointer;
+  margin-top:15px;
+}
+.complete-btn.done {background:#27834a}
+.completion-message {color:var(--muted);font-size:14px;margin-top:10px}
+.lesson-nav {
+  display:flex;justify-content:space-between;gap:12px;
+  margin-top:22px;flex-wrap:wrap;
+}
+
+/* FOOTER */
+footer {
+  border-top:1px solid var(--border);
+  background:var(--header);text-align:center;padding:28px 15px;
+  color:var(--muted);font-size:14px;
+}
+footer span {color:var(--primary);font-weight:bold}
+
+@media(max-width:850px) {
+  .lesson-layout {grid-template-columns:1fr}
+  .sidebar {position:relative;top:auto;max-height:none}
+  .sidebar-links {display:grid;grid-template-columns:1fr 1fr;gap:2px}
+}
+@media(max-width:600px) {
+  .navbar {padding:12px 0;flex-wrap:wrap}
+  .logo {font-size:21px}
+  .nav-right {gap:10px}
+  .nav-links {gap:12px}
+  .nav-links a {font-size:12px}
+  .hero {padding:48px 12px}
+  .hero p {font-size:15px}
+  .lesson-card {padding:19px}
+  .lesson-card h2 {font-size:21px}
+  .two-column {grid-template-columns:1fr}
+  .sidebar-links {grid-template-columns:1fr}
+  pre {font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="readingProgress"><div id="progressFill"></div></div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">WEBSHIA <span>Pathshala</span></a>
+
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="python.html">Python Course</a>
+        <a href="#lessonStart">Lesson</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="tag">PYTHON COURSE · TOPIC 04</div>
+    <h1>Python <span>Data Types</span> 🔢</h1>
+    <p>
+      String, Integer, Float, Boolean aur Python ke important built-in data types ko
+      easy Hindi + English examples aur type conversion ke saath samjho.
+    </p>
+    <div class="hero-actions">
+      <a href="#lessonStart" class="btn btn-primary">Start Lesson ↓</a>
+      <a href="python.html" class="btn btn-secondary">Back to Course</a>
+    </div>
+  </div>
+</section>
+
+<main class="container lesson-layout" id="lessonStart">
+
+  <aside class="sidebar">
+    <h3>📚 Lesson Contents</h3>
+    <div class="sidebar-links">
+      <a href="#s1">01. What are Data Types?</a>
+      <a href="#s2">02. Main Data Types</a>
+      <a href="#s3">03. String (str)</a>
+      <a href="#s4">04. Integer (int)</a>
+      <a href="#s5">05. Float (float)</a>
+      <a href="#s6">06. Boolean (bool)</a>
+      <a href="#s7">07. Collection Types</a>
+      <a href="#s8">08. Checking Data Type</a>
+      <a href="#s9">09. Type Casting</a>
+      <a href="#s10">10. Common Mistakes</a>
+      <a href="#s11">11. Practice Exercises</a>
+      <a href="#s12">12. MCQ Quiz</a>
+      <a href="#s13">13. Mini Project</a>
+    </div>
+  </aside>
+
+  <div class="lesson-content">
+    <!-- 01 -->
+    <section class="lesson-card" id="s1">
+      <div class="lesson-number">SUB-TOPIC 01</div>
+      <h2>What are Data Types? (Data Type kya hota hai?)</h2>
+      <p><strong>English:</strong> A data type defines the kind of value a variable holds and what operations can be performed on it.</p>
+      <p><strong>Hindi:</strong> Data type batata hai ki kisi variable ke andar kis prakar ka data store hai—jaise text, number, decimal ya True/False.</p>
+
+      <div class="note">
+        <strong>Why it matters:</strong> Numbers par hum math calculations (plus, minus) kar sakte hain, lekin text par nahi. Isliye Python ko data ka type pata hona zaroori hai.
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="lesson-card" id="s2">
+      <div class="lesson-number">SUB-TOPIC 02</div>
+      <h2>Built-in Data Types Overview</h2>
+      <p>Python mein sabse zyada use hone wale basic data types:</p>
+
+      <div class="two-column">
+        <div class="info-box">
+          <h3>Text Type</h3>
+          <p><span class="inline-code">str</span> — Text ya characters ke liye (e.g., <span class="inline-code">"Hello"</span>)</p>
+        </div>
+        <div class="info-box">
+          <h3>Numeric Types</h3>
+          <p><span class="inline-code">int</span> (10), <span class="inline-code">float</span> (10.5), <span class="inline-code">complex</span> (2+3j)</p>
+        </div>
+        <div class="info-box">
+          <h3>Boolean Type</h3>
+          <p><span class="inline-code">bool</span> — Sirf <span class="inline-code">True</span> ya <span class="inline-code">False</span></p>
+        </div>
+        <div class="info-box">
+          <h3>Sequence & Mapping</h3>
+          <p><span class="inline-code">list</span>, <span class="inline-code">tuple</span>, <span class="inline-code">set</span>, <span class="inline-code">dict</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="lesson-card" id="s3">
+      <div class="lesson-number">SUB-TOPIC 03</div>
+      <h2>String (<span class="inline-code">str</span>)</h2>
+      <p><strong>English:</strong> A string is a sequence of characters enclosed inside single or double quotes.</p>
+      <p><strong>Hindi:</strong> Kisi bhi text, naam, sentence ya symbol ko single (<span class="inline-code">' '</span>) ya double quotes (<span class="inline-code">" "</span>) mein likhne par woh String ban jata hai.</p>
+
+      <pre><code>language = "Python"
+greeting = 'Namaste India'
+number_as_text = "123"
+
+print(language)
+print(greeting)</code></pre>
+      <div class="example-output">Output:<br>Python<br>Namaste India</div>
+    </section>
+
+    <!-- 04 -->
+    <section class="lesson-card" id="s4">
+      <div class="lesson-number">SUB-TOPIC 04</div>
+      <h2>Integer (<span class="inline-code">int</span>)</h2>
+      <p><strong>English:</strong> An integer is a whole number (positive, negative, or zero) without a decimal point.</p>
+      <p><strong>Hindi:</strong> Bina decimal point wale poore numbers (positive ya negative) ko Integer kehte hain.</p>
+
+      <pre><code>students = 45
+temperature = -5
+zero_val = 0
+
+print(students + 5)</code></pre>
+      <div class="example-output">Output: 50</div>
+    </section>
+
+    <!-- 05 -->
+    <section class="lesson-card" id="s5">
+      <div class="lesson-number">SUB-TOPIC 05</div>
+      <h2>Float (<span class="inline-code">float</span>)</h2>
+      <p><strong>English:</strong> A float represents floating-point numbers, which are numbers containing a decimal point.</p>
+      <p><strong>Hindi:</strong> Jin numbers mein decimal point (dashamlav) hota hai, unhe Python mein Float kaha jata hai.</p>
+
+      <pre><code>price = 199.99
+percentage = 88.5
+
+print("Total Price:", price)
+print("Score:", percentage)</code></pre>
+      <div class="example-output">Output:<br>Total Price: 199.99<br>Score: 88.5</div>
+    </section>
+
+    <!-- 06 -->
+    <section class="lesson-card" id="s6">
+      <div class="lesson-number">SUB-TOPIC 06</div>
+      <h2>Boolean (<span class="inline-code">bool</span>)</h2>
+      <p><strong>English:</strong> Boolean represents one of two values: <span class="inline-code">True</span> or <span class="inline-code">False</span>.</p>
+      <p><strong>Hindi:</strong> Boolean ka use decision-making aur conditions check karne ke liye hota hai. Isme sirf do values hoti hain: <span class="inline-code">True</span> aur <span class="inline-code">False</span> (pehla letter capital hona zaroori hai).</p>
+
+      <pre><code>is_student = True
+is_logged_in = False
+
+print(is_student)
+print(10 > 5)</code></pre>
+      <div class="example-output">Output:<br>True<br>True</div>
+    </section>
+
+    <!-- 07 -->
+    <section class="lesson-card" id="s7">
+      <div class="lesson-number">SUB-TOPIC 07</div>
+      <h2>Collection Data Types (Quick Intro)</h2>
+      <p>Multiple items ko ek saath store karne ke liye Python mein yeh types hote hain (inhe hum aage detail mein padhenge):</p>
+
+      <ul>
+        <li><strong>List:</strong> Ordered aur changeable collection — <span class="inline-code">["apple", "banana", "mango"]</span></li>
+        <li><strong>Tuple:</strong> Ordered lekin unchangeable collection — <span class="inline-code">(10, 20, 30)</span></li>
+        <li><strong>Set:</strong> Unordered aur unique items — <span class="inline-code">{"red", "blue", "green"}</span></li>
+        <li><strong>Dictionary:</strong> Key-value pairs — <span class="inline-code">{"name": "Aman", "age": 20}</span></li>
+      </ul>
+    </section>
+
+    <!-- 08 -->
+    <section class="lesson-card" id="s8">
+      <div class="lesson-number">SUB-TOPIC 08</div>
+      <h2>Checking Data Type using <span class="inline-code">type()</span></h2>
+      <p>Kisi bhi value ya variable ka data type pata karne ke liye <span class="inline-code">type()</span> function ka use karte hain.</p>
+
+      <pre><code>a = "WEBSHIA"
+b = 2026
+c = 75.5
+d = True
+
+print(type(a))
+print(type(b))
+print(type(c))
+print(type(d))</code></pre>
+      <div class="example-output">Output:<br>&lt;class 'str'&gt;<br>&lt;class 'int'&gt;<br>&lt;class 'float'&gt;<br>&lt;class 'bool'&gt;</div>
+    </section>
+
+    <!-- 09 -->
+    <section class="lesson-card" id="s9">
+      <div class="lesson-number">SUB-TOPIC 09</div>
+      <h2>Type Casting (Type Conversion)</h2>
+      <p><strong>English:</strong> Type casting is converting one data type into another using functions like <span class="inline-code">int()</span>, <span class="inline-code">float()</span>, and <span class="inline-code">str()</span>.</p>
+      <p><strong>Hindi:</strong> Ek data type ko doosre data type mein badalne ko Type Casting kehte hain.</p>
+
+      <pre><code>num_str = "50"
+num_int = int(num_str)   # String ko Integer banaya
+
+print(num_int + 10)
+print(float(25))         # Integer ko Float banaya
+print(str(100))          # Integer ko String banaya</code></pre>
+      <div class="example-output">Output:<br>60<br>25.0<br>100</div>
+    </section>
+
+    <!-- 10 -->
+    <section class="lesson-card" id="s10">
+      <div class="lesson-number">SUB-TOPIC 10</div>
+      <h2>Common Beginner Mistakes</h2>
+      <ul>
+        <li><strong>Adding String and Integer directly:</strong> <span class="inline-code">"Age: " + 18</span> likhne par <span class="inline-code">TypeError</span> aata hai. Pehle <span class="inline-code">str(18)</span> mein convert karein.</li>
+        <li><strong>Small letters in Boolean:</strong> <span class="inline-code">true</span> ya <span class="inline-code">false</span> likhna galat hai; hamesha <span class="inline-code">True</span> aur <span class="inline-code">False</span> likhein.</li>
+        <li><strong>Invalid conversion:</strong> <span class="inline-code">int("hello")</span> karne par error aayega kyunki letters number mein convert nahi ho sakte.</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section class="lesson-card" id="s11">
+      <div class="lesson-number">SUB-TOPIC 11</div>
+      <h2>Practice Exercises</h2>
+      <ol>
+        <li>Ek <span class="inline-code">str</span>, ek <span class="inline-code">int</span>, aur ek <span class="inline-code">float</span> variable banayein aur <span class="inline-code">type()</span> se unke types print karein.</li>
+        <li>String <span class="inline-code">"45"</span> ko <span class="inline-code">int()</span> ki help se integer mein convert karke usme <span class="inline-code">15</span> add karein.</li>
+        <li>Check karein ki <span class="inline-code">15 == 15</span> ka output kya aata hai aur uska data type kya hai.</li>
+      </ol>
+      <a href="python.html" class="btn btn-primary" style="margin-top:10px;">Open Python Practice Lab</a>
+    </section>
+
+    <!-- 12 -->
+    <section class="lesson-card" id="s12">
+      <div class="lesson-number">SUB-TOPIC 12</div>
+      <h2>MCQ Quiz 🧠</h2>
+      <p>Sahi option select karke apna score check karein:</p>
+
+      <form id="quizForm">
+        <div class="quiz-question">
+          <p>1. <span class="inline-code">x = "25"</span> ka data type kya hai?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a"> int</label>
+            <label><input type="radio" name="q1" value="b"> str</label>
+            <label><input type="radio" name="q1" value="c"> float</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. Kisi variable ka data type check karne ke liye kaunsa function use hota hai?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a"> datatype()</label>
+            <label><input type="radio" name="q2" value="b"> check()</label>
+            <label><input type="radio" name="q2" value="c"> type()</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>3. Python mein Boolean value likhne ka sahi tarika kaunsa hai?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> True</label>
+            <label><input type="radio" name="q3" value="b"> true</label>
+            <label><input type="radio" name="q3" value="c"> TRUE</label>
+          </div>
+        </div>
+
+        <button type="button" class="quiz-submit" onclick="checkQuiz()">Submit Quiz</button>
+      </form>
+      <div id="quizResult"></div>
+    </section>
+
+    <!-- 13 -->
+    <section class="lesson-card" id="s13">
+      <div class="lesson-number">SUB-TOPIC 13</div>
+      <h2>Mini Project: Shopping Bill Summary 🧾</h2>
+      <p>Alag-alag data types (<span class="inline-code">str</span>, <span class="inline-code">int</span>, <span class="inline-code">float</span>, <span class="inline-code">bool</span>) ka use karke ek bill summary banayein:</p>
+
+      <div class="code-label">PYTHON CODE</div>
+      <pre><code>item_name = "Wireless Mouse"   # str
+quantity = 2                   # int
+price_per_item = 499.50        # float
+is_paid = True                 # bool
+
+total_bill = quantity * price_per_item
+
+print("Item      :", item_name)
+print("Quantity  :", quantity)
+print("Total Bill:", total_bill)
+print("Paid      :", is_paid)</code></pre>
+
+      <div class="example-output">Output:<br>Item      : Wireless Mouse<br>Quantity  : 2<br>Total Bill: 999.0<br>Paid      : True</div>
+    </section>
+
+    <!-- COMPLETION -->
+    <div class="completion-box">
+      <h3>🎉 Topic 04 Completed!</h3>
+      <p class="completion-message" id="completionMsg">Is lesson ko complete mark karne ke liye niche click karein.</p>
+      <button class="complete-btn" id="completeBtn" onclick="markComplete()">Mark as Completed ✓</button>
+    </div>
+
+    <!-- PREVIOUS / NEXT NAVIGATION -->
+    <div class="lesson-nav">
+      <a href="python-variables.html" class="btn btn-secondary">← Previous: Variables</a>
+      <a href="python-input-output.html" class="btn btn-primary">Next: Input & Output →</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <span>WEBSHIA Pathshala</span> · Learn. Explore. Grow.</p>
+  </div>
+</footer>
+
+<script>
+  // Reading Progress Bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  });
+
+  // Dark Mode Toggle
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  });
+
+  // Quiz Logic
+  function checkQuiz() {
+    const answers = { q1: 'b', q2: 'c', q3: 'a' };
+    let score = 0;
+    const total = Object.keys(answers).length;
+
+    for (let q in answers) {
+      const selected = document.querySelector(`input[name="${q}"]:checked`);
+      if (selected && selected.value === answers[q]) {
+        score++;
+      }
+    }
+
+    const resultBox = document.getElementById('quizResult');
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `<strong>Aapka Score: ${score} / ${total}</strong> ${score === total ? '🎉 Shabash! Saare jawab sahi hain.' : '👍 Dobara try karein!'}`;
+  }
+
+  // Mark Lesson Completed
+  function markComplete() {
+    const btn = document.getElementById('completeBtn');
+    const msg = document.getElementById('completionMsg');
+    btn.classList.add('done');
+    btn.textContent = 'Completed! ✔';
+    msg.textContent = 'Badhai ho! Aapne Topic 04 (Data Types) poora kar liya hai.';
+  }
+</script>
+
+</body>
+</html>

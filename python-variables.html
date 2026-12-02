@@ -1,2 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variables in Python | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn Python Variables, naming rules, assigning values, dynamic typing and examples in Hindi and English.">
+
+<style>
+:root {
+  --primary:#c99a32;
+  --primary-dark:#a87916;
+  --bg:#fff;
+  --surface:#fffaf0;
+  --card:#fff;
+  --text:#252525;
+  --muted:#666;
+  --border:#e9e2d4;
+  --header:#fff;
+  --code:#171717;
+  --shadow:0 5px 22px rgba(0,0,0,.06);
+}
+body.dark-mode {
+  --bg:#151515;
+  --surface:#222;
+  --card:#242424;
+  --text:#f2f2f2;
+  --muted:#bbb;
+  --border:#383838;
+  --header:#1c1c1c;
+  --code:#101010;
+  --shadow:0 5px 22px rgba(0,0,0,.25);
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:100px}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:.3s;
+}
+a {color:inherit;text-decoration:none}
+button {font-family:inherit}
+.container {width:90%;max-width:1150px;margin:auto}
+
+/* READING PROGRESS */
+#readingProgress {
+  position:fixed;top:0;left:0;width:100%;height:5px;
+  background:var(--border);z-index:2000;
+}
+#progressFill {
+  height:100%;width:0;background:var(--primary);
+}
+
+/* HEADER */
+header {
+  position:sticky;top:5px;z-index:1000;
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+}
+.navbar {
+  min-height:75px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo {font-size:24px;font-weight:800}
+.logo span {color:var(--primary)}
+.nav-links {display:flex;align-items:center;gap:20px}
+.nav-links a {font-size:14px}
+.nav-links a:hover {color:var(--primary)}
+.theme-toggle {
+  width:43px;height:43px;border:1px solid var(--border);
+  border-radius:12px;background:var(--surface);
+  color:var(--text);font-size:20px;cursor:pointer;
+}
+.nav-right {display:flex;align-items:center;gap:18px}
+
+/* HERO */
+.hero {
+  background:var(--surface);text-align:center;
+  padding:65px 15px;
+}
+.tag {
+  color:var(--muted);font-size:12px;
+  font-weight:bold;letter-spacing:3px;
+}
+.hero h1 {
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.2;margin:15px 0;
+}
+.hero h1 span {color:var(--primary)}
+.hero p {
+  max-width:750px;margin:auto;color:var(--muted);
+  font-size:17px;
+}
+.hero-actions {
+  display:flex;justify-content:center;gap:12px;
+  flex-wrap:wrap;margin-top:25px;
+}
+.btn {
+  display:inline-block;padding:12px 21px;
+  border-radius:10px;font-weight:bold;
+  border:1px solid var(--primary);cursor:pointer;
+}
+.btn-primary {background:var(--primary);color:white}
+.btn-secondary {color:var(--primary);background:transparent}
+
+/* PAGE LAYOUT */
+.lesson-layout {
+  display:grid;grid-template-columns:260px minmax(0,1fr);
+  gap:28px;padding-top:35px;padding-bottom:65px;
+  align-items:start;
+}
+.sidebar {
+  position:sticky;top:100px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;padding:20px;
+  max-height:calc(100vh - 120px);overflow-y:auto;
+}
+.sidebar h3 {margin-bottom:12px;font-size:18px}
+.sidebar a {
+  display:block;padding:7px 9px;border-radius:7px;
+  color:var(--muted);font-size:13px;
+}
+.sidebar a:hover {background:var(--surface);color:var(--primary)}
+.lesson-content {min-width:0}
+.lesson-card {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:27px;margin-bottom:22px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:100px;
+}
+.lesson-card h2 {font-size:24px;margin-bottom:12px;line-height:1.35}
+.lesson-card h3 {font-size:18px;margin:18px 0 8px}
+.lesson-card p {color:var(--muted);margin:9px 0}
+.lesson-card ul,.lesson-card ol {
+  padding-left:23px;margin:10px 0;color:var(--muted);
+}
+.lesson-card li {margin:5px 0}
+.lesson-number {
+  color:var(--primary);font-size:12px;
+  font-weight:bold;letter-spacing:1px;margin-bottom:7px;
+}
+.note {
+  background:var(--surface);border-left:4px solid var(--primary);
+  padding:13px 15px;border-radius:8px;margin:15px 0;
+}
+.note strong {color:var(--text)}
+.code-label {
+  color:var(--primary);font-size:12px;
+  font-weight:bold;margin-top:15px;
+}
+pre {
+  background:var(--code);color:#b8f5b8;
+  padding:17px;border-radius:10px;overflow-x:auto;
+  margin:8px 0 14px;font-size:14px;line-height:1.7;
+}
+code {font-family:Consolas,monospace}
+.inline-code {
+  background:var(--surface);padding:2px 6px;
+  border-radius:5px;color:var(--primary);
+  font-family:monospace;
+}
+.example-output {
+  background:var(--surface);border:1px dashed var(--border);
+  padding:12px;border-radius:9px;color:var(--text);
+  margin-bottom:12px;
+}
+.two-column {
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.info-box {
+  padding:15px;background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;
+}
+.info-box h3 {margin:0 0 7px}
+.info-box p {margin:0;font-size:14px}
+
+/* QUIZ */
+.quiz-question {
+  padding:16px 0;border-bottom:1px solid var(--border);
+}
+.quiz-question p {color:var(--text);font-weight:bold}
+.quiz-options {display:grid;gap:8px;margin-top:10px}
+.quiz-options label {
+  display:flex;gap:9px;align-items:center;
+  background:var(--surface);padding:10px;
+  border-radius:8px;cursor:pointer;
+}
+.quiz-options input {accent-color:var(--primary)}
+#quizResult {
+  margin-top:18px;padding:15px;
+  border-radius:10px;background:var(--surface);
+  display:none;
+}
+.quiz-submit {
+  background:var(--primary);color:white;
+  border:0;border-radius:9px;padding:13px 20px;
+  font-weight:bold;margin-top:18px;cursor:pointer;
+}
+
+/* COMPLETION */
+.completion-box {
+  text-align:center;background:var(--surface);
+  border:1px solid var(--border);border-radius:15px;
+  padding:25px;margin-top:25px;
+}
+.complete-btn {
+  border:0;background:var(--primary);color:white;
+  padding:14px 22px;border-radius:10px;
+  font-weight:bold;font-size:15px;cursor:pointer;
+  margin-top:15px;
+}
+.complete-btn.done {background:#27834a}
+.completion-message {color:var(--muted);font-size:14px;margin-top:10px}
+
+/* FOOTER */
+footer {
+  border-top:1px solid var(--border);
+  background:var(--header);text-align:center;padding:28px 15px;
+  color:var(--muted);font-size:14px;
+}
+footer span {color:var(--primary);font-weight:bold}
+
+@media(max-width:850px) {
+  .lesson-layout {grid-template-columns:1fr}
+  .sidebar {
+    position:relative;top:auto;max-height:none;
+  }
+  .sidebar-links {
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  }
+}
+@media(max-width:600px) {
+  .navbar {padding:12px 0;flex-wrap:wrap}
+  .logo {font-size:21px}
+  .nav-right {gap:10px}
+  .nav-links {gap:12px}
+  .nav-links a {font-size:12px}
+  .hero {padding:48px 12px}
+  .hero p {font-size:15px}
+  .lesson-card {padding:19px}
+  .lesson-card h2 {font-size:21px}
+  .two-column {grid-template-columns:1fr}
+  .sidebar-links {grid-template-columns:1fr}
+  pre {font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="readingProgress"><div id="progressFill"></div></div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">WEBSHIA <span>Pathshala</span></a>
+
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="python.html">Python Course</a>
+        <a href="#lessonStart">Lesson</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="tag">PYTHON COURSE · TOPIC 03</div>
+    <h1>Python <span>Variables</span> 📦</h1>
+    <p>
+      Variables kya hote hain aur Python mein data ko memory mein store kaise karte hain,
+      easy examples, naming rules aur practice ke saath samjho.
+    </p>
+    <div class="hero-actions">
+      <a href="#lessonStart" class="btn btn-primary">Start Lesson ↓</a>
+      <a href="python.html" class="btn btn-secondary">Back to Course</a>
+    </div>
+  </div>
+</section>
+
+<main class="container lesson-layout" id="lessonStart">
+
+  <aside class="sidebar">
+    <h3>📚 Lesson Contents</h3>
+    <div class="sidebar-links">
+      <a href="#s1">01. What is a Variable?</a>
+      <a href="#s2">02. Creating Variables</a>
+      <a href="#s3">03. Printing Variables</a>
+      <a href="#s4">04. Changing Values</a>
+      <a href="#s5">05. Dynamic Typing</a>
+      <a href="#s6">06. Naming Rules</a>
+      <a href="#s7">07. Valid vs Invalid Names</a>
+      <a href="#s8">08. Naming Styles (Cases)</a>
+      <a href="#s9">09. Multiple Assignments</a>
+      <a href="#s10">10. Type Checking</a>
+      <a href="#s11">11. Constants in Python</a>
+      <a href="#s12">12. Common Mistakes</a>
+      <a href="#s13">13. Practice Questions</a>
+      <a href="#s14">14. MCQ Quiz</a>
+      <a href="#s15">15. Mini Project</a>
+    </div>
+  </aside>
+
+  <div class="lesson-content">
+
+    <!-- 01 -->
+    <section class="lesson-card" id="s1">
+      <div class="lesson-number">SUB-TOPIC 01</div>
+      <h2>What is a Variable? (Variable kya hota hai?)</h2>
+      <p><strong>English:</strong> A variable is a named container used to store data values in computer memory.</p>
+      <p><strong>Hindi:</strong> Variable ek container (dabbe) ki tarah hota hai jisme hum koi bhi data ya value store karke rakh sakte hain, taaki baad mein uska use kar sakein.</p>
+
+      <div class="note">
+        <strong>Real-Life Example:</strong> Jaise kitchen mein "Sugar" ya "Tea" likhe hue dibbe hote hain, waise hi programming mein variable ek labelled box hota hai jisme data rakha jata hai.
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="lesson-card" id="s2">
+      <div class="lesson-number">SUB-TOPIC 02</div>
+      <h2>Creating Variables in Python</h2>
+      <p><strong>English:</strong> Python has no command for declaring a variable. A variable is created the moment you first assign a value to it using <span class="inline-code">=</span>.</p>
+      <p><strong>Hindi:</strong> Python mein variable banane ke liye koi alag keyword nahi likhna padta. Jaise hi aap <span class="inline-code">=</span> (assignment operator) lagakar value dete hain, variable ban jata hai.</p>
+
+      <div class="code-label">PYTHON CODE</div>
+      <pre><code>name = "Aarav"
+age = 18
+marks = 92.5</code></pre>
+
+      <ul>
+        <li><span class="inline-code">name</span> ek variable hai jisme text store hai.</li>
+        <li><span class="inline-code">age</span> ek variable hai jisme integer number store hai.</li>
+        <li><span class="inline-code">marks</span> ek variable hai jisme decimal number store hai.</li>
+      </ul>
+    </section>
+
+    <!-- 03 -->
+    <section class="lesson-card" id="s3">
+      <div class="lesson-number">SUB-TOPIC 03</div>
+      <h2>Printing Variables</h2>
+      <p>Variable ke andar store value ko screen par dikhane ke liye <span class="inline-code">print()</span> function ka use karte hain.</p>
+
+      <pre><code>city = "Delhi"
+year = 2026
+
+print(city)
+print(year)
+print("I live in", city)</code></pre>
+      <div class="example-output">Output:<br>Delhi<br>2026<br>I live in Delhi</div>
+
+      <div class="note">
+        <strong>Dhyaan Dein:</strong> Variable ka naam <span class="inline-code">print()</span> ke andar bina quotes (<span class="inline-code">" "</span>) ke likha jata hai. Agar quotes laga denge toh woh normal text ban jayega.
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="lesson-card" id="s4">
+      <div class="lesson-number">SUB-TOPIC 04</div>
+      <h2>Changing Variable Values (Re-assignment)</h2>
+      <p><strong>English:</strong> Variables are called "variables" because their values can change during program execution.</p>
+      <p><strong>Hindi:</strong> Program chalte samay hum kisi variable ki purani value ko badalkar nayi value de sakte hain.</p>
+
+      <pre><code>score = 50
+print("Initial Score:", score)
+
+score = 85
+print("Updated Score:", score)</code></pre>
+      <div class="example-output">Output:<br>Initial Score: 50<br>Updated Score: 85</div>
+    </section>
+
+    <!-- 05 -->
+    <section class="lesson-card" id="s5">
+      <div class="lesson-number">SUB-TOPIC 05</div>
+      <h2>Dynamic Typing in Python</h2>
+      <p><strong>English:</strong> Python is dynamically typed, meaning a variable can hold a number first and later hold text.</p>
+      <p><strong>Hindi:</strong> Python mein ek hi variable mein pehle number aur baad mein text (string) store kiya ja sakta hai.</p>
+
+      <pre><code>data = 100        # Abhi yeh integer hai
+print(data)
+
+data = "Hundred"  # Ab yeh string ban gaya
+print(data)</code></pre>
+      <div class="example-output">Output:<br>100<br>Hundred</div>
+    </section>
+
+    <!-- 06 -->
+    <section class="lesson-card" id="s6">
+      <div class="lesson-number">SUB-TOPIC 06</div>
+      <h2>Rules for Naming Variables</h2>
+      <p>Python mein variable ka naam rakhte samay kuch rules follow karna zaroori hai:</p>
+
+      <ol>
+        <li>Variable ka naam <strong>letter (a-z, A-Z)</strong> ya <strong>underscore (_)</strong> se shuru hona chahiye.</li>
+        <li>Variable ka naam <strong>number (0-9)</strong> se shuru nahi ho sakta.</li>
+        <li>Naam mein sirf letters, numbers aur underscore (<span class="inline-code">_</span>) aa sakte hain (spaces ya <span class="inline-code">@, $, -</span> allowed nahi hain).</li>
+        <li>Variable names <strong>case-sensitive</strong> hote hain (<span class="inline-code">age</span>, <span class="inline-code">Age</span> aur <span class="inline-code">AGE</span> teen alag variables hain).</li>
+        <li>Python ke reserved keywords (jaise <span class="inline-code">if</span>, <span class="inline-code">for</span>, <span class="inline-code">print</span>, <span class="inline-code">class</span>) ka use variable name ke roop mein nahi kar sakte.</li>
+      </ol>
+    </section>
+
+    <!-- 07 -->
+    <section class="lesson-card" id="s7">
+      <div class="lesson-number">SUB-TOPIC 07</div>
+      <h2>Valid vs Invalid Variable Names</h2>
+
+      <div class="two-column">
+        <div class="info-box">
+          <h3>✅ Valid Names (Sahi)</h3>
+          <p><span class="inline-code">user_name</span></p>
+          <p><span class="inline-code">_total</span></p>
+          <p><span class="inline-code">student1</span></p>
+          <p><span class="inline-code">myAge</span></p>
+        </div>
+        <div class="info-box">
+          <h3>❌ Invalid Names (Galat)</h3>
+          <p><span class="inline-code">1student</span> (Number se start)</p>
+          <p><span class="inline-code">user-name</span> (Hyphen allowed nahi)</p>
+          <p><span class="inline-code">user name</span> (Space allowed nahi)</p>
+          <p><span class="inline-code">for</span> (Python keyword hai)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="lesson-card" id="s8">
+      <div class="lesson-number">SUB-TOPIC 08</div>
+      <h2>Multi-Word Variable Naming Styles</h2>
+      <p>Jab variable ka naam ek se zyada words ka hota hai, toh readability ke liye yeh styles use hote hain:</p>
+
+      <ul>
+        <li><strong>Snake Case (Recommended in Python):</strong> Words ke beech underscore lagate hain.<br>
+        Example: <span class="inline-code">student_full_name = "Riya Sharma"</span></li>
+        <li><strong>Camel Case:</strong> Pehla word small, baaki words ka first letter capital.<br>
+        Example: <span class="inline-code">studentFullName = "Riya Sharma"</span></li>
+        <li><strong>Pascal Case:</strong> Har word ka pehla letter capital.<br>
+        Example: <span class="inline-code">StudentFullName = "Riya Sharma"</span></li>
+      </ul>
+    </section>
+
+    <!-- 09 -->
+    <section class="lesson-card" id="s9">
+      <div class="lesson-number">SUB-TOPIC 09</div>
+      <h2>Assigning Multiple Values</h2>
+      <p>Python aapko ek hi line mein multiple variables ko values dene ki suvidha deta hai.</p>
+
+      <h3>1. Different values to multiple variables</h3>
+      <pre><code>x, y, z = 10, 20, 30
+print(x, y, z)</code></pre>
+      <div class="example-output">Output: 10 20 30</div>
+
+      <h3>2. Same value to multiple variables</h3>
+      <pre><code>a = b = c = "Python"
+print(a)
+print(b)
+print(c)</code></pre>
+      <div class="example-output">Output:<br>Python<br>Python<br>Python</div>
+    </section>
+
+    <!-- 10 -->
+    <section class="lesson-card" id="s10">
+      <div class="lesson-number">SUB-TOPIC 10</div>
+      <h2>Checking Variable Type with type()</h2>
+      <p>Kisi variable mein kis type ka data store hai, yeh janne ke liye <span class="inline-code">type()</span> function ka use karte hain.</p>
+
+      <pre><code>name = "WEBSHIA"
+age = 20
+price = 99.5
+
+print(type(name))
+print(type(age))
+print(type(price))</code></pre>
+      <div class="example-output">Output:<br>&lt;class 'str'&gt;<br>&lt;class 'int'&gt;<br>&lt;class 'float'&gt;</div>
+    </section>
+
+    <!-- 11 -->
+    <section class="lesson-card" id="s11">
+      <div class="lesson-number">SUB-TOPIC 11</div>
+      <h2>Constants in Python</h2>
+      <p><strong>English:</strong> A constant is a variable whose value is not meant to be changed. In Python, constants are written in ALL CAPS by convention.</p>
+      <p><strong>Hindi:</strong> Jis value ko hum fix rakhna chahte hain (jaise Pi ki value ya max speed), us variable ka naam CAPITAL LETTERS mein likha jata hai.</p>
+
+      <pre><code>PI = 3.14159
+MAX_USERS = 100
+print("Value of PI:", PI)</code></pre>
+      <div class="example-output">Output: Value of PI: 3.14159</div>
+    </section>
+
+    <!-- 12 -->
+    <section class="lesson-card" id="s12">
+      <div class="lesson-number">SUB-TOPIC 12</div>
+      <h2>Common Beginner Mistakes</h2>
+      <ul>
+        <li><strong>Using a variable before creating it:</strong> Bina value assign kiye variable print karne par <span class="inline-code">NameError</span> aata hai.</li>
+        <li><strong>Quotes around variable names:</strong> <span class="inline-code">print("x")</span> likhne se <span class="inline-code">x</span> ki value nahi balki letter "x" print hota hai.</li>
+        <li><strong>Spelling / Case mismatch:</strong> <span class="inline-code">Name = "Aman"</span> banakar <span class="inline-code">print(name)</span> likhne se error aayega.</li>
+      </ul>
+    </section>
+
+    <!-- 13 -->
+    <section class="lesson-card" id="s13">
+      <div class="lesson-number">SUB-TOPIC 13</div>
+      <h2>Practice Exercises</h2>
+      <p>Apni understanding test karne ke liye yeh 3 tasks khud code karke dekhein:</p>
+      <ol>
+        <li>Apna <span class="inline-code">name</span>, <span class="inline-code">age</span>, aur <span class="inline-code">hobby</span> variables mein store karein aur teeno ko print karein.</li>
+        <li>Do variables <span class="inline-code">a = 15</span> aur <span class="inline-code">b = 25</span> banayein aur unka sum print karein.</li>
+        <li>Ek hi line mein 3 fruits ke naam 3 alag variables mein assign karke print karein.</li>
+      </ol>
+      <a href="python.html" class="btn btn-primary" style="margin-top:10px;">Open Python Practice Lab</a>
+    </section>
+
+    <!-- 14 -->
+    <section class="lesson-card" id="s14">
+      <div class="lesson-number">SUB-TOPIC 14</div>
+      <h2>MCQ Quiz 🧠</h2>
+      <p>Sahi option select karke apna score check karein:</p>
+
+      <form id="quizForm">
+        <div class="quiz-question">
+          <p>1. Inmein se kaunsa variable name INVALID hai?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a"> _my_var</label>
+            <label><input type="radio" name="q1" value="b"> 2nd_student</label>
+            <label><input type="radio" name="q1" value="c"> student2</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. Python mein variable ko value assign karne ke liye kaunsa symbol use hota hai?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a"> ==</label>
+            <label><input type="radio" name="q2" value="b"> :</label>
+            <label><input type="radio" name="q2" value="c"> =</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>3. Kya Python mein <span class="inline-code">age</span> aur <span class="inline-code">Age</span> ek hi variable maane jate hain?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> Nahi, Python case-sensitive hai</label>
+            <label><input type="radio" name="q3" value="b"> Haan, dono same hain</label>
+          </div>
+        </div>
+
+        <button type="button" class="quiz-submit" onclick="checkQuiz()">Submit Quiz</button>
+      </form>
+      <div id="quizResult"></div>
+    </section>
+
+    <!-- 15 -->
+    <section class="lesson-card" id="s15">
+      <div class="lesson-number">SUB-TOPIC 15</div>
+      <h2>Mini Project: Student ID Card Generator 🪪</h2>
+      <p>Variables ka use karke ek simple Student ID Card print karne wala program banayein:</p>
+
+      <div class="code-label">PYTHON CODE</div>
+      <pre><code>student_name = "Rohan Verma"
+roll_no = 104
+course = "Python Programming"
+institute = "WEBSHIA Pathshala"
+
+print("----------------------------")
+print("     STUDENT ID CARD        ")
+print("----------------------------")
+print("Name     :", student_name)
+print("Roll No  :", roll_no)
+print("Course   :", course)
+print("Institute:", institute)
+print("----------------------------")</code></pre>
+
+      <div class="example-output">Output:<br>----------------------------<br>     STUDENT ID CARD        <br>----------------------------<br>Name     : Rohan Verma<br>Roll No  : 104<br>Course   : Python Programming<br>Institute: WEBSHIA Pathshala<br>----------------------------</div>
+    </section>
+
+    <!-- COMPLETION -->
+    <div class="completion-box">
+      <h3>🎉 Topic 03 Completed!</h3>
+      <p class="completion-message" id="completionMsg">Is lesson ko complete mark karne ke liye niche click karein.</p>
+      <button class="complete-btn" id="completeBtn" onclick="markComplete()">Mark as Completed ✓</button>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <span>WEBSHIA Pathshala</span> · Learn. Explore. Grow.</p>
+  </div>
+</footer>
+
+<script>
+  // Reading Progress Bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  });
+
+  // Dark Mode Toggle
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  });
+
+  // Quiz Logic
+  function checkQuiz() {
+    const answers = { q1: 'b', q2: 'c', q3: 'a' };
+    let score = 0;
+    const total = Object.keys(answers).length;
+
+    for (let q in answers) {
+      const selected = document.querySelector(`input[name="${q}"]:checked`);
+      if (selected && selected.value === answers[q]) {
+        score++;
+      }
+    }
+
+    const resultBox = document.getElementById('quizResult');
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `<strong>Aapka Score: ${score} / ${total}</strong> ${score === total ? '🎉 Shabash! Saare jawab sahi hain.' : '👍 Dobara try karein!'}`;
+  }
+
+  // Mark Lesson Completed
+  function markComplete() {
+    const btn = document.getElementById('completeBtn');
+    const msg = document.getElementById('completionMsg');
+    btn.classList.add('done');
+    btn.textContent = 'Completed! ✔';
+    msg.textContent = 'Badhai ho! Aapne Topic 03 (Variables) poora kar liya hai.';
+  }
+</script>
+
+</body>
+</html>
 
 
