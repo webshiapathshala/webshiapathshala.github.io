@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Python | WEBSHIA Pathshala</title>
+
+<style>
+:root {
+  --primary: #c99a32;
+  --primary-dark: #a87916;
+  --bg: #fff;
+  --surface: #fffaf0;
+  --text: #252525;
+  --muted: #666;
+  --border: #e9e2d4;
+  --header: #fff;
+  --shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+body.dark-mode {
+  --bg: #151515;
+  --surface: #242424;
+  --text: #f2f2f2;
+  --muted: #bbb;
+  --border: #383838;
+  --header: #1c1c1c;
+  --shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: .3s;
+}
+
+header {
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 19px;
+  color: var(--primary);
+}
+
+.logo img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-actions button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.container {
+  width: 90%;
+  max-width: 950px;
+  margin: auto;
+}
+
+.hero {
+  background: linear-gradient(135deg,#fff7e5,#fff);
+  border: 1px solid #ead8ae;
+  border-radius: 18px;
+  padding: 35px 25px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+body.dark-mode .hero {
+  background: linear-gradient(135deg,#302718,#222);
+  border-color: var(--border);
+}
+
+.tag {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 5px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(27px,5vw,42px);
+  margin: 13px 0;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--muted);
+}
+
+.lesson-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 24px;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.number {
+  min-width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--primary-dark);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+h3 {
+  margin: 18px 0 8px;
+  font-size: 17px;
+}
+
+p {
+  margin: 8px 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.highlight {
+  background: var(--surface);
+  border-left: 4px solid var(--primary);
+  padding: 13px 15px;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+
+.code-box {
+  background: #191919;
+  color: #f5f5f5;
+  border-radius: 10px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+
+.code-title {
+  padding: 9px 14px;
+  background: #292929;
+  color: #e9c46a;
+  font-size: 13px;
+}
+
+pre {
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.output {
+  background: #eaf7ed;
+  color: #205c2c;
+  padding: 12px 15px;
+  border-radius: 9px;
+  margin: 10px 0;
+}
+
+body.dark-mode .output {
+  background: #1d3824;
+  color: #b9efc3;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.list {
+  padding-left: 22px;
+}
+
+.list li {
+  margin: 8px 0;
+}
+
+.practice {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px;
+  margin-top: 12px;
+}
+
+.quiz-option {
+  display: block;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.quiz-option input {
+  margin-right: 8px;
+}
+
+.action-btn {
+  border: none;
+  background: var(--primary);
+  color: white;
+  padding: 11px 17px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.action-btn:hover {
+  background: var(--primary-dark);
+}
+
+#quizResult {
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.navigation a {
+  text-decoration: none;
+  background: var(--primary);
+  color: white;
+  padding: 12px 17px;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.complete-btn {
+  display: block;
+  width: 100%;
+  background: #267a43;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 35px;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 10px 4%;
+  }
+  .logo {
+    font-size: 15px;
+  }
+  .logo img {
+    width: 35px;
+    height: 35px;
+  }
+  .header-actions button {
+    padding: 8px;
+  }
+  .container {
+    width: 92%;
+  }
+  .lesson-card {
+    padding: 17px;
+  }
+  .navigation a {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header);
+}
+
+.progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #e9e2d4;
+  z-index: 101;
+  display: block;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 4px;
+  background: #c99a32;
+  display: block;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo1.png" alt="WEBSHIA Logo">
+    <span>WEBSHIA Pathshala</span>
+  </div>
+
+  <div class="header-actions">
+    <button onclick="location.href='python.html'">← Course</button>
+    <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+  </div>
+  <div class="progress-track">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+</header>
+
+
+
+<main class="container">
+
+<section class="hero">
+  <span class="tag">PYTHON COURSE · TOPIC 01</span>
+  <h1>Introduction to <span>Python</span></h1>
+  <p>Learn Python from Zero – Hindi + English</p>
+  <p class="muted">Begin your programming journey with WEBSHIA Pathshala.</p>
+</section>
+
+<!-- CARD 01 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">01</div>
+    <h2>What is Python?</h2>
+  </div>
+
+  <p><b>English:</b> Python is a high-level, general-purpose programming language.</p>
+
+  <p><b>Hindi:</b> Python ek programming language hai. Iski help se hum computer ko instructions dete hain aur different types ke programs bana sakte hain.</p>
+
+  <div class="highlight">
+    <b>Simple Example:</b>
+    Jaise hum kisi person ko bolte hain "Please open the door", waise hi Python code ke through computer ko instructions dete hain.
+  </div>
+
+  <h3>Why is Python popular?</h3>
+  <ul class="list">
+    <li>Easy to read and understand.</li>
+    <li>Beginner-friendly language.</li>
+    <li>Used in many different fields.</li>
+    <li>Has a large collection of libraries.</li>
+  </ul>
+</section>
+
+<!-- CARD 02 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">02</div>
+    <h2>History of Python</h2>
+  </div>
+
+  <p><b>English:</b> Python was created by Guido van Rossum.</p>
+  <p><b>Hindi:</b> Python language ko Guido van Rossum ne develop kiya tha. Iska first public release 1991 mein hua tha.</p>
+
+  <div class="highlight">
+    <b>Important Facts</b>
+    <ul class="list">
+      <li>Creator: Guido van Rossum</li>
+      <li>First released: 1991</li>
+      <li>Name: Monty Python comedy group se inspired tha.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CARD 03 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">03</div>
+    <h2>Uses of Python</h2>
+  </div>
+
+  <p>Python ka use bahut saare fields mein hota hai.</p>
+
+  <h3>1. Web Development</h3>
+  <p>Python ki help se websites aur web applications ke backend banaye ja sakte hain.</p>
+
+  <h3>2. Artificial Intelligence</h3>
+  <p>AI aur Machine Learning projects mein Python ka use hota hai.</p>
+
+  <h3>3. Data Science</h3>
+  <p>Data ko analyze karne aur charts banane mein Python useful hai.</p>
+
+  <h3>4. Automation</h3>
+  <p>Repeated computer tasks ko automatically perform karne ke liye Python use hoti hai.</p>
+
+  <h3>5. Game Development</h3>
+  <p>Python se simple games aur game prototypes banaye ja sakte hain.</p>
+</section>
+
+<!-- CARD 04 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">04</div>
+    <h2>Your First Python Program</h2>
+  </div>
+
+  <p>Ab hum apna first Python program likhenge.</p>
+
+  <h3>Code Example</h3>
+  <div class="code-box">
+    <div class="code-title">Python Code</div>
+    <pre>print("Hello World")</pre>
+  </div>
+
+  <h3>Output</h3>
+  <div class="output">
+    Hello World
+  </div>
+
+  <h3>Explanation</h3>
+  <ul class="list">
+    <li><b>print</b> – Output display karne ke liye.</li>
+    <li><b>()</b> – Parentheses.</li>
+    <li><b>"Hello World"</b> – Text, jise string kehte hain.</li>
+  </ul>
+
+  <div class="highlight">
+    <b>Remember:</b> Python mein text ko single quotes (' ') ya double quotes (" ") ke andar likha ja sakta hai.
+  </div>
+
+  <h3>Another Example</h3>
+  <div class="code-box">
+    <div class="code-title">Python Code</div>
+    <pre>print("Welcome to WEBSHIA Pathshala")
+print("I am learning Python")
+print("Python is interesting")</pre>
+  </div>
+
+  <h3>Output</h3>
+  <div class="output">
+    Welcome to WEBSHIA Pathshala<br>
+    I am learning Python<br>
+    Python is interesting
+  </div>
+</section>
+
+<!-- CARD 05 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">05</div>
+    <h2>How Python Works</h2>
+  </div>
+
+  <p>Python code ko execute karne ke liye Python Interpreter use hota hai.</p>
+
+  <div class="highlight">
+    <b>Simple Process:</b>
+    <ol class="list">
+      <li>Programmer Python code likhta hai.</li>
+      <li>Python Interpreter code ko process karta hai.</li>
+      <li>Program execute hota hai.</li>
+      <li>Result milta hai.</li>
+    </ol>
+  </div>
+
+  <div class="code-box">
+    <div class="code-title">Example</div>
+    <pre>print(10 + 20)</pre>
+  </div>
+
+  <h3>Output</h3>
+  <div class="output">30</div>
+
+  <p class="note">Note: Python internally code ko process karne ke liye bytecode aur Python Virtual Machine ka use karta hai.</p>
+</section>
+
+<!-- CARD 06 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">06</div>
+    <h2>Practice & Quiz</h2>
+  </div>
+
+  <h3>Practice Task</h3>
+  <div class="practice">
+    <b>Task 1:</b>
+    <p>Apna naam print karne wala Python program likho.</p>
+
+    <b>Task 2:</b>
+    <p>Apni class aur school ka naam print karo.</p>
+
+    <b>Task 3:</b>
+    <p>Do numbers ko add karke output display karo.</p>
+  </div>
+
+  <h3>MCQ Quiz</h3>
+
+  <div class="practice">
+    <p><b>Q1. Python kisne create ki?</b></p>
+
+    <label class="quiz-option">
+      <input type="radio" name="q1" value="a"> Dennis Ritchie
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q1" value="b"> Guido van Rossum
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q1" value="c"> James Gosling
+    </label>
+
+    <p><b>Q2. Output display karne ke liye kya use hota hai?</b></p>
+
+    <label class="quiz-option">
+      <input type="radio" name="q2" value="a"> input()
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q2" value="b"> print()
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q2" value="c"> show()
+    </label>
+
+    <p><b>Q3. Python ka first public release kab hua?</b></p>
+
+    <label class="quiz-option">
+      <input type="radio" name="q3" value="a"> 1991
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q3" value="b"> 2000
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q3" value="c"> 1985
+    </label>
+
+    <button class="action-btn" onclick="checkQuiz()">Submit Quiz</button>
+    <div id="quizResult"></div>
+  </div>
+</section>
+
+<button class="complete-btn" id="completeBtn" onclick="completeLesson()">
+  ✓ Mark as Completed
+</button>
+
+<div class="navigation">
+  <a href="python.html">← Course Home</a>
+  <a href="python-history.html">Next Topic →</a>
+</div>
+
+</main>
+
+<footer>
+  <p>© 2026 WEBSHIA Pathshala</p>
+  <p>Learn. Practice. Grow.</p>
+</footer>
+
+<script>
+/* THEME */
+function applyTheme() {
+  const theme = localStorage.getItem("webshia-theme");
+
+  document.body.classList.toggle("dark-mode", theme === "dark");
+
+  document.getElementById("themeBtn").textContent =
+    theme === "dark" ? "☀️" : "🌙";
+}
+
+function toggleTheme() {
+  const isDark = document.body.classList.contains("dark-mode");
+
+  localStorage.setItem("webshia-theme", isDark ? "light" : "dark");
+  applyTheme();
+}
+
+applyTheme();
+
+/* READING PROGRESS */
+window.addEventListener("scroll", function() {
+  const totalHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = totalHeight > 0
+    ? (window.scrollY / totalHeight) * 100
+    : 0;
+
+  document.getElementById("progressBar").style.width =
+    progress + "%";
+});
+
+/* QUIZ */
+function checkQuiz() {
+  const answers = {
+    q1: "b",
+    q2: "b",
+    q3: "a"
+  };
+
+  let score = 0;
+  let attempted = 0;
+
+  for (let question in answers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (selected) {
+      attempted++;
+
+      if (selected.value === answers[question]) {
+        score++;
+      }
+    }
+  }
+
+  const result = document.getElementById("quizResult");
+
+  if (attempted < 3) {
+    result.textContent = "Please attempt all 3 questions.";
+    return;
+  }
+
+  result.textContent =
+    "Your Score: " + score + " / 3";
+
+  if (score === 3) {
+    result.textContent += " — Excellent!";
+  } else {
+    result.textContent += " — Keep Practicing!";
+  }
+}
+
+/* COMPLETE LESSON */
+function completeLesson() {
+  let completed = [];
+
+  try {
+    completed = JSON.parse(
+      localStorage.getItem("webshia-python-completed") || "[]"
+    );
+
+    if (!Array.isArray(completed)) {
+      completed = [];
+    }
+  } catch (error) {
+    completed = [];
+  }
+
+  if (!completed.includes("01")) {
+    completed.push("01");
+  }
+
+  localStorage.setItem(
+    "webshia-python-completed",
+    JSON.stringify(completed)
+  );
+
+  const button = document.getElementById("completeBtn");
+  button.textContent = "✓ Completed Successfully";
+  button.style.background = "#267a43";
+}
+
+</script>
+
+</body>
+</html>
+

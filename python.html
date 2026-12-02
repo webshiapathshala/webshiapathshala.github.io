@@ -658,6 +658,182 @@ footer span {
   }
 }
 
+/* ===== FLOATING PYTHON PRACTICE LAB ===== */
+
+.python-float-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 62px;
+  height: 62px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 29px;
+  cursor: pointer;
+  z-index: 10001;
+  box-shadow: 0 5px 20px rgba(0,0,0,.25);
+  transition: .25s;
+}
+
+.python-float-btn:hover {
+  transform: scale(1.08);
+  background: var(--primary-dark);
+}
+
+
+.python-lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.python-lab-header h2 {
+  font-size: 21px;
+}
+
+.python-close {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.python-editor {
+  width: 100%;
+  min-height: 260px;
+  resize: vertical;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  background: #171717;
+  color: #f5f5f5;
+  font-family: monospace;
+  font-size: 15px;
+  line-height: 1.7;
+  tab-size: 4;
+}
+
+.python-editor:focus {
+  border-color: var(--primary);
+}
+
+.python-lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.python-action {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.python-run {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.python-action:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.python-output {
+  min-height: 100px;
+  max-height: 230px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 15px;
+  border-radius: 12px;
+  background: #111;
+  color: #b8f5b8;
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.python-output.error {
+  color: #ff9999;
+}
+
+.python-lab-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+  .python-float-btn {
+    width: 56px;
+    height: 56px;
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .python-lab {
+    padding: 15px;
+    max-height: 94vh;
+  }
+}
+
+/* PYTHON LAB OVERLAY */
+.python-lab-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+  z-index: 10002;
+  padding: 15px;
+  align-items: center;
+  justify-content: center;
+}
+
+.python-lab-overlay.active {
+  display: flex;
+}
+
+/* PYTHON PRACTICE WINDOW */
+.python-lab {
+  width: 100%;
+  max-width: 850px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+
+  .python-editor {
+    min-height: 220px;
+    font-size: 14px;
+  }
+
+
+
 </style>
 </head>
 
@@ -849,7 +1025,7 @@ footer span {
 
 
       <!-- TOPIC 2 -->
-      <div class="topic-card">
+      <a href="python-history.html" class="topic-card">
 
         <div class="topic-icon">⚙️</div>
 
@@ -862,13 +1038,11 @@ footer span {
           program run karna seekho.
         </p>
 
-        <span class="coming-soon">Coming Soon</span>
-
-      </div>
+        <span class="topic-link">Start Learning →</span> </a>
 
 
       <!-- TOPIC 3 -->
-      <div class="topic-card">
+      <a href="python-uses.html" class="topic-card">
 
         <div class="topic-icon">📦</div>
 
@@ -881,13 +1055,13 @@ footer span {
           kaise karte hain, samjho.
         </p>
 
-        <span class="coming-soon">Coming Soon</span>
+        <span class="topic-link">Start Learning →</span>
 
-      </div>
+      </a>
 
 
       <!-- TOPIC 4 -->
-      <div class="topic-card">
+      <a href="python-uses.html" class="topic-card">
 
         <div class="topic-icon">🔢</div>
 
@@ -900,13 +1074,13 @@ footer span {
           ke important data types seekho.
         </p>
 
-        <span class="coming-soon">Coming Soon</span>
+        <span class="topic-link">Start Learning →</span>
 
-      </div>
+      </a>
 
 
       <!-- TOPIC 5 -->
-      <div class="topic-card">
+      <a href="python-works.html" class="topic-card">
 
         <div class="topic-icon">⌨️</div>
 
@@ -919,9 +1093,9 @@ footer span {
           output show karna seekho.
         </p>
 
-        <span class="coming-soon">Coming Soon</span>
+        <span class="topic-link">Start learning →</span>
 
-      </div>
+      </a>
 
 
       <!-- TOPIC 6 -->
@@ -1137,6 +1311,89 @@ footer span {
 
 </footer>
 
+<!-- FLOATING PYTHON BUTTON -->
+<button
+  class="python-float-btn"
+  id="openPythonLab"
+  aria-label="Open Python Practice Lab"
+  title="Python Practice Lab">
+  🐍
+</button>
+
+<!-- PYTHON PRACTICE WINDOW -->
+<div class="python-lab-overlay" id="pythonLabOverlay">
+
+  <div class="python-lab">
+
+    <div class="python-lab-header">
+      <h2>🐍 Python Practice Lab</h2>
+
+      <button
+        class="python-close"
+        id="closePythonLab"
+        aria-label="Close">
+        ×
+      </button>
+    </div>
+
+    <p style="color:var(--muted);margin-bottom:12px">
+      Write your Python code and click Run to see the output.
+    </p>
+
+    <textarea
+      class="python-editor"
+      id="pythonCode"
+      spellcheck="false"
+      autocapitalize="off"
+      autocomplete="off"
+      autocorrect="off"
+      aria-label="Python code editor">print("Welcome to WEBSHIA Python Lab!")
+
+name = "Student"
+print("Hello", name)
+
+for i in range(1, 6):
+    print(i)</textarea>
+
+    <div class="python-lab-actions">
+
+      <button
+        class="python-action python-run"
+        id="runPython">
+        ▶ Run Code
+      </button>
+
+      <button
+        class="python-action"
+        id="clearPython">
+        Clear
+      </button>
+
+      <button
+        class="python-action"
+        id="resetPython">
+        Reset
+      </button>
+
+    </div>
+
+    <h3 style="margin-bottom:10px">Output Console</h3>
+
+    <pre class="python-output" id="pythonOutput">Your output will appear here...</pre>
+
+    <p class="python-lab-note" id="pythonStatus">
+      Python engine will load when you open the lab.
+    </p>
+
+    <p class="python-lab-note">
+      Note: First loading requires internet. Very large or
+      long-running programs may affect browser performance.
+    </p>
+
+  </div>
+</div>
+
+
 
 <!-- JAVASCRIPT -->
 <script>
@@ -1345,6 +1602,182 @@ const completedCount = Math.min(
 }
 
 updateLearningProgress();
+
+/* ==================================
+   6. PYTHON PRACTICE LAB
+================================== */
+
+const openPythonLab = document.getElementById("openPythonLab");
+const closePythonLab = document.getElementById("closePythonLab");
+const pythonLabOverlay = document.getElementById("pythonLabOverlay");
+
+const pythonCode = document.getElementById("pythonCode");
+const pythonOutput = document.getElementById("pythonOutput");
+const runPython = document.getElementById("runPython");
+const clearPython = document.getElementById("clearPython");
+const resetPython = document.getElementById("resetPython");
+const pythonStatus = document.getElementById("pythonStatus");
+
+const defaultPythonCode = pythonCode.value;
+
+let pyodide = null;
+let pythonLoading = false;
+
+openPythonLab.addEventListener("click", async function() {
+  pythonLabOverlay.classList.add("active");
+  document.body.style.overflow = "hidden";
+
+  if (!pyodide && !pythonLoading) {
+    await loadPythonEngine();
+  }
+});
+
+function closePythonWindow() {
+  pythonLabOverlay.classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+closePythonLab.addEventListener("click", closePythonWindow);
+
+pythonLabOverlay.addEventListener("click", function(event) {
+  if (event.target === pythonLabOverlay) {
+    closePythonWindow();
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (
+    event.key === "Escape" &&
+    pythonLabOverlay.classList.contains("active")
+  ) {
+    closePythonWindow();
+  }
+});
+
+
+/* LOAD PYTHON ENGINE */
+
+async function loadPythonEngine() {
+
+  if (pythonLoading || pyodide) return;
+
+  pythonLoading = true;
+  runPython.disabled = true;
+  pythonStatus.textContent = "Loading Python engine... Please wait.";
+
+  try {
+
+    if (typeof loadPyodide !== "function") {
+
+      await new Promise(function(resolve, reject) {
+
+        const script = document.createElement("script");
+
+        script.src =
+          "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";
+
+        script.onload = resolve;
+
+        script.onerror = function() {
+          reject(new Error("Could not load Python engine. Check your internet connection."));
+        };
+
+        document.head.appendChild(script);
+
+      });
+
+    }
+
+    pyodide = await loadPyodide();
+
+    pythonStatus.textContent = "Python is ready! You can start coding.";
+
+  } catch (error) {
+
+    pythonStatus.textContent = "Loading failed: " + error.message;
+
+    pythonOutput.textContent = error.message;
+    pythonOutput.classList.add("error");
+
+  } finally {
+
+    pythonLoading = false;
+    runPython.disabled = !pyodide;
+
+  }
+
+}
+
+
+/* RUN PYTHON CODE */
+
+runPython.addEventListener("click", async function() {
+
+  if (!pyodide) {
+    await loadPythonEngine();
+  }
+
+  if (!pyodide) return;
+
+  runPython.disabled = true;
+  pythonOutput.classList.remove("error");
+  pythonOutput.textContent = "Running...";
+
+  try {
+
+    let output = "";
+
+    pyodide.setStdout({
+      batched: function(text) {
+        output += text + "\n";
+      }
+    });
+
+    pyodide.setStderr({
+      batched: function(text) {
+        output += text + "\n";
+      }
+    });
+
+    await pyodide.runPythonAsync(pythonCode.value);
+
+    pythonOutput.textContent = output || "Code executed successfully. No output.";
+
+  } catch (error) {
+
+    pythonOutput.textContent = error.message;
+    pythonOutput.classList.add("error");
+
+  } finally {
+
+    runPython.disabled = false;
+
+  }
+
+});
+
+
+/* CLEAR CODE */
+
+clearPython.addEventListener("click", function() {
+
+  pythonCode.value = "";
+  pythonOutput.textContent = "Editor cleared.";
+  pythonOutput.classList.remove("error");
+
+});
+
+
+/* RESET CODE */
+
+resetPython.addEventListener("click", function() {
+
+  pythonCode.value = defaultPythonCode;
+  pythonOutput.textContent = "Code reset. Click Run Code.";
+  pythonOutput.classList.remove("error");
+
+});
+
 
 </script>
 

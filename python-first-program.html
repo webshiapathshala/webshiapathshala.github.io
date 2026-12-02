@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your First Python Program | WEBSHIA Pathshala</title>
+
+<style>
+:root {
+  --primary:#c99a32;
+  --primary-dark:#a87916;
+  --bg:#fff;
+  --surface:#fffaf0;
+  --text:#252525;
+  --muted:#666;
+  --border:#e9e2d4;
+  --header:#fff;
+  --card:#fff;
+  --shadow:0 5px 20px rgba(0,0,0,.06);
+}
+body.dark-mode {
+  --bg:#151515;
+  --surface:#242424;
+  --text:#f2f2f2;
+  --muted:#bbb;
+  --border:#383838;
+  --header:#1c1c1c;
+  --card:#202020;
+  --shadow:0 5px 20px rgba(0,0,0,.25);
+}
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+header {
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+  padding:13px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--primary);
+  font-weight:bold;
+  font-size:18px;
+}
+.logo img {
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+.header-actions {
+  display:flex;
+  gap:8px;
+}
+.header-actions button {
+  padding:9px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--surface);
+  color:var(--text);
+  cursor:pointer;
+}
+.progress-track {
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:4px;
+  background:var(--border);
+}
+.progress-bar {
+  width:0;
+  height:100%;
+  background:var(--primary);
+}
+.container {
+  width:90%;
+  max-width:950px;
+  margin:auto;
+}
+.hero {
+  margin:30px auto;
+  padding:35px 22px;
+  text-align:center;
+  border:1px solid #ead8ae;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fff7e5,#fff);
+}
+body.dark-mode .hero {
+  background:linear-gradient(135deg,#302718,#222);
+  border-color:var(--border);
+}
+.tag {
+  display:inline-block;
+  padding:5px 13px;
+  border-radius:30px;
+  background:var(--primary);
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+}
+.hero h1 {
+  font-size:clamp(27px,5vw,42px);
+  margin:12px 0;
+}
+.hero h1 span {
+  color:var(--primary);
+}
+.hero p {
+  color:var(--muted);
+}
+.lesson-card {
+  padding:24px;
+  margin:20px 0;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+}
+.card-heading {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+}
+.number {
+  min-width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--primary-dark);
+  border:1px solid var(--border);
+  font-weight:bold;
+}
+h2 {font-size:21px;}
+h3 {
+  font-size:17px;
+  margin:18px 0 8px;
+}
+p {margin:8px 0;}
+.muted {color:var(--muted);}
+.highlight {
+  background:var(--surface);
+  border-left:4px solid var(--primary);
+  padding:13px 15px;
+  margin:14px 0;
+  border-radius:8px;
+}
+.list {padding-left:22px;}
+.list li {margin:8px 0;}
+.code-box {
+  background:#191919;
+  color:#f5f5f5;
+  border-radius:10px;
+  margin:12px 0;
+  overflow:hidden;
+}
+.code-title {
+  padding:9px 14px;
+  background:#292929;
+  color:#e9c46a;
+  font-size:13px;
+}
+pre {
+  padding:15px;
+  overflow-x:auto;
+  font-size:14px;
+  line-height:1.7;
+}
+.output {
+  background:#eaf7ed;
+  color:#205c2c;
+  padding:12px 15px;
+  border-radius:9px;
+  margin:10px 0;
+}
+body.dark-mode .output {
+  background:#1d3824;
+  color:#b9efc3;
+}
+.practice {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  margin-top:12px;
+}
+.quiz-option {
+  display:block;
+  padding:11px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin:8px 0;
+  cursor:pointer;
+}
+.quiz-option input {margin-right:8px;}
+.action-btn {
+  border:0;
+  background:var(--primary);
+  color:white;
+  padding:11px 17px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:10px;
+}
+#quizResult {
+  margin-top:12px;
+  font-weight:bold;
+}
+.complete-btn {
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  background:#267a43;
+  color:white;
+  border:0;
+  border-radius:10px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.navigation {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin:30px 0;
+}
+.navigation a {
+  background:var(--primary);
+  color:white;
+  text-decoration:none;
+  padding:11px 16px;
+  border-radius:9px;
+  font-weight:bold;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  margin-top:35px;
+}
+@media(max-width:600px) {
+  header {padding:10px 4%;}
+  .logo {font-size:14px;}
+  .logo img {width:35px;height:35px;}
+  .header-actions button {padding:8px;}
+  .container {width:92%;}
+  .lesson-card {padding:17px;}
+  .navigation a {font-size:13px;padding:10px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo1.png" alt="WEBSHIA Logo">
+    <span>WEBSHIA Pathshala</span>
+  </div>
+
+  <div class="header-actions">
+    <button onclick="location.href='python.html'">← Course</button>
+    <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <span class="tag">PYTHON COURSE · TOPIC 04</span>
+  <h1>Your First <span>Python Program</span></h1>
+  <p>Write your first code and understand how it works.</p>
+  <p class="muted">Hindi + English · Beginner Level</p>
+</section>
+
+<!-- CARD 01 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">01</div>
+    <h2>What Is a Python Program?</h2>
+  </div>
+
+  <p><b>English:</b> A program is a set of instructions written to perform a particular task.</p>
+
+  <p><b>Hindi:</b> Program instructions ka ek group hota hai, jo computer ko batata hai ki use kya kaam karna hai.</p>
+
+  <div class="highlight">
+    <b>Example:</b>
+    Agar hum computer ko screen par Hello dikhane ka instruction dete hain, toh ye ek simple Python program hai.
+  </div>
+
+  <div class="code-box">
+    <div class="code-title">Python Program</div>
+    <pre>print("Hello")</pre>
+  </div>
+
+  <div class="output">Hello</div>
+</section>
+
+<!-- CARD 02 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">02</div>
+    <h2>Understanding print()</h2>
+  </div>
+
+  <p><b>English:</b> The print() function displays information on the screen.</p>
+
+  <p><b>Hindi:</b> Python mein print() function ka use screen par output dikhane ke liye hota hai.</p>
+
+  <h3>Syntax</h3>
+
+  <div class="code-box">
+    <div class="code-title">Syntax</div>
+    <pre>print(value)</pre>
+  </div>
+
+  <h3>Example</h3>
+
+  <div class="code-box">
+    <div class="code-title">Python Code</div>
+    <pre>print("Welcome")</pre>
+  </div>
+
+  <h3>Output</h3>
+  <div class="output">Welcome</div>
+
+  <div class="highlight">
+    <b>Remember:</b>
+    print() Python ka built-in function hai. Iska naam lowercase mein likhna hota hai.
+  </div>
+</section>
+
+<!-- CARD 03 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">03</div>
+    <h2>Printing Text (Strings)</h2>
+  </div>
+
+  <p><b>English:</b> A string is a sequence of characters used to represent text.</p>
+
+  <p><b>Hindi:</b> Text ko programming mein String kaha jata hai. Python mein string ko quotes ke andar likhte hain.</p>
+
+  <h3>Double Quotes Example</h3>
+  <div class="code-box">
+    <div class="code-title">Python Code</div>
+    <pre>print("I am learning Python")</pre>
+  </div>
+  <div class="output">I am learning Python</div>
+
+  <h3>Single Quotes Example</h3>
+  <div class="code-box">
+    <div class="code-title">Python Code</div>
+    <pre>print('Hello Student')</pre>
+  </div>
+  <div class="output">Hello Student</div>
+
+  <div class="highlight">
+    <b>Important:</b>
+    Python mein single quotes (' ') aur double quotes (" ") dono se strings likh sakte hain.
+  </div>
+</section>
+
+<!-- CARD 04 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">04</div>
+    <h2>Printing Numbers</h2>
+  </div>
+
+  <p>Python mein numbers ko print karne ke liye quotes ki zaroorat nahi hoti.</p>
+
+  <h3>Integer Example</h3>
+  <div class="code-box">
+    <div class="code-title">Python Code</div>
+    <pre>print(100)
+print(500)</pre>
+  </div>
+
+  <div class="output">
+    100<br>
+    500
+  </div>
+
+  <h3>Decimal Number Example</h3>
+  <div class="code-box">
+    <div class="code-title">Python Code</div>
+    <pre>print(10.5)
+print(99.99)</pre>
+  </div>
+
+  <div class="output">
+    10.5<br>
+    99.99
+  </div>
+
+  <div class="highlight">
+    <b>Remember:</b>
+    Numbers ko directly print() ke andar likh sakte hain.
+  </div>
+</section>
+
+<!-- CARD 05 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">05</div>
+    <h2>Multiple Print Statements</h2>
+  </div>
+
+  <p>Hum ek program mein multiple print() statements use kar sakte hain.</p>
+
+  <div class="code-box">
+    <div class="code-title">Python Code</div>
+    <pre>print("My name is Rahul")
+print("I am a student")
+print("I am learning Python")
+print("Welcome to WEBSHIA Pathshala")</pre>
+  </div>
+
+  <h3>Output</h3>
+  <div class="output">
+    My name is Rahul<br>
+    I am a student<br>
+    I am learning Python<br>
+    Welcome to WEBSHIA Pathshala
+  </div>
+
+  <div class="highlight">
+    <b>Important:</b>
+    By default, print() output ke baad next line par chala jata hai.
+  </div>
+</section>
+
+<!-- CARD 06 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">06</div>
+    <h2>Python Comments</h2>
+  </div>
+
+  <p><b>English:</b> A comment is a note in the code that Python does not execute.</p>
+
+  <p><b>Hindi:</b> Comment code ke andar likha gaya note hota hai. Python interpreter ise execute nahi karta.</p>
+
+  <h3>Example</h3>
+
+  <div class="code-box">
+    <div class="code-title">Python Code</div>
+    <pre># This is my first Python program
+print("Hello World")</pre>
+  </div>
+
+  <h3>Output</h3>
+  <div class="output">Hello World</div>
+
+  <div class="highlight">
+    <b>Remember:</b>
+    Python mein single-line comment ke liye # symbol use hota hai.
+  </div>
+</section>
+
+<!-- CARD 07 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">07</div>
+    <h2>Common Beginner Mistakes</h2>
+  </div>
+
+  <h3>Mistake 1: Wrong spelling</h3>
+  <div class="code-box">
+    <div class="code-title">Incorrect</div>
+    <pre>prit("Hello")</pre>
+  </div>
+  <div class="highlight">
+    Correct: print("Hello")
+  </div>
+
+  <h3>Mistake 2: Missing quotes</h3>
+  <div class="code-box">
+    <div class="code-title">Incorrect</div>
+    <pre>print(Hello)</pre>
+  </div>
+  <div class="highlight">
+    Correct: print("Hello")
+  </div>
+
+  <h3>Mistake 3: Missing closing bracket</h3>
+  <div class="code-box">
+    <div class="code-title">Incorrect</div>
+    <pre>print("Hello"</pre>
+  </div>
+  <div class="highlight">
+    Correct: print("Hello")
+  </div>
+
+  <p class="muted">Tip: Code likhte waqt spelling, brackets aur quotation marks check karo.</p>
+</section>
+
+<!-- CARD 08 -->
+<section class="lesson-card">
+  <div class="card-heading">
+    <div class="number">08</div>
+    <h2>Practice & Quiz</h2>
+  </div>
+
+  <div class="practice">
+    <h3>Practice Tasks</h3>
+    <ol class="list">
+      <li>Print your name.</li>
+      <li>Print your school name.</li>
+      <li>Print your class.</li>
+      <li>Print your favourite subject.</li>
+      <li>Print the result of 50 + 25.</li>
+      <li>Write a comment in your program.</li>
+    </ol>
+  </div>
+
+  <div class="practice">
+    <h3>MCQ Quiz</h3>
+
+    <p><b>Q1. Which function displays output?</b></p>
+    <label class="quiz-option">
+      <input type="radio" name="q1" value="a"> input()
+    </label>
+    <label class="quiz-option">
+      <input type="radio" name="q1" value="b"> print()
+    </label>
+    <label class="quiz-option">
+      <input type="radio" name="q1" value="c"> output()
+    </label>
+
+    <p><b>Q2. Which is a correct Python statement?</b></p>
+    <label class="quiz-option">
+      <input type="radio" name="q2" value="a"> print("Hello")
+    </label>
+    <label class="quiz-option">
+      <input type="radio" name="q2" value="b"> print("Hello"
+    </label>
+    <label class="quiz-option">
+      <input type="radio" name="q2" value="c"> prit("Hello")
+    </label>
+
+    <p><b>Q3. Which symbol starts a single-line comment?</b></p>
+    <label class="quiz-option">
+      <input type="radio" name="q3" value="a"> @
+    </label>
+    <label class="quiz-option">
+      <input type="radio" name="q3" value="b"> #
+    </label>
+    <label class="quiz-option">
+      <input type="radio" name="q3" value="c"> $
+    </label>
+
+    <p><b>Q4. What is the output of print(10)?</b></p>
+    <label class="quiz-option">
+      <input type="radio" name="q4" value="a"> "10"
+    </label>
+    <label class="quiz-option">
+      <input type="radio" name="q4" value="b"> 10
+    </label>
+    <label class="quiz-option">
+      <input type="radio" name="q4" value="c"> Error
+    </label>
+
+    <button class="action-btn" onclick="checkQuiz()">Submit Quiz</button>
+    <div id="quizResult"></div>
+  </div>
+</section>
+
+<button class="complete-btn" id="completeBtn" onclick="completeLesson()">
+  ✓ Mark as Completed
+</button>
+
+<div class="navigation">
+  <a href="python-uses.html">← Previous Topic</a>
+  <a href="python-works.html">Next Topic →</a>
+</div>
+
+</main>
+
+<footer>
+  <p>© 2026 WEBSHIA Pathshala</p>
+  <p>Learn. Practice. Grow.</p>
+</footer>
+
+<script>
+/* THEME */
+function applyTheme() {
+  const theme = localStorage.getItem("webshia-theme");
+
+  document.body.classList.toggle("dark-mode", theme === "dark");
+
+  document.getElementById("themeBtn").textContent =
+    theme === "dark" ? "☀️" : "🌙";
+}
+
+function toggleTheme() {
+  const isDark = document.body.classList.contains("dark-mode");
+
+  localStorage.setItem("webshia-theme", isDark ? "light" : "dark");
+  applyTheme();
+}
+
+applyTheme();
+
+/* READING PROGRESS */
+window.addEventListener("scroll", function() {
+  const totalHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = totalHeight > 0
+    ? (window.scrollY / totalHeight) * 100
+    : 0;
+
+  document.getElementById("progressBar").style.width =
+    progress + "%";
+});
+
+/* QUIZ */
+function checkQuiz() {
+  const answers = {
+    q1:"b",
+    q2:"a",
+    q3:"b",
+    q4:"b"
+  };
+
+  let score = 0;
+  let attempted = 0;
+
+  for (let question in answers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (selected) {
+      attempted++;
+
+      if (selected.value === answers[question]) {
+        score++;
+      }
+    }
+  }
+
+  const result = document.getElementById("quizResult");
+
+  if (attempted < 4) {
+    result.textContent = "Please attempt all 4 questions.";
+    return;
+  }
+
+  result.textContent = "Your Score: " + score + " / 4";
+
+  if (score === 4) {
+    result.textContent += " — Excellent!";
+  } else {
+    result.textContent += " — Keep Practicing!";
+  }
+}
+
+/* COMPLETE LESSON */
+function completeLesson() {
+  let completed = [];
+
+  try {
+    completed = JSON.parse(
+      localStorage.getItem("webshia-python-completed") || "[]"
+    );
+
+    if (!Array.isArray(completed)) completed = [];
+  } catch(error) {
+    completed = [];
+  }
+
+  if (!completed.includes("04")) {
+    completed.push("04");
+  }
+
+  localStorage.setItem(
+    "webshia-python-completed",
+    JSON.stringify(completed)
+  );
+
+  document.getElementById("completeBtn").textContent =
+    "✓ Completed Successfully";
+}
+</script>
+
+</body>
+</html>
