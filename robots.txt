@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Sitemap: https://webshiapathshala.github.io/
 /sitemap.xml
+
+
