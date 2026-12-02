@@ -1,0 +1,983 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Setup | WEBSHIA Pathshala</title>
+<link rel="icon" href="logo.png">
+
+<style>
+:root {
+  --primary:#c99a32;
+  --primary-dark:#a87916;
+  --bg:#fff;
+  --surface:#fffaf0;
+  --text:#252525;
+  --muted:#666;
+  --border:#e9e2d4;
+  --header:#fff;
+  --shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+body.dark-mode {
+  --bg:#151515;
+  --surface:#242424;
+  --text:#f2f2f2;
+  --muted:#bbb;
+  --border:#383838;
+  --header:#1c1c1c;
+  --shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:.3s;
+}
+
+#readingProgress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  width:0;
+  background:var(--primary);
+  z-index:9999;
+}
+
+header {
+  position:sticky;
+  top:4px;
+  z-index:1000;
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow);
+  padding:12px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:19px;
+  font-weight:bold;
+  color:var(--primary);
+}
+
+.logo img {
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+
+.header-actions {
+  display:flex;
+  gap:10px;
+}
+
+button,.btn {
+  border:none;
+  cursor:pointer;
+  background:var(--primary);
+  color:white;
+  padding:10px 16px;
+  border-radius:7px;
+  font-size:14px;
+  font-weight:bold;
+  text-decoration:none;
+  display:inline-block;
+}
+
+button:hover,.btn:hover {
+  background:var(--primary-dark);
+}
+
+.container {
+  width:92%;
+  max-width:1200px;
+  margin:30px auto;
+}
+
+.hero {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:30px;
+  margin-bottom:25px;
+}
+
+.hero small {
+  color:var(--primary);
+  font-weight:bold;
+}
+
+.hero h1 {
+  font-size:32px;
+  margin:8px 0;
+}
+
+.hero p {
+  color:var(--muted);
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:250px 1fr;
+  gap:22px;
+  align-items:start;
+}
+
+.sidebar {
+  position:sticky;
+  top:90px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  max-height:75vh;
+  overflow-y:auto;
+}
+
+.sidebar h3 {
+  color:var(--primary);
+  margin-bottom:10px;
+}
+
+.sidebar a {
+  display:block;
+  color:var(--text);
+  text-decoration:none;
+  padding:7px 9px;
+  border-radius:6px;
+  font-size:14px;
+}
+
+.sidebar a:hover {
+  background:var(--border);
+  color:var(--primary);
+}
+
+.lesson-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+
+.lesson-number {
+  color:var(--primary);
+  font-weight:bold;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+.lesson-card h2 {
+  margin:7px 0 15px;
+  font-size:23px;
+}
+
+.lesson-card h3 {
+  margin:18px 0 8px;
+  font-size:17px;
+}
+
+.lesson-card p {
+  margin:10px 0;
+}
+
+.lesson-card ul,.lesson-card ol {
+  padding-left:23px;
+  margin:10px 0;
+}
+
+.note {
+  background:rgba(201,154,50,.12);
+  border-left:4px solid var(--primary);
+  padding:13px;
+  border-radius:6px;
+  margin:15px 0;
+}
+
+.code-label {
+  color:var(--primary);
+  font-weight:bold;
+  font-size:12px;
+  margin:15px 0 5px;
+}
+
+pre {
+  background:#171717;
+  color:#f5f5f5;
+  padding:17px;
+  border-radius:8px;
+  overflow-x:auto;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.output {
+  background:#e9f5e9;
+  color:#185b20;
+  padding:13px;
+  border-radius:7px;
+  margin-top:10px;
+  font-family:monospace;
+}
+
+body.dark-mode .output {
+  background:#203b25;
+  color:#c8f3cb;
+}
+
+.lesson-card a:not(.btn) {
+  color:var(--primary-dark);
+}
+
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border);
+  margin:9px 0;
+}
+
+.quiz-option:hover {
+  background:var(--surface);
+}
+
+.quiz-result {
+  font-weight:bold;
+  margin-top:12px;
+}
+
+.completion-card {
+  text-align:center;
+}
+
+.completion-card .btn {
+  margin:8px 5px;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  color:var(--muted);
+}
+
+@media(max-width:750px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  .sidebar {
+    position:static;
+    max-height:250px;
+  }
+
+  .hero h1 {
+    font-size:25px;
+  }
+
+  .lesson-card {
+    padding:18px;
+  }
+
+  header {
+    padding:10px 4%;
+  }
+
+  .logo {
+    font-size:15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="readingProgress"></div>
+
+<header>
+  <div class="logo">
+    <img src="logo1.png" alt="WEBSHIA Logo"
+    onerror="this.style.display='none'">
+    WEBSHIA Pathshala
+  </div>
+
+  <div class="header-actions">
+    <button onclick="toggleTheme()" id="themeBtn">
+      🌙 Dark
+    </button>
+    <a href="python.html" class="btn">Course</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <small>PYTHON COURSE • TOPIC 02</small>
+    <h1>Python Setup</h1>
+    <p>
+      Learn how to install Python, choose a code editor
+      and run your first Python program.
+    </p>
+    <p>Python Install करना और अपना पहला program चलाना सीखें।</p>
+  </section>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <h3>Lesson Contents</h3>
+      <a href="#s1">01. What is Setup?</a>
+      <a href="#s2">02. Why Setup?</a>
+      <a href="#s3">03. Requirements</a>
+      <a href="#s4">04. Install Python</a>
+      <a href="#s5">05. Code Editors</a>
+      <a href="#s6">06. Python on Android</a>
+      <a href="#s7">07. Run Python Code</a>
+      <a href="#s8">08. First Program</a>
+      <a href="#s9">09. Common Problems</a>
+      <a href="#s10">10. Practice</a>
+      <a href="#quiz">MCQ Quiz</a>
+      <a href="#complete">Complete Topic</a>
+    </aside>
+
+    <main>
+
+      <!-- SECTION 1 -->
+      <section class="lesson-card" id="s1">
+        <div class="lesson-number">SUB-TOPIC 01</div>
+        <h2>What is Python Setup?</h2>
+
+        <p>
+          Python Setup means preparing your computer or device
+          so that you can write and run Python programs.
+        </p>
+
+        <p>
+          Python Setup का अर्थ है अपने device को इस तरह तैयार
+          करना कि आप Python code लिख और चला सकें।
+        </p>
+
+        <div class="note">
+          <b>Remember:</b> Python सीखने के लिए केवल code लिखना
+          ही नहीं, उसे run करना भी आना चाहिए।
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="lesson-card" id="s2">
+        <div class="lesson-number">SUB-TOPIC 02</div>
+        <h2>Why Do We Need Python Setup?</h2>
+
+        <p>
+          A computer does not automatically understand Python
+          code. We need a Python interpreter to execute it.
+        </p>
+
+        <p>
+          Computer को Python instructions execute करवाने के लिए
+          Python interpreter की जरूरत होती है।
+        </p>
+
+        <h3>We need setup for:</h3>
+        <ul>
+          <li>Writing Python programs</li>
+          <li>Running Python code</li>
+          <li>Finding and fixing errors</li>
+          <li>Creating Python projects</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section class="lesson-card" id="s3">
+        <div class="lesson-number">SUB-TOPIC 03</div>
+        <h2>What Do We Need?</h2>
+
+        <p>Python programming शुरू करने के लिए कुछ basic चीजें चाहिए:</p>
+
+        <ol>
+          <li>A computer, laptop or supported mobile device</li>
+          <li>Python interpreter</li>
+          <li>A code editor or IDE</li>
+          <li>Practice programs</li>
+        </ol>
+
+        <div class="note">
+          Beginners के लिए शुरुआत में महंगे computer या
+          advanced software की जरूरत नहीं होती।
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section class="lesson-card" id="s4">
+        <div class="lesson-number">SUB-TOPIC 04</div>
+        <h2>How to Install Python on a Computer</h2>
+
+        <p>
+          Windows, macOS और Linux पर Python को official
+          website से download किया जा सकता है।
+        </p>
+
+        <h3>Installation Steps</h3>
+        <ol>
+          <li>Official Python website खोलें।</li>
+          <li>Downloads section में जाएँ।</li>
+          <li>अपने operating system के अनुसार installer चुनें।</li>
+          <li>Installer खोलें और instructions follow करें।</li>
+          <li>Installation complete होने के बाद Python check करें।</li>
+        </ol>
+
+        <p>
+          Official website:
+          <a href="https://www.python.org/downloads/"
+          target="_blank" rel="noopener">
+            Python Downloads
+          </a>
+        </p>
+
+        <div class="note">
+          Windows installation में यदि
+          <b>Add Python to PATH</b> का option दिखाई दे,
+          तो beginner सामान्यतः उसे select कर सकते हैं।
+        </div>
+
+        <h3>Check Python Installation</h3>
+        <p>Terminal या Command Prompt में लिखें:</p>
+
+        <pre><code>python --version</code></pre>
+
+        <p>कुछ systems में यह command काम कर सकती है:</p>
+
+        <pre><code>python3 --version</code></pre>
+
+        <div class="note">
+          यदि Python का version दिखाई देता है, तो installation
+          सफलतापूर्वक पूरी हो गई है।
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section class="lesson-card" id="s5">
+        <div class="lesson-number">SUB-TOPIC 05</div>
+        <h2>What is a Code Editor?</h2>
+
+        <p>
+          A code editor is a software where programmers
+          write and edit their code.
+        </p>
+
+        <p>
+          Code Editor एक ऐसा software है जिसमें हम programming
+          code लिखते और edit करते हैं।
+        </p>
+
+        <h3>Popular Python Editors</h3>
+        <ul>
+          <li><b>VS Code:</b> Popular code editor</li>
+          <li><b>PyCharm:</b> Python-focused IDE</li>
+          <li><b>IDLE:</b> Python के साथ आने वाला basic editor</li>
+          <li><b>Jupyter Notebook:</b> Interactive coding environment</li>
+        </ul>
+
+        <div class="note">
+          Code Editor और Python Interpreter अलग-अलग चीजें हैं।
+          Editor code लिखने में मदद करता है और Interpreter
+          Python code execute करता है।
+        </div>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section class="lesson-card" id="s6">
+        <div class="lesson-number">SUB-TOPIC 06</div>
+        <h2>Python on Android</h2>
+
+        <p>
+          You can also learn Python using an Android phone.
+          लेकिन ध्यान रखें कि HTML editor और Python interpreter
+          एक ही चीज नहीं हैं।
+        </p>
+
+        <h3>Important for SPCK Editor Users</h3>
+
+        <p>
+          SPCK Editor मुख्य रूप से HTML, CSS और JavaScript
+          projects के लिए है। यह अपने आप Python interpreter
+          नहीं बन जाता।
+        </p>
+
+        <p>Android पर Python सीखने के लिए आप:</p>
+
+        <ul>
+          <li>Python support वाला mobile app इस्तेमाल कर सकते हैं।</li>
+          <li>Browser में online Python compiler इस्तेमाल कर सकते हैं।</li>
+        </ul>
+
+        <p>
+          Example:
+          <a href="https://www.onlinegdb.com/online_python_compiler"
+          target="_blank" rel="noopener">
+            Online Python Compiler
+          </a>
+        </p>
+
+        <div class="note">
+          Online compiler चलाने के लिए internet connection
+          की जरूरत हो सकती है। किसी भी app को install करने
+          से पहले उसकी permissions और details जाँचें।
+        </div>
+      </section>
+
+      <!-- SECTION 7 -->
+      <section class="lesson-card" id="s7">
+        <div class="lesson-number">SUB-TOPIC 07</div>
+        <h2>How to Run Python Code?</h2>
+
+        <p>
+          Running code means executing a program to see its output.
+        </p>
+
+        <p>
+          Code Run करने का मतलब है program को execute करके
+          उसका result देखना।
+        </p>
+
+        <h3>Basic Steps</h3>
+        <ol>
+          <li>Open a Python editor or compiler.</li>
+          <li>Write Python code.</li>
+          <li>Press the Run button.</li>
+          <li>Check the output.</li>
+        </ol>
+
+        <pre><code>print("Hello Python!")</code></pre>
+
+        <div class="output">
+          Output:<br>
+          Hello Python!
+        </div>
+      </section>
+
+      <!-- SECTION 8 -->
+      <section class="lesson-card" id="s8">
+        <div class="lesson-number">SUB-TOPIC 08</div>
+        <h2>Run Your First Python Program</h2>
+
+        <p>
+          अब हम अपना पहला Python program चलाएँगे।
+        </p>
+
+        <div class="code-label">YOUR FIRST PROGRAM</div>
+        <pre><code>print("Welcome to WEBSHIA Pathshala!")
+print("I am learning Python.")
+print("Python is interesting.")</code></pre>
+
+        <div class="output">
+          Output:<br>
+          Welcome to WEBSHIA Pathshala!<br>
+          I am learning Python.<br>
+          Python is interesting.
+        </div>
+
+        <h3>Understand the Code</h3>
+        <ul>
+          <li><b>print()</b> displays information.</li>
+          <li>Text is written inside quotation marks.</li>
+          <li>Each print statement displays its own output line.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 9 -->
+      <section class="lesson-card" id="s9">
+        <div class="lesson-number">SUB-TOPIC 09</div>
+        <h2>Common Setup Problems</h2>
+
+        <h3>1. Python is not recognized</h3>
+        <p>
+          इसका अर्थ हो सकता है कि Python सही तरह install नहीं हुआ
+          या system PATH configuration में समस्या है।
+        </p>
+
+        <h3>2. Python command is not working</h3>
+        <p>
+          अपने system के अनुसार python या python3 command check करें।
+        </p>
+
+        <h3>3. Code is not running</h3>
+        <p>
+          Check करें कि आपने सही interpreter या online compiler
+          चुना है और code में कोई syntax error नहीं है।
+        </p>
+
+        <div class="note">
+          Error आने पर उसका पूरा message पढ़ें।
+          Error message हमें problem समझने में मदद करता है।
+        </div>
+      </section>
+
+      <!-- SECTION 10 -->
+      <section class="lesson-card" id="s10">
+        <div class="lesson-number">SUB-TOPIC 10</div>
+        <h2>Practice Time</h2>
+
+        <p>अब इन छोटे tasks को खुद करने की कोशिश करें।</p>
+
+        <ol>
+          <li>Python Downloads website खोलें।</li>
+          <li>Python installation के steps समझें।</li>
+          <li>किसी Python compiler को open करें।</li>
+          <li>Hello World program run करें।</li>
+          <li>अपना नाम और class print करें।</li>
+        </ol>
+
+        <h3>Practice Program</h3>
+
+        <pre><code>print("My Name is Shiva")
+print("I am a student")
+print("I am learning Python")
+print("Thank You!")</code></pre>
+
+        <div class="note">
+          अपना नाम और class अपनी जानकारी के अनुसार बदलें।
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="lesson-card" id="quiz">
+        <div class="lesson-number">KNOWLEDGE CHECK</div>
+        <h2>Topic 02 – MCQ Quiz</h2>
+
+        <p id="questionText"></p>
+
+        <div id="options"></div>
+
+        <p id="quizResult" class="quiz-result"></p>
+
+        <button id="nextQuestionBtn" onclick="nextQuestion()"
+        style="display:none;">
+          Next Question →
+        </button>
+
+        <p id="scoreText"></p>
+      </section>
+
+      <!-- COMPLETION -->
+      <section class="lesson-card completion-card" id="complete">
+        <div class="lesson-number">TOPIC 02</div>
+        <h2>Complete Python Setup</h2>
+
+        <p>
+          आपने Python Setup के सभी lessons पढ़ लिए हैं।
+          Quiz और practice भी पूरी करने के बाद इस topic को
+          complete mark करें।
+        </p>
+
+        <button onclick="completeTopic()" id="completeBtn">
+          Mark as Completed ✓
+        </button>
+
+        <p id="completionMessage" class="note"
+        style="display:none;">
+          Congratulations! Topic 02 completed successfully.
+        </p>
+
+        <div style="margin-top:18px;">
+          <a href="python-introduction.html" class="btn">
+            Previous Topic
+          </a>
+
+          <a href="python.html" class="btn">
+            Back to Course
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 WEBSHIA Pathshala</p>
+  <p>Learn Today, Lead Tomorrow.</p>
+</footer>
+
+<script>
+// THEME
+function toggleTheme() {
+  document.body.classList.toggle("dark-mode");
+
+  const isDark = document.body.classList.contains("dark-mode");
+
+  localStorage.setItem(
+    "webshia-theme",
+    isDark ? "dark" : "light"
+  );
+
+  updateThemeButton();
+}
+
+function updateThemeButton() {
+  const btn = document.getElementById("themeBtn");
+
+  if (!btn) return;
+
+  btn.textContent =
+    document.body.classList.contains("dark-mode")
+    ? "☀️ Light"
+    : "🌙 Dark";
+}
+
+if (localStorage.getItem("webshia-theme") === "dark") {
+  document.body.classList.add("dark-mode");
+}
+
+updateThemeButton();
+
+
+// READING PROGRESS
+window.addEventListener("scroll", function() {
+  const scrollTop =
+    document.documentElement.scrollTop;
+
+  const scrollHeight =
+    document.documentElement.scrollHeight -
+    document.documentElement.clientHeight;
+
+  const progress =
+    scrollHeight > 0
+    ? (scrollTop / scrollHeight) * 100
+    : 0;
+
+  document.getElementById("readingProgress").style.width =
+    progress + "%";
+});
+
+
+// QUIZ
+const questions = [
+  {
+    question: "1. What is Python?",
+    options: [
+      "A programming language",
+      "A web browser",
+      "An operating system",
+      "A computer"
+    ],
+    answer: 0
+  },
+  {
+    question: "2. What is a Python Interpreter?",
+    options: [
+      "A photo editor",
+      "A tool that executes Python code",
+      "A keyboard",
+      "A database"
+    ],
+    answer: 1
+  },
+  {
+    question: "3. Which website provides official Python downloads?",
+    options: [
+      "google.com",
+      "python.org",
+      "youtube.com",
+      "github.com"
+    ],
+    answer: 1
+  },
+  {
+    question: "4. What is a Code Editor?",
+    options: [
+      "A place to write and edit code",
+      "A music player",
+      "A calculator",
+      "A camera"
+    ],
+    answer: 0
+  },
+  {
+    question: "5. Which function displays output in Python?",
+    options: [
+      "show()",
+      "displayText()",
+      "print()",
+      "writeScreen()"
+    ],
+    answer: 2
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+  answered = false;
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("questionText").textContent =
+    q.question;
+
+  document.getElementById("quizResult").textContent = "";
+
+  document.getElementById("scoreText").textContent =
+    "Question " + (currentQuestion + 1) +
+    " of " + questions.length;
+
+  document.getElementById("nextQuestionBtn").style.display =
+    "none";
+
+  const optionsBox = document.getElementById("options");
+  optionsBox.innerHTML = "";
+
+  q.options.forEach(function(option, index) {
+    const btn = document.createElement("button");
+
+    btn.className = "quiz-option";
+    btn.textContent = option;
+
+    btn.addEventListener("click", function() {
+      checkAnswer(index);
+    });
+
+    optionsBox.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected) {
+  if (answered) return;
+
+  answered = true;
+
+  const correct = questions[currentQuestion].answer;
+  const result = document.getElementById("quizResult");
+
+  if (selected === correct) {
+    score++;
+    result.textContent = "Correct! Excellent work.";
+    result.style.color = "green";
+  } else {
+    result.textContent =
+      "Incorrect. Correct answer: " +
+      questions[currentQuestion].options[correct];
+
+    result.style.color = "red";
+  }
+
+  document.getElementById("nextQuestionBtn").style.display =
+    "inline-block";
+
+  document.querySelectorAll(".quiz-option").forEach(function(btn) {
+    btn.disabled = true;
+  });
+}
+
+function nextQuestion() {
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("questionText").textContent =
+      "Quiz Completed!";
+
+    document.getElementById("questionText").textContent =
+      "Quiz Completed!";
+
+    document.getElementById("options").innerHTML = "";
+
+    document.getElementById("quizResult").textContent =
+      "Your Score: " + score + " / " + questions.length;
+
+    document.getElementById("nextQuestionBtn").style.display =
+      "none";
+
+    document.getElementById("scoreText").textContent =
+      "Well done! Keep learning.";
+  }
+}
+
+loadQuestion();
+
+
+// TOPIC COMPLETION
+function completeTopic() {
+  let completed = [];
+
+  try {
+    completed = JSON.parse(
+      localStorage.getItem("webshia-python-completed") || "[]"
+    );
+
+    if (!Array.isArray(completed)) {
+      completed = [];
+    }
+  } catch (error) {
+    completed = [];
+  }
+
+  if (!completed.includes("02")) {
+    completed.push("02");
+  }
+
+  localStorage.setItem(
+    "webshia-python-completed",
+    JSON.stringify(completed)
+  );
+
+  document.getElementById("completionMessage").style.display =
+    "block";
+
+  document.getElementById("completeBtn").textContent =
+    "Completed ✓";
+}
+// SHOW EXISTING COMPLETION STATUS
+(function() {
+  let completed = [];
+
+  try {
+    completed = JSON.parse(
+      localStorage.getItem("webshia-python-completed") || "[]"
+    );
+  } catch (error) {
+    completed = [];
+  }
+
+  if (Array.isArray(completed) && completed.includes("02")) {
+    document.getElementById("completionMessage").style.display =
+      "block";
+
+    document.getElementById("completeBtn").textContent =
+      "Completed ✓";
+  }
+})();
+</script>
+
+</body>
+</html>
