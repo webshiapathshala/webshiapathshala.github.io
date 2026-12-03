@@ -6,7 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>WEBSHIA Pathshala | Learn, Explore and Grow</title>
-  <meta name="description" content="Learn Class 9 NCERT English and Python programming from basic to advanced with easy lessons, examples and practice.">
+  <meta name="description" content="Learn NCERT Classes 6 to 9 and programming with easy lessons, books, chapter solutions and practical courses.">
+  <meta name="theme-color" content="#ffffff">
+
   <meta property="og:site_name" content="WEBSHIA Pathshala">
   <meta property="og:title" content="WEBSHIA Pathshala">
   <meta property="og:description" content="Learn, Explore and Grow with WEBSHIA Pathshala.">
@@ -14,92 +16,7 @@
 
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
-  <link rel="stylesheet" href="index.css">
-
-  <style>
-    .programming-section {
-      padding: 65px 7%;
-      background: var(--surface, #fffaf0);
-    }
-
-    .python-card {
-      max-width: 900px;
-      margin: 30px auto 0;
-      padding: 30px;
-      border: 1px solid var(--border, #e9e2d4);
-      border-radius: 20px;
-      background: var(--bg, #fff);
-      box-shadow: var(--shadow, 0 5px 20px rgba(0,0,0,.06));
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      flex-wrap: wrap;
-    }
-
-    .python-icon {
-      width: 95px;
-      height: 95px;
-      display: grid;
-      place-items: center;
-      border-radius: 20px;
-      background: #fff4d8;
-      font-size: 55px;
-      flex-shrink: 0;
-    }
-
-    .python-info {
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .python-info h3 {
-      color: var(--text, #252525);
-      font-size: 25px;
-      margin: 8px 0;
-    }
-
-    .python-info p {
-      color: var(--muted, #666);
-      line-height: 1.7;
-      margin: 8px 0 15px;
-    }
-
-    .new-course-label {
-      display: inline-block;
-      padding: 5px 11px;
-      border-radius: 30px;
-      color: #755000;
-      background: #ffedbd;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .python-link {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 9px;
-      background: #c99a32;
-      color: #fff !important;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .python-link:hover {
-      background: #a87916;
-    }
-
-    @media(max-width:600px) {
-      .python-card {
-        padding: 22px;
-        text-align: center;
-        justify-content: center;
-      }
-
-      .python-info {
-        min-width: 100%;
-      }
-    }
-  </style>
+ 
 
   <script type="application/ld+json">
   {
@@ -109,10 +26,583 @@
     "url": "https://webshiapathshala.github.io/"
   }
   </script>
+
+  <style>
+    /* ===== GLOBAL ===== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg, #fff);
+      color: var(--text, #252525);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :root {
+      --gold: #c99a32;
+      --gold-dark: #a87916;
+      --gold-light: #fff4d8;
+      --card-bg: var(--bg, #fff);
+      --line: var(--border, #e9e2d4);
+      --muted-text: var(--muted, #666);
+    }
+
+    /* ===== HEADER ===== */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 6%;
+      background: var(--header, #fff);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 3px 15px rgba(0,0,0,.04);
+    }
+
+    .brand {
+      color: var(--text, #252525);
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .brand span,
+    .footer-brand span {
+      color: var(--gold);
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      color: var(--text, #252525);
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .navigation a:hover {
+      color: var(--gold-dark);
+    }
+
+    .theme-toggle {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface, #fffaf0);
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    /* ===== HERO ===== */
+
+    .hero {
+      min-height: 440px;
+      padding: 65px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 55px;
+      background:
+        radial-gradient(circle at 10% 20%, #fff0c8 0, transparent 35%),
+        var(--surface, #fffaf0);
+    }
+
+    .logo-img {
+      width: 190px;
+      max-width: 35%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .tagline {
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 13px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 5vw, 58px);
+      line-height: 1.12;
+      margin: 0 0 20px;
+      color: var(--text, #252525);
+    }
+
+    .hero h1 span,
+    .section-heading h2 span {
+      color: var(--gold);
+    }
+
+    .welcome {
+      color: var(--muted-text);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    .explore-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 13px 23px;
+      border-radius: 9px;
+      background: var(--gold);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .explore-btn:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ===== COMMON SECTIONS ===== */
+
+    .learning-section {
+      padding: 75px 7%;
+      background: var(--bg, #fff);
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 35px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 4vw, 38px);
+      margin: 8px 0 12px;
+      color: var(--text, #252525);
+    }
+
+    .section-heading > p:last-child {
+      color: var(--muted-text);
+      line-height: 1.7;
+    }
+
+    /* ===== SEARCH ===== */
+
+    .search-wrap {
+      max-width: 520px;
+      margin: 0 auto 30px;
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 15px 18px 15px 45px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: var(--surface, #fffaf0);
+      color: var(--text, #252525);
+      font-size: 14px;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,154,50,.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 13px;
+      font-size: 19px;
+    }
+
+    /* ===== NAVIGATION BREADCRUMB ===== */
+
+    .navigation-area {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      color: var(--muted-text);
+      font-size: 13px;
+    }
+
+    .breadcrumb button {
+      border: none;
+      padding: 0;
+      background: transparent;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .breadcrumb span {
+      color: var(--muted-text);
+    }
+
+    .view-title {
+      margin-bottom: 8px;
+      font-size: 25px;
+      color: var(--text, #252525);
+    }
+
+    .view-description {
+      margin: 0 0 25px;
+      color: var(--muted-text);
+      line-height: 1.6;
+    }
+
+    /* ===== CARDS ===== */
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .learning-card {
+      position: relative;
+      min-height: 205px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--card-bg);
+      box-shadow: 0 5px 20px rgba(0,0,0,.045);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      transition: .25s;
+      color: var(--text, #252525);
+      width: 100%;
+    }
+
+    .learning-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(0,0,0,.09);
+    }
+
+    .card-icon {
+      width: 53px;
+      height: 53px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--gold-light);
+      font-size: 27px;
+      margin-bottom: 17px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 9px;
+      line-height: 1.4;
+    }
+
+    .card-description {
+      color: var(--muted-text);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .card-action {
+      margin-top: auto;
+      color: var(--gold-dark);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .card-label {
+      position: absolute;
+      top: 16px;
+      right: 15px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: var(--gold-light);
+      color: #755000;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* ===== CHAPTER LIST ===== */
+
+    .chapter-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card-bg);
+      color: var(--text, #252525);
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .chapter-item:hover {
+      border-color: var(--gold);
+      transform: translateX(3px);
+    }
+
+    .chapter-index {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .chapter-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .chapter-arrow {
+      margin-left: auto;
+      color: var(--gold-dark);
+      font-weight: 800;
+    }
+
+    /* ===== EMPTY STATE ===== */
+
+    .empty-state {
+      padding: 35px 20px;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 15px;
+      background: var(--surface, #fffaf0);
+      color: var(--muted-text);
+      line-height: 1.7;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--text, #252525);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* ===== PROGRAMMING ===== */
+
+    .programming-section {
+      padding: 75px 7%;
+      background: var(--surface, #fffaf0);
+    }
+
+    .programming-section .learning-card {
+      background: var(--bg, #fff);
+    }
+
+    /* ===== FOOTER ===== */
+
+    .footer {
+      padding: 45px 7% 20px;
+      background: #171717;
+      color: #eee;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 23px;
+      margin-bottom: 25px;
+    }
+
+    .footer-links a {
+      color: #eee;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .footer-links a:hover {
+      color: #e5bd65;
+    }
+
+    .disclaimer {
+      max-width: 850px;
+      margin: 0 auto 22px;
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .copyright {
+      padding-top: 17px;
+      border-top: 1px solid #383838;
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    /* ===== DARK MODE ===== */
+
+    body.dark-mode {
+      --bg: #151515;
+      --surface: #202020;
+      --text: #f2f2f2;
+      --muted: #bdbdbd;
+      --border: #383838;
+      --header: #1c1c1c;
+      --shadow: 0 5px 20px rgba(0,0,0,.25);
+      --card-bg: #202020;
+      background: #151515;
+      color: #f2f2f2;
+    }
+
+    body.dark-mode .hero {
+      background:
+        radial-gradient(circle at 10% 20%, #3a3020 0, transparent 35%),
+        #202020;
+    }
+
+    body.dark-mode .learning-card,
+    body.dark-mode .chapter-item {
+      background: #202020;
+    }
+
+    body.dark-mode .python-card {
+      background: #202020;
+    }
+
+    /* ===== RESPONSIVE ===== */
+
+    @media(max-width: 850px) {
+      .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .header {
+        padding: 13px 4%;
+      }
+
+      .navigation {
+        gap: 14px;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .header {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .brand {
+        font-size: 19px;
+      }
+
+      .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        overflow-x: auto;
+      }
+
+      .navigation a {
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 45px 7%;
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+      }
+
+      .logo-img {
+        width: 125px;
+        max-width: 60%;
+      }
+
+      .welcome {
+        font-size: 14px;
+      }
+
+      .learning-section,
+      .programming-section {
+        padding: 55px 5%;
+      }
+
+      .learning-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .learning-card {
+        min-height: 175px;
+        padding: 21px;
+      }
+
+      .chapter-list {
+        grid-template-columns: 1fr;
+      }
+
+      .view-title {
+        font-size: 22px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
+  <!-- HEADER -->
   <header class="header">
     <a href="index.html" class="brand">
       WEBSHIA <span>Pathshala</span>
@@ -120,8 +610,8 @@
 
     <nav class="navigation">
       <a href="index.html">Home</a>
-      <a href="#chapters">Chapters</a>
-      <a href="python.html">Python</a>
+      <a href="#classes">Classes</a>
+      <a href="#programming">Programming</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -134,11 +624,14 @@
 
   <main>
 
+    <!-- HERO -->
     <section class="hero">
+
       <img src="logo1.png"
         alt="WEBSHIA Pathshala Logo" class="logo-img">
 
       <div class="hero-content">
+
         <p class="tagline">YOUR LEARNING JOURNEY STARTS HERE</p>
 
         <h1>Learn. Explore. <span>Grow.</span></h1>
@@ -150,114 +643,253 @@
           and practical learning resources.
         </p>
 
-        <a href="#chapters" class="explore-btn">
+        <a href="#classes" class="explore-btn">
           Explore Courses →
         </a>
+
       </div>
     </section>
 
 
-
-    <!-- CLASS 9 CHAPTERS -->
-    <section class="chapters-section" id="chapters">
+    <!-- SCHOOL LEARNING SECTION -->
+    <section class="learning-section" id="classes">
 
       <div class="section-heading">
-        <p class="tagline">STUDY MATERIALS</p>
-        <h2>Class 9 English <span>Kaveri</span></h2>
-        <p>Choose your chapter and start learning.</p>
-      </div>
 
-      <div class="chapter-grid">
+        <p class="tagline">SCHOOL LEARNING</p>
 
-        <article class="chapter-card">
-          <span class="chapter-number">CHAPTER 01</span>
-          <h3>How I Taught My Grandmother To Read</h3>
-          <p>Chapter questions and answers.</p>
-          <a href="How-I-Taught-My-Grandmother-To-Read.html">
-            Read Chapter <span>→</span>
-          </a>
-        </article>
+        <h2>Choose Your <span>Class</span></h2>
 
-        <article class="chapter-card">
-          <span class="chapter-number">CHAPTER 01 · POEM</span>
-          <h3>Bharat Our Land</h3>
-          <p>Poem questions and answers.</p>
-          <a href="Bharat-Our-Land.html">
-            Read Poem <span>→</span>
-          </a>
-        </article>
-
-        <article class="chapter-card">
-          <span class="chapter-number">CHAPTER 02</span>
-          <h3>The Pot Maker</h3>
-          <p>Chapter questions and answers.</p>
-          <a href="The-Pot-Maker.html">
-            Read Chapter <span>→</span>
-          </a>
-        </article>
-
-        <article class="chapter-card">
-          <span class="chapter-number">CHAPTER 02 · POEM</span>
-          <h3>Gifts Of Grace: Honouring Our Vocations</h3>
-          <p>Poem questions and answers.</p>
-          <a href="Gifts-Of-Grace.html">
-            Read Poem <span>→</span>
-          </a>
-        </article>
-
-        <article class="chapter-card">
-          <span class="chapter-number">CHAPTER 03</span>
-          <h3>Winds Of Change</h3>
-          <p>Chapter questions and answers.</p>
-          <a href="Winds-Of-Change.html">
-            Read Chapter <span>→</span>
-          </a>
-        </article>
-
-        <article class="chapter-card">
-          <span class="chapter-number">CHAPTER 03 · POEM</span>
-          <h3>Canvas Of Soil</h3>
-          <p>Poem questions and answers.</p>
-          <a href="Canvas-Of-Soil.html">
-            Read Poem <span>→</span>
-          </a>
-        </article>
+        <p>
+          Select your class to explore subjects, NCERT books
+          and chapter-wise learning materials.
+        </p>
 
       </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input
+          type="search"
+          id="classSearch"
+          placeholder="Search class, subject or book..."
+          aria-label="Search learning materials">
+      </div>
+
+      <div class="navigation-area">
+
+        <div class="breadcrumb" id="breadcrumb">
+          <span>Home</span>
+          <span>›</span>
+          <strong>Classes 6–9</strong>
+        </div>
+
+        <div id="learningView">
+
+          <h3 class="view-title">Explore Classes</h3>
+
+          <p class="view-description">
+            Choose a class to see its available subjects.
+          </p>
+
+          <div class="learning-grid" id="classGrid">
+
+            <button class="learning-card"
+              onclick="openClass(6)">
+              <span class="card-label">NCERT</span>
+              <span class="card-icon">📘</span>
+              <span class="card-title">Class 6</span>
+              <span class="card-description">
+                Explore Class 6 subjects and textbooks.
+              </span>
+              <span class="card-action">Explore Class →</span>
+            </button>
+
+            <button class="learning-card"
+              onclick="openClass(7)">
+              <span class="card-label">NCERT</span>
+              <span class="card-icon">📗</span>
+              <span class="card-title">Class 7</span>
+              <span class="card-description">
+                Explore Class 7 subjects and textbooks.
+              </span>
+              <span class="card-action">Explore Class →</span>
+            </button>
+
+            <button class="learning-card"
+              onclick="openClass(8)">
+              <span class="card-label">NCERT</span>
+              <span class="card-icon">📙</span>
+              <span class="card-title">Class 8</span>
+              <span class="card-description">
+                Explore Class 8 subjects and textbooks.
+              </span>
+              <span class="card-action">Explore Class →</span>
+            </button>
+
+            <button class="learning-card"
+              onclick="openClass(9)">
+              <span class="card-label">AVAILABLE</span>
+              <span class="card-icon">🎓</span>
+              <span class="card-title">Class 9</span>
+              <span class="card-description">
+                Explore Class 9 English Kaveri and other subjects.
+              </span>
+              <span class="card-action">Explore Class →</span>
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PROGRAMMING SECTION -->
+    <section class="programming-section" id="programming">
+
+      <div class="section-heading">
+
+        <p class="tagline">BUILD YOUR DIGITAL SKILLS</p>
+
+        <h2>Learn <span>Programming</span></h2>
+
+        <p>
+          Start coding from zero and develop your programming
+          and web development skills step by step.
+        </p>
+
+      </div>
+
+      <div class="navigation-area">
+
+        <div class="learning-grid">
+
+          <!-- PYTHON -->
+          <a href="python.html"
+            class="learning-card"
+            style="text-decoration:none;">
+
+            <span class="card-label">AVAILABLE</span>
+            <span class="card-icon">🐍</span>
+
+            <span class="card-title">Python Programming</span>
+
+            <span class="card-description">
+              Learn Python from basic to advanced with
+              explanations, examples and practice.
+            </span>
+
+            <span class="card-action">Start Learning →</span>
+
+          </a>
+
+
+          <!-- WEB DEVELOPMENT -->
+          <button class="learning-card"
+            onclick="openWebDevelopment()">
+
+            <span class="card-label">3 COURSES</span>
+            <span class="card-icon">🌐</span>
+
+            <span class="card-title">Web Development</span>
+
+            <span class="card-description">
+              Learn how to create websites using HTML,
+              CSS and JavaScript.
+            </span>
+
+            <span class="card-action">Explore Courses →</span>
+
+          </button>
+
+
+          <!-- C PROGRAMMING -->
+          <button class="learning-card"
+            onclick="openProgrammingCourse('c')">
+
+            <span class="card-label">COMING SOON</span>
+            <span class="card-icon">💻</span>
+
+            <span class="card-title">C Programming</span>
+
+            <span class="card-description">
+              Learn the fundamentals of C programming
+              and problem-solving.
+            </span>
+
+            <span class="card-action">Explore Course →</span>
+
+          </button>
+
+        </div>
+
+        <div id="webDevelopmentView" style="display:none; margin-top:35px;">
+
+          <div class="breadcrumb">
+            <button onclick="closeWebDevelopment()">Programming</button>
+            <span>›</span>
+            <strong>Web Development</strong>
+          </div>
+
+          <h3 class="view-title">Choose Your Technology</h3>
+
+          <p class="view-description">
+            Select a technology to explore its learning path.
+          </p>
+
+          <div class="learning-grid">
+
+            <button class="learning-card"
+              onclick="openProgrammingCourse('html')">
+              <span class="card-icon">📄</span>
+              <span class="card-title">HTML</span>
+              <span class="card-description">
+                Learn website structure, elements, forms and links.
+              </span>
+              <span class="card-action">Explore HTML →</span>
+            </button>
+
+            <button class="learning-card"
+              onclick="openProgrammingCourse('css')">
+              <span class="card-icon">🎨</span>
+              <span class="card-title">CSS</span>
+              <span class="card-description">
+                Learn styling, layouts, colours and responsive design.
+              </span>
+              <span class="card-action">Explore CSS →</span>
+            </button>
+
+            <button class="learning-card"
+              onclick="openProgrammingCourse('javascript')">
+              <span class="card-icon">⚡</span>
+              <span class="card-title">JavaScript</span>
+              <span class="card-description">
+                Learn programming, interactivity and website logic.
+              </span>
+              <span class="card-action">Explore JavaScript →</span>
+            </button>
+
+          </div>
+
+        </div>
+
+  
+        <div id="programmingMessage"
+          class="empty-state"
+          style="display:none; margin-top:25px;">
+        </div>
+
+      </div>
+
     </section>
 
   </main>
-      <!-- PYTHON PROGRAMMING SECTION -->
-    <section class="content-section" id="programming">
 
-      <div class="section-heading">
-        <p class="tagline">PROGRAMMING COURSES</p>
-        <h2>Learn <span>Programming</span></h2>
-        <p>Start coding from zero and build your skills step by step.</p>
-      </div>
 
-      <article class="python-card">
-        <div class="python-icon" aria-hidden="true">🐍</div>
-
-        <div class="python-info">
-          <span class="new-course-label">NEW COURSE</span>
-          <h3>Python Programming</h3>
-
-          <p>
-            Learn Python from Basic to Advanced in Hindi and English.
-            Understand concepts, explore code examples, solve practice
-            questions and write Python code in our online editor.
-          </p>
-
-          <a href="python.html" class="python-link">
-            Start Learning Python →
-          </a>
-        </div>
-      </article>
-
-    </section>
-
+  <!-- FOOTER -->
   <footer class="footer">
+
     <div class="footer-brand">
       WEBSHIA <span>Pathshala</span>
     </div>
@@ -281,32 +913,594 @@
     <p class="copyright">
       © 2026 WEBSHIA Pathshala. All Rights Reserved.
     </p>
+
   </footer>
 
+
   <script>
-    const themeToggle = document.getElementById("themeToggle");
 
-    const savedTheme = localStorage.getItem("webshia-theme");
+    /* =================================
+       CLASS, SUBJECT AND BOOK DATA
+    ================================= */
 
-    if (savedTheme === "dark") {
-      document.body.classList.add("dark-mode");
-      themeToggle.textContent = "☀️";
-      themeToggle.setAttribute("aria-label", "Switch to light mode");
+    const schoolData = {
+      6: {
+        subjects: [
+          ["English", "📘"],
+          ["Hindi", "📖"],
+          ["Mathematics", "📐"],
+          ["Science", "🔬"],
+          ["Social Science", "🌍"],
+          ["Sanskrit", "🕉️"]
+        ]
+      },
+
+      7: {
+        subjects: [
+          ["English", "📘"],
+          ["Hindi", "📖"],
+          ["Mathematics", "📐"],
+          ["Science", "🔬"],
+          ["Social Science", "🌍"],
+          ["Sanskrit", "🕉️"]
+        ]
+      },
+
+      8: {
+        subjects: [
+          ["English", "📘"],
+          ["Hindi", "📖"],
+          ["Mathematics", "📐"],
+          ["Science", "🔬"],
+          ["Social Science", "🌍"],
+          ["Sanskrit", "🕉️"]
+        ]
+      },
+
+      9: {
+        subjects: [
+          ["English", "📘"],
+          ["Hindi", "📖"],
+          ["Mathematics", "📐"],
+          ["Science", "🔬"],
+          ["Social Science", "🌍"],
+          ["Sanskrit", "🕉️"]
+        ]
+      }
+    };
+
+
+    const bookData = {
+      "9-English": [
+        {
+          name: "Kaveri",
+          icon: "📚",
+          description: "NCERT Class 9 English textbook",
+          chapters: [
+            {
+              name: "How I Taught My Grandmother To Read",
+              type: "Chapter 01",
+              file: "How-I-Taught-My-Grandmother-To-Read.html"
+            },
+            {
+              name: "Bharat Our Land",
+              type: "Chapter 01 · Poem",
+              file: "Bharat-Our-Land.html"
+            },
+            {
+              name: "The Pot Maker",
+              type: "Chapter 02",
+              file: "The-Pot-Maker.html"
+            },
+            {
+              name: "Gifts Of Grace: Honouring Our Vocations",
+              type: "Chapter 02 · Poem",
+              file: "Gifts-Of-Grace.html"
+            },
+            {
+              name: "Winds Of Change",
+              type: "Chapter 03",
+              file: "Winds-Of-Change.html"
+            },
+            {
+              name: "Canvas Of Soil",
+              type: "Chapter 03 · Poem",
+              file: "Canvas-Of-Soil.html"
+            }
+          ]
+        }
+      ]
+    };
+
+
+    /* NAVIGATION ELEMENTS */
+
+    const learningView = document.getElementById("learningView");
+    const breadcrumb = document.getElementById("breadcrumb");
+    const searchInput = document.getElementById("classSearch");
+
+    let currentClass = null;
+    let currentSubject = null;
+    let currentBook = null;
+
+
+    function setBreadcrumb(items) {
+      breadcrumb.innerHTML = "";
+
+      items.forEach((item, index) => {
+        if (index > 0) {
+          const separator = document.createElement("span");
+          separator.textContent = "›";
+          breadcrumb.appendChild(separator);
+        }
+
+        if (item.action) {
+          const button = document.createElement("button");
+          button.textContent = item.name;
+          button.addEventListener("click", item.action);
+          breadcrumb.appendChild(button);
+        } else {
+          const span = document.createElement("strong");
+          span.textContent = item.name;
+          breadcrumb.appendChild(span);
+        }
+      });
     }
 
-    themeToggle.addEventListener("click", function () {
-      document.body.classList.toggle("dark-mode");
 
+    function createCard(title, icon, description, action, label) {
+      const button = document.createElement("button");
+      button.className = "learning-card";
+      button.type = "button";
+
+      if (label) {
+        const badge = document.createElement("span");
+        badge.className = "card-label";
+        badge.textContent = label;
+        button.appendChild(badge);
+      }
+
+      const iconBox = document.createElement("span");
+      iconBox.className = "card-icon";
+      iconBox.textContent = icon;
+
+      const titleBox = document.createElement("span");
+      titleBox.className = "card-title";
+      titleBox.textContent = title;
+
+      const descriptionBox = document.createElement("span");
+      descriptionBox.className = "card-description";
+      descriptionBox.textContent = description;
+
+      const actionBox = document.createElement("span");
+      actionBox.className = "card-action";
+      actionBox.textContent = "Explore →";
+
+      button.append(iconBox, titleBox, descriptionBox, actionBox);
+      button.addEventListener("click", action);
+
+      return button;
+    }
+
+
+    function showEmpty(message) {
+      learningView.innerHTML = "";
+
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+
+      const title = document.createElement("strong");
+      title.textContent = "Learning material coming soon";
+
+      const paragraph = document.createElement("span");
+      paragraph.textContent = message;
+
+      empty.append(title, paragraph);
+      learningView.appendChild(empty);
+    }
+
+
+    /* STEP 1: OPEN CLASS */
+
+    function openClass(classNumber) {
+      currentClass = classNumber;
+      currentSubject = null;
+      currentBook = null;
+
+      searchInput.value = "";
+
+      setBreadcrumb([
+        { name: "Classes 6–9", action: showClasses },
+        { name: "Class " + classNumber }
+      ]);
+
+      learningView.innerHTML = "";
+
+      const title = document.createElement("h3");
+      title.className = "view-title";
+      title.textContent = "Class " + classNumber + " Subjects";
+
+      const description = document.createElement("p");
+      description.className = "view-description";
+      description.textContent =
+        "Choose a subject to explore its NCERT textbooks.";
+
+      const grid = document.createElement("div");
+      grid.className = "learning-grid";
+
+      schoolData[classNumber].subjects.forEach(subject => {
+        grid.appendChild(
+          createCard(
+            subject[0],
+            subject[1],
+            "Explore " + subject[0] + " books and chapters.",
+            () => openSubject(subject[0])
+          )
+        );
+      });
+
+      learningView.append(title, description, grid);
+
+      document.getElementById("classes").scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+
+    /* STEP 2: OPEN SUBJECT */
+
+    function openSubject(subjectName) {
+      currentSubject = subjectName;
+      currentBook = null;
+
+      setBreadcrumb([
+        { name: "Classes 6–9", action: showClasses },
+        {
+          name: "Class " + currentClass,
+          action: () => openClass(currentClass)
+        },
+        { name: subjectName }
+      ]);
+
+      learningView.innerHTML = "";
+
+      const title = document.createElement("h3");
+      title.className = "view-title";
+      title.textContent = subjectName + " Books";
+
+      const description = document.createElement("p");
+      description.className = "view-description";
+      description.textContent =
+        "Select your textbook to view its chapters.";
+
+      const grid = document.createElement("div");
+      grid.className = "learning-grid";
+
+      let books = bookData[currentClass + "-" + subjectName];
+
+      if (!books) {
+        books = [
+          {
+            name: "NCERT " + subjectName,
+            icon: "📚",
+            description:
+              "Class " + currentClass + " " + subjectName + " textbook",
+            chapters: []
+          }
+        ];
+      }
+
+      books.forEach(book => {
+        grid.appendChild(
+          createCard(
+            book.name,
+            book.icon,
+            book.description,
+            () => openBook(book),
+            "NCERT BOOK"
+          )
+        );
+      });
+
+      learningView.append(title, description, grid);
+    }
+
+
+    /* STEP 3: OPEN BOOK */
+
+    function openBook(book) {
+      currentBook = book;
+
+      setBreadcrumb([
+        { name: "Classes 6–9", action: showClasses },
+        {
+          name: "Class " + currentClass,
+          action: () => openClass(currentClass)
+        },
+        {
+          name: currentSubject,
+          action: () => openSubject(currentSubject)
+        },
+        { name: book.name }
+      ]);
+
+      learningView.innerHTML = "";
+
+      const title = document.createElement("h3");
+      title.className = "view-title";
+      title.textContent = book.name + " – Chapters";
+
+      const description = document.createElement("p");
+      description.className = "view-description";
+      description.textContent =
+        "Choose a chapter to open its study material.";
+
+      learningView.append(title, description);
+
+      if (!book.chapters || book.chapters.length === 0) {
+        showEmpty(
+          "The chapter list for this textbook will be added soon. " +
+          "The book section is ready for its actual chapter details."
+        );
+        return;
+      }
+
+      const list = document.createElement("div");
+      list.className = "chapter-list";
+
+      book.chapters.forEach((chapter, index) => {
+        const link = document.createElement("a");
+        link.className = "chapter-item";
+        link.href = chapter.file;
+
+        const number = document.createElement("span");
+        number.className = "chapter-index";
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const nameWrap = document.createElement("span");
+
+        const type = document.createElement("small");
+        type.style.display = "block";
+        type.style.color = "var(--gold-dark)";
+        type.style.fontSize = "10px";
+        type.style.fontWeight = "800";
+        type.style.marginBottom = "4px";
+        type.textContent = chapter.type;
+
+        const name = document.createElement("span");
+        name.className = "chapter-name";
+        name.textContent = chapter.name;
+
+        nameWrap.append(type, name);
+
+        const arrow = document.createElement("span");
+        arrow.className = "chapter-arrow";
+        arrow.textContent = "→";
+
+        link.append(number, nameWrap, arrow);
+        list.appendChild(link);
+      });
+
+      learningView.appendChild(list);
+    }
+
+
+    /* BACK TO CLASSES */
+
+    function showClasses() {
+      currentClass = null;
+      currentSubject = null;
+      currentBook = null;
+
+      setBreadcrumb([
+        { name: "Home" },
+        { name: "Classes 6–9" }
+      ]);
+
+      learningView.innerHTML = `
+        <h3 class="view-title">Explore Classes</h3>
+        <p class="view-description">
+          Choose a class to see its available subjects.
+        </p>
+        <div class="learning-grid">
+          <button class="learning-card" onclick="openClass(6)">
+            <span class="card-icon">📘</span>
+            <span class="card-title">Class 6</span>
+            <span class="card-description">Explore Class 6 subjects and textbooks.</span>
+            <span class="card-action">Explore Class →</span>
+          </button>
+
+          <button class="learning-card" onclick="openClass(7)">
+            <span class="card-icon">📗</span>
+            <span class="card-title">Class 7</span>
+            <span class="card-description">Explore Class 7 subjects and textbooks.</span>
+            <span class="card-action">Explore Class →</span>
+          </button>
+
+          <button class="learning-card" onclick="openClass(8)">
+            <span class="card-icon">📙</span>
+            <span class="card-title">Class 8</span>
+            <span class="card-description">Explore Class 8 subjects and textbooks.</span>
+            <span class="card-action">Explore Class →</span>
+          </button>
+
+          <button class="learning-card" onclick="openClass(9)">
+            <span class="card-icon">🎓</span>
+            <span class="card-title">Class 9</span>
+            <span class="card-description">Explore Class 9 English Kaveri and other subjects.</span>
+            <span class="card-action">Explore Class →</span>
+          </button>
+        </div>
+      `;
+    }
+
+
+    /* SEARCH */
+
+    searchInput.addEventListener("input", function() {
+      const query = this.value.trim().toLowerCase();
+
+      if (!query) {
+        showClasses();
+        return;
+      }
+
+      const results = [];
+
+      Object.keys(schoolData).forEach(classNumber => {
+        schoolData[classNumber].subjects.forEach(subject => {
+          const subjectName = subject[0];
+
+          if (
+            ("class " + classNumber).includes(query) ||
+            subjectName.toLowerCase().includes(query)
+          ) {
+            results.push({
+              classNumber,
+              subjectName,
+              icon: subject[1]
+            });
+          }
+        });
+      });
+
+      learningView.innerHTML = "";
+
+      const title = document.createElement("h3");
+      title.className = "view-title";
+      title.textContent = "Search Results";
+
+      const description = document.createElement("p");
+      description.className = "view-description";
+      description.textContent = results.length
+        ? "Select a result to continue."
+        : "No matching class or subject found.";
+
+      learningView.append(title, description);
+
+      if (results.length) {
+        const grid = document.createElement("div");
+        grid.className = "learning-grid";
+
+        results.forEach(result => {
+          grid.appendChild(
+            createCard(
+              "Class " + result.classNumber + " – " + result.subjectName,
+              result.icon,
+              "Open this subject's books.",
+              () => {
+                searchInput.value = "";
+                openClass(Number(result.classNumber));
+                openSubject(result.subjectName);
+              }
+            )
+          );
+        });
+
+        learningView.appendChild(grid);
+      } else {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Try searching for Class 9 or English.";
+        learningView.appendChild(empty);
+      }
+    });
+
+
+    /* PROGRAMMING NAVIGATION */
+
+    function openWebDevelopment() {
+      document.getElementById("webDevelopmentView").style.display = "block";
+      document.getElementById("programmingMessage").style.display = "none";
+
+      document.getElementById("webDevelopmentView").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+
+    function closeWebDevelopment() {
+      document.getElementById("webDevelopmentView").style.display = "none";
+    }
+
+
+    function openProgrammingCourse(course) {
+      const message = document.getElementById("programmingMessage");
+
+      const courseNames = {
+        html: "HTML",
+        css: "CSS",
+        javascript: "JavaScript",
+        c: "C Programming"
+      };
+
+      const name = courseNames[course];
+
+      message.innerHTML = "";
+
+      const heading = document.createElement("strong");
+      heading.textContent = name + " Course";
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent =
+        "The " + name +
+        " learning lessons are coming soon to WEBSHIA Pathshala.";
+
+      message.append(heading, paragraph);
+      message.style.display = "block";
+
+      message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
+
+    /* DARK MODE */
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    function updateThemeButton() {
       const isDark = document.body.classList.contains("dark-mode");
 
       themeToggle.textContent = isDark ? "☀️" : "🌙";
+
       themeToggle.setAttribute(
         "aria-label",
         isDark ? "Switch to light mode" : "Switch to dark mode"
       );
+    }
 
-      localStorage.setItem("webshia-theme", isDark ? "dark" : "light");
+    try {
+      const savedTheme = localStorage.getItem("webshia-theme");
+
+      if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+    } catch (error) {
+      console.log("Theme storage is unavailable.");
+    }
+
+    updateThemeButton();
+
+    themeToggle.addEventListener("click", function() {
+      document.body.classList.toggle("dark-mode");
+
+      const isDark = document.body.classList.contains("dark-mode");
+
+      try {
+        localStorage.setItem(
+          "webshia-theme",
+          isDark ? "dark" : "light"
+        );
+      } catch (error) {
+        console.log("Theme preference could not be saved.");
+      }
+
+      updateThemeButton();
     });
+
   </script>
 
 </body>
