@@ -1,0 +1,1826 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Python Functions | Topic 12 | WEBSHIA Pathshala</title>
+
+  <meta name="description" content="Learn Python Functions in Hindi and English with examples, arguments, return values, practice questions and MCQ quiz.">
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <style>
+    :root {
+      --primary: #c99a32;
+      --primary-dark: #a87916;
+      --bg: #ffffff;
+      --surface: #fffaf0;
+      --text: #252525;
+      --muted: #666666;
+      --border: #e9e2d4;
+      --code-bg: #191919;
+      --card-shadow: 0 5px 20px rgba(0,0,0,.06);
+    }
+
+    body.dark-mode {
+      --bg: #151515;
+      --surface: #242424;
+      --text: #f2f2f2;
+      --muted: #bbbbbb;
+      --border: #383838;
+      --code-bg: #101010;
+      --card-shadow: 0 5px 20px rgba(0,0,0,.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 6%;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .header-actions button,
+    .course-btn {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .course-btn {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* PROGRESS */
+
+    .progress-track {
+      position: fixed;
+      top: 62px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--border);
+      z-index: 999;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width .1s;
+    }
+
+    /* LAYOUT */
+
+    .container {
+      max-width: 1050px;
+      margin: auto;
+      padding: 35px 6%;
+    }
+
+    .hero {
+      padding: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 30px;
+    }
+
+    .topic-label {
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+    }
+
+    h1 {
+      font-size: clamp(29px, 5vw, 42px);
+      line-height: 1.2;
+      margin: 10px 0;
+    }
+
+    .hero p {
+      color: var(--muted);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 25px;
+      align-items: start;
+    }
+
+    /* SIDEBAR */
+
+    aside {
+      position: sticky;
+      top: 95px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    aside h3 {
+      margin-top: 0;
+      font-size: 17px;
+    }
+
+    aside a {
+      display: block;
+      padding: 8px 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    aside a:hover {
+      color: var(--primary-dark);
+    }
+
+    /* CONTENT */
+
+    main {
+      min-width: 0;
+    }
+
+    .lesson-section {
+      padding: 25px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--bg);
+      box-shadow: var(--card-shadow);
+      scroll-margin-top: 90px;
+    }
+
+    .lesson-section h2 {
+      font-size: 22px;
+      margin-top: 0;
+      color: var(--primary-dark);
+    }
+
+    .lesson-section h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .lesson-section p {
+      color: var(--muted);
+    }
+
+    .note {
+      padding: 14px;
+      margin: 15px 0;
+      background: var(--surface);
+      border-left: 4px solid var(--primary);
+      border-radius: 7px;
+      color: var(--text);
+    }
+
+    .code-box {
+      position: relative;
+      margin: 15px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--code-bg);
+    }
+
+    .code-title {
+      padding: 9px 14px;
+      color: #e5bd65;
+      background: #282828;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    pre {
+      margin: 0;
+      padding: 18px;
+      overflow-x: auto;
+      color: #eeeeee;
+      font-size: 14px;
+      line-height: 1.7;
+      white-space: pre;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+    }
+
+    .inline-code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--primary-dark);
+      font-family: Consolas, monospace;
+    }
+
+    .output {
+      padding: 13px;
+      margin-top: -8px;
+      background: var(--surface);
+      border-radius: 0 0 10px 10px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .output strong {
+      color: var(--primary-dark);
+    }
+
+    ul, ol {
+      padding-left: 23px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    /* TABLE */
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--primary-dark);
+    }
+
+    /* QUIZ */
+
+    .quiz-box {
+      padding: 22px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: left;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .quiz-option.correct {
+      border-color: #269b58;
+      background: rgba(38,155,88,.12);
+    }
+
+    .quiz-option.wrong {
+      border-color: #d44;
+      background: rgba(220,50,50,.10);
+    }
+
+    .quiz-feedback {
+      margin: 15px 0;
+      font-weight: 700;
+    }
+
+    .quiz-btn,
+    .complete-btn {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-btn:hover,
+    .complete-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* COMPLETION */
+
+    .completion {
+      padding: 25px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .completion p {
+      color: var(--muted);
+    }
+
+    #completionMessage {
+      color: #269b58;
+      font-weight: 700;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 25px;
+      text-align: center;
+      background: #171717;
+      color: #eeeeee;
+      font-size: 13px;
+    }
+
+    footer span {
+      color: #e5bd65;
+      font-weight: 800;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 750px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+      }
+
+      aside nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 15px;
+      }
+
+      .container {
+        padding: 25px 4%;
+      }
+    }
+
+    @media(max-width: 420px) {
+      .brand {
+        font-size: 15px;
+      }
+
+      .brand img {
+        width: 31px;
+        height: 31px;
+      }
+
+      .header-actions button,
+      .course-btn {
+        padding: 8px 9px;
+        font-size: 12px;
+      }
+
+      .hero,
+      .lesson-section {
+        padding: 19px;
+      }
+
+      aside nav {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+
+    <a href="python.html" class="brand">
+      <img src="logo1.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA Pathshala</span>
+    </a>
+
+    <div class="header-actions">
+
+      <button type="button"
+        onclick="toggleTheme()"
+        id="themeBtn"
+        aria-label="Toggle theme">
+        🌙
+      </button>
+
+      <a href="python.html" class="course-btn">
+        Course
+      </a>
+
+    </div>
+  </header>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="readingProgress"></div>
+  </div>
+
+
+  <!-- MAIN CONTAINER -->
+
+  <div class="container">
+
+    <section class="hero">
+
+      <span class="topic-label">
+        PYTHON PROGRAMMING · TOPIC 12
+      </span>
+
+      <h1>Python Functions</h1>
+
+      <p>
+        Learn how to create reusable blocks of code using
+        functions in Python. Understand function definitions,
+        parameters, arguments, return values and more.
+      </p>
+
+      <p>
+        <strong>Language:</strong> Hindi + English
+      </p>
+
+    </section>
+
+
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+
+      <aside>
+
+        <h3>📚 Topic Contents</h3>
+
+        <nav>
+          <a href="#s1">1. What is a Function?</a>
+          <a href="#s2">2. Why Use Functions?</a>
+          <a href="#s3">3. Defining a Function</a>
+          <a href="#s4">4. Calling a Function</a>
+          <a href="#s5">5. Parameters</a>
+          <a href="#s6">6. Arguments</a>
+          <a href="#s7">7. Return Statement</a>
+          <a href="#s8">8. Default Arguments</a>
+          <a href="#s9">9. Keyword Arguments</a>
+          <a href="#s10">10. Multiple Arguments</a>
+          <a href="#s11">11. Local & Global Variables</a>
+          <a href="#s12">12. Lambda Functions</a>
+          <a href="#s13">13. Recursion</a>
+          <a href="#s14">14. Common Mistakes</a>
+          <a href="#s15">15. Practice Questions</a>
+          <a href="#s16">16. MCQ Quiz</a>
+          <a href="#s17">17. Mini Project</a>
+        </nav>
+
+      </aside>
+
+
+      <!-- LESSON CONTENT -->
+
+      <main>
+
+        <!-- SECTION 1 -->
+
+        <section class="lesson-section" id="s1">
+
+          <h2>1. What is a Function?</h2>
+
+          <p>
+            A function is a reusable block of code that performs
+            a particular task.
+          </p>
+
+          <p>
+            Hindi: Function code ka ek aisa block hota hai
+            jo kisi specific kaam ko perform karta hai.
+            Hum use baar-baar call kar sakte hain.
+          </p>
+
+          <div class="note">
+            <strong>Example:</strong>
+            Agar aapko baar-baar welcome message print karna hai,
+            toh same code baar-baar likhne ke bajay function bana
+            sakte hain.
+          </div>
+
+          <div class="code-box">
+            <div class="code-title">Python Example</div>
+            <pre><code>def greet():
+    print("Welcome to Python!")
+
+greet()
+greet()</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            Welcome to Python!<br>
+            Welcome to Python!
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 2 -->
+
+        <section class="lesson-section" id="s2">
+
+          <h2>2. Why Use Functions?</h2>
+
+          <p>
+            Functions make programs easier to write, understand,
+            test and maintain.
+          </p>
+
+          <h3>Advantages of Functions</h3>
+
+          <ul>
+            <li><strong>Code Reusability:</strong> Ek hi code ko baar-baar use kar sakte hain.</li>
+            <li><strong>Less Repetition:</strong> Same code repeatedly likhne ki zarurat nahi.</li>
+            <li><strong>Easy Debugging:</strong> Errors ko find aur fix karna easier hota hai.</li>
+            <li><strong>Better Organization:</strong> Program small parts mein divide ho jata hai.</li>
+            <li><strong>Easy Maintenance:</strong> Code update karna simpler hota hai.</li>
+          </ul>
+
+          <div class="note">
+            **Important:** Functions help us write clean,
+            reusable and organized code.
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 3 -->
+
+        <section class="lesson-section" id="s3">
+
+          <h2>3. Defining a Function</h2>
+
+          <p>
+            Python mein function define karne ke liye
+            <span class="inline-code">def</span> keyword use hota hai.
+          </p>
+
+          <h3>Syntax</h3>
+
+          <div class="code-box">
+            <div class="code-title">Function Syntax</div>
+            <pre><code>def function_name():
+    # statements</code></pre>
+          </div>
+
+          <h3>Example</h3>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def say_hello():
+    print("Hello!")
+
+</code></pre>
+          </div>
+
+          <p>
+            Is example mein humne function define kiya hai.
+            Lekin abhi function execute nahi hua hai.
+          </p>
+
+          <div class="note">
+            **Remember:** Function define karne ke baad
+            use call karna bhi zaroori hota hai.
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 4 -->
+
+        <section class="lesson-section" id="s4">
+
+          <h2>4. Calling a Function</h2>
+
+          <p>
+            Function ko execute karne ke liye uske naam ke baad
+            parentheses <span class="inline-code">()</span> lagate hain.
+          </p>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def say_hello():
+    print("Hello, Student!")
+
+say_hello()</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            Hello, Student!
+          </div>
+
+          <h3>Calling Multiple Times</h3>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def welcome():
+    print("Welcome!")
+
+welcome()
+welcome()
+welcome()</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            Welcome!<br>
+            Welcome!<br>
+            Welcome!
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 5 -->
+
+        <section class="lesson-section" id="s5">
+
+          <h2>5. Parameters</h2>
+
+          <p>
+            Parameters are variables written inside the
+            parentheses of a function definition.
+          </p>
+
+          <p>
+            Hindi: Function ke definition mein jo variables
+            input receive karte hain, unhe parameters kehte hain.
+          </p>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def greet(name):
+    print("Hello", name)
+
+greet("Aman")</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            Hello Aman
+          </div>
+
+          <p>
+            Yahan <span class="inline-code">name</span>
+            parameter hai.
+          </p>
+
+        </section>
+
+
+        <!-- SECTION 6 -->
+
+        <section class="lesson-section" id="s6">
+
+          <h2>6. Arguments</h2>
+
+          <p>
+            Arguments are the actual values passed to a function
+            when we call it.
+          </p>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def add(a, b):
+    print(a + b)
+
+add(10, 20)</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            30
+          </div>
+
+          <p>
+            Is example mein:
+          </p>
+
+          <ul>
+            <li><span class="inline-code">a</span> and <span class="inline-code">b</span> are parameters.</li>
+            <li><span class="inline-code">10</span> and <span class="inline-code">20</span> are arguments.</li>
+          </ul>
+
+          <div class="note">
+            **Easy Difference:** Parameter function definition
+            mein hota hai; argument function call mein pass hota hai.
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 7 -->
+
+        <section class="lesson-section" id="s7">
+
+          <h2>7. Return Statement</h2>
+
+          <p>
+            The <span class="inline-code">return</span> statement
+            function se result wapas bhejta hai.
+          </p>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def add(a, b):
+    result = a + b
+    return result
+
+answer = add(10, 20)
+
+print(answer)</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            30
+          </div>
+
+          <h3>Print vs Return</h3>
+
+          <ul>
+            <li><strong>print():</strong> Value screen par display karta hai.</li>
+            <li><strong>return:</strong> Value function se caller ko wapas deta hai.</li>
+          </ul>
+
+          <div class="note">
+            **Important:** Return statement execute hone ke baad
+            function ka execution end ho jata hai.
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 8 -->
+
+        <section class="lesson-section" id="s8">
+
+          <h2>8. Default Arguments</h2>
+
+          <p>
+            Default argument ek aisi value hoti hai jo parameter
+            ko pehle se assign ki jaati hai.
+          </p>
+
+          <p>
+            Agar function call mein argument nahi diya jata,
+            toh default value use hoti hai.
+          </p>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def greet(name="Student"):
+    print("Hello", name)
+
+greet()
+greet("Riya")</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            Hello Student<br>
+            Hello Riya
+          </div>
+
+          <div class="note">
+            **Important:** Required parameters ko default
+            parameters se pehle rakhna chahiye.
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 9 -->
+
+        <section class="lesson-section" id="s9">
+
+          <h2>9. Keyword Arguments</h2>
+
+          <p>
+            Keyword arguments mein hum argument ko parameter
+            ke naam ke saath pass karte hain.
+          </p>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def student(name, age):
+    print("Name:", name)
+    print("Age:", age)
+
+student(age=16, name="Aman")</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            Name: Aman<br>
+            Age: 16
+          </div>
+
+          <p>
+            Keyword arguments mein values ka order change
+            kar sakte hain, kyunki parameter names specified hain.
+          </p>
+
+        </section>
+
+
+        <!-- SECTION 10 -->
+
+        <section class="lesson-section" id="s10">
+
+          <h2>10. Multiple Arguments</h2>
+
+          <p>
+            Python functions variable number of arguments
+            bhi accept kar sakte hain.
+          </p>
+
+          <h3>*args</h3>
+
+          <p>
+            <span class="inline-code">*args</span> multiple
+            positional arguments ko tuple mein collect karta hai.
+          </p>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def add_numbers(*numbers):
+    total = 0
+
+    for number in numbers:
+   
+        total += number
+
+    print(total)
+
+add_numbers(10, 20, 30)
+add_numbers(5, 5, 5, 5)</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            60<br>
+            20
+          </div>
+
+          <h3>**kwargs</h3>
+
+          <p>
+            <span class="inline-code">**kwargs</span> multiple
+            keyword arguments ko dictionary mein collect karta hai.
+          </p>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def show_details(**details):
+    print(details)
+
+show_details(name="Aman", age=16)</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            {'name': 'Aman', 'age': 16}
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 11 -->
+
+        <section class="lesson-section" id="s11">
+
+          <h2>11. Local and Global Variables</h2>
+
+          <h3>Local Variable</h3>
+
+          <p>
+            A variable created inside a function is generally
+            called a local variable. It is accessible within
+            that function's scope.
+          </p>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def show():
+    message = "Hello"
+    print(message)
+
+show()</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            Hello
+          </div>
+
+          <h3>Global Variable</h3>
+
+          <p>
+            A variable defined outside a function is called
+            a global variable.
+          </p>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>message = "Welcome"
+
+def show():
+    print(message)
+
+show()</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            Welcome
+          </div>
+
+          <div class="note">
+            <strong>Important:</strong> The
+            <span class="inline-code">global</span> keyword can
+            be used when you need to reassign a global variable
+            inside a function.
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 12 -->
+
+        <section class="lesson-section" id="s12">
+
+          <h2>12. Lambda Functions</h2>
+
+          <p>
+            A lambda function is a small anonymous function
+            created using the <span class="inline-code">lambda</span>
+            keyword.
+          </p>
+
+          <p>
+            Hindi: Lambda function ek chhota function hota hai
+            jiska naam dena zaroori nahi hota.
+          </p>
+
+          <h3>Syntax</h3>
+
+          <div class="code-box">
+            <div class="code-title">Syntax</div>
+            <pre><code>lambda arguments: expression</code></pre>
+          </div>
+
+          <h3>Example</h3>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>square = lambda x: x * x
+
+print(square(5))</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            25
+          </div>
+
+          <h3>Lambda with Two Arguments</h3>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>add = lambda a, b: a + b
+
+print(add(10, 20))</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            30
+          </div>
+
+          <div class="note">
+            <strong>Important:</strong> Lambda functions contain
+            a single expression. Use normal def functions for
+            complex operations.
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 13 -->
+
+        <section class="lesson-section" id="s13">
+
+          <h2>13. Recursion</h2>
+
+          <p>
+            Recursion is a process in which a function calls itself.
+          </p>
+
+          <p>
+            Hindi: Jab koi function apne aap ko call karta hai,
+            toh use recursion kehte hain.
+          </p>
+
+          <h3>Example: Countdown</h3>
+
+          <div class="code-box">
+            <div class="code-title">Python Code</div>
+            <pre><code>def countdown(n):
+    if n == 0:
+        print("Finished!")
+    else:
+        print(n)
+        countdown(n - 1)
+
+countdown(3)</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            3<br>
+            2<br>
+            1<br>
+            Finished!
+          </div>
+
+          <div class="note">
+            <strong>Important:</strong> Recursive functions need
+            a base case to stop the recursion. Without it,
+            recursion may continue until Python raises an error.
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 14 -->
+
+        <section class="lesson-section" id="s14">
+
+          <h2>14. Common Beginner Mistakes</h2>
+
+          <ul>
+            <li>Forgetting to call a function after defining it.</li>
+            <li>Forgetting parentheses while calling a function.</li>
+            <li>Using incorrect indentation inside a function.</li>
+            <li>Using a variable outside its scope.</li>
+            <li>Confusing parameters with arguments.</li>
+            <li>Using print() when a returned value is needed.</li>
+            <li>Writing recursion without a base case.</li>
+          </ul>
+
+          <h3>Incorrect Example</h3>
+
+          <div class="code-box">
+            <div class="code-title">Incorrect Code</div>
+            <pre><code>def greet():
+print("Hello")</code></pre>
+          </div>
+
+          <h3>Correct Example</h3>
+
+          <div class="code-box">
+            <div class="code-title">Correct Code</div>
+            <pre><code>def greet():
+    print("Hello")
+
+greet()</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            Hello
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 15 -->
+
+        <section class="lesson-section" id="s15">
+
+          <h2>15. Practice Questions</h2>
+
+          <p>
+            Try solving these questions yourself before
+            checking the answers.
+          </p>
+
+          <h3>Question 1</h3>
+          <p>Create a function that prints "Hello Python".</p>
+
+          <details>
+            <summary>Show Answer</summary>
+            <div class="code-box">
+              <pre><code>def hello():
+    print("Hello Python")
+
+hello()</code></pre>
+            </div>
+          </details>
+
+          <h3>Question 2</h3>
+          <p>Create a function that adds two numbers and returns the result.</p>
+
+          <details>
+            <summary>Show Answer</summary>
+            <div class="code-box">
+              <pre><code>def add(a, b):
+    return a + b
+
+print(add(5, 10))</code></pre>
+            </div>
+          </details>
+
+          <h3>Question 3</h3>
+          <p>Create a function that checks whether a number is even.</p>
+
+          <details>
+            <summary>Show Answer</summary>
+            <div class="code-box">
+              <pre><code>def is_even(number):
+    return number % 2 == 0
+
+print(is_even(8))</code></pre>
+            </div>
+          </details>
+
+          <h3>Question 4</h3>
+          <p>Create a function that returns the square of a number.</p>
+
+          <details>
+            <summary>Show Answer</summary>
+            <div class="code-box">
+              <pre><code>def square(number):
+    return number * number
+
+print(square(6))</code></pre>
+            </div>
+          </details>
+
+          <h3>Question 5</h3>
+          <p>Create a function that accepts a name and displays a welcome message.</p>
+
+          <details>
+            <summary>Show Answer</summary>
+            <div class="code-box">
+              <pre><code>def welcome(name):
+    print("Welcome", name)
+
+welcome("Riya")</code></pre>
+            </div>
+          </details>
+
+        </section>
+
+
+        <!-- SECTION 16: QUIZ -->
+
+        <section class="lesson-section" id="s16">
+
+          <h2>16. MCQ Quiz</h2>
+
+          <p>
+            Test your understanding of Python Functions.
+            Select one correct answer for each question.
+          </p>
+
+          <div class="quiz-box">
+
+            <p id="scoreText">Question 1 of 8</p>
+
+            <h3 id="questionText"></h3>
+
+            <div id="options"></div>
+
+            <p class="quiz-feedback" id="quizResult"></p>
+
+            <button class="quiz-btn"
+              id="nextQuestionBtn"
+              type="button"
+              onclick="nextQuestion()"
+              disabled>
+              Next Question →
+            </button>
+
+            <div id="quizEnd" style="display:none;">
+
+              <h3 id="finalScore"></h3>
+
+              <button class="quiz-btn"
+                type="button"
+                onclick="restartQuiz()">
+                Restart Quiz
+              </button>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- SECTION 17: MINI PROJECT -->
+
+        <section class="lesson-section" id="s17">
+
+          <h2>17. Mini Project – Simple Calculator</h2>
+
+          <p>
+            Is project mein hum functions ka use karke
+            ek simple calculator banayenge.
+          </p>
+
+          <div class="code-box">
+            <div class="code-title">Python Mini Project</div>
+            <pre><code>def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        return "Cannot divide by zero"
+    return a / b
+
+
+print("Simple Calculator")
+
+print("Addition:", add(10, 5))
+print("Subtraction:", subtract(10, 5))
+print("Multiplication:", multiply(10, 5))
+print("Division:", divide(10, 5))</code></pre>
+          </div>
+
+          <div class="output">
+            <strong>Output:</strong><br>
+            Simple Calculator<br>
+            Addition: 15<br>
+            Subtraction: 5<br>
+            Multiplication: 50<br>
+            Division: 2.0
+          </div>
+
+          <div class="note">
+            <strong>Your Challenge:</strong> Add a function for
+            finding the remainder of two numbers.
+          </div>
+
+        </section>
+
+
+        <!-- IMPORTANT NOTES -->
+
+        <section class="lesson-section">
+
+          <h2>⭐ Important Notes – Quick Revision</h2>
+
+          <div class="table-wrap">
+
+            <table>
+              <tr>
+                <th>Concept</th>
+                <th>Meaning</th>
+              </tr>
+              <tr>
+                <td>def</td>
+                <td>Defines a function.</td>
+              </tr>
+              <tr>
+                <td>Function Call</td>
+                <td>Executes a function.</td>
+              </tr>
+              <tr>
+                <td>Parameter</td>
+                <td>Variable in function definition.</td>
+              </tr>
+              <tr>
+                <td>Argument</td>
+                <td>Value passed during function call.</td>
+              </tr>
+              <tr>
+                <td>return</td>
+                <td>Sends a value back from a function.</td>
+              </tr>
+              <tr>
+                <td>Default Argument</td>
+                <td>Predefined parameter value.</td>
+              </tr>
+              <tr>
+                <td>*args</td>
+                <td>Collects extra positional arguments in a tuple.</td>
+              </tr>
+              <tr>
+                <td>**kwargs</td>
+                <td>Collects extra keyword arguments in a dictionary.</td>
+              </tr>
+              <tr>
+                <td>lambda</td>
+                <td>Creates a small anonymous function.</td>
+              </tr>
+              <tr>
+                <td>Recursion</td>
+                <td>A function calling itself.</td>
+              </tr>
+            </table>
+
+          </div>
+
+        </section>
+
+
+        <!-- COMPLETION -->
+
+        <section class="completion">
+
+          <h2>🎉 Topic 12 Completed?</h2>
+
+          <p>
+            Complete the lesson and quiz, then mark this topic
+            as completed to track your Python learning progress.
+          </p>
+
+          <p id="completionMessage"></p>
+
+          <button class="complete-btn"
+            id="completeBtn"
+            type="button"
+            onclick="completeTopic()">
+            Mark Topic as Completed ✓
+          </button>
+
+          <p>
+            <a href="python.html"
+              style="color:var(--primary-dark);font-weight:bold;">
+              ← Back to Python Course
+            </a>
+          </p>
+
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>
+      © 2026 <span>WEBSHIA Pathshala</span>.
+      All Rights Reserved.
+    </p>
+
+    <p>Learn. Explore. Grow.</p>
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    /* THEME */
+
+    function updateThemeButton() {
+      const button = document.getElementById("themeBtn");
+
+      if (!button) return;
+
+      const dark = document.body.classList.contains("dark-mode");
+
+      button.textContent = dark ? "☀️" : "🌙";
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark-mode");
+
+      const dark = document.body.classList.contains("dark-mode");
+
+      try {
+        localStorage.setItem(
+          "webshia-theme",
+          dark ? "dark" : "light"
+        );
+      } catch (error) {
+        console.log("Theme preference could not be saved.");
+      }
+
+      updateThemeButton();
+    }
+
+    try {
+      if (localStorage.getItem("webshia-theme") === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+    } catch (error) {
+      console.log("Theme storage is unavailable.");
+    }
+
+    updateThemeButton();
+
+
+    /* READING PROGRESS */
+
+    function updateReadingProgress() {
+      const scrollTop =
+        window.scrollY || document.documentElement.scrollTop;
+
+      const scrollHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+      const percentage = scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+      document.getElementById("readingProgress").style.width =
+        percentage + "%";
+    }
+
+    window.addEventListener("scroll", updateReadingProgress);
+    window.addEventListener("resize", updateReadingProgress);
+    updateReadingProgress();
+
+
+    /* QUIZ DATA */
+
+    const questions = [
+      {
+        question: "Which keyword is used to define a function in Python?",
+        options: ["function", "def", "fun", "define"],
+        answer: 1,
+        explanation: "The def keyword is used to define a function."
+      },
+      {
+        question: "How do we call a function named greet?",
+        options: ["greet", "greet()", "call greet", "def greet"],
+        answer: 1,
+        explanation: "Use the function name followed by parentheses."
+      },
+      {
+        question: "What is a parameter?",
+        options: [
+          "A value displayed by print()",
+          "A variable in a function definition",
+          "A Python module",
+          "A loop"
+        ],
+        answer: 1,
+        explanation: "Parameters are variables in a function definition."
+      },
+      {
+        question: "Which keyword sends a value back from a function?",
+        options: ["print", "break", "return", "input"],
+        answer: 2,
+        explanation: "The return statement sends a value back."
+      },
+      {
+        question: "What does *args collect?",
+        options: [
+          "Extra positional arguments",
+          "Only strings",
+          "Only numbers",
+          "Keyword arguments"
+        ],
+        answer: 0,
+        explanation: "*args collects extra positional arguments in a tuple."
+      },
+      {
+        question: "Which keyword creates a lambda function?",
+        options: ["def", "lambda", "anonymous", "return"],
+        answer: 1,
+        explanation: "The lambda keyword creates an anonymous function."
+      },
+      {
+        question: "What is recursion?",
+        options: [
+          "A loop",
+          "A variable",
+          "A function calling itself",
+          "A data type"
+        ],
+        answer: 2,
+        explanation: "Recursion occurs when a function calls itself."
+      },
+      {
+        question: "What is the purpose of a base case in recursion?",
+        options: [
+          "To print output",
+          "To stop recursive calls",
+          "To create a variable",
+          "To define a class"
+        ],
+        answer: 1,
+        explanation: "A base case provides the stopping condition."
+      }
+    ];
+
+
+    /* QUIZ VARIABLES */
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+
+    /* LOAD QUESTION */
+
+    function loadQuestion() {
+      answered = false;
+
+      const question = questions[currentQuestion];
+
+      document.getElementById("scoreText").textContent =
+        "Question " + (currentQuestion + 1) +
+        " of " + questions.length;
+
+      document.getElementById("questionText").textContent =
+        question.question;
+
+      document.getElementById("options").innerHTML = "";
+
+      document.getElementById("quizResult").textContent = "";
+
+      document.getElementById("nextQuestionBtn").disabled = true;
+
+      document.getElementById("nextQuestionBtn").textContent =
+        currentQuestion === questions.length - 1
+          ? "See Result"
+          : "Next Question →";
+
+      document.getElementById("quizEnd").style.display = "none";
+
+      question.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "quiz-option";
+        button.type = "button";
+        button.textContent = option;
+
+        button.addEventListener("click", function() {
+          checkAnswer(index);
+        });
+
+        document.getElementById("options").appendChild(button);
+
+      });
+    }
+
+
+    /* CHECK ANSWER */
+
+    function checkAnswer(selected) {
+      if (answered) return;
+
+      answered = true;
+
+      const question = questions[currentQuestion];
+
+      const buttons = document.querySelectorAll(".quiz-option");
+
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+
+        if (index === question.answer) {
+          button.classList.add("correct");
+        }
+
+        if (index === selected && selected !== question.answer) {
+          button.classList.add("wrong");
+        }
+      });
+
+      const result = document.getElementById("quizResult");
+
+      if (selected === question.answer) {
+        score++;
+        result.textContent = "✓ Correct! " + question.explanation;
+        result.style.color = "#269b58";
+      } else {
+        result.textContent = "✗ Incorrect. " + question.explanation;
+        result.style.color = "#d44";
+      }
+
+      document.getElementById("nextQuestionBtn").disabled = false;
+    }
+
+
+    /* NEXT QUESTION */
+
+    function nextQuestion() {
+      if (!answered) return;
+
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+
+    /* QUIZ RESULT */
+
+    function showQuizResult() {
+      document.getElementById("scoreText").textContent =
+        "Quiz Completed!";
+
+      document.getElementById("questionText").textContent =
+        "Well done! You completed the quiz.";
+
+      document.getElementById("options").innerHTML = "";
+
+      document.getElementById("quizResult").textContent = "";
+
+      document.getElementById("nextQuestionBtn").style.display = "none";
+
+      document.getElementById("quizEnd").style.display = "block";
+
+      document.getElementById("finalScore").textContent =
+        "Your Score: " + score + " / " + questions.length;
+    }
+
+
+    /* RESTART QUIZ */
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+
+      document.getElementById("nextQuestionBtn").style.display =
+        "inline-block";
+
+      loadQuestion();
+    }
+
+
+    /* COMPLETE TOPIC */
+
+    function completeTopic() {
+      let completed = [];
+
+      try {
+ 
+        completed = JSON.parse(
+          localStorage.getItem("webshia-python-completed") || "[]"
+        );
+
+        if (!Array.isArray(completed)) {
+          completed = [];
+        }
+
+      } catch (error) {
+        completed = [];
+      }
+
+      if (!completed.includes("12")) {
+        completed.push("12");
+      }
+
+      try {
+        localStorage.setItem(
+          "webshia-python-completed",
+          JSON.stringify(completed)
+        );
+      } catch (error) {
+        document.getElementById("completionMessage").textContent =
+          "Progress could not be saved in this browser.";
+        return;
+      }
+
+      document.getElementById("completionMessage").textContent =
+        "✓ Topic 12 marked as completed!";
+
+      document.getElementById("completeBtn").textContent =
+        "Completed ✓";
+    }
+
+
+    /* RESTORE COMPLETION */
+
+    function restoreCompletion() {
+      try {
+        const completed = JSON.parse(
+          localStorage.getItem("webshia-python-completed") || "[]"
+        );
+
+        if (
+          Array.isArray(completed) &&
+          completed.includes("12")
+        ) {
+          document.getElementById("completionMessage").textContent =
+            "✓ You have already completed Topic 12!";
+
+          document.getElementById("completeBtn").textContent =
+            "Completed ✓";
+        }
+
+      } catch (error) {
+        console.log("Progress could not be restored.");
+      }
+    }
+
+
+    /* INITIALIZE */
+
+    loadQuestion();
+    restoreCompletion();
+
+  </script>
+
+</body>
+</html>

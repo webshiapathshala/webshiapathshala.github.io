@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python File Handling | WEBSHIA Pathshala</title>
+
+<style>
+:root {
+  --primary:#c99a32;
+  --primary-dark:#a87916;
+  --bg:#fff;
+  --surface:#fffaf0;
+  --card:#fff;
+  --text:#252525;
+  --muted:#666;
+  --border:#e9e2d4;
+  --header:#fff;
+  --code:#171717;
+  --shadow:0 5px 22px rgba(0,0,0,.06);
+}
+body.dark-mode {
+  --bg:#151515;
+  --surface:#222;
+  --card:#242424;
+  --text:#f2f2f2;
+  --muted:#bbb;
+  --border:#383838;
+  --header:#1c1c1c;
+  --code:#101010;
+  --shadow:0 5px 22px rgba(0,0,0,.25);
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:100px}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:.3s;
+}
+a {color:inherit;text-decoration:none}
+button {font-family:inherit}
+.container {width:90%;max-width:1150px;margin:auto}
+
+/* READING PROGRESS */
+#readingProgress {
+  position:fixed;top:0;left:0;width:100%;height:5px;
+  background:var(--border);z-index:2000;
+}
+#progressFill {
+  height:100%;width:0;background:var(--primary);
+}
+
+/* HEADER */
+header {
+  position:sticky;top:5px;z-index:1000;
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+}
+.navbar {
+  min-height:75px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo {font-size:24px;font-weight:800}
+.logo span {color:var(--primary)}
+.nav-links {display:flex;align-items:center;gap:20px}
+.nav-links a {font-size:14px}
+.nav-links a:hover {color:var(--primary)}
+.theme-toggle {
+  width:43px;height:43px;border:1px solid var(--border);
+  border-radius:12px;background:var(--surface);
+  color:var(--text);font-size:20px;cursor:pointer;
+}
+.nav-right {display:flex;align-items:center;gap:18px}
+
+/* HERO */
+.hero {
+  background:var(--surface);text-align:center;
+  padding:65px 15px;
+}
+.tag {
+  color:var(--muted);font-size:12px;
+  font-weight:bold;letter-spacing:3px;
+}
+.hero h1 {
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.2;margin:15px 0;
+}
+.hero h1 span {color:var(--primary)}
+.hero p {
+  max-width:750px;margin:auto;color:var(--muted);
+  font-size:17px;
+}
+.hero-actions {
+  display:flex;justify-content:center;gap:12px;
+  flex-wrap:wrap;margin-top:25px;
+}
+.btn {
+  display:inline-block;padding:12px 21px;
+  border-radius:10px;font-weight:bold;
+  border:1px solid var(--primary);cursor:pointer;
+}
+.btn-primary {background:var(--primary);color:white}
+.btn-secondary {color:var(--primary);background:transparent}
+
+/* PAGE LAYOUT */
+.lesson-layout {
+  display:grid;grid-template-columns:260px minmax(0,1fr);
+  gap:28px;padding-top:35px;padding-bottom:65px;
+  align-items:start;
+}
+.sidebar {
+  position:sticky;top:100px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;padding:20px;
+  max-height:calc(100vh - 120px);overflow-y:auto;
+}
+.sidebar h3 {margin-bottom:12px;font-size:18px}
+.sidebar a {
+  display:block;padding:7px 9px;border-radius:7px;
+  color:var(--muted);font-size:13px;
+}
+.sidebar a:hover {background:var(--surface);color:var(--primary)}
+.lesson-content {min-width:0}
+.lesson-card {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:27px;margin-bottom:22px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:100px;
+}
+.lesson-card h2 {font-size:24px;margin-bottom:12px;line-height:1.35}
+.lesson-card h3 {font-size:18px;margin:18px 0 8px}
+.lesson-card p {color:var(--muted);margin:9px 0}
+.lesson-card ul,.lesson-card ol {
+  padding-left:23px;margin:10px 0;color:var(--muted);
+}
+.lesson-card li {margin:5px 0}
+.lesson-number {
+  color:var(--primary);font-size:12px;
+  font-weight:bold;letter-spacing:1px;margin-bottom:7px;
+}
+.note {
+  background:var(--surface);border-left:4px solid var(--primary);
+  padding:13px 15px;border-radius:8px;margin:15px 0;
+}
+.note strong {color:var(--text)}
+.code-label {
+  color:var(--primary);font-size:12px;
+  font-weight:bold;margin-top:15px;
+}
+pre {
+  background:var(--code);color:#b8f5b8;
+  padding:17px;border-radius:10px;overflow-x:auto;
+  margin:8px 0 14px;font-size:14px;line-height:1.7;
+}
+code {font-family:Consolas,monospace}
+.inline-code {
+  background:var(--surface);padding:2px 6px;
+  border-radius:5px;color:var(--primary);
+  font-family:monospace;
+}
+.example-output {
+  background:var(--surface);border:1px dashed var(--border);
+  padding:12px;border-radius:9px;color:var(--text);
+  margin-bottom:12px;
+}
+.two-column {
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.info-box {
+  padding:15px;background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;
+}
+.info-box h3 {margin:0 0 7px}
+.info-box p {margin:0;font-size:14px}
+
+/* QUIZ */
+.quiz-question {
+  padding:16px 0;border-bottom:1px solid var(--border);
+}
+.quiz-question p {color:var(--text);font-weight:bold}
+.quiz-options {display:grid;gap:8px;margin-top:10px}
+.quiz-options label {
+  display:flex;gap:9px;align-items:center;
+  background:var(--surface);padding:10px;
+  border-radius:8px;cursor:pointer;
+}
+.quiz-options input {accent-color:var(--primary)}
+#quizResult {
+  margin-top:18px;padding:15px;
+  border-radius:10px;background:var(--surface);
+  display:none;
+}
+.quiz-submit {
+  background:var(--primary);color:white;
+  border:0;border-radius:9px;padding:13px 20px;
+  font-weight:bold;margin-top:18px;cursor:pointer;
+}
+
+/* COMPLETION & NAV */
+.completion-box {
+  text-align:center;background:var(--surface);
+  border:1px solid var(--border);border-radius:15px;
+  padding:25px;margin-top:25px;
+}
+.complete-btn {
+  border:0;background:var(--primary);color:white;
+  padding:14px 22px;border-radius:10px;
+  font-weight:bold;font-size:15px;cursor:pointer;
+  margin-top:15px;
+}
+.complete-btn.done {background:#27834a}
+.completion-message {color:var(--muted);font-size:14px;margin-top:10px}
+.lesson-nav {
+  display:flex;justify-content:space-between;gap:12px;
+  margin-top:22px;flex-wrap:wrap;
+}
+
+/* FOOTER */
+footer {
+  border-top:1px solid var(--border);
+  background:var(--header);text-align:center;padding:28px 15px;
+  color:var(--muted);font-size:14px;
+}
+footer span {color:var(--primary);font-weight:bold}
+
+@media(max-width:850px) {
+  .lesson-layout {grid-template-columns:1fr}
+  .sidebar {position:relative;top:auto;max-height:none}
+  .sidebar-links {display:grid;grid-template-columns:1fr 1fr;gap:2px}
+}
+@media(max-width:600px) {
+  .navbar {padding:12px 0;flex-wrap:wrap}
+  .logo {font-size:21px}
+  .nav-right {gap:10px}
+  .nav-links {gap:12px}
+  .nav-links a {font-size:12px}
+  .hero {padding:48px 12px}
+  .hero p {font-size:15px}
+  .lesson-card {padding:19px}
+  .lesson-card h2 {font-size:21px}
+  .two-column {grid-template-columns:1fr}
+  .sidebar-links {grid-template-columns:1fr}
+  pre {font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="readingProgress"><div id="progressFill"></div></div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">WEBSHIA <span>Pathshala</span></a>
+
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="python.html">Python Course</a>
+        <a href="#lessonStart">Lesson</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="tag">PYTHON COURSE · TOPIC 14</div>
+    <h1>File <span>Handling</span> 📁</h1>
+    <p>
+      Files ko read, write, append aur manage karna easy Hindi + English examples, best practices aur mini project ke saath seekho.
+    </p>
+    <div class="hero-actions">
+      <a href="#lessonStart" class="btn btn-primary">Start Lesson ↓</a>
+      <a href="python.html" class="btn btn-secondary">Back to Course</a>
+    </div>
+  </div>
+</section>
+
+<main class="container lesson-layout" id="lessonStart">
+
+  <aside class="sidebar">
+    <h3>📚 Lesson Contents</h3>
+    <div class="sidebar-links">
+      <a href="#s1">01. What is File Handling?</a>
+      <a href="#s2">02. open() & File Modes</a>
+      <a href="#s3">03. Reading a File</a>
+      <a href="#s4">04. Writing to a File</a>
+      <a href="#s5">05. Appending Data</a>
+      <a href="#s6">06. The with Statement</a>
+      <a href="#s7">07. Delete & Check Files</a>
+      <a href="#s8">08. Practice Exercises</a>
+      <a href="#s9">09. MCQ Quiz</a>
+      <a href="#s10">10. Mini Project</a>
+    </div>
+  </aside>
+
+  <div class="lesson-content">
+    <!-- 01 -->
+    <section class="lesson-card" id="s1">
+      <div class="lesson-number">SUB-TOPIC 01</div>
+      <h2>What is File Handling? (File Handling kya hota hai?)</h2>
+      <p><strong>English:</strong> File handling allows Python programs to create, read, update, and delete files stored on your computer permanently.</p>
+      <p><strong>Hindi:</strong> Jab program band hota hai toh variables ka data delete ho jata hai. Data ko permanently save rakhne ke liye hum text ya CSV files ka use karte hain, jise <strong>File Handling</strong> kehte hain.</p>
+
+      <div class="note">
+        <strong>Real-Life Use:</strong> Student records save karna, log files banana, ya user notes ko <span class="inline-code">.txt</span> file mein store karna.
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="lesson-card" id="s2">
+      <div class="lesson-number">SUB-TOPIC 02</div>
+      <h2>Opening a File (<span class="inline-code">open()</span>) & File Modes</h2>
+      <p>Python mein kisi bhi file par kaam karne ke liye sabse pehle <span class="inline-code">open(filename, mode)</span> function ka use hota hai:</p>
+
+      <ul>
+        <li><span class="inline-code">"r"</span> (Read): Default mode. File padhne ke liye kholta hai (file nahi hui toh error aata hai).</li>
+        <li><span class="inline-code">"w"</span> (Write): File mein likhne ke liye kholta hai. Purana data overwrite (delete) kar deta hai. Nayi file bana bhi deta hai.</li>
+        <li><span class="inline-code">"a"</span> (Append): File ke end mein naya data jodne ke liye use hota hai (purana data safe rehta hai).</li>
+        <li><span class="inline-code">"x"</span> (Create): Sirf nayi file banata hai; agar file pehle se hai toh error deta hai.</li>
+      </ul>
+
+      <pre><code># Syntax
+file = open("notes.txt", "r")
+file.close()</code></pre>
+    </section>
+
+    <!-- 03 -->
+    <section class="lesson-card" id="s3">
+      <div class="lesson-number">SUB-TOPIC 03</div>
+      <h2>Reading a File (<span class="inline-code">read()</span> & <span class="inline-code">readline()</span>)</h2>
+      <p>File ke andar likhe text ko padhne ke liye alag-alag methods hain:</p>
+
+      <pre><code>file = open("demo.txt", "r")
+
+# Poori file ek saath read karein
+content = file.read()
+print(content)
+
+file.close()</code></pre>
+      <div class="example-output">Output:<br>Welcome to WEBSHIA Pathshala!<br>Python File Handling is easy.</div>
+
+      <div class="two-column">
+        <div class="info-box">
+          <h3><span class="inline-code">readline()</span></h3>
+          <p>Ek baar mein sirf ek single line read karta hai.</p>
+        </div>
+        <div class="info-box">
+          <h3><span class="inline-code">readlines()</span></h3>
+          <p>Saari lines ko ek Python <span class="inline-code">list</span> ke roop mein return karta hai.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="lesson-card" id="s4">
+      <div class="lesson-number">SUB-TOPIC 04</div>
+      <h2>Writing to a File (<span class="inline-code">"w"</span> Mode)</h2>
+      <p>Nayi file banane ya purani file mein naya text likhne ke liye <span class="inline-code">"w"</span> mode aur <span class="inline-code">write()</span> method use hota hai:</p>
+
+      <pre><code>file = open("student.txt", "w")
+file.write("Name: Aarav\n")
+file.write("Course: Python Programming\n")
+file.close()
+
+print("Data written successfully!")</code></pre>
+      <div class="example-output">Output:<br>Data written successfully!</div>
+
+      <div class="note">
+        <strong>Dhyan dein:</strong> <span class="inline-code">"w"</span> mode file ka purana content mita kar naya content likhta hai.
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="lesson-card" id="s5">
+      <div class="lesson-number">SUB-TOPIC 05</div>
+      <h2>Appending Data (<span class="inline-code">"a"</span> Mode)</h2>
+      <p>Agar aap chahte hain ki purana data delete na ho aur naya text file ke aakhir mein jud jaye, toh <span class="inline-code">"a"</span> mode use karein:</p>
+
+      <pre><code>file = open("student.txt", "a")
+file.write("City: Delhi\n")
+file.close()
+
+# Verify karne ke liye read karein
+file = open("student.txt", "r")
+print(file.read())
+file.close()</code></pre>
+      <div class="example-output">Output:<br>Name: Aarav<br>Course: Python Programming<br>City: Delhi</div>
+    </section>
+
+    <!-- 06 -->
+    <section class="lesson-card" id="s6">
+      <div class="lesson-number">SUB-TOPIC 06</div>
+      <h2>The <span class="inline-code">with</span> Statement (Best Practice ⭐)</h2>
+      <p>Har baar <span class="inline-code">file.close()</span> likhna zaroori hota hai taaki memory leak na ho. <span class="inline-code">with</span> keyword ka use karne par Python file ko automatically close kar deta hai:</p>
+
+      <pre><code>with open("greeting.txt", "w") as f:
+    f.write("Namaste Learners!\n")
+    f.write("Keep coding daily.")
+
+with open("greeting.txt", "r") as f:
+    print(f.read())</code></pre>
+      <div class="example-output">Output:<br>Namaste Learners!<br>Keep coding daily.</div>
+    </section>
+
+    <!-- 07 -->
+    <section class="lesson-card" id="s7">
+      <div class="lesson-number">SUB-TOPIC 07</div>
+      <h2>Check & Delete a File (<span class="inline-code">os</span> Module)</h2>
+      <p>Kisi file ko delete karne ya check karne ke liye ki file exist karti hai ya nahi, Python ke built-in <span class="inline-code">os</span> module ka use hota hai:</p>
+
+      <pre><code>import os
+
+if os.path.exists("old_notes.txt"):
+    os.remove("old_notes.txt")
+    print("File deleted!")
+else:
+    print("File does not exist.")</code></pre>
+      <div class="example-output">Output:<br>File does not exist.</div>
+    </section>
+
+    <!-- 08 -->
+    <section class="lesson-card" id="s8">
+      <div class="lesson-number">SUB-TOPIC 08</div>
+      <h2>Practice Exercises</h2>
+      <ol>
+        <li><span class="inline-code">with open()</span> ka use karke <span class="inline-code">info.txt</span> file banayein aur usmein apna naam aur goal likhein.</li>
+        <li><span class="inline-code">"a"</span> mode ka use karke usi file mein apni favourite programming language add karein.</li>
+        <li>File ko <span class="inline-code">"r"</span> mode mein open karke uska poora content print karein.</li>
+      </ol>
+      <a href="python.html" class="btn btn-primary" style="margin-top:10px;">Open Python Practice Lab</a>
+    </section>
+
+    <!-- 09 -->
+    <section class="lesson-card" id="s9">
+      <div class="lesson-number">SUB-TOPIC 09</div>
+      <h2>MCQ Quiz 🧠</h2>
+      <p>Sahi option select karke apna score check karein:</p>
+
+      <form id="quizForm">
+        <div class="quiz-question">
+          <p>1. Purane data ko delete kiye bina file ke end mein text jodne ke liye kaunsa mode use hota hai?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a"> "w"</label>
+            <label><input type="radio" name="q1" value="b"> "a"</label>
+            <label><input type="radio" name="q1" value="c"> "r"</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. <span class="inline-code">with open(...)</span> statement ka sabse bada fayda kya hai?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a"> File automatically close ho jati hai</label>
+            <label><input type="radio" name="q2" value="b"> File delete ho jati hai</label>
+            <label><input type="radio" name="q2" value="c"> Sirf numbers likh sakte hain</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>3. Python mein file delete karne ke liye kaunsa module import karte hain?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> math</label>
+            <label><input type="radio" name="q3" value="b"> random</label>
+            <label><input type="radio" name="q3" value="c"> os</label>
+          </div>
+        </div>
+
+        <button type="button" class="quiz-submit" onclick="checkQuiz()">Submit Quiz</button>
+      </form>
+      <div id="quizResult"></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="lesson-card" id="s10">
+      <div class="lesson-number">SUB-TOPIC 10</div>
+      <h2>Mini Project: Daily Study Notes Saver 📝</h2>
+      <p>User se ek note input lekar use <span class="inline-code">my_notes.txt</span> file mein save karne aur phir saare notes dikhane wala program:</p>
+
+      <div class="code-label">PYTHON CODE</div>
+      <pre><code>note = input("Aaj ka study note likhein: ")
+
+# Note ko file mein append karein
+with open("my_notes.txt", "a") as file:
+    file.write("- " + note + "\n")
+
+print("\n✅ Note saved! Aapke saare notes:")
+
+# Saare saved notes padhein
+with open("my_notes.txt", "r") as file:
+    print(file.read())</code></pre>
+
+      <div class="example-output">Input: Completed Python File Handling today!<br>Output:<br>✅ Note saved! Aapke saare notes:<br>- Completed Python File Handling today!</div>
+    </section>
+
+    <!-- COMPLETION -->
+    <div class="completion-box">
+      <h3>🎉 Topic 14 Completed!</h3>
+      <p class="completion-message" id="completionMsg">Is lesson ko complete mark karne ke liye niche click karein.</p>
+      <button class="complete-btn" id="completeBtn" onclick="markComplete()">Mark as Completed ✓</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="python-modules.html" class="btn btn-secondary">← Previous: Modules & Libraries</a>
+      <a href="python-oop.html" class="btn btn-primary">Next: OOP & Mini Projects →</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <span>WEBSHIA Pathshala</span> · Learn. Explore. Grow.</p>
+  </div>
+</footer>
+
+<script>
+  // Reading Progress Bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  });
+
+  // Dark Mode Toggle
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  });
+
+  // Quiz Logic
+  function checkQuiz() {
+    const answers = { q1: 'b', q2: 'a', q3: 'c' };
+    let score = 0;
+    const total = Object.keys(answers).length;
+
+    for (let q in answers) {
+      const selected = document.querySelector(`input[name="${q}"]:checked`);
+      if (selected && selected.value === answers[q]) {
+        score++;
+      }
+    }
+
+    const resultBox = document.getElementById('quizResult');
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `<strong>Aapka Score: ${score} / ${total}</strong> ${score === total ? '🎉 Shabash! Saare jawab sahi hain.' : '👍 Dobara try karein!'}`;
+  }
+
+  // Mark Lesson Completed
+  function markComplete() {
+    const btn = document.getElementById('completeBtn');
+    const msg = document.getElementById('completionMsg');
+    btn.classList.add('done');
+    btn.textContent = 'Completed! ✔';
+    msg.textContent = 'Badhai ho! Aapne Topic 14 (File Handling) poora kar liya hai.';
+  }
+</script>
+
+</body>
+</html>

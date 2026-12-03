@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python OOP & Mini Projects | WEBSHIA Pathshala</title>
+
+<style>
+:root {
+  --primary:#c99a32;
+  --primary-dark:#a87916;
+  --bg:#fff;
+  --surface:#fffaf0;
+  --card:#fff;
+  --text:#252525;
+  --muted:#666;
+  --border:#e9e2d4;
+  --header:#fff;
+  --code:#171717;
+  --shadow:0 5px 22px rgba(0,0,0,.06);
+}
+body.dark-mode {
+  --bg:#151515;
+  --surface:#222;
+  --card:#242424;
+  --text:#f2f2f2;
+  --muted:#bbb;
+  --border:#383838;
+  --header:#1c1c1c;
+  --code:#101010;
+  --shadow:0 5px 22px rgba(0,0,0,.25);
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:100px}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:.3s;
+}
+a {color:inherit;text-decoration:none}
+button {font-family:inherit}
+.container {width:90%;max-width:1150px;margin:auto}
+
+/* READING PROGRESS */
+#readingProgress {
+  position:fixed;top:0;left:0;width:100%;height:5px;
+  background:var(--border);z-index:2000;
+}
+#progressFill {
+  height:100%;width:0;background:var(--primary);
+}
+
+/* HEADER */
+header {
+  position:sticky;top:5px;z-index:1000;
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+}
+.navbar {
+  min-height:75px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo {font-size:24px;font-weight:800}
+.logo span {color:var(--primary)}
+.nav-links {display:flex;align-items:center;gap:20px}
+.nav-links a {font-size:14px}
+.nav-links a:hover {color:var(--primary)}
+.theme-toggle {
+  width:43px;height:43px;border:1px solid var(--border);
+  border-radius:12px;background:var(--surface);
+  color:var(--text);font-size:20px;cursor:pointer;
+}
+.nav-right {display:flex;align-items:center;gap:18px}
+
+/* HERO */
+.hero {
+  background:var(--surface);text-align:center;
+  padding:65px 15px;
+}
+.tag {
+  color:var(--muted);font-size:12px;
+  font-weight:bold;letter-spacing:3px;
+}
+.hero h1 {
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.2;margin:15px 0;
+}
+.hero h1 span {color:var(--primary)}
+.hero p {
+  max-width:750px;margin:auto;color:var(--muted);
+  font-size:17px;
+}
+.hero-actions {
+  display:flex;justify-content:center;gap:12px;
+  flex-wrap:wrap;margin-top:25px;
+}
+.btn {
+  display:inline-block;padding:12px 21px;
+  border-radius:10px;font-weight:bold;
+  border:1px solid var(--primary);cursor:pointer;
+}
+.btn-primary {background:var(--primary);color:white}
+.btn-secondary {color:var(--primary);background:transparent}
+
+/* PAGE LAYOUT */
+.lesson-layout {
+  display:grid;grid-template-columns:260px minmax(0,1fr);
+  gap:28px;padding-top:35px;padding-bottom:65px;
+  align-items:start;
+}
+.sidebar {
+  position:sticky;top:100px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;padding:20px;
+  max-height:calc(100vh - 120px);overflow-y:auto;
+}
+.sidebar h3 {margin-bottom:12px;font-size:18px}
+.sidebar a {
+  display:block;padding:7px 9px;border-radius:7px;
+  color:var(--muted);font-size:13px;
+}
+.sidebar a:hover {background:var(--surface);color:var(--primary)}
+.lesson-content {min-width:0}
+.lesson-card {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:27px;margin-bottom:22px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:100px;
+}
+.lesson-card h2 {font-size:24px;margin-bottom:12px;line-height:1.35}
+.lesson-card h3 {font-size:18px;margin:18px 0 8px}
+.lesson-card p {color:var(--muted);margin:9px 0}
+.lesson-card ul,.lesson-card ol {
+  padding-left:23px;margin:10px 0;color:var(--muted);
+}
+.lesson-card li {margin:5px 0}
+.lesson-number {
+  color:var(--primary);font-size:12px;
+  font-weight:bold;letter-spacing:1px;margin-bottom:7px;
+}
+.note {
+  background:var(--surface);border-left:4px solid var(--primary);
+  padding:13px 15px;border-radius:8px;margin:15px 0;
+}
+.note strong {color:var(--text)}
+.code-label {
+  color:var(--primary);font-size:12px;
+  font-weight:bold;margin-top:15px;
+}
+pre {
+  background:var(--code);color:#b8f5b8;
+  padding:17px;border-radius:10px;overflow-x:auto;
+  margin:8px 0 14px;font-size:14px;line-height:1.7;
+}
+code {font-family:Consolas,monospace}
+.inline-code {
+  background:var(--surface);padding:2px 6px;
+  border-radius:5px;color:var(--primary);
+  font-family:monospace;
+}
+.example-output {
+  background:var(--surface);border:1px dashed var(--border);
+  padding:12px;border-radius:9px;color:var(--text);
+  margin-bottom:12px;
+}
+.two-column {
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.info-box {
+  padding:15px;background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;
+}
+.info-box h3 {margin:0 0 7px}
+.info-box p {margin:0;font-size:14px}
+
+/* QUIZ */
+.quiz-question {
+  padding:16px 0;border-bottom:1px solid var(--border);
+}
+.quiz-question p {color:var(--text);font-weight:bold}
+.quiz-options {display:grid;gap:8px;margin-top:10px}
+.quiz-options label {
+  display:flex;gap:9px;align-items:center;
+  background:var(--surface);padding:10px;
+  border-radius:8px;cursor:pointer;
+}
+.quiz-options input {accent-color:var(--primary)}
+#quizResult {
+  margin-top:18px;padding:15px;
+  border-radius:10px;background:var(--surface);
+  display:none;
+}
+.quiz-submit {
+  background:var(--primary);color:white;
+  border:0;border-radius:9px;padding:13px 20px;
+  font-weight:bold;margin-top:18px;cursor:pointer;
+}
+
+/* COMPLETION & NAV */
+.completion-box {
+  text-align:center;background:var(--surface);
+  border:1px solid var(--border);border-radius:15px;
+  padding:25px;margin-top:25px;
+}
+.complete-btn {
+  border:0;background:var(--primary);color:white;
+  padding:14px 22px;border-radius:10px;
+  font-weight:bold;font-size:15px;cursor:pointer;
+  margin-top:15px;
+}
+.complete-btn.done {background:#27834a}
+.completion-message {color:var(--muted);font-size:14px;margin-top:10px}
+.lesson-nav {
+  display:flex;justify-content:space-between;gap:12px;
+  margin-top:22px;flex-wrap:wrap;
+}
+
+/* FOOTER */
+footer {
+  border-top:1px solid var(--border);
+  background:var(--header);text-align:center;padding:28px 15px;
+  color:var(--muted);font-size:14px;
+}
+footer span {color:var(--primary);font-weight:bold}
+
+@media(max-width:850px) {
+  .lesson-layout {grid-template-columns:1fr}
+  .sidebar {position:relative;top:auto;max-height:none}
+  .sidebar-links {display:grid;grid-template-columns:1fr 1fr;gap:2px}
+}
+@media(max-width:600px) {
+  .navbar {padding:12px 0;flex-wrap:wrap}
+  .logo {font-size:21px}
+  .nav-right {gap:10px}
+  .nav-links {gap:12px}
+  .nav-links a {font-size:12px}
+  .hero {padding:48px 12px}
+  .hero p {font-size:15px}
+  .lesson-card {padding:19px}
+  .lesson-card h2 {font-size:21px}
+  .two-column {grid-template-columns:1fr}
+  .sidebar-links {grid-template-columns:1fr}
+  pre {font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="readingProgress"><div id="progressFill"></div></div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">WEBSHIA <span>Pathshala</span></a>
+
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="python.html">Python Course</a>
+        <a href="#lessonStart">Lesson</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="tag">PYTHON COURSE · TOPIC 15</div>
+    <h1>OOP & <span>Mini Projects</span> 🚀</h1>
+    <p>
+      Classes, Objects, Constructor (<span class="inline-code">__init__</span>), Inheritance aur real-world Python mini projects banana easy Hindi + English mein seekho.
+    </p>
+    <div class="hero-actions">
+      <a href="#lessonStart" class="btn btn-primary">Start Lesson ↓</a>
+      <a href="python.html" class="btn btn-secondary">Back to Course</a>
+    </div>
+  </div>
+</section>
+
+<main class="container lesson-layout" id="lessonStart">
+
+  <aside class="sidebar">
+    <h3>📚 Lesson Contents</h3>
+    <div class="sidebar-links">
+      <a href="#s1">01. What is OOP?</a>
+      <a href="#s2">02. Class & Object</a>
+      <a href="#s3">03. __init__ Constructor</a>
+      <a href="#s4">04. Methods in Class</a>
+      <a href="#s5">05. Inheritance</a>
+      <a href="#s6">06. Mini Project 1: Bank Account</a>
+      <a href="#s7">07. Mini Project 2: Number Guessing</a>
+      <a href="#s8">08. Practice Exercises</a>
+      <a href="#s9">09. MCQ Quiz</a>
+      <a href="#s10">10. Final Capstone Project</a>
+    </div>
+  </aside>
+
+  <div class="lesson-content">
+    <!-- 01 -->
+    <section class="lesson-card" id="s1">
+      <div class="lesson-number">SUB-TOPIC 01</div>
+      <h2>What is OOP? (Object-Oriented Programming kya hai?)</h2>
+      <p><strong>English:</strong> Object-Oriented Programming (OOP) is a programming style that organizes code using <strong>Classes</strong> and <strong>Objects</strong>.</p>
+      <p><strong>Hindi:</strong> OOP ek aisa tarika hai jismein hum real-world cheezon (jaise Student, Car, Bank Account) ko code ke roop mein model karte hain, taaki code clean aur reusable bane.</p>
+
+      <div class="two-column">
+        <div class="info-box">
+          <h3>Class (Blueprint)</h3>
+          <p>Ek naksha ya template hota hai, jaise ghar ka map.</p>
+        </div>
+        <div class="info-box">
+          <h3>Object (Real Item)</h3>
+          <p>Class se bana asli item, jaise us map se bana ghar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="lesson-card" id="s2">
+      <div class="lesson-number">SUB-TOPIC 02</div>
+      <h2>Creating a Class & Object</h2>
+      <p>Python mein <span class="inline-code">class</span> keyword se class banate hain aur usse objects create karte hain:</p>
+
+      <pre><code>class Student:
+    course = "Python Programming"
+
+# Object create karna
+s1 = Student()
+print(s1.course)</code></pre>
+      <div class="example-output">Output:<br>Python Programming</div>
+    </section>
+
+    <!-- 03 -->
+    <section class="lesson-card" id="s3">
+      <div class="lesson-number">SUB-TOPIC 03</div>
+      <h2>The <span class="inline-code">__init__()</span> Constructor & <span class="inline-code">self</span></h2>
+      <p>Jab bhi naya object banta hai, <span class="inline-code">__init__()</span> function automatically chalta hai aur object ki initial values set karta hai. <span class="inline-code">self</span> current object ko refer karta hai:</p>
+
+      <pre><code>class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+s1 = Student("Riya", 92)
+s2 = Student("Kabir", 85)
+
+print(s1.name, "-", s1.marks)
+print(s2.name, "-", s2.marks)</code></pre>
+      <div class="example-output">Output:<br>Riya - 92<br>Kabir - 85</div>
+    </section>
+
+    <!-- 04 -->
+    <section class="lesson-card" id="s4">
+      <div class="lesson-number">SUB-TOPIC 04</div>
+      <h2>Methods inside a Class</h2>
+      <p>Class ke andar bane functions ko <strong>Methods</strong> kehte hain. Yeh object ke data par kaam karte hain:</p>
+
+      <pre><code>class Car:
+    def __init__(self, brand, speed):
+        self.brand = brand
+        self.speed = speed
+
+    def show_info(self):
+        print(f"{self.brand} is running at {self.speed} km/h")
+
+car1 = Car("Tata", 110)
+car1.show_info()</code></pre>
+      <div class="example-output">Output:<br>Tata is running at 110 km/h</div>
+    </section>
+
+    <!-- 05 -->
+    <section class="lesson-card" id="s5">
+      <div class="lesson-number">SUB-TOPIC 05</div>
+      <h2>Inheritance (Virasat mein Properties lena)</h2>
+      <p>Inheritance ki madad se ek <strong>Child Class</strong> kisi <strong>Parent Class</strong> ke saare attributes aur methods ko reuse kar sakti hai:</p>
+
+      <pre><code>class Person:
+    def greet(self):
+        print("Hello from WEBSHIA Pathshala!")
+
+class Teacher(Person):
+    def teach(self):
+        print("Teaching Python OOP...")
+
+t1 = Teacher()
+t1.greet()
+t1.teach()</code></pre>
+      <div class="example-output">Output:<br>Hello from WEBSHIA Pathshala!<br>Teaching Python OOP...</div>
+    </section>
+
+    <!-- 06 -->
+    <section class="lesson-card" id="s6">
+      <div class="lesson-number">SUB-TOPIC 06</div>
+      <h2>Mini Project 1: Simple Bank Account System 🏦</h2>
+      <p>OOP ka use karke deposit, withdraw aur balance check karne wala class-based program:</p>
+
+      <div class="code-label">PYTHON CODE</div>
+      <pre><code>class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+        print(f"₹{amount} deposited. New Balance: ₹{self.balance}")
+
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+            print(f"₹{amount} withdrawn. Remaining Balance: ₹{self.balance}")
+        else:
+            print("Insufficient balance!")
+
+acc = BankAccount("Ananya", 1000)
+acc.deposit(500)
+acc.withdraw(300)</code></pre>
+      <div class="example-output">Output:<br>₹500 deposited. New Balance: ₹1500<br>₹300 withdrawn. Remaining Balance: ₹1200</div>
+    </section>
+
+    <!-- 07 -->
+    <section class="lesson-card" id="s7">
+      <div class="lesson-number">SUB-TOPIC 07</div>
+      <h2>Mini Project 2: Number Guessing Game 🎯</h2>
+      <p>Loops, Conditions aur <span class="inline-code">random</span> module ko milakar banaya gaya ek mazedaar game:</p>
+
+      <div class="code-label">PYTHON CODE</div>
+      <pre><code>import random
+
+secret = random.randint(1, 10)
+guess = int(input("1 se 10 ke beech number guess karein: "))
+
+if guess == secret:
+    print("🎉 Wah! Sahi jawab!")
+else:
+    print(f"❌ Galat! Sahi number {secret} tha.")</code></pre>
+      <div class="example-output">Input: 7<br>Output:<br>🎉 Wah! Sahi jawab!</div>
+    </section>
+
+    <!-- 08 -->
+    <section class="lesson-card" id="s8">
+      <div class="lesson-number">SUB-TOPIC 08</div>
+      <h2>Practice Exercises</h2>
+      <ol>
+        <li>Ek <span class="inline-code">Book</span> class banayein jismein <span class="inline-code">title</span> aur <span class="inline-code">author</span> attributes hon.</li>
+        <li>Usmein <span class="inline-code">details()</span> method add karein jo book ka naam aur author print kare.</li>
+        <li>2 alag-alag book objects banakar unki details print karein.</li>
+      </ol>
+      <a href="python.html" class="btn btn-primary" style="margin-top:10px;">Open Python Practice Lab</a>
+    </section>
+
+    <!-- 09 -->
+    <section class="lesson-card" id="s9">
+      <div class="lesson-number">SUB-TOPIC 09</div>
+      <h2>MCQ Quiz 🧠</h2>
+      <p>Final quiz solve karke apni Python knowledge test karein:</p>
+
+      <form id="quizForm">
+        <div class="quiz-question">
+          <p>1. Python mein object banate hi kaunsa method automatically call hota hai?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a"> __start__()</label>
+            <label><input type="radio" name="q1" value="b"> __init__()</label>
+            <label><input type="radio" name="q1" value="c"> __main__()</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>2. Class ke andar kisi method ka pehla parameter aam taur par kya hota hai?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a"> self</label>
+            <label><input type="radio" name="q2" value="b"> this</label>
+            <label><input type="radio" name="q2" value="c"> object</label>
+          </div>
+        </div>
+
+        <div class="quiz-question">
+          <p>3. Ek class se doosri class mein properties reuse karne ko kya kehte hain?</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> Looping</label>
+            <label><input type="radio" name="q3" value="b"> Inheritance</label>
+            <label><input type="radio" name="q3" value="c"> Slicing</label>
+          </div>
+        </div>
+
+        <button type="button" class="quiz-submit" onclick="checkQuiz()">Submit Quiz</button>
+      </form>
+      <div id="quizResult"></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="lesson-card" id="s10">
+      <div class="lesson-number">SUB-TOPIC 10</div>
+      <h2>Capstone Project: Student Report Card Generator 🎓</h2>
+      <p>OOP + Conditions ka use karke student ke marks se pass/fail result dikhane wala project:</p>
+
+      <div class="code-label">PYTHON CODE</div>
+      <pre><code>class ReportCard:
+    def __init__(self, name, m1, m2, m3):
+        self.name = name
+        self.total = m1 + m2 + m3
+        self.percent = self.total / 3
+
+    def print_result(self):
+        status = "PASS ✅" if self.percent >= 33 else "FAIL ❌"
+        print(f"Student: {self.name}")
+        print(f"Total Marks: {self.total}/300")
+        print(f"Percentage: {self.percent:.2f}% | Status: {status}")
+
+student1 = ReportCard("Aarav", 88, 79, 91)
+student1.print_result()</code></pre>
+
+      <div class="example-output">Output:<br>Student: Aarav<br>Total Marks: 258/300<br>Percentage: 86.00% | Status: PASS ✅</div>
+    </section>
+
+    <!-- COMPLETION -->
+    <div class="completion-box">
+      <h3>🏆 Congratulations! Poora Python Course Complete Hua!</h3>
+      <p class="completion-message" id="completionMsg">Topic 15 aur poora Python learning path complete mark karne ke liye niche click karein.</p>
+      <button class="complete-btn" id="completeBtn" onclick="markComplete()">Complete Python Course 🎓</button>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="python-file-handling.html" class="btn btn-secondary">← Previous: File Handling</a>
+      <a href="python.html" class="btn btn-primary">Back to All Topics 🏠</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <span>WEBSHIA Pathshala</span> · Learn. Explore. Grow.</p>
+  </div>
+</footer>
+
+<script>
+  // Reading Progress Bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  });
+
+  // Dark Mode Toggle
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+  });
+
+  // Quiz Logic
+  function checkQuiz() {
+    const answers = { q1: 'b', q2: 'a', q3: 'b' };
+    let score = 0;
+    const total = Object.keys(answers).length;
+
+    for (let q in answers) {
+      const selected = document.querySelector(`input[name="${q}"]:checked`);
+      if (selected && selected.value === answers[q]) {
+        score++;
+      }
+    }
+
+    const resultBox = document.getElementById('quizResult');
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `<strong>Aapka Score: ${score} / ${total}</strong> ${score === total ? '🎉 Shabash! Saare jawab sahi hain.' : '👍 Dobara try karein!'}`;
+  }
+
+  // Mark Lesson Completed
+  function markComplete() {
+    const btn = document.getElementById('completeBtn');
+    const msg = document.getElementById('completionMsg');
+    btn.classList.add('done');
+    btn.textContent = 'Course Completed! ✔';
+    msg.textContent = 'Badhai ho! Aapne WEBSHIA Pathshala ka poora Python Course (15/15 Topics) complete kar liya hai.';
+  }
+</script>
+
+</body>
+</html>
