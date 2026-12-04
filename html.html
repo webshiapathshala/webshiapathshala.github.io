@@ -1,0 +1,1012 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Learn HTML - Complete HTML Course | WEBSHIA Pathshala</title>
+
+  <meta name="description" content="Learn HTML from beginner to advanced with easy Hindi and English explanations, examples, practice questions and projects.">
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <style>
+    :root {
+      --primary: #c99a32;
+      --primary-dark: #a87916;
+      --bg: #ffffff;
+      --surface: #fffaf0;
+      --text: #252525;
+      --muted: #666666;
+      --border: #e9e2d4;
+      --header: #ffffff;
+      --shadow: 0 5px 20px rgba(0,0,0,.06);
+    }
+
+    body.dark-mode {
+      --bg: #151515;
+      --surface: #242424;
+      --text: #f2f2f2;
+      --muted: #bbbbbb;
+      --border: #383838;
+      --header: #1c1c1c;
+      --shadow: 0 5px 20px rgba(0,0,0,.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: .3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      max-width: 1150px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .logo-area img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* HERO */
+
+    .hero {
+      max-width: 1150px;
+      margin: 30px auto;
+      padding: 45px 25px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .course-label {
+      display: inline-block;
+      background: rgba(201,154,50,.14);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    body.dark-mode .course-label {
+      color: #e7bd61;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 22px;
+    }
+
+    .start-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 9px;
+      font-weight: bold;
+      border: none;
+    }
+
+    .start-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* MAIN */
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 0 20px 45px;
+    }
+
+    .section-title {
+      font-size: 25px;
+      margin-bottom: 7px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    /* STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat-card h2 {
+      color: var(--primary);
+      font-size: 28px;
+    }
+
+    .stat-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* PROGRESS */
+
+    .progress-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 35px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 20px;
+      transition: .3s;
+    }
+
+    /* SEARCH AND FONT */
+
+    .tools {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .font-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    /* TOPIC CARDS */
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .topic-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: .25s;
+      display: flex;
+      flex-direction: column;
+      min-height: 205px;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .topic-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .topic-number {
+      color: var(--primary-dark);
+      background: rgba(201,154,50,.13);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    body.dark-mode .topic-number {
+      color: #e7bd61;
+    }
+
+    .topic-icon {
+      font-size: 27px;
+    }
+
+    .topic-card h3 {
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .topic-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 17px;
+      flex-grow: 1;
+    }
+
+    .topic-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: bold;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    body.dark-mode .topic-link {
+      color: #e7bd61;
+    }
+
+    .completed-label {
+      font-size: 11px;
+      color: #23864c;
+      font-weight: bold;
+    }
+
+    body.dark-mode .completed-label {
+      color: #75d99c;
+    }
+
+    .empty-message {
+      display: none;
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    /* INFO */
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 22px;
+      margin-top: 35px;
+    }
+
+    .info-box h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--header);
+      border-top: 1px solid var(--border);
+      padding: 25px 20px;
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 5px 0;
+    }
+
+    footer a {
+      color: var(--primary-dark);
+      margin: 0 7px;
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 800px) {
+      .topic-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 550px) {
+      .navbar {
+        padding: 10px 12px;
+      }
+
+      .logo-area {
+        font-size: 14px;
+      }
+
+      .logo-area img {
+        width: 35px;
+        height: 35px;
+      }
+
+      .nav-btn {
+        padding: 8px 9px;
+        font-size: 12px;
+      }
+
+      .hero {
+        margin: 18px 12px;
+        padding: 35px 17px;
+      }
+
+      .container {
+        padding-left: 13px;
+        padding-right: 13px;
+      }
+
+      .topic-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        gap: 8px;
+      }
+
+      .stat-card {
+        padding: 13px 5px;
+      }
+
+      .stat-card h2 {
+        font-size: 23px;
+      }
+
+      .stat-card p {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <nav class="navbar">
+
+      <a href="index.html" class="logo-area">
+        <img src="logo1.png" alt="WEBSHIA Pathshala Logo">
+        <span>WEBSHIA Pathshala</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="nav-btn">Home</a>
+        <button class="nav-btn" id="themeToggle" type="button">
+          🌙 Dark
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <span class="course-label">WEB DEVELOPMENT COURSE</span>
+
+    <h1>Learn <span>HTML</span></h1>
+
+    <p>
+      Start your web development journey with HTML.
+      Learn step by step through easy Hindi and English explanations,
+      practical examples, exercises and mini projects.
+    </p>
+
+    <a href="html-introduction.html" class="start-btn">
+      Start Learning →
+    </a>
+
+  </section>
+
+  <main class="container">
+
+    <!-- COURSE STATS -->
+
+    <div class="stats">
+
+      <div class="stat-card">
+        <h2>15</h2>
+        <p>Course Topics</p>
+      </div>
+
+      <div class="stat-card">
+        <h2>Beginner</h2>
+        <p>Starting Level</p>
+      </div>
+
+      <div class="stat-card">
+        <h2>Hindi + English</h2>
+        <p>Learning Language</p>
+      </div>
+
+    </div>
+
+    <!-- PROGRESS -->
+
+    <h2 class="section-title">Your Learning Progress</h2>
+
+    <p class="section-description">
+      Complete topics one by one and track your progress.
+    </p>
+
+    <div class="progress-box">
+
+      <div class="progress-info">
+        <strong>Course Completion</strong>
+        <strong id="progressText">0% (0/15)</strong>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+    </div>
+
+    <!-- TOPICS -->
+
+    <h2 class="section-title" id="topics">
+      HTML Course Topics
+    </h2>
+
+    <p class="section-description">
+      Select any topic to open its complete lesson.
+    </p>
+
+    <div class="tools">
+
+      <input
+        type="search"
+        id="topicSearch"
+        class="search-box"
+        placeholder="Search HTML topics..."
+        aria-label="Search HTML topics"
+      >
+
+      <button class="font-btn" id="decreaseFont" type="button">
+        A−
+      </button>
+
+      <button class="font-btn" id="increaseFont" type="button">
+        A+
+      </button>
+
+    </div>
+
+    <div class="topic-grid" id="topicGrid">
+
+      <!-- TOPIC 01 -->
+
+      <article class="topic-card" data-search="introduction html basics">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 01</span>
+          <span class="topic-icon">🌐</span>
+        </div>
+        <h3>Introduction to HTML</h3>
+        <p>Understand HTML, its history, features, uses and your first HTML program.</p>
+        <a href="html-introduction.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 02 -->
+
+      <article class="topic-card" data-search="setup first webpage editor">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 02</span>
+          <span class="topic-icon">⚙️</span>
+        </div>
+        <h3>HTML Setup & First Webpage</h3>
+        <p>Set up your editor and create your first complete HTML webpage.</p>
+        <a href="html-setup.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 03 -->
+
+      <article class="topic-card" data-search="elements attributes tags">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 03</span>
+          <span class="topic-icon">🧩</span>
+        </div>
+        <h3>HTML Elements & Attributes</h3>
+        <p>Learn tags, elements, attributes and how they work together.</p>
+        <a href="html-elements.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 04 -->
+
+      <article class="topic-card" data-search="headings paragraphs text formatting">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 04</span>
+          <span class="topic-icon">📝</span>
+        </div>
+        <h3>Headings, Paragraphs & Text</h3>
+        <p>Learn headings, paragraphs, text formatting and useful text tags.</p>
+        <a href="html-text.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 05 -->
+
+      <article class="topic-card" data-search="links navigation anchor">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 05</span>
+          <span class="topic-icon">🔗</span>
+        </div>
+        <h3>Links & Navigation</h3>
+        <p>Create links between pages and build website navigation menus.</p>
+        <a href="html-links.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 06 -->
+
+      <article class="topic-card" data-search="images audio video multimedia">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 06</span>
+          <span class="topic-icon">🖼️</span>
+        </div>
+        <h3>Images & Multimedia</h3>
+        <p>Add images and learn the basics of multimedia in HTML.</p>
+        <a href="html-images.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 07 -->
+
+      <article class="topic-card" data-search="lists ordered unordered">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 07</span>
+          <span class="topic-icon">📋</span>
+        </div>
+        <h3>Lists in HTML</h3>
+        <p>Create ordered lists, unordered lists and description lists.</p>
+        <a href="html-lists.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 08 -->
+
+      <article class="topic-card" data-search="tables rows columns">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 08</span>
+          <span class="topic-icon">📊</span>
+        </div>
+        <h3>Tables in HTML</h3>
+        <p>Organize information using table rows, columns and headings.</p>
+        <a href="html-tables.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 09 -->
+
+      <article class="topic-card" data-search="forms input labels buttons">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 09</span>
+          <span class="topic-icon">📨</span>
+        </div>
+        <h3>HTML Forms</h3>
+        <p>Build forms using input fields, labels, buttons and form controls.</p>
+        <a href="html-forms.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 10 -->
+
+      <article class="topic-card" data-search="semantic html header footer main article">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 10</span>
+          <span class="topic-icon">🏗️</span>
+        </div>
+        <h3>Semantic HTML</h3>
+        <p>Understand meaningful HTML elements and accessible page structure.</p>
+        <a href="html-semantic.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 11 -->
+
+      <article class="topic-card" data-search="layout website structure sections">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 11</span>
+          <span class="topic-icon">🧱</span>
+        </div>
+        <h3>HTML Layout</h3>
+        <p>Understand how different elements organize a webpage layout.</p>
+        <a href="html-layout.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 12 -->
+
+      <article class="topic-card" data-search="media embedding iframe audio video">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 12</span>
+          <span class="topic-icon">🎬</span>
+        </div>
+        <h3>HTML Media & Embedding</h3>
+        <p>Learn media elements and how embedded content works.</p>
+        <a href="html-media.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 13 -->
+
+      <article class="topic-card" data-search="meta tags seo title description">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 13</span>
+          <span class="topic-icon">🔍</span>
+        </div>
+        <h3>HTML Meta Tags & SEO</h3>
+        <p>Learn page titles, meta descriptions and basic SEO-related tags.</p>
+        <a href="html-meta-seo.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 14 -->
+
+      <article class="topic-card" data-search="best practices accessibility">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 14</span>
+          <span class="topic-icon">♿</span>
+        </div>
+        <h3>Best Practices & Accessibility</h3>
+        <p>Write cleaner HTML and make webpages more accessible.</p>
+        <a href="html-best-practices.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+      <!-- TOPIC 15 -->
+
+      <article class="topic-card" data-search="revision projects practice">
+        <div class="topic-top">
+          <span class="topic-number">TOPIC 15</span>
+          <span class="topic-icon">🚀</span>
+        </div>
+        <h3>Revision & Mini Projects</h3>
+        <p>Revise important HTML concepts and build small practice projects.</p>
+        <a href="html-projects.html" class="topic-link">
+          <span>Start Topic</span>
+          <span>→</span>
+        </a>
+      </article>
+
+    </div>
+
+    <div class="empty-message" id="emptyMessage">
+      No topics found. Try another search.
+    </div>
+
+    <!-- ABOUT COURSE -->
+
+    <div class="info-box">
+      <h2>About This HTML Course</h2>
+      <p>
+        This course is designed for beginners who want to learn HTML
+        step by step. Every topic will include simple explanations
+        in Hindi and English, practical code examples, important notes,
+        practice questions and activities.
+      </p>
+      <br>
+      <p>
+        <strong>Important:</strong> HTML is a markup language used
+        to structure content on webpages. You will learn CSS and
+        JavaScript separately as part of web development.
+      </p>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p><strong>WEBSHIA Pathshala</strong></p>
+
+    <p>Learn • Practice • Build</p>
+
+    <p>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </p>
+
+    <p>© <span id="year"></span> WEBSHIA Pathshala. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      /* THEME */
+
+      const themeButton = document.getElementById("themeToggle");
+
+      function applyTheme() {
+        let savedTheme = "light";
+
+        try {
+          savedTheme = localStorage.getItem("webshia-theme") || "light";
+        } catch (error) {}
+
+        document.body.classList.toggle(
+          "dark-mode",
+          savedTheme === "dark"
+        );
+
+        themeButton.textContent =
+          savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+      }
+
+      applyTheme();
+
+      themeButton.addEventListener("click", function () {
+        const isDark = document.body.classList.toggle("dark-mode");
+
+        try {
+          localStorage.setItem(
+            "webshia-theme",
+            isDark ? "dark" : "light"
+          );
+        } catch (error) {}
+
+        themeButton.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      });
+
+      /* COURSE PROGRESS */
+
+      const totalTopics = 15;
+      const progressFill = document.getElementById("progressFill");
+      const progressText = document.getElementById("progressText");
+      const cards = document.querySelectorAll(".topic-card");
+
+      function getCompletedTopics() {
+        try {
+          return JSON.parse(
+            localStorage.getItem("webshia-html-completed") || "[]"
+          );
+        } catch (error) {
+          return [];
+        }
+      }
+
+      function updateProgress() {
+        const completed = getCompletedTopics();
+        const count = completed.length;
+        const percentage = Math.round((count / totalTopics) * 100);
+
+        progressFill.style.width = percentage + "%";
+
+        progressText.textContent =
+          percentage + "% (" + count + "/" + totalTopics + ")";
+
+        cards.forEach(function (card, index) {
+          const topicNumber = String(index + 1).padStart(2, "0");
+          const link = card.querySelector(".topic-link");
+
+          const oldLabel = card.querySelector(".completed-label");
+
+          if (oldLabel) {
+            oldLabel.remove();
+          }
+
+          if (completed.includes(topicNumber)) {
+            const label = document.createElement("span");
+            label.className = "completed-label";
+            label.textContent = "✓ Completed";
+
+            card.querySelector(".topic-top").appendChild(label);
+          }
+        });
+      }
+
+      updateProgress();
+
+      /* TOPIC SEARCH */
+
+      const searchInput = document.getElementById("topicSearch");
+      const emptyMessage = document.getElementById("emptyMessage");
+
+      searchInput.addEventListener("input", function () {
+        const searchValue = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+          const searchableText = (
+            card.innerText + " " + (card.dataset.search || "")
+          ).toLowerCase();
+
+          const matched = searchableText.includes(searchValue);
+
+          card.style.display = matched ? "flex" : "none";
+
+          if (matched) {
+            visibleCount++;
+          }
+        });
+
+        emptyMessage.style.display =
+          visibleCount === 0 ? "block" : "none";
+      });
+
+      /* FONT SIZE */
+
+      let fontSize = 16;
+
+      document.getElementById("increaseFont").addEventListener(
+        "click",
+        function () {
+          fontSize = Math.min(fontSize + 1, 20);
+          document.body.style.fontSize = fontSize + "px";
+        }
+      );
+
+      document.getElementById("decreaseFont").addEventListener(
+        "click",
+        function () {
+          fontSize = Math.max(fontSize - 1, 13);
+          document.body.style.fontSize = fontSize + "px";
+        }
+      );
+
+      /* FOOTER YEAR */
+
+      document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    });
+  </script>
+
+</body>
+</html>
