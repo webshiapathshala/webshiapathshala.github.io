@@ -1,0 +1,1435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>HTML Setup & First Webpage | WEBSHIA Pathshala</title>
+
+  <meta name="description" content="Learn HTML setup, create your first HTML file and build your first webpage step by step in Hindi and English.">
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <style>
+    :root {
+      --primary:#c99a32;
+      --primary-dark:#a87916;
+      --bg:#fff;
+      --surface:#fffaf0;
+      --text:#252525;
+      --muted:#666;
+      --border:#e9e2d4;
+      --shadow:0 5px 20px rgba(0,0,0,.06);
+    }
+
+    body.dark-mode {
+      --bg:#151515;
+      --surface:#242424;
+      --text:#f2f2f2;
+      --muted:#bbb;
+      --border:#383838;
+      --shadow:0 5px 20px rgba(0,0,0,.25);
+    }
+
+    * {
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body {
+      font-family:Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.7;
+      transition:.3s;
+    }
+
+    a {
+      color:var(--primary-dark);
+      text-decoration:none;
+    }
+
+    .top-progress {
+      height:4px;
+      background:var(--border);
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:1000;
+    }
+
+    #readingProgress {
+      height:100%;
+      width:0;
+      background:var(--primary);
+    }
+
+    header {
+      background:var(--bg);
+      border-bottom:1px solid var(--border);
+      padding:13px 5%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      position:sticky;
+      top:4px;
+      z-index:100;
+    }
+
+    .brand {
+      font-size:19px;
+      font-weight:bold;
+      color:var(--text);
+    }
+
+    .brand span {
+      color:var(--primary);
+    }
+
+    .header-actions {
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .header-actions a,
+    .header-actions button {
+      border:1px solid var(--border);
+      background:var(--surface);
+      color:var(--text);
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:13px;
+    }
+
+    .hero {
+      padding:45px 6%;
+      text-align:center;
+      background:var(--surface);
+      border-bottom:1px solid var(--border);
+    }
+
+    .topic-label {
+      display:inline-block;
+      padding:5px 14px;
+      border-radius:30px;
+      background:rgba(201,154,50,.15);
+      color:var(--primary-dark);
+      font-weight:bold;
+      font-size:13px;
+    }
+
+    .hero h1 {
+      font-size:clamp(27px,5vw,42px);
+      margin:15px 0 8px;
+    }
+
+    .hero p {
+      color:var(--muted);
+      max-width:650px;
+      margin:auto;
+    }
+
+    .layout {
+      max-width:1150px;
+      margin:30px auto;
+      padding:0 18px;
+      display:grid;
+      grid-template-columns:260px 1fr;
+      gap:25px;
+      align-items:start;
+    }
+
+    aside {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:18px;
+      position:sticky;
+      top:85px;
+      max-height:80vh;
+      overflow:auto;
+    }
+
+    aside h3 {
+      margin-bottom:12px;
+      color:var(--primary-dark);
+    }
+
+    aside a {
+      display:block;
+      padding:7px 9px;
+      color:var(--text);
+      border-radius:6px;
+      font-size:13px;
+    }
+
+    aside a:hover {
+      background:rgba(201,154,50,.15);
+    }
+
+    main {
+      min-width:0;
+    }
+
+    .lesson-section {
+      background:var(--bg);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:25px;
+      margin-bottom:22px;
+      box-shadow:var(--shadow);
+      scroll-margin-top:90px;
+    }
+
+    .lesson-section h2 {
+      font-size:22px;
+      margin-bottom:14px;
+      color:var(--primary-dark);
+    }
+
+    .lesson-section h3 {
+      margin:17px 0 8px;
+      font-size:17px;
+    }
+
+    .lesson-section p {
+      margin:10px 0;
+    }
+
+    .lesson-section ul,
+    .lesson-section ol {
+      padding-left:23px;
+      margin:12px 0;
+    }
+
+    code {
+      background:var(--surface);
+      padding:2px 5px;
+      border-radius:4px;
+      color:var(--primary-dark);
+      overflow-wrap:anywhere;
+    }
+
+    .code-box {
+      background:#191b22;
+      color:#f5f5f5;
+      border-radius:9px;
+      overflow:hidden;
+      margin:15px 0;
+    }
+
+    .code-heading {
+      padding:10px 14px;
+      background:#292c36;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:13px;
+    }
+
+    .copy-btn {
+      background:var(--primary);
+      color:#171717;
+      border:0;
+      padding:5px 12px;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    pre {
+      padding:17px;
+      overflow-x:auto;
+      line-height:1.6;
+      white-space:pre;
+    }
+
+    pre code {
+      background:none;
+      color:#f5f5f5;
+      padding:0;
+    }
+
+    .note {
+      padding:14px;
+      margin:16px 0;
+      background:var(--surface);
+      border-left:4px solid var(--primary);
+      border-radius:7px;
+    }
+
+    .table-wrap {
+      overflow-x:auto;
+    }
+
+    table {
+      border-collapse:collapse;
+      width:100%;
+      min-width:400px;
+      margin:12px 0;
+    }
+
+    th,td {
+      border:1px solid var(--border);
+      padding:10px;
+      text-align:left;
+    }
+
+    th {
+      background:var(--surface);
+    }
+
+    .quiz-question {
+      border:1px solid var(--border);
+      border-radius:9px;
+      padding:15px;
+      margin:15px 0;
+    }
+
+    .quiz-option {
+      display:block;
+      padding:7px;
+      cursor:pointer;
+    }
+
+    .quiz-option input {
+      margin-right:7px;
+    }
+
+    .quiz-btn,
+    .complete-btn {
+      padding:11px 18px;
+      border:0;
+      border-radius:7px;
+      background:var(--primary);
+      color:#171717;
+      font-weight:bold;
+      cursor:pointer;
+      margin:8px 5px 0 0;
+    }
+
+    #quizResult,
+    #completionMessage {
+      margin-top:14px;
+      font-weight:bold;
+    }
+
+    .completion-box {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:25px;
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    .lesson-navigation {
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin:25px 0;
+    }
+
+    .lesson-navigation a {
+      padding:10px 15px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      font-weight:bold;
+    }
+
+    footer {
+      background:var(--surface);
+      border-top:1px solid var(--border);
+      padding:25px 15px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    footer p {
+      margin:7px;
+    }
+
+    footer a {
+      margin:5px;
+    }
+
+    @media(max-width:800px) {
+      .layout {
+        grid-template-columns:1fr;
+      }
+
+      aside {
+        position:static;
+        max-height:none;
+      }
+    }
+
+    @media(max-width:500px) {
+      header {
+        padding:12px;
+      }
+
+      .brand {
+        font-size:15px;
+      }
+
+      .header-actions a,
+      .header-actions button {
+        padding:7px;
+        font-size:11px;
+      }
+
+      .lesson-section {
+        padding:17px;
+      }
+
+      .lesson-section h2 {
+        font-size:19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="top-progress">
+  <div id="readingProgress"></div>
+</div>
+
+<header>
+  <div class="brand">WEBSHIA <span>Pathshala</span></div>
+
+  <div class="header-actions">
+    <a href="html.html">Course Home</a>
+    <button id="themeToggle" type="button">🌙 Dark</button>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="topic-label">HTML COURSE · TOPIC 02</span>
+
+  <h1>HTML Setup & First Webpage</h1>
+
+  <p>
+    Learn how to set up your HTML workspace, create your
+    first HTML file and build a simple webpage.
+    HTML की शुरुआत practical तरीके से करें।
+  </p>
+</section>
+
+<div class="layout">
+
+<aside>
+  <h3>📚 Topic Contents</h3>
+
+  <a href="#s1">01. Requirements</a>
+  <a href="#s2">02. Code Editor</a>
+  <a href="#s3">03. SPCK Editor</a>
+  <a href="#s4">04. Create a Project</a>
+  <a href="#s5">05. Create HTML File</a>
+  <a href="#s6">06. HTML Structure</a>
+  <a href="#s7">07. index.html</a>
+  <a href="#s8">08. Write HTML Code</a>
+  <a href="#s9">09. Preview Webpage</a>
+  <a href="#s10">10. Open in Browser</a>
+  <a href="#s11">11. Files & Folders</a>
+  <a href="#s12">12. Project Structure</a>
+  <a href="#s13">13. File Paths</a>
+  <a href="#s14">14. Common Errors</a>
+  <a href="#s15">15. Practice Questions</a>
+  <a href="#s16">16. MCQ Quiz</a>
+  <a href="#s17">17. Mini Project</a>
+</aside>
+
+<main>
+
+<!-- SECTION 1 -->
+
+<section class="lesson-section" id="s1">
+  <h2>01. Requirements for Learning HTML</h2>
+
+  <p>
+    Before learning HTML, you need a few basic tools.
+    You do not need an expensive computer or advanced software.
+  </p>
+
+  <h3>Basic Requirements</h3>
+
+  <ul>
+    <li>A mobile phone, tablet or computer.</li>
+    <li>A code editor to write HTML code.</li>
+    <li>A web browser to view your webpage.</li>
+    <li>Basic understanding of files and folders.</li>
+    <li>Interest and regular practice.</li>
+  </ul>
+
+  <div class="note">
+    You can learn and practise HTML on a mobile phone
+    using a suitable code editor such as SPCK Editor.
+  </div>
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="lesson-section" id="s2">
+  <h2>02. What is a Code Editor?</h2>
+
+  <p>
+    A code editor is an application or software used
+    to write and edit programming or markup code.
+  </p>
+
+  <p>
+    Hindi: Code editor एक ऐसा software है जिसमें हम
+    HTML, CSS और JavaScript का code लिखते हैं।
+  </p>
+
+  <h3>Examples of Code Editors</h3>
+
+  <ul>
+    <li>Visual Studio Code</li>
+    <li>SPCK Editor</li>
+    <li>Sublime Text</li>
+    <li>Notepad++</li>
+  </ul>
+
+  <div class="note">
+    A code editor helps you write and organise code.
+    A browser is used to display the resulting webpage.
+  </div>
+</section>
+
+<!-- SECTION 3 -->
+
+<section class="lesson-section" id="s3">
+  <h2>03. Introduction to SPCK Editor</h2>
+
+  <p>
+    SPCK Editor is a mobile code editor that allows you
+    to create and edit web development projects.
+  </p>
+
+  <h3>What can you do with SPCK Editor?</h3>
+
+  <ul>
+    <li>Create HTML files.</li>
+    <li>Write CSS styles.</li>
+    <li>Write JavaScript code.</li>
+    <li>Organise project files.</li>
+    <li>Preview webpages.</li>
+  </ul>
+
+  <h3>Important Interface Areas</h3>
+
+  <ol>
+    <li>File Explorer: Shows your project files.</li>
+    <li>Editor: Where you write code.</li>
+    <li>Tabs: Switch between open files.</li>
+    <li>Preview: View your webpage.</li>
+    <li>Save: Save your code changes.</li>
+  </ol>
+
+  <div class="note">
+    SPCK Editor के अलग versions में buttons और interface
+    थोड़े अलग दिखाई दे सकते हैं।
+  </div>
+</section>
+
+<!-- SECTION 4 -->
+
+<section class="lesson-section" id="s4">
+  <h2>04. Create Your First Project</h2>
+
+  <p>
+    A project is a collection of files and folders
+    that work together to create a website.
+  </p>
+
+  <h3>Steps</h3>
+
+  <ol>
+    <li>Open SPCK Editor.</li>
+    <li>Find the option to create a new project.</li>
+    <li>Choose an empty or basic HTML project if available.</li>
+    <li>Give your project a name.</li>
+    <li>Open the created project.</li>
+  </ol>
+
+  <p>
+    Example project name: <code>MyFirstWebsite</code>
+  </p>
+
+  <div class="note">
+    Project names should be simple and easy to understand.
+    Avoid unnecessary spaces and special characters.
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+
+<section class="lesson-section" id="s5">
+  <h2>05. Create Your First HTML File</h2>
+
+  <p>
+    After creating a project, create a new file.
+    Save it with the name:
+  </p>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>File Name</span>
+      <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <pre><code>index.html</code></pre>
+  </div>
+
+  <h3>Why this name?</h3>
+
+  <p>
+    Many web servers and hosting platforms use
+    <code>index.html</code> as the default homepage file.
+  </p>
+
+  <p>
+    Other valid HTML filenames include:
+  </p>
+
+  <ul>
+    <li><code>about.html</code></li>
+    <li><code>contact.html</code></li>
+    <li><code>services.html</code></li>
+    <li><code>gallery.html</code></li>
+  </ul>
+</section>
+
+<!-- SECTION 6 -->
+
+<section class="lesson-section" id="s6">
+  <h2>06. Understand the HTML Structure</h2>
+
+  <p>
+    Every basic HTML document has a standard structure.
+  </p>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>HTML Structure</span>
+      <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+    content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My Website&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;Hello World&lt;/h1&gt;
+  &lt;p&gt;My first webpage.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </div>
+
+  <h3>Understanding the Structure</h3>
+
+  <ul>
+    <li><code>DOCTYPE</code>: Declares the HTML document type.</li>
+    <li><code>html</code>: Root element.</li>
+    <li><code>head</code>: Contains metadata.</li>
+    <li><code>meta charset</code>: Sets character encoding.</li>
+    <li><code>title</code>: Sets the browser tab title.</li>
+    <li><code>body</code>: Contains visible webpage content.</li>
+  </ul>
+</section>
+
+<!-- SECTION 7 -->
+
+<section class="lesson-section" id="s7">
+  <h2>07. Importance of index.html</h2>
+
+  <p>
+    The file <code>index.html</code> is commonly used
+    as the homepage of a website.
+  </p>
+
+  <h3>Example Website Structure</h3>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>Website Files</span>
+      <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <pre><code>MyWebsite/
+|
+|-- index.html
+|-- about.html
+|-- contact.html
+|-- style.css
+|-- script.js
+|
+|-- images/
+    |-- logo.png
+    |-- photo.jpg</code></pre>
+  </div>
+
+  <p>
+    When a visitor opens the main website address,
+    the hosting platform can display index.html by default.
+  </p>
+
+  <div class="note">
+    Remember: index.html is a common convention,
+    not a special HTML tag or language feature.
+  </div>
+</section>
+
+<!-- SECTION 8 -->
+
+<section class="lesson-section" id="s8">
+  <h2>08. Write Your First HTML Code</h2>
+
+  <p>
+    Now write a simple webpage in your
+    <code>index.html</code> file.
+  </p>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>My First Webpage</span>
+      <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+
+  &lt;p&gt;I am learning HTML.&lt;/p&gt;
+
+  &lt;h2&gt;About Me&lt;/h2&gt;
+
+  &lt;p&gt;I want to become a web developer.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </div>
+
+  <p>
+    Save your file after writing the code.
+  </p>
+</section>
+
+<!-- SECTION 9 -->
+
+<section class="lesson-section" id="s9">
+  <h2>09. Preview Your Webpage</h2>
+
+  <p>
+    Preview allows you to see how your HTML code
+    appears as a webpage.
+  </p>
+
+  <h3>Steps in SPCK Editor</h3>
+
+  <ol>
+    <li>Open your HTML file.</li>
+    <li>Save your changes.</li>
+    <li>Find the Preview or Run option.</li>
+    <li>Open the preview.</li>
+    <li>Check the displayed webpage.</li>
+  </ol>
+
+  <p>
+    If the code is correct, you should see:
+  </p>
+
+  <ul>
+    <li>Welcome to My Website</li>
+    <li>I am learning HTML.</li>
+    <li>About Me</li>
+    <li>I want to become a web developer.</li>
+  </ul>
+
+  <div class="note">
+    If the preview does not update, save the file and
+    refresh or reopen the preview.
+  </div>
+</section>
+
+<!-- SECTION 10 -->
+
+<section class="lesson-section" id="s10">
+  <h2>10. Open HTML in a Web Browser</h2>
+
+  <p>
+    A browser interprets HTML and displays the webpage.
+  </p>
+
+  <h3>Examples of Browsers</h3>
+
+  <ul>
+    <li>Google Chrome</li>
+    <li>Mozilla Firefox</li>
+    <li>Microsoft Edge</li>
+    <li>Safari</li>
+  </ul>
+
+  <p>
+    Depending on your editor and device, you can open
+    a local HTML file in a browser or use the editor preview.
+  </p>
+
+  <div class="note">
+    You do not need to publish your webpage on the internet
+    just to practise HTML.
+  </div>
+</section>
+
+<!-- SECTION 11 -->
+
+<section class="lesson-section" id="s11">
+  <h2>11. Organise Files and Folders</h2>
+
+  <p>
+    A well-organised project is easier to understand
+    and maintain.
+  </p>
+
+  <h3>Common Website Files</h3>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>File</th>
+        <th>Purpose</th>
+      </tr>
+      <tr>
+        <td>index.html</td>
+        <td>Homepage</td>
+      </tr>
+      <tr>
+        <td>about.html</td>
+        <td>About page</td>
+      </tr>
+      <tr>
+        <td>style.css</td>
+        <td>Website styling</td>
+      </tr>
+      <tr>
+        <td>script.js</td>
+        <td>Website interactivity</td>
+      </tr>
+      <tr>
+        <td>logo.png</td>
+        <td>Website logo image</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 12 -->
+
+<section class="lesson-section" id="s12">
+  <h2>12. Create a Good Project Structure</h2>
+
+  <p>
+    You can keep images, CSS and JavaScript in separate folders.
+  </p>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>Recommended Structure</span>
+      <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <pre><code>MyWebsite/
+|
+|-- index.html
+|-- about.html
+|
+|-- css/
+|   |-- style.css
+|
+|-- js/
+|   |-- script.js
+|
+|-- images/
+    |-- logo.png
+    |-- banner.jpg</code></pre>
+  </div>
+
+  <p>
+    This structure keeps your website files organised.
+  </p>
+</section>
+
+<!-- SECTION 13 -->
+
+<section class="lesson-section" id="s13">
+  <h2>13. Understanding File Paths</h2>
+
+  <p>
+    A file path tells the browser where a file is located.
+  </p>
+
+  <h3>Example 1: Same Folder</h3>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>Same Folder</span>
+      <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <pre><code>&lt;img src="logo.png" alt="Website Logo"&gt;</code></pre>
+  </div>
+
+  <p>
+    If the image is in the same folder as the HTML file,
+    you can use its filename.
+  </p>
+
+  <h3>Example 2: Inside Images Folder</h3>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>Images Folder</span>
+      <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <pre><code>&lt;img src="images/logo.png" alt="Website Logo"&gt;</code></pre>
+  </div>
+
+  <h3>Example 3: Link to Another HTML File</h3>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>HTML Link</span>
+      <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <pre><code>&lt;a href="about.html"&gt;About Us&lt;/a&gt;</code></pre>
+  </div>
+
+  <div class="note">
+    File and folder names must match the actual names.
+    On many hosting systems, uppercase and lowercase
+    letters matter.
+  </div>
+</section>
+
+<!-- SECTION 14 -->
+
+<section class="lesson-section" id="s14">
+  <h2>14. Common Setup Errors</h2>
+
+  <ol>
+    <li>
+      <strong>Wrong extension:</strong>
+      Save your file as <code>.html</code>.
+    </li>
+    <li>
+      <strong>Wrong filename:</strong>
+      Check spelling and capital letters.
+    </li>
+    <li>
+      <strong>Missing closing tags:</strong>
+      Close elements where required.
+    </li>
+    <li>
+      <strong>Wrong file path:</strong>
+      Check folder names and locations.
+    </li>
+    <li>
+      <strong>Unsaved changes:</strong>
+      Save before previewing.
+    </li>
+    <li>
+      <strong>Incorrect project file:</strong>
+      Make sure you are opening the correct HTML file.
+    </li>
+  </ol>
+
+  <div class="note">
+    Debugging means finding and correcting errors in your code.
+  </div>
+</section>
+
+<!-- SECTION 15 -->
+
+<section class="lesson-section" id="s15">
+  
+  
+<h2>15. Practice Questions</h2>
+
+<h3>Short Answer Questions</h3>
+
+<ol>
+  <li>What is a code editor?</li>
+  <li>Name two code editors.</li>
+  <li>What is SPCK Editor?</li>
+  <li>What is an HTML project?</li>
+  <li>Which filename is commonly used for a homepage?</li>
+  <li>What is a web browser?</li>
+  <li>What is the purpose of Preview?</li>
+  <li>Why should we organise files and folders?</li>
+  <li>What is a file path?</li>
+  <li>What is debugging?</li>
+</ol>
+
+<h3>Answer Key</h3>
+
+<ol>
+  <li>A software application used to write and edit code.</li>
+  <li>VS Code and SPCK Editor.</li>
+  <li>A mobile code editor for web development.</li>
+  <li>A collection of files and folders for a website.</li>
+  <li>index.html.</li>
+  <li>Software used to display webpages.</li>
+  <li>To view the result of your HTML code.</li>
+  <li>To make a project easier to manage.</li>
+  <li>The location of a file in a project.</li>
+  <li>Finding and correcting errors in code.</li>
+</ol>
+</section>
+
+<!-- SECTION 16 -->
+
+<section class="lesson-section" id="s16">
+<h2>16. MCQ Quiz</h2>
+
+<p>Choose the correct answer for each question.</p>
+
+<form id="quizForm">
+
+  <div class="quiz-question">
+    <p><strong>1. Which file extension is used for HTML?</strong></p>
+
+    <label class="quiz-option">
+      <input type="radio" name="q1" value="a"> .css
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q1" value="b"> .html
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q1" value="c"> .js
+    </label>
+  </div>
+
+  <div class="quiz-question">
+    <p><strong>2. Which filename is commonly used as a homepage?</strong></p>
+
+    <label class="quiz-option">
+      <input type="radio" name="q2" value="a"> contact.html
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q2" value="b"> style.css
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q2" value="c"> index.html
+    </label>
+  </div>
+
+  <div class="quiz-question">
+    <p><strong>3. Which software displays webpages?</strong></p>
+
+    <label class="quiz-option">
+      <input type="radio" name="q3" value="a"> Browser
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q3" value="b"> Calculator
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q3" value="c"> Music Player
+    </label>
+  </div>
+
+  <div class="quiz-question">
+    <p><strong>4. What is a code editor used for?</strong></p>
+
+    <label class="quiz-option">
+      <input type="radio" name="q4" value="a"> Watching movies
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q4" value="b"> Writing and editing code
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q4" value="c"> Playing games
+    </label>
+  </div>
+
+  <div class="quiz-question">
+    <p><strong>5. Which folder can store website images?</strong></p>
+
+    <label class="quiz-option">
+      <input type="radio" name="q5" value="a"> images
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q5" value="b"> audio
+    </label>
+
+    <label class="quiz-option">
+      <input type="radio" name="q5" value="c"> documents-only
+    </label>
+  </div>
+
+  <button type="submit" class="quiz-btn">Submit Quiz</button>
+
+  <button type="button" class="quiz-btn" id="resetQuiz">
+    Try Again
+  </button>
+
+</form>
+
+<div id="quizResult" aria-live="polite"></div>
+</section>
+
+<!-- SECTION 17 -->
+
+<section class="lesson-section" id="s17">
+<h2>17. Mini Project: My First Website</h2>
+
+<p>
+  Now create a simple personal website using the setup
+  and HTML structure you have learned.
+</p>
+
+<h3>Project Requirements</h3>
+
+<ul>
+  <li>Create a project named MyFirstWebsite.</li>
+  <li>Create a file named index.html.</li>
+  <li>Add a title to your webpage.</li>
+  <li>Add a main heading.</li>
+  <li>Add an introduction paragraph.</li>
+  <li>Create an About Me section.</li>
+  <li>Add a link to about.html.</li>
+  <li>Save and preview your webpage.</li>
+</ul>
+
+<h3>Sample Code</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>My First Website</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+
+  &lt;p&gt;
+    Hello! I am learning web development.
+  &lt;/p&gt;
+
+  &lt;h2&gt;About Me&lt;/h2&gt;
+
+  &lt;p&gt;
+    I enjoy learning new skills.
+  &lt;/p&gt;
+
+  &lt;a href="about.html"&gt;About Us&lt;/a&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+
+<div class="note">
+  <strong>Your Challenge:</strong>
+  Create your own webpage and change the text.
+  Try adding your own heading, paragraphs and links.
+</div>
+</section>
+
+<!-- COMPLETION -->
+
+<div class="completion-box">
+
+  <h2>🎉 Topic 02 Completed?</h2>
+
+  <p>
+    Complete the lessons, answer the quiz and build
+    your mini project before marking this topic complete.
+  </p>
+
+  <button class="complete-btn" id="completeTopic" type="button">
+    ✓ Mark as Completed
+  </button>
+
+  <div id="completionMessage" aria-live="polite"></div>
+
+</div>
+
+<div class="lesson-navigation">
+  <a href="html-introduction.html">← Previous Topic</a>
+  <a href="html.html">Course Home</a>
+  <a href="html-elements.html">Next: Topic 03 →</a>
+</div>
+
+</main>
+</div>
+
+<footer>
+  <p><strong>WEBSHIA Pathshala</strong></p>
+  <p>Learn • Practice • Build</p>
+
+  <p>
+    <a href="index.html">Home</a>
+    <a href="html.html">HTML Course</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </p>
+
+  <p>
+    © <span id="year"></span> WEBSHIA Pathshala. All Rights Reserved.
+  </p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // THEME
+
+  const themeButton = document.getElementById("themeToggle");
+
+  function getTheme() {
+    try {
+      return localStorage.getItem("webshia-theme") || "light";
+    } catch (error) {
+      return "light";
+    }
+  }
+
+  function applyTheme(theme) {
+    document.body.classList.toggle("dark-mode", theme === "dark");
+
+    themeButton.textContent =
+      theme === "dark" ? "☀️ Light" : "🌙 Dark";
+  }
+
+  applyTheme(getTheme());
+
+  themeButton.addEventListener("click", function () {
+    const newTheme =
+      document.body.classList.contains("dark-mode")
+        ? "light"
+        : "dark";
+
+    try {
+      localStorage.setItem("webshia-theme", newTheme);
+    } catch (error) {}
+
+    applyTheme(newTheme);
+  });
+
+  // READING PROGRESS
+
+  const progress = document.getElementById("readingProgress");
+
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+
+    const height =
+      document.documentElement.scrollHeight -
+      document.documentElement.clientHeight;
+
+    const percentage =
+      height > 0 ? (scrollTop / height) * 100 : 0;
+
+    progress.style.width = percentage + "%";
+  }
+
+  window.addEventListener("scroll", updateProgress);
+  updateProgress();
+
+  // COPY BUTTONS
+
+  document.querySelectorAll(".copy-btn").forEach(function (button) {
+
+    button.addEventListener("click", async function () {
+
+      const code = button
+        .closest(".code-box")
+        .querySelector("pre code").innerText;
+
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied!";
+      } catch (error) {
+        button.textContent = "Copy unavailable";
+      }
+
+      setTimeout(function () {
+        button.textContent = "Copy";
+      }, 1800);
+
+    });
+
+  });
+
+  // QUIZ
+
+  const quizForm = document.getElementById("quizForm");
+
+  const quizResult = document.getElementById("quizResult");
+
+  const answers = {
+    q1: "b",
+    q2: "c",
+    q3: "a",
+    q4: "b",
+    q5: "a"
+  };
+
+  quizForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    let score = 0;
+    let unanswered = 0;
+
+    Object.keys(answers).forEach(function (question) {
+
+      const selected = quizForm.querySelector(
+        'input[name="' + question + '"]:checked'
+      );
+
+      if (!selected) {
+        unanswered++;
+      } else if (selected.value === answers[question]) {
+        score++;
+      }
+
+    });
+
+    if (unanswered > 0) {
+      quizResult.textContent =
+        "Please answer all questions first.";
+      return;
+    }
+
+    quizResult.textContent =
+      "Your Score: " + score + " / 5";
+
+    if (score === 5) {
+      quizResult.textContent += " — Excellent!";
+    } else if (score >= 3) {
+      quizResult.textContent += " — Good work!";
+    } else {
+      quizResult.textContent += " — Review and try again.";
+    }
+
+  });
+
+  document.getElementById("resetQuiz").addEventListener(
+    "click",
+    function () {
+      quizForm.reset();
+      quizResult.textContent = "";
+    }
+  );
+
+  // COMPLETION
+
+  const completeButton =
+    document.getElementById("completeTopic");
+
+  const completionMessage =
+    document.getElementById("completionMessage");
+
+  function getCompleted() {
+    try {
+      return JSON.parse(
+        localStorage.getItem("webshia-html-completed") || "[]"
+      );
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function updateCompletion() {
+
+    if (getCompleted().includes("02")) {
+
+      completeButton.textContent = "✓ Topic Completed";
+
+      completionMessage.textContent =
+        "Great work! Topic 02 is already completed.";
+
+    }
+
+  }
+
+  updateCompletion();
+
+  completeButton.addEventListener("click", function () {
+
+    const completed = getCompleted();
+
+    if (!completed.includes("02")) {
+      completed.push("02");
+    }
+
+    try {
+
+      localStorage.setItem(
+        "webshia-html-completed",
+        JSON.stringify(completed)
+      );
+
+      completeButton.textContent = "✓ Topic Completed";
+
+      completionMessage.textContent =
+        "Congratulations! Topic 02 completed successfully.";
+
+    } catch (error) {
+
+      completionMessage.textContent =
+        "Progress could not be saved in this browser.";
+
+    }
+
+  });
+
+  // FOOTER YEAR
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+});
+</script>
+
+</body>
+</html>

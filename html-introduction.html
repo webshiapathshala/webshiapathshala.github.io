@@ -1,0 +1,1656 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Introduction to HTML - Topic 01 | WEBSHIA Pathshala</title>
+
+  <meta name="description" content="Learn HTML basics, history, features, uses, tags, structure and your first HTML program in Hindi and English.">
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <style>
+    :root {
+      --primary: #c99a32;
+      --primary-dark: #a87916;
+      --bg: #ffffff;
+      --surface: #fffaf0;
+      --text: #252525;
+      --muted: #666666;
+      --border: #e9e2d4;
+      --header: #ffffff;
+      --code: #20242c;
+      --shadow: 0 5px 20px rgba(0,0,0,.06);
+    }
+
+    body.dark-mode {
+      --bg: #151515;
+      --surface: #242424;
+      --text: #f2f2f2;
+      --muted: #bbbbbb;
+      --border: #383838;
+      --header: #1c1c1c;
+      --code: #101318;
+      --shadow: 0 5px 20px rgba(0,0,0,.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: .3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    /* READING PROGRESS */
+
+    .reading-track {
+      height: 4px;
+      background: var(--border);
+    }
+
+    .reading-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+    }
+
+    /* HERO */
+
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 35px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 17px;
+    }
+
+    .breadcrumb a {
+      color: var(--primary-dark);
+    }
+
+    .topic-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 30px;
+      background: rgba(201,154,50,.15);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    body.dark-mode .topic-badge {
+      color: #e7bd61;
+    }
+
+    .hero h1 {
+      font-size: clamp(27px, 5vw, 40px);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 14px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* LAYOUT */
+
+    .layout {
+      max-width: 1200px;
+      margin: 25px auto;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 25px;
+      align-items: start;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 17px;
+      position: sticky;
+      top: 80px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+    }
+
+    .sidebar h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 8px 9px;
+      border-radius: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .sidebar a:hover {
+      background: rgba(201,154,50,.13);
+      color: var(--primary-dark);
+    }
+
+    body.dark-mode .sidebar a:hover {
+      color: #e7bd61;
+    }
+
+    /* LESSON */
+
+    .lesson {
+      min-width: 0;
+    }
+
+    .lesson-section {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 85px;
+    }
+
+    .lesson-section h2 {
+      font-size: 21px;
+      margin-bottom: 13px;
+      line-height: 1.4;
+    }
+
+    .lesson-section h3 {
+      font-size: 16px;
+      margin: 16px 0 8px;
+    }
+
+    .lesson-section p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 11px;
+    }
+
+    .lesson-section ul,
+    .lesson-section ol {
+      padding-left: 22px;
+      margin: 10px 0 14px;
+      font-size: 14px;
+    }
+
+    .lesson-section li {
+      margin-bottom: 6px;
+    }
+
+    .highlight {
+      color: var(--primary-dark);
+      font-weight: bold;
+    }
+
+    body.dark-mode .highlight {
+      color: #e7bd61;
+    }
+
+    .note {
+      padding: 14px;
+      background: var(--surface);
+      border-left: 4px solid var(--primary);
+      border-radius: 7px;
+      margin: 15px 0;
+      font-size: 13px;
+    }
+
+    /* CODE */
+
+    .code-box {
+      background: var(--code);
+      color: #e9edf5;
+      border-radius: 9px;
+      margin: 13px 0;
+      overflow: hidden;
+    }
+
+    .code-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 13px;
+      background: rgba(255,255,255,.07);
+      font-size: 12px;
+      color: #f0c66b;
+    }
+
+    .copy-btn {
+      border: 1px solid rgba(255,255,255,.2);
+      background: transparent;
+      color: white;
+      border-radius: 5px;
+      padding: 5px 9px;
+      font-size: 11px;
+    }
+
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      white-space: pre;
+    }
+
+    code {
+      font-family: Consolas, monospace;
+    }
+
+    p code, li code {
+      background: var(--surface);
+      color: var(--primary-dark);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    /* TABLE */
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 13px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 400px;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 11px;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface);
+    }
+
+    /* QUIZ */
+
+    .quiz-question {
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 9px;
+      margin-bottom: 13px;
+    }
+
+    .quiz-question p {
+      color: var(--text);
+      font-weight: bold;
+    }
+
+    .quiz-option {
+      display: block;
+      padding: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .quiz-option input {
+      margin-right: 7px;
+    }
+
+    .quiz-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 17px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    #quizResult {
+      margin-top: 13px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* COMPLETION */
+
+    .completion-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .completion-box h2 {
+      margin-bottom: 8px;
+    }
+
+    .completion-box p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .complete-btn {
+      background: var(--primary);
+      color: white;
+      padding: 11px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    #completionMessage {
+      margin-top: 12px;
+      color: #23864c;
+      font-weight: bold;
+    }
+
+    /* BOTTOM NAVIGATION */
+
+    .lesson-navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .lesson-navigation a {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: var(--surface);
+    }
+
+    .lesson-navigation a:hover {
+      border-color: var(--primary);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--header);
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 5px;
+    }
+
+    footer a {
+      color: var(--primary-dark);
+      margin: 0 6px;
+      font-size: 12px;
+    }
+
+    @media(max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .sidebar-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3px;
+      }
+    }
+
+    @media(max-width: 520px) {
+      .navbar {
+        padding: 9px 10px;
+      }
+
+      .brand {
+        font-size: 13px;
+      }
+
+      .brand img {
+        width: 32px;
+        height: 32px;
+      }
+
+      .nav-btn {
+        padding: 7px 8px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 25px 15px;
+      }
+
+      .layout {
+        padding: 0 11px;
+        margin-top: 15px;
+      }
+
+      .lesson-section {
+        padding: 16px;
+      }
+
+      .lesson-section h2 {
+        font-size: 19px;
+      }
+
+      .sidebar-links {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <nav class="navbar">
+
+      <a href="index.html" class="brand">
+        <img src="logo1.png" alt="WEBSHIA Pathshala">
+        <span>WEBSHIA Pathshala</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="html.html" class="nav-btn">HTML Course</a>
+        <button class="nav-btn" id="themeToggle" type="button">
+          🌙 Dark
+        </button>
+      </div>
+
+    </nav>
+
+    <div class="reading-track">
+      <div class="reading-fill" id="readingProgress"></div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-inner">
+
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> /
+        <a href="html.html">HTML Course</a> /
+        Topic 01
+      </div>
+
+      <span class="topic-badge">TOPIC 01 · BEGINNER LEVEL</span>
+
+      <h1>Introduction to HTML</h1>
+
+      <p>
+        Learn what HTML is, how it works, its history, features,
+        uses and how to create your first HTML webpage.
+      </p>
+
+      <div class="hero-meta">
+        <span>📘 Hindi + English</span>
+        <span>💻 Practical Examples</span>
+        <span>📝 Practice Questions</span>
+        <span>🎯 Beginner Friendly</span>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <h3>📚 Topic Contents</h3>
+
+      <div class="sidebar-links">
+        <a href="#s1">01. What is HTML?</a>
+        <a href="#s2">02. Full Form of HTML</a>
+        <a href="#s3">03. History of HTML</a>
+        <a href="#s4">04. Who Created HTML?</a>
+        <a href="#s5">05. Why Learn HTML?</a>
+        <a href="#s6">06. Features of HTML</a>
+        <a href="#s7">07. Uses of HTML</a>
+        <a href="#s8">08. How HTML Works</a>
+        <a href="#s9">09. HTML vs CSS vs JS</a>
+        <a href="#s10">10. Web Browser</a>
+        <a href="#s11">11. HTML Tags</a>
+        <a href="#s12">12. Basic Structure</a>
+        <a href="#s13">13. First HTML Example</a>
+        <a href="#s14">14. HTML File Extension</a>
+        <a href="#s15">15. Important Terms</a>
+        <a href="#s16">16. Common Mistakes</a>
+        <a href="#s17">17. Practice Questions</a>
+        <a href="#s18">18. MCQ Quiz</a>
+        <a href="#s19">19. Mini Project</a>
+      </div>
+
+    </aside>
+
+    <!-- LESSON CONTENT -->
+
+    <main class="lesson">
+
+      <!-- SECTION 1 -->
+
+      <section class="lesson-section" id="s1">
+        <h2>01. What is HTML?</h2>
+
+        <p>
+          <strong>English:</strong> HTML is the standard markup language
+          used to create and structure content on webpages.
+        </p>
+
+        <p>
+          <strong>Hindi:</strong> HTML एक markup language है जिसका
+          उपयोग webpage का structure बनाने के लिए किया जाता है।
+          इससे हम webpage पर headings, paragraphs, images, links,
+          lists और अन्य content जोड़ सकते हैं।
+        </p>
+
+        <h3>Example</h3>
+
+        <p>
+          जब आप किसी website पर heading, paragraph या image देखते हैं,
+          तो इन elements की structure बनाने में HTML का उपयोग होता है।
+        </p>
+
+        <div class="note">
+          <strong>Important:</strong> HTML एक programming language नहीं,
+          बल्कि एक markup language है।
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+
+      <section class="lesson-section" id="s2">
+        <h2>02. Full Form of HTML</h2>
+
+        <p>
+          HTML stands for <span class="highlight">HyperText Markup Language</span>.
+        </p>
+
+        <h3>Meaning of Each Word</h3>
+
+        <ul>
+          <li><strong>HyperText:</strong> Text that can contain links to other pages or resources.</li>
+          <li><strong>Markup:</strong> Tags used to identify and structure content.</li>
+          <li><strong>Language:</strong> A system of rules and symbols used to communicate information.</li>
+        </ul>
+
+        <p>
+          Hindi: HyperText का अर्थ ऐसा text है जिसमें links हो सकते हैं।
+          Markup का अर्थ tags की मदद से content को structure देना है।
+        </p>
+      </section>
+
+      <!-- SECTION 3 -->
+
+      <section class="lesson-section" id="s3">
+        <h2>03. History of HTML</h2>
+
+        <p>
+          HTML was developed to make it easier to share and connect
+          documents over the internet.
+        </p>
+
+        <p>
+          HTML की शुरुआत 1990 के आसपास हुई थी। समय के साथ इसमें
+          कई improvements किए गए और आधुनिक websites के लिए
+          नए elements और features जोड़े गए।
+        </p>
+
+        <h3>Important Versions</h3>
+
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>Version</th>
+              <th>Year</th>
+              <th>Information</th>
+            </tr>
+            <tr>
+              <td>HTML</td>
+              <td>1991</td>
+              <td>Early version of HTML</td>
+            </tr>
+            <tr>
+              <td>HTML 2.0</td>
+              <td>1995</td>
+              <td>Standardized version</td>
+            </tr>
+            <tr>
+              <td>HTML 3.2</td>
+              <td>1997</td>
+              <td>More presentation features</td>
+            </tr>
+            <tr>
+              <td>HTML 4.01</td>
+              <td>1999</td>
+              <td>Improved structure and standards</td>
+            </tr>
+            <tr>
+              <td>HTML5</td>
+              <td>2014</td>
+              <td>Modern multimedia and semantic features</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="note">
+          Modern HTML is maintained as a living standard.
+          HTML5 is commonly used to refer to the modern generation of HTML.
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+
+      <section class="lesson-section" id="s4">
+        <h2>04. Who Created HTML?</h2>
+
+        <p>
+          HTML was created by <strong>Tim Berners-Lee</strong>,
+          a British computer scientist.
+        </p>
+
+        <p>
+          उन्होंने World Wide Web के विकास में महत्वपूर्ण भूमिका निभाई।
+          HTML को documents को एक-दूसरे से link करने और information
+          share करने के लिए विकसित किया गया था।
+        </p>
+
+        <div class="note">
+          <strong>Remember:</strong> Tim Berners-Lee is known as
+          the inventor of the World Wide Web.
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+
+      <section class="lesson-section" id="s5">
+        <h2>05. Why Learn HTML?</h2>
+
+        <p>
+          HTML सीखना web development की शुरुआत करने के लिए
+          बहुत उपयोगी है।
+        </p>
+
+        <ul>
+          <li>To create webpages.</li>
+          <li>To build website structures.</li>
+          <li>To display text, images and links.</li>
+          <li>To understand how websites are organized.</li>
+          <li>To learn CSS and JavaScript more easily.</li>
+          <li>To create personal and educational websites.</li>
+        </ul>
+
+        <p>
+          Hindi: यदि आप अपनी website बनाना चाहते हैं, तो HTML
+          सीखना एक अच्छा पहला कदम है।
+        </p>
+      </section>
+
+      <!-- SECTION 6 -->
+
+      <section class="lesson-section" id="s6">
+        <h2>06. Features of HTML</h2>
+
+        <p>Important features of HTML include:</p>
+
+        <ol>
+          <li><strong>Easy to Learn:</strong> HTML has a beginner-friendly structure.</li>
+          <li><strong>Platform Independent:</strong> HTML documents can be opened on different operating systems and devices using browsers.</li>
+          <li><strong>Hyperlinks:</strong> It connects one webpage to another.</li>
+          <li><strong>Multimedia:</strong> It supports images, audio and video elements.</li>
+          <li><strong>Semantic Elements:</strong> It provides meaningful elements such as header, main and footer.</li>
+          <li><strong>Works with CSS:</strong> CSS can style HTML content.</li>
+          <li><strong>Works with JavaScript:</strong> JavaScript can add interactivity to webpages.</li>
+        </ol>
+      </section>
+
+      <!-- SECTION 7 -->
+
+      <section class="lesson-section" id="s7">
+        <h2>07. Uses of HTML</h2>
+
+        <p>HTML is used in many types of digital projects:</p>
+
+        <ul>
+          <li>Educational websites</li>
+          <li>Business websites</li>
+          <li>Personal blogs</li>
+          <li>Online portfolios</li>
+          <li>News websites</li>
+          <li>Online shopping websites</li>
+          <li>Web applications</li>
+          <li>Documentation websites</li>
+        </ul>
+
+        <p>
+          लगभग हर सामान्य website में HTML का उपयोग content
+          को structure करने के लिए किया जाता है।
+        </p>
+      </section>
+
+      <!-- SECTION 8 -->
+
+      <section class="lesson-section" id="s8">
+        <h2>08. How HTML Works</h2>
+
+        <p>
+          HTML code को browser पढ़ता है और उसके आधार पर webpage
+          display करता है।
+        </p>
+
+        <ol>
+          <li>Developer HTML code लिखता है।</li>
+          <li>Code को <code>.html</code> file में save किया जाता है।</li>
+          <li>Browser उस HTML file को open करता है।</li>
+          <li>Browser HTML elements को समझकर webpage render करता है।</li>
+        </ol>
+
+        <h3>Simple Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>HTML Code</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code>&lt;h1&gt;Hello World&lt;/h1&gt;
+&lt;p&gt;Welcome to my website.&lt;/p&gt;</code></pre>
+        </div>
+
+        <p>
+          Browser इस code को एक heading और एक paragraph के रूप में दिखाएगा।
+        </p>
+      </section>
+
+      <!-- SECTION 9 -->
+
+      <section class="lesson-section" id="s9">
+        <h2>09. HTML vs CSS vs JavaScript</h2>
+
+        <p>
+          HTML, CSS और JavaScript web development की तीन
+          महत्वपूर्ण technologies हैं।
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>Technology</th>
+              <th>Main Purpose</th>
+              <th>Example</th>
+            </tr>
+            <tr>
+              <td>HTML</td>
+              <td>Structure</td>
+              <td>Heading, paragraph</td>
+            
+        </tr>
+        <tr>
+          <td>CSS</td>
+          <td>Design and styling</td>
+          <td>Colors, layout</td>
+        </tr>
+        <tr>
+          <td>JavaScript</td>
+          <td>Interactivity</td>
+          <td>Buttons, actions</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Easy Example:</strong>
+      HTML = घर का ढांचा,
+      CSS = घर की सजावट,
+      JavaScript = घर की interactive सुविधाएँ।
+    </div>
+  </section>
+
+  <!-- SECTION 10 -->
+
+  <section class="lesson-section" id="s10">
+    <h2>10. What is a Web Browser?</h2>
+
+    <p>
+      A web browser is software used to access and display
+      webpages on the internet or from local files.
+    </p>
+
+    <p>
+      Hindi: Web browser एक software है जिसकी मदद से हम
+      websites और HTML pages देख सकते हैं।
+    </p>
+
+    <h3>Examples of Web Browsers</h3>
+
+    <ul>
+      <li>Google Chrome</li>
+      <li>Mozilla Firefox</li>
+      <li>Microsoft Edge</li>
+      <li>Safari</li>
+      <li>Opera</li>
+    </ul>
+
+    <p>
+      आप अपने SPCK Editor के Preview में भी HTML webpage
+      को देख सकते हैं।
+    </p>
+  </section>
+
+  <!-- SECTION 11 -->
+
+  <section class="lesson-section" id="s11">
+    <h2>11. What is an HTML Tag?</h2>
+
+    <p>
+      HTML tags are keywords written inside angle brackets.
+      They tell the browser how content is structured.
+    </p>
+
+    <p>
+      Hindi: HTML tag angle brackets
+      <code>&lt; &gt;</code> के अंदर लिखा जाता है।
+    </p>
+
+    <h3>Example</h3>
+
+    <div class="code-box">
+      <div class="code-heading">
+        <span>HTML Tag Example</span>
+        <button class="copy-btn" type="button">Copy</button>
+      </div>
+      <pre><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></pre>
+    </div>
+
+    <ul>
+      <li><code>&lt;p&gt;</code> is the opening tag.</li>
+      <li><code>This is a paragraph.</code> is the content.</li>
+      <li><code>&lt;/p&gt;</code> is the closing tag.</li>
+    </ul>
+
+    <div class="note">
+      Some HTML elements are void elements and do not have
+      closing tags, such as <code>&lt;img&gt;</code> and
+      <code>&lt;br&gt;</code>.
+    </div>
+  </section>
+
+  <!-- SECTION 12 -->
+
+  <section class="lesson-section" id="s12">
+    <h2>12. Basic Structure of HTML</h2>
+
+    <p>
+      Every basic HTML document follows a standard structure.
+    </p>
+
+    <div class="code-box">
+      <div class="code-heading">
+        <span>Basic HTML Structure</span>
+        <button class="copy-btn" type="button">Copy</button>
+      </div>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;Hello World&lt;/h1&gt;
+  &lt;p&gt;This is my first webpage.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <h3>Explanation of Each Part</h3>
+
+    <ul>
+      <li><code>&lt;!DOCTYPE html&gt;</code> tells the browser to use the HTML standard.</li>
+      <li><code>&lt;html&gt;</code> is the root element of the document.</li>
+      <li><code>&lt;head&gt;</code> contains metadata and document information.</li>
+      <li><code>&lt;meta&gt;</code> provides metadata such as character encoding.</li>
+      <li><code>&lt;title&gt;</code> sets the browser tab title.</li>
+      <li><code>&lt;body&gt;</code> contains the visible page content.</li>
+      <li><code>&lt;h1&gt;</code> creates a main heading.</li>
+      <li><code>&lt;p&gt;</code> creates a paragraph.</li>
+    </ul>
+
+    <div class="note">
+      <strong>Remember:</strong> Most visible webpage content
+      is placed inside the body element.
+    </div>
+  </section>
+
+  <!-- SECTION 13 -->
+
+  <section class="lesson-section" id="s13">
+    <h2>13. Your First HTML Program</h2>
+
+    <p>
+      अब हम अपना पहला HTML webpage बनाएँगे।
+      इसे SPCK Editor में practice करें।
+    </p>
+
+    <h3>Step 1: Create a New File</h3>
+    <p>Create a new file named <code>index.html</code>.</p>
+
+    <h3>Step 2: Write This Code</h3>
+
+    <div class="code-box">
+      <div class="code-heading">
+        <span>My First Webpage</span>
+        <button class="copy-btn" type="button">Copy</button>
+      </div>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My First Webpage&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+  &lt;p&gt;I am learning HTML.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <h3>Step 3: Preview</h3>
+
+    <p>
+      Save the file and open it in your browser or SPCK Preview.
+      You should see a heading and a paragraph.
+    </p>
+
+    <div class="note">
+      <strong>Practice:</strong> Change the heading to your own
+      website name and change the paragraph text.
+    </div>
+  </section>
+
+  <!-- SECTION 14 -->
+
+  <section class="lesson-section" id="s14">
+    <h2>14. HTML File Extension</h2>
+
+    <p>
+      HTML documents are commonly saved with the
+      <code>.html</code> file extension.
+    </p>
+
+    <h3>Examples</h3>
+
+    <ul>
+      <li><code>index.html</code></li>
+      <li><code>about.html</code></li>
+      <li><code>contact.html</code></li>
+      <li><code>services.html</code></li>
+    </ul>
+
+    <p>
+      <strong>index.html</strong> is commonly used as the default
+      homepage filename on many web servers and static hosting platforms.
+    </p>
+  </section>
+
+  <!-- SECTION 15 -->
+
+  <section class="lesson-section" id="s15">
+    <h2>15. Important HTML Terms</h2>
+
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Term</th>
+          <th>Meaning</th>
+        </tr>
+        <tr>
+          <td>Tag</td>
+          <td>Markup written inside angle brackets.</td>
+        </tr>
+        <tr>
+          <td>Element</td>
+          <td>A complete HTML unit, often including tags and content.</td>
+        </tr>
+        <tr>
+          <td>Attribute</td>
+          <td>Extra information added to an element.</td>
+        </tr>
+        <tr>
+          <td>Browser</td>
+          <td>Software that displays webpages.</td>
+        </tr>
+        <tr>
+          <td>DOCTYPE</td>
+          <td>Declaration that identifies the HTML document type.</td>
+        </tr>
+        <tr>
+          <td>Metadata</td>
+          <td>Information about a webpage or document.</td>
+        </tr>
+        <tr>
+          <td>Hyperlink</td>
+          <td>A link to another page or resource.</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 16 -->
+
+  <section class="lesson-section" id="s16">
+    <h2>16. Common Beginner Mistakes</h2>
+
+    <p>Avoid these common mistakes while writing HTML:</p>
+
+    <ol>
+      <li>Forgetting to close elements that require closing tags.</li>
+      <li>Using incorrect tag names.</li>
+      <li>Writing visible content outside the body element.</li>
+      <li>Saving the file with the wrong extension.</li>
+      <li>Forgetting quotation marks around attribute values.</li>
+      <li>Using incorrect file paths for images and links.</li>
+      <li>Not checking the webpage in browser preview.</li>
+    </ol>
+
+    <div class="note">
+      HTML is forgiving in many situations, but writing clean
+      and properly structured code is an important habit.
+    </div>
+  </section>
+
+  <!-- SECTION 17 -->
+
+  <section class="lesson-section" id="s17">
+    <h2>17. Practice Questions</h2>
+
+    <h3>Short Answer Questions</h3>
+
+    <ol>
+      <li>What is HTML?</li>
+      <li>Write the full form of HTML.</li>
+      <li>Who created HTML?</li>
+      <li>What is the main purpose of HTML?</li>
+      <li>What is a web browser?</li>
+      <li>What is an HTML tag?</li>
+      <li>What is the purpose of the body element?</li>
+      <li>What is the file extension of an HTML document?</li>
+      <li>Write the names of any three web browsers.</li>
+      <li>Explain the difference between HTML, CSS and JavaScript.</li>
+    </ol>
+
+    <h3>Answer Key</h3>
+
+    <ol>
+      <li>HTML is a markup language used to structure webpage content.</li>
+      <li>HyperText Markup Language.</li>
+      <li>Tim Berners-Lee.</li>
+      <li>To structure content on webpages.</li>
+      <li>Software used to access and display webpages.</li>
+      <li>A keyword written inside angle brackets.</li>
+      <li>It contains the visible content of the webpage.</li>
+      <li>.html</li>
+      <li>Chrome, Firefox and Edge.</li>
+      <li>HTML provides structure, CSS provides styling and JavaScript adds interactivity.</li>
+    </ol>
+  </section>
+
+  <!-- SECTION 18 -->
+
+  <section class="lesson-section" id="s18">
+    <h2>18. MCQ Quiz</h2>
+
+    <p>
+      Test your understanding of Introduction to HTML.
+      Select one answer for each question.
+    </p>
+
+    <form id="quizForm">
+
+      <div class="quiz-question">
+        <p>1. What is the full form of HTML?</p>
+
+        <label class="quiz-option">
+          <input type="radio" name="q1" value="a">
+          HyperText Markup Language
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="q1" value="b">
+          HighText Machine Language
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="q1" value="c">
+          Hyper Transfer Markup Language
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>2. Who created HTML?</p>
+
+        <label class="quiz-option">
+          <input type="radio" name="q2" value="a">
+          Bill Gates
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="q2" value="b">
+          Tim Berners-Lee
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="q2" value="c">
+          Dennis Ritchie
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>3. Which language is used to structure webpages?</p>
+
+        <label class="quiz-option">
+          <input type="radio" name="q3" value="a">
+          CSS
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="q3" value="b">
+          JavaScript
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="q3" value="c">
+          HTML
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>4. Which element contains visible webpage content?</p>
+
+        <label class="quiz-option">
+          <input type="radio" name="q4" value="a">
+          &lt;body&gt;
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="q4" value="b">
+          &lt;head&gt;
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="q4" value="c">
+          &lt;title&gt;
+        </label>
+      </div>
+
+      <div class="quiz-question">
+        <p>5. What is the extension of an HTML file?</p>
+
+        <label class="quiz-option">
+          <input type="radio" name="q5" value="a">
+          .css
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="q5" value="b">
+          .html
+        </label>
+
+        <label class="quiz-option">
+          <input type="radio" name="q5" value="c">
+          .js
+        </label>
+      </div>
+
+      <button type="submit" class="quiz-btn">
+        Submit Quiz
+      </button>
+
+      <button type="button" class="quiz-btn" id="resetQuiz">
+        Try Again
+      </button>
+
+    </form>
+
+    <div id="quizResult" aria-live="polite"></div>
+  </section>
+
+  <!-- SECTION 19 -->
+
+  <section class="lesson-section" id="s19">
+    <h2>19. Mini Project: My First Personal Webpage</h2>
+
+    <p>
+      Now create a simple personal webpage using the HTML
+      concepts you have learned.
+    </p>
+
+    <h3>Project Requirements</h3>
+
+    <ul>
+      <li>Add a webpage title.</li>
+      <li>Add one main heading.</li>
+      <li>Write a short introduction paragraph.</li>
+      <li>Add a heading called My Hobbies.</li>
+      <li>Create a list of three hobbies.</li>
+      <li>Add a final paragraph about your learning goal.</li>
+    </ul>
+
+    <h3>Sample Project Code</h3>
+
+    <div class="code-box">
+      <div class="code-heading">
+        <span>Personal Webpage</span>
+        <button class="copy-btn" type="button">Copy</button>
+      </div>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Personal Page&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;Welcome to My Page&lt;/h1&gt;
+
+  &lt;p&gt;
+    Hello! I am learning HTML.
+  &lt;/p&gt;
+
+  &lt;h2&gt;My Hobbies&lt;/h2&gt;
+
+  &lt;ul&gt;
+    &lt;li&gt;Reading&lt;/li&gt;
+    &lt;li&gt;Learning Coding&lt;/li&gt;
+    &lt;li&gt;Playing Games&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h2&gt;My Goal&lt;/h2&gt;
+
+  &lt;p&gt;
+    I want to become a web developer.
+  &lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <div class="note">
+      <strong>Your Task:</strong> Do not just copy the code.
+      Try changing the headings, paragraphs and hobbies.
+      Create your own personal webpage.
+    </div>
+  </section>
+
+  <!-- COMPLETION -->
+
+  <div class="completion-box">
+
+    <h2>🎉 Topic 01 Completed?</h2>
+
+    <p>
+      Read all sections, attempt the quiz and practice
+      the mini project before marking this topic complete.
+    </p>
+
+    <button class="complete-btn" id="completeTopic" type="button">
+      ✓ Mark as Completed
+    </button>
+
+    <div id="completionMessage" aria-live="polite"></div>
+
+  </div>
+
+  <!-- PREVIOUS / NEXT -->
+
+  <div class="lesson-navigation">
+    <a href="html.html">← Course Home</a>
+    <a href="html-setup.html">Next: Topic 02 →</a>
+  </div>
+
+</main>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <p><strong>WEBSHIA Pathshala</strong></p>
+  <p>Learn • Practice • Build</p>
+
+  <p>
+    <a href="index.html">Home</a>
+    <a href="html.html">HTML Course</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </p>
+
+  <p>
+    © <span id="year"></span> WEBSHIA Pathshala. All Rights Reserved.
+  </p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* THEME */
+
+  const themeButton = document.getElementById("themeToggle");
+
+  function applyTheme() {
+    let savedTheme = "light";
+
+    try {
+      savedTheme = localStorage.getItem("webshia-theme") || "light";
+    } catch (error) {}
+
+    document.body.classList.toggle(
+      "dark-mode",
+      savedTheme === "dark"
+    );
+
+    themeButton.textContent =
+      savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+  }
+
+  applyTheme();
+
+  themeButton.addEventListener("click", function () {
+    const isDark = document.body.classList.toggle("dark-mode");
+
+    try {
+      localStorage.setItem(
+        "webshia-theme",
+        isDark ? "dark" : "light"
+      );
+    } catch (error) {}
+
+    themeButton.textContent =
+      isDark ? "☀️ Light" : "🌙 Dark";
+  });
+
+  /* READING PROGRESS */
+
+  const readingProgress =
+    document.getElementById("readingProgress");
+
+  function updateReadingProgress() {
+    const scrollTop =
+      window.scrollY || document.documentElement.scrollTop;
+
+    const pageHeight =
+      document.documentElement.scrollHeight -
+      document.documentElement.clientHeight;
+
+    const percentage = pageHeight > 0
+      ? (scrollTop / pageHeight) * 100
+      : 0;
+
+    readingProgress.style.width =
+      Math.min(percentage, 100) + "%";
+  }
+
+  window.addEventListener("scroll", updateReadingProgress);
+  updateReadingProgress();
+
+  /* COPY CODE BUTTONS */
+
+  document.querySelectorAll(".copy-btn").forEach(function (button) {
+    button.addEventListener("click", async function () {
+      const code = button
+        .closest(".code-box")
+        .querySelector("pre code")
+        .innerText;
+
+      try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied!";
+      } catch (error) {
+        button.textContent = "Select code to copy";
+      }
+
+      setTimeout(function () {
+        button.textContent = "Copy";
+      }, 1800);
+    });
+  });
+
+  /* QUIZ */
+
+  const quizForm = document.getElementById("quizForm");
+  const quizResult = document.getElementById("quizResult");
+
+  const answers = {
+    q1: "a",
+    q2: "b",
+    q3: "c",
+    q4: "a",
+    q5: "b"
+  };
+
+  quizForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    let score = 0;
+    let unanswered = 0;
+
+    Object.keys(answers).forEach(function (question) {
+      const selected = quizForm.querySelector(
+        'input[name="' + question + '"]:checked'
+      );
+
+      if (!selected) {
+        unanswered++;
+      } else if (selected.value === answers[question]) {
+        score++;
+      }
+    });
+
+    if (unanswered > 0) {
+      quizResult.textContent =
+        "Please answer all questions before submitting.";
+      quizResult.style.color = "#c58b20";
+      return;
+    }
+
+    quizResult.textContent =
+      "Your Score: " + score + " / 5";
+
+    quizResult.style.color =
+      score >= 3 ? "#23864c" : "#c58b20";
+
+    if (score === 5) {
+      quizResult.textContent += " — Excellent work!";
+    } else if (score >= 3) {
+      quizResult.textContent += " — Good effort! Keep learning.";
+    } else {
+      quizResult.textContent += " — Review the lesson and try again.";
+    }
+  });
+
+  document.getElementById("resetQuiz").addEventListener(
+    "click",
+    function () {
+      quizForm.reset();
+      quizResult.textContent = "";
+    }
+  );
+
+  /* TOPIC COMPLETION */
+
+  const completeButton =
+    document.getElementById("completeTopic");
+
+  const completionMessage =
+    document.getElementById("completionMessage");
+
+  function getCompletedTopics() {
+    try {
+      return JSON.parse(
+        localStorage.getItem("webshia-html-completed") || "[]"
+      );
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function updateCompletionButton() {
+    const completed = getCompletedTopics();
+
+    if (completed.includes("01")) {
+      completeButton.textContent = "✓ Topic Completed";
+      completionMessage.textContent =
+        "Great work! Topic 01 is already marked as completed.";
+    }
+  }
+
+  updateCompletionButton();
+
+  completeButton.addEventListener("click", function () {
+    const completed = getCompletedTopics();
+
+    if (!completed.includes("01")) {
+      completed.push("01");
+    }
+
+    try {
+      localStorage.setItem(
+        "webshia-html-completed",
+        JSON.stringify(completed)
+      );
+
+      completeButton.textContent = "✓ Topic Completed";
+      completionMessage.textContent =
+        "Congratulations! Topic 01 completed successfully.";
+    } catch (error) {
+      completionMessage.textContent =
+        "Progress could not be saved in this browser.";
+    }
+  });
+
+  /* FOOTER YEAR */
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+});
+</script>
+
+</body>
+</html>
