@@ -1,75 +1,37 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-  <!-- Main & Course Pages -->
-  <url>
-    <loc>https://github.io</loc>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://github.iopython.html</loc>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Python Topics -->
-  <url>
-    <loc>https://github.iopython-introduction.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://github.iopython-history.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://github.iopython-uses.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://github.iopython-works.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://github.iopython-first-program.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Class 9 English Chapters & Poems -->
-  <!-- ध्यान दें: नीचे वाली लाइन में अपनी फाइल का पूरा सही नाम चेक करके डालें -->
-  <url>
-    <loc>https://github.ioHow-I-Taught-My-Grandmother-To-Read</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://github.ioBharat-Our-Land.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://github.ioThe-Pot-Maker.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://github.ioGifts-Of-Grace.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://github.ioWinds-Of-Change.html</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://github.ioCanvas-Of-Soil.html</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Legal & Info Pages -->
-  <url>
-    <loc>https://github.ioabout.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://github.iocontact.html</loc>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://github.ioprivacy-policy.html</loc>
-    <priority>0.5</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>webshiapathshala.github.io/</loc></url>
+  <url><loc>webshiapathshala.github.io/about.html</loc></url>
+  <url><loc>webshiapathshala.github.io/contact.html</loc></url>
+  <url><loc>webshiapathshala.github.io/privacy-policy.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-introduction.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-setup.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-variables.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-datatypes.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-input-output.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-operators.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-conditions.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-loops.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-strings.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-collections.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-dictionaries.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-functions.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-modules.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-file-handling.html</loc></url>
+  <url><loc>webshiapathshala.github.io/python-oop.html</loc></url>
+  <url><loc>webshiapathshala.github.io/html.html</loc></url>
+  <url><loc>webshiapathshala.github.io/html-introduction.html</loc></url>
+  <url><loc>webshiapathshala.github.io/html-setup.html</loc></url>
+  <url><loc>webshiapathshala.github.io/html-elements.html</loc></url>
+  <url><loc>webshiapathshala.github.io/html-text.html</loc></url>
+  <url><loc>webshiapathshala.github.io/html-links.html</loc></url>
+  <url><loc>webshiapathshala.github.io/How-I-Taught-My-Grandmother-To-Read.html</loc></url>
+  <url><loc>webshiapathshala.github.io/Bharat-Our-Land.html</loc></url>
+  <url><loc>webshiapathshala.github.io/The-Pot-Maker.html</loc></url>
+  <url><loc>webshiapathshala.github.io/Gifts-Of-Grace.html</loc></url>
+  <url><loc>webshiapathshala.github.io/Winds-Of-Change.html</loc></url>
+  <url><loc>webshiapathshala.github.io/Canvas-Of-Soil.html</loc></url>
 </urlset>
+
