@@ -1,0 +1,2014 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>HTML Forms Tutorial – Topic 09 | WEBSHIA Pathshala</title>
+  <meta name="description" content="Learn HTML Forms step by step with examples, practice questions, quiz and projects at WEBSHIA Pathshala.">
+  <meta name="author" content="WEBSHIA Pathshala">
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <style>
+    :root {
+      --primary: #c99a32;
+      --primary-dark: #a87916;
+      --bg: #ffffff;
+      --surface: #fffaf0;
+      --text: #252525;
+      --muted: #666666;
+      --border: #e9e2d4;
+      --header: #ffffff;
+      --shadow: 0 5px 20px rgba(0,0,0,.06);
+    }
+
+    body.dark-mode {
+      --bg: #151515;
+      --surface: #242424;
+      --text: #f2f2f2;
+      --muted: #bbbbbb;
+      --border: #383838;
+      --header: #1c1c1c;
+      --shadow: 0 5px 20px rgba(0,0,0,.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background .25s, color .25s;
+    }
+
+    a {
+      color: var(--primary-dark);
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      z-index: 2000;
+    }
+
+    #readingProgress {
+      height: 4px;
+      width: 0;
+      background: var(--primary);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 4px;
+      z-index: 1000;
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: bold;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+    }
+
+    .header-nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .header-nav a:hover {
+      color: var(--primary-dark);
+    }
+
+    .theme-btn,
+    .menu-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--surface), var(--bg));
+      border-bottom: 1px solid var(--border);
+      padding: 55px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .breadcrumb a {
+      text-decoration: none;
+    }
+
+    .topic-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 43px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .page-layout {
+      max-width: 1200px;
+      margin: 35px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 30px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 95px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .sidebar h3 {
+      margin-bottom: 13px;
+      font-size: 17px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 9px 10px;
+      margin: 3px 0;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      border-radius: 7px;
+    }
+
+    .sidebar a:hover {
+      background: var(--bg);
+      color: var(--primary-dark);
+    }
+
+    .lesson-content {
+      min-width: 0;
+    }
+
+    .lesson-section {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 100px;
+    }
+
+    .section-number {
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .lesson-section h2 {
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .lesson-section h3 {
+      font-size: 18px;
+      margin: 20px 0 9px;
+    }
+
+    .lesson-section p {
+      color: var(--muted);
+      margin-bottom: 13px;
+    }
+
+    .lesson-section ul,
+    .lesson-section ol {
+      padding-left: 24px;
+      margin: 12px 0 18px;
+    }
+
+    .lesson-section li {
+      margin-bottom: 7px;
+    }
+
+    .note {
+      background: var(--surface);
+      border-left: 4px solid var(--primary);
+      padding: 15px;
+      margin: 18px 0;
+      border-radius: 7px;
+    }
+
+    .code-box {
+      background: #1d2433;
+      color: #e9edf5;
+      padding: 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 15px 0;
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      white-space: pre;
+    }
+
+    .example-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    .example-table th,
+    .example-table td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+    }
+
+    .example-table th {
+      background: var(--surface);
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 30px 15px;
+      color: var(--muted);
+      margin-top: 40px;
+    }
+
+    footer a {
+      display: inline-block;
+      margin: 5px 8px;
+      text-decoration: none;
+    }
+
+    @media (max-width: 850px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .header-nav {
+        display: none;
+        position: absolute;
+        top: 67px;
+        left: 0;
+        width: 100%;
+        background: var(--header);
+        border-bottom: 1px solid var(--border);
+        padding: 18px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-nav.show {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: inline-block;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .header-inner {
+        padding: 10px 12px;
+        gap: 7px;
+      }
+
+      .brand {
+        font-size: 14px;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+      }
+
+      .hero {
+        padding: 38px 16px;
+      }
+
+      .page-layout {
+        padding: 0 12px;
+        margin-top: 20px;
+      }
+
+      .lesson-section {
+        padding: 19px;
+      }
+
+      .lesson-section h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="progress-track">
+  <div id="readingProgress"></div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+
+    <a href="index.html" class="brand">
+      <img src="logo1.png" alt="WEBSHIA Pathshala Logo">
+      <span>WEBSHIA Pathshala</span>
+    </a>
+
+    <nav class="header-nav" id="headerNav">
+      <a href="index.html">Home</a>
+      <a href="html.html">HTML Course</a>
+      <a href="python.html">Python</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div style="display:flex;gap:7px;">
+      <button class="theme-btn" id="themeBtn" onclick="toggleDarkMode()">
+        🌙 Dark
+      </button>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">
+        ☰
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> /
+      <a href="html.html">HTML Course</a> /
+      Topic 09
+    </div>
+
+    <span class="topic-badge">HTML COURSE · TOPIC 09</span>
+
+    <h1>HTML Forms</h1>
+
+    <p>
+      Learn how to create interactive forms in HTML.
+      Understand form elements, input types, labels, buttons,
+      and how websites collect information from users.
+    </p>
+
+    <div class="hero-meta">
+      <span>📘 Beginner Friendly</span>
+      <span>⏱️ Learning + Practice</span>
+      <span>💻 Practical Examples</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="page-layout">
+
+  <aside class="sidebar">
+    <h3>📚 Topic Contents</h3>
+
+    <a href="#intro">01. Introduction to Forms</a>
+    <a href="#form-structure">02. Form Structure</a>
+    <a href="#input">03. Input Element</a>
+    <a href="#input-types">04. Input Types</a>
+    <a href="#labels">05. Labels</a>
+    <a href="#attributes">06. Form Attributes</a>
+    <a href="#textarea">07. Textarea</a>
+    <a href="#select">08. Select & Option</a>
+    <a href="#buttons">09. Form Buttons</a>
+    <a href="#radio-checkbox">10. Radio & Checkbox</a>
+    <a href="#practice">Practice Questions</a>
+    <a href="#quiz">MCQ Quiz</a>
+    <a href="#project">Mini Project</a>
+  </aside>
+
+  <main class="lesson-content">
+
+    <section class="lesson-section" id="intro">
+      <div class="section-number">Lesson 01</div>
+      <h2>Introduction to HTML Forms</h2>
+
+      <p>
+        HTML Forms का इस्तेमाल website पर visitors से information
+        collect करने के लिए किया जाता है।
+      </p>
+
+      <p>
+        For example, जब आप किसी website पर login करते हैं,
+        registration करते हैं या contact message भेजते हैं,
+        तब अक्सर HTML Forms का इस्तेमाल होता है।
+      </p>
+
+      <h3>Where are HTML Forms Used?</h3>
+
+      <ul>
+        <li>Login Forms</li>
+        <li>Registration Forms</li>
+        <li>Contact Forms</li>
+        <li>Search Forms</li>
+        <li>Feedback Forms</li>
+        <li>Online Application Forms</li>
+        <li>Surveys and Questionnaires</li>
+      </ul>
+
+      <h3>Example: A Simple Form</h3>
+
+      <div class="code-box">&lt;form&gt;
+  &lt;label&gt;Your Name:&lt;/label&gt;
+  &lt;input type="text"&gt;
+
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</div>
+
+      <div class="note">
+        <strong>Remember:</strong>
+        HTML form elements create the form interface.
+        Processing and storing submitted information generally
+        requires a server or another suitable service.
+      </div>
+    </section>
+
+    <section class="lesson-section" id="form-structure">
+      <div class="section-number">Lesson 02</div>
+      <h2>Basic Form Structure</h2>
+
+      <p>
+        HTML में form बनाने के लिए
+        <strong>&lt;form&gt;</strong> element का इस्तेमाल किया जाता है।
+        इसके अंदर input fields, labels और buttons रखे जाते हैं।
+      </p>
+
+      <h3>Basic Syntax</h3>
+
+      <div class="code-box">&lt;form&gt;
+
+  &lt;!-- Form elements go here --&gt;
+
+&lt;/form&gt;</div>
+
+      <h3>Complete Example</h3>
+
+      <div class="code-box">&lt;form&gt;
+  &lt;label for="username"&gt;Name:&lt;/label&gt;
+
+  &lt;input
+    type="text"
+    id="username"
+    name="username"
+  &gt;
+
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</div>
+
+      <h3>Understanding the Structure</h3>
+
+      <ul>
+        <li><strong>&lt;form&gt;</strong> — Form का main container.</li>
+        <li><strong>&lt;label&gt;</strong> — Input field का नाम बताता है.</li>
+        <li><strong>&lt;input&gt;</strong> — User से information लेता है.</li>
+        <li><strong>&lt;button&gt;</strong> — Form action के लिए button बनाता है.</li>
+      </ul>
+
+      <div class="note">
+        <strong>Important:</strong>
+        Form के अंदर button का default type submit हो सकता है।
+        इसलिए button का purpose स्पष्ट रखने के लिए
+        type="submit" या type="button" लिखें।
+      </div>
+    </section>
+
+    <section class="lesson-section" id="input">
+      <div class="section-number">Lesson 03</div>
+      <h2>The HTML Input Element</h2>
+
+      <p>
+        <strong>&lt;input&gt;</strong> HTML Forms का एक बहुत
+        important element है। इसका इस्तेमाल user से अलग-अलग
+        प्रकार की information लेने के लिए होता है।
+      </p>
+
+      <h3>Syntax</h3>
+
+      <div class="code-box">&lt;input type="text"&gt;</div>
+
+      <p>
+        Input element का behaviour उसके
+        <strong>type</strong> attribute पर depend करता है।
+      </p>
+
+      <h3>Example: Text Input</h3>
+
+      <div class="code-box">&lt;label for="name"&gt;Enter Your Name:&lt;/label&gt;
+&lt;input type="text" id="name" name="name"&gt;</div>
+
+      <h3>Important Input Attributes</h3>
+
+      <table class="example-table">
+        <tr>
+          <th>Attribute</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>type</td>
+          <td>Defines the input type.</td>
+        </tr>
+        <tr>
+          <td>id</td>
+          <td>Gives the element a unique identifier.</td>
+        </tr>
+        <tr>
+          <td>name</td>
+          <td>Provides the field name when submitting data.</td>
+        </tr>
+        <tr>
+          <td>value</td>
+          <td>Sets an initial value.</td>
+        </tr>
+        <tr>
+          <td>placeholder</td>
+          <td>Shows a short hint inside the field.</td>
+        </tr>
+      </table>
+
+      <div class="note">
+        <strong>Remember:</strong>
+        A form control generally needs a name attribute
+        to be included in the submitted form data.
+      </div>
+    </section>
+
+    <section class="lesson-section" id="input-types">
+      <div class="section-number">Lesson 04</div>
+      <h2>Different Types of HTML Input</h2>
+
+      <p>
+        HTML में input के कई types होते हैं।
+        हर type अलग तरह का data लेने के लिए बनाया गया है।
+      </p>
+
+      <h3>Common Input Types</h3>
+
+      <table class="example-table">
+        <tr>
+          <th>Input Type</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>text</td>
+          <td>Single-line text</td>
+        </tr>
+        <tr>
+          <td>email</td>
+          <td>Email address</td>
+        </tr>
+        <tr>
+          <td>password</td>
+          <td>Password entry</td>
+        </tr>
+        <tr>
+          <td>number</td>
+          <td>Numeric value</td>
+        </tr>
+        <tr>
+          <td>date</td>
+          <td>Date selection</td>
+        </tr>
+        <tr>
+          <td>time</td>
+          <td>Time selection</td>
+        </tr>
+        <tr>
+          <td>radio</td>
+          <td>Select one option from a group</td>
+        </tr>
+        <tr>
+          <td>checkbox</td>
+          <td>Select multiple independent options</td>
+        </tr>
+        <tr>
+          <td>file</td>
+          <td>Choose a file</td>
+        </tr>
+        <tr>
+          <td>submit</td>
+          <td>Submit the form</td>
+        </tr>
+        <tr>
+          <td>reset</td>
+          <td>Reset form controls to initial values</td>
+        </tr>
+      </table>
+
+      <h3>Example: Different Input Types</h3>
+
+      <div class="code-box">&lt;form&gt;
+
+  &lt;input type="text" name="username"
+    placeholder="Enter your name"&gt;
+
+  &lt;input type="email" name="email"
+    placeholder="Enter your email"&gt;
+
+  &lt;input type="password" name="password"
+    placeholder="Enter password"&gt;
+
+  &lt;input type="number" name="age"
+    placeholder="Enter your age"&gt;
+
+  &lt;input type="date" name="birthdate"&gt;
+
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+
+&lt;/form&gt;</div>
+
+      <div class="note">
+        <strong>Tip:</strong>
+        सही input type चुनने से user को सही input देने में मदद मिलती है।
+        जैसे email के लिए type="email" और date के लिए type="date"।
+      </div>
+    </section>
+
+<section class="lesson-section" id="labels">
+  <div class="section-number">Lesson 05</div>
+  <h2>HTML Labels</h2>
+
+  <p>
+    <strong>&lt;label&gt;</strong> element input field का description
+    या नाम बताता है। इससे user को समझ आता है कि किस field में
+    कौन-सी information भरनी है।
+  </p>
+
+  <h3>Basic Syntax</h3>
+
+  <div class="code-box">&lt;label for="fullname"&gt;Full Name:&lt;/label&gt;
+&lt;input type="text" id="fullname" name="fullname"&gt;</div>
+
+  <h3>Understanding for and id</h3>
+
+  <ul>
+    <li><strong>for:</strong> Label को किसी input के id से connect करता है।</li>
+    <li><strong>id:</strong> Input element की पहचान बताता है।</li>
+  </ul>
+
+  <p>
+    दोनों की value समान होनी चाहिए ताकि label पर click करने से
+    उससे जुड़ा input field select हो सके।
+  </p>
+
+  <h3>Example</h3>
+
+  <div class="code-box">&lt;form&gt;
+  &lt;label for="email"&gt;Email Address:&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"&gt;
+&lt;/form&gt;</div>
+
+  <div class="note">
+    <strong>Best Practice:</strong>
+    हर important input field के लिए properly connected label रखें।
+    केवल placeholder को label का replacement न समझें।
+  </div>
+</section>
+
+<section class="lesson-section" id="attributes">
+  <div class="section-number">Lesson 06</div>
+  <h2>Important Form Attributes</h2>
+
+  <p>
+    Attributes HTML form elements को extra information और
+    behaviour देते हैं।
+  </p>
+
+  <h3>1. action Attribute</h3>
+
+  <p>
+    action बताता है कि form submit होने पर data किस URL पर भेजा जाएगा।
+  </p>
+
+  <div class="code-box">&lt;form action="/submit-form"&gt;
+  ...
+&lt;/form&gt;</div>
+
+  <h3>2. method Attribute</h3>
+
+  <p>
+    method बताता है कि form data किस HTTP method से भेजा जाएगा।
+    सबसे common methods GET और POST हैं।
+  </p>
+
+  <div class="code-box">&lt;form action="/submit" method="get"&gt;
+  ...
+&lt;/form&gt;
+
+&lt;form action="/submit" method="post"&gt;
+  ...
+&lt;/form&gt;</div>
+
+  <table class="example-table">
+    <tr>
+      <th>Method</th>
+      <th>Basic Purpose</th>
+    </tr>
+    <tr>
+      <td>GET</td>
+      <td>Data URL में query parameters के रूप में भेजता है।</td>
+    </tr>
+    <tr>
+      <td>POST</td>
+      <td>Data request body में भेजता है।</td>
+    </tr>
+  </table>
+
+  <h3>3. required Attribute</h3>
+
+  <p>यह field को भरना अनिवार्य बनाता है।</p>
+
+  <div class="code-box">&lt;input type="text" name="username" required&gt;</div>
+
+  <h3>4. placeholder Attribute</h3>
+
+  <p>यह input के अंदर एक छोटा hint दिखाता है।</p>
+
+  <div class="code-box">&lt;input type="text"
+  name="name"
+  placeholder="Enter your name"&gt;</div>
+
+  <h3>5. readonly Attribute</h3>
+
+  <p>इससे user field की value देख सकता है, लेकिन उसे edit नहीं कर सकता।</p>
+
+  <div class="code-box">&lt;input type="text"
+  value="Class 9"
+  readonly&gt;</div>
+
+  <h3>6. disabled Attribute</h3>
+
+  <p>इससे form control inactive हो जाता है और सामान्य form submission में शामिल नहीं होता।</p>
+
+  <div class="code-box">&lt;input type="text"
+  value="Not Available"
+  disabled&gt;</div>
+
+  <h3>7. maxlength and minlength</h3>
+
+  <p>इनसे text की maximum और minimum length तय की जा सकती है।</p>
+
+  <div class="code-box">&lt;input type="text"
+  name="username"
+  minlength="3"
+  maxlength="15"&gt;</div>
+
+  <h3>8. min and max</h3>
+
+  <p>Number या date जैसे inputs की allowed range तय करने के लिए उपयोग होते हैं।</p>
+
+  <div class="code-box">&lt;input type="number"
+  name="age"
+  min="10"
+  max="18"&gt;</div>
+
+  <h3>9. autocomplete Attribute</h3>
+
+  <p>
+    Browser को पहले से भरी गई information suggest करने की अनुमति देता है।
+  </p>
+
+  <div class="code-box">&lt;input type="email"
+  name="email"
+  autocomplete="email"&gt;</div>
+
+  <div class="note">
+    <strong>Important:</strong>
+    HTML validation user experience बेहतर बनाती है,
+    लेकिन important data के लिए server-side validation भी जरूरी है।
+  </div>
+</section>
+
+<section class="lesson-section" id="textarea">
+  <div class="section-number">Lesson 07</div>
+  <h2>HTML Textarea</h2>
+
+  <p>
+    <strong>&lt;textarea&gt;</strong> का उपयोग multiple lines वाला
+    text लेने के लिए किया जाता है।
+  </p>
+
+  <p>
+    उदाहरण के लिए feedback, comments, messages और descriptions।
+  </p>
+
+  <h3>Syntax</h3>
+
+  <div class="code-box">&lt;textarea name="message"&gt;&lt;/textarea&gt;</div>
+
+  <h3>Important Textarea Attributes</h3>
+
+  <table class="example-table">
+    <tr>
+      <th>Attribute</th>
+      <th>Purpose</th>
+    </tr>
+    <tr>
+      <td>rows</td>
+      <td>Visible text lines की संख्या तय करता है।</td>
+    </tr>
+    <tr>
+      <td>cols</td>
+      <td>Visible text width का अनुमान तय करता है।</td>
+    </tr>
+    <tr>
+      <td>placeholder</td>
+      <td>Text area में hint दिखाता है।</td>
+    </tr>
+    <tr>
+      <td>maxlength</td>
+      <td>Maximum characters तय करता है।</td>
+    </tr>
+    <tr>
+      <td>required</td>
+      <td>Field को अनिवार्य बनाता है।</td>
+    </tr>
+  </table>
+
+  <h3>Complete Example</h3>
+
+  <div class="code-box">&lt;form&gt;
+  &lt;label for="message"&gt;Your Message:&lt;/label&gt;
+
+  &lt;textarea
+    id="message"
+    name="message"
+    rows="5"
+    cols="30"
+    placeholder="Write your message here..."
+    required
+  &gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</div>
+
+  <div class="note">
+    <strong>Remember:</strong>
+    &lt;input&gt; सामान्यतः single-line input के लिए होता है,
+    जबकि &lt;textarea&gt; multi-line text के लिए होता है।
+  </div>
+</section>
+
+<section class="lesson-section" id="select">
+  <div class="section-number">Lesson 08</div>
+  <h2>Select and Option Elements</h2>
+
+  <p>
+    जब user को कई options में से एक option चुनना हो,
+    तब हम &lt;select&gt; और &lt;option&gt; का इस्तेमाल करते हैं।
+  </p>
+
+  <h3>Basic Syntax</h3>
+
+  <div class="code-box">&lt;select name="subject"&gt;
+  &lt;option value="english"&gt;English&lt;/option&gt;
+  &lt;option value="maths"&gt;Mathematics&lt;/option&gt;
+  &lt;option value="science"&gt;Science&lt;/option&gt;
+&lt;/select&gt;</div>
+
+  <h3>Understanding the Elements</h3>
+
+  <ul>
+    <li><strong>&lt;select&gt;</strong> — Dropdown list बनाता है।</li>
+    <li><strong>&lt;option&gt;</strong> — Dropdown का एक option बनाता है।</li>
+    <li><strong>value</strong> — चुने गए option की submitted value तय करता है।</li>
+    <li><strong>selected</strong> — Default selected option तय करता है।</li>
+  </ul>
+
+  <h3>Example with a Default Option</h3>
+
+  <div class="code-box">&lt;label for="city"&gt;Choose Your City:&lt;/label&gt;
+
+&lt;select id="city" name="city"&gt;
+  &lt;option value="" selected disabled&gt;
+    Select a city
+  &lt;/option&gt;
+
+  &lt;option value="delhi"&gt;Delhi&lt;/option&gt;
+  &lt;option value="mumbai"&gt;Mumbai&lt;/option&gt;
+  &lt;option value="jaipur"&gt;Jaipur&lt;/option&gt;
+&lt;/select&gt;</div>
+
+  <h3>Multiple Selection</h3>
+
+  <p>
+    multiple attribute की मदद से user एक से ज्यादा options चुन सकता है।
+  </p>
+
+  <div class="code-box">&lt;select name="subjects" multiple&gt;
+  &lt;option value="english"&gt;English&lt;/option&gt;
+  &lt;option value="maths"&gt;Mathematics&lt;/option&gt;
+  &lt;option value="science"&gt;Science&lt;/option&gt;
+&lt;/select&gt;</div>
+
+  <div class="note">
+    <strong>Tip:</strong>
+    Mobile और desktop पर multiple selection का तरीका अलग दिख सकता है।
+  </div>
+</section>
+
+<section class="lesson-section" id="buttons">
+  <div class="section-number">Lesson 09</div>
+  <h2>Buttons in HTML Forms</h2>
+
+  <p>
+    Buttons user को form submit करने, reset करने या कोई दूसरा action
+    करने की सुविधा देते हैं।
+  </p>
+
+  <h3>1. Submit Button</h3>
+
+  <p>यह form data submit करने का प्रयास करता है।</p>
+
+  <div class="code-box">&lt;button type="submit"&gt;Submit Form&lt;/button&gt;</div>
+
+  <h3>2. Reset Button</h3>
+
+  <p>यह form controls को उनकी initial values पर वापस लाता है।</p>
+
+  <div class="code-box">&lt;button type="reset"&gt;Reset Form&lt;/button&gt;</div>
+
+  <h3>3. Normal Button</h3>
+
+  <p>
+    यह अपने आप form submit नहीं करता।
+    इसे अक्सर JavaScript के साथ इस्तेमाल किया जाता है।
+  </p>
+
+  <div class="code-box">&lt;button type="button"&gt;Click Me&lt;/button&gt;</div>
+
+  <h3>Complete Example</h3>
+
+  <div class="code-box">&lt;form&gt;
+  &lt;input type="text" name="username"
+    placeholder="Your Name"&gt;
+
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+
+  &lt;button type="reset"&gt;Clear&lt;/button&gt;
+
+  &lt;button type="button"&gt;Normal Button&lt;/button&gt;
+&lt;/form&gt;</div>
+
+  <div class="note">
+    <strong>Remember:</strong>
+    Button का type स्पष्ट लिखने से accidental form submission
+    जैसी problems से बच सकते हैं।
+  </div>
+</section>
+
+<section class="lesson-section" id="radio-checkbox">
+  <div class="section-number">Lesson 10</div>
+  <h2>Radio Buttons and Checkboxes</h2>
+
+  <h3>1. Radio Buttons</h3>
+
+  <p>
+    Radio buttons का इस्तेमाल एक group में से सामान्यतः
+    केवल एक option चुनने के लिए होता है।
+  </p>
+
+  <h3>Example</h3>
+
+  <div class="code-box">&lt;p&gt;Choose Your Class:&lt;/p&gt;
+
+&lt;label&gt;
+  &lt;input type="radio" name="class" value="8"&gt;
+  Class 8
+&lt;/label&gt;
+
+&lt;label&gt;
+  &lt;input type="radio" name="class" value="9"&gt;
+  Class 9
+&lt;/label&gt;
+
+&lt;label&gt;
+  &lt;input type="radio" name="class" value="10"&gt;
+  Class 10
+&lt;/label&gt;</div>
+
+  <p>
+    एक group के radio buttons में समान name होना चाहिए।
+  </p>
+
+  <h3>2. Checkboxes</h3>
+
+  <p>
+    Checkboxes का इस्तेमाल कई independent options चुनने के लिए किया जाता है।
+  </p>
+
+  <h3>Example</h3>
+
+  <div class="code-box">&lt;p&gt;Choose Your Hobbies:&lt;/p&gt;
+
+&lt;label&gt;
+  &lt;input type="checkbox" name="hobby" value="reading"&gt;
+  Reading
+&lt;/label&gt;
+
+&lt;label&gt;
+  &lt;input type="checkbox" name="hobby" value="music"&gt;
+  Music
+&lt;/label&gt;
+
+&lt;label&gt;
+  &lt;input type="checkbox" name="hobby" value="sports"&gt;
+  Sports
+&lt;/label&gt;</div>
+
+  <h3>Radio vs Checkbox</h3>
+
+  <table class="example-table">
+    <tr>
+      <th>Radio Button</th>
+      <th>Checkbox</th>
+    </tr>
+    <tr>
+      <td>एक group से सामान्यतः एक option चुनता है।</td>
+      <td>कई options चुने जा सकते हैं।</td>
+    </tr>
+    <tr>
+      <td>Same name वाले controls एक group बनाते हैं।</td>
+      <td>हर checkbox independently select हो सकता है।</td>
+    </tr>
+    <tr>
+      <td>Example: Select one class.</td>
+      <td>Example: Select hobbies.</td>
+    </tr>
+  </table>
+
+  <div class="note">
+    <strong>Important:</strong>
+    Radio buttons को एक group में रखने के लिए उनका name समान रखें।
+    Checkboxes को अलग-अलग choices के लिए इस्तेमाल करें।
+  </div>
+</section>
+
+<section class="lesson-section" id="fieldset">
+  <div class="section-number">Lesson 11</div>
+  <h2>Fieldset and Legend</h2>
+
+  <p>
+    जब किसी form में कई related fields हों, तो उन्हें group करने
+    के लिए &lt;fieldset&gt; का उपयोग किया जाता है।
+    &lt;legend&gt; उस group का title बताता है।
+  </p>
+
+  <h3>Example</h3>
+
+  <div class="code-box">&lt;form&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Personal Information&lt;/legend&gt;
+
+    &lt;label for="studentName"&gt;Name:&lt;/label&gt;
+    &lt;input type="text" id="studentName" name="name"&gt;
+
+    &lt;label for="studentEmail"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="studentEmail" name="email"&gt;
+
+  &lt;/fieldset&gt;
+
+&lt;/form&gt;</div>
+
+  <ul>
+    <li><strong>&lt;fieldset&gt;</strong> — Related form controls को group करता है।</li>
+    <li><strong>&lt;legend&gt;</strong> — Group का heading या caption देता है।</li>
+  </ul>
+
+  <div class="note">
+    <strong>Tip:</strong> Long registration forms में Fieldset और Legend
+    form को व्यवस्थित और समझने में आसान बनाते हैं।
+  </div>
+</section>
+
+<section class="lesson-section" id="datalist">
+  <div class="section-number">Lesson 12</div>
+  <h2>HTML Datalist</h2>
+
+  <p>
+    &lt;datalist&gt; input field के लिए predefined suggestions देता है।
+    User suggestion चुन सकता है या अपनी value type कर सकता है।
+  </p>
+
+  <h3>Example</h3>
+
+  <div class="code-box">&lt;label for="browser"&gt;Choose a Browser:&lt;/label&gt;
+
+&lt;input list="browsers" id="browser" name="browser"&gt;
+
+&lt;datalist id="browsers"&gt;
+  &lt;option value="Chrome"&gt;
+  &lt;option value="Firefox"&gt;
+  &lt;option value="Safari"&gt;
+  &lt;option value="Edge"&gt;
+&lt;/datalist&gt;</div>
+
+  <h3>How it Works</h3>
+
+  <ol>
+    <li>Input में list attribute दिया जाता है।</li>
+    <li>Datalist में उसी value का id दिया जाता है।</li>
+    <li>Datalist के अंदर options लिखे जाते हैं।</li>
+    <li>Browser matching suggestions दिखा सकता है।</li>
+  </ol>
+
+  <div class="note">
+    <strong>Remember:</strong> Datalist suggestions देता है,
+    जबकि Select में user predefined options में से चुनता है।
+  </div>
+</section>
+
+<section class="lesson-section" id="file-input">
+  <div class="section-number">Lesson 13</div>
+  <h2>File Input</h2>
+
+  <p>
+    &lt;input type="file"&gt; का उपयोग user से file select करवाने के लिए
+    किया जाता है।
+  </p>
+
+  <h3>Basic Example</h3>
+
+  <div class="code-box">&lt;form&gt;
+  &lt;label for="document"&gt;Choose a File:&lt;/label&gt;
+  &lt;input type="file" id="document" name="document"&gt;
+&lt;/form&gt;</div>
+
+  <h3>Accept Attribute</h3>
+
+  <p>
+    accept attribute browser को बताता है कि किस प्रकार की files
+    चुनने के लिए सुझाव देने हैं।
+  </p>
+
+  <div class="code-box">&lt;input type="file"
+  name="photo"
+  accept="image/*"&gt;
+
+&lt;input type="file"
+  name="document"
+  accept=".pdf,.doc,.docx"&gt;</div>
+
+  <h3>Multiple Files</h3>
+
+  <div class="code-box">&lt;input type="file"
+  name="documents"
+  multiple&gt;</div>
+
+  <div class="note">
+    <strong>Important:</strong>
+    accept attribute केवल file selection को guide करता है।
+    यह security validation नहीं है। Uploaded files को server पर
+    भी validate करना चाहिए।
+  </div>
+</section>
+
+<section class="lesson-section" id="validation">
+  <div class="section-number">Lesson 14</div>
+  <h2>HTML Form Validation</h2>
+
+  <p>
+    Form validation का मतलब है user द्वारा भरी गई information
+    को submit करने से पहले check करना।
+  </p>
+
+  <h3>1. required</h3>
+  <p>Field खाली नहीं छोड़ी जा सकती।</p>
+  <div class="code-box">&lt;input type="text" name="name" required&gt;</div>
+
+  <h3>2. type="email"</h3>
+  <p>Browser email format की basic checking करता है।</p>
+  <div class="code-box">&lt;input type="email" name="email" required&gt;</div>
+
+  <h3>3. minlength and maxlength</h3>
+  <p>Text की minimum और maximum length तय करते हैं।</p>
+  <div class="code-box">&lt;input type="text"
+  name="username"
+  minlength="3"
+  maxlength="20"&gt;</div>
+
+  <h3>4. min and max</h3>
+  <p>Number या date जैसी values की range तय करते हैं।</p>
+  <div class="code-box">&lt;input type="number"
+  name="age"
+  min="13"
+  max="100"&gt;</div>
+
+  <h3>5. pattern</h3>
+  <p>
+    Pattern attribute regular expression की मदद से input format
+    के लिए rule तय करता है।
+  </p>
+
+  <div class="code-box">&lt;input type="text"
+  name="code"
+  pattern="[A-Za-z]{3}"
+  title="Enter exactly three letters"&gt;</div>
+
+  <h3>6. novalidate</h3>
+  <p>
+    Form पर novalidate लगाने से browser की built-in validation
+    submission के समय disable हो जाती है।
+  </p>
+
+  <div class="code-box">&lt;form novalidate&gt;
+  ...
+&lt;/form&gt;</div>
+
+  <div class="note">
+    <strong>Important:</strong> Browser validation helpful है,
+    लेकिन इसे अकेले security measure न समझें।
+    Server पर भी submitted data की जाँच जरूरी है।
+  </div>
+</section>
+
+<section class="lesson-section" id="accessibility">
+  <div class="section-number">Lesson 15</div>
+  <h2>Form Accessibility and Best Practices</h2>
+
+  <p>
+    एक अच्छी form केवल दिखने में अच्छी नहीं होनी चाहिए,
+    बल्कि सभी users के लिए समझने और इस्तेमाल करने में आसान भी होनी चाहिए।
+  </p>
+
+  <h3>Important Best Practices</h3>
+
+  <ul>
+    <li>हर important input के लिए proper label का उपयोग करें।</li>
+    <li>हर form control को meaningful name दें।</li>
+    <li>जहाँ जरूरी हो वहाँ required attribute लगाएँ।</li>
+    <li>Inputs के लिए सही type चुनें।</li>
+    <li>Form को logical groups में व्यवस्थित करें।</li>
+    <li>Buttons का type स्पष्ट लिखें।</li>
+    <li>Keyboard से form इस्तेमाल करना संभव बनाएँ।</li>
+    <li>Input fields के errors को स्पष्ट रूप से बताएं।</li>
+    <li>सभी form controls के लिए readable text रखें।</li>
+  </ul>
+
+  <h3>Common Beginner Mistakes</h3>
+
+  <table class="example-table">
+    <tr>
+      <th>Mistake</th>
+      <th>Better Practice</th>
+    </tr>
+    <tr>
+      <td>Label के बिना input</td>
+      <td>Proper label जोड़ें</td>
+    </tr>
+    <tr>
+      <td>name attribute भूलना</td>
+      <td>Meaningful name दें</td>
+    </tr>
+    <tr>
+      <td>Radio buttons के अलग-अलग names</td>
+      <td>Same group में same name रखें</td>
+    </tr>
+    <tr>
+      <td>हर button को submit बनाना</td>
+      <td>Purpose के अनुसार button type दें</td>
+    </tr>
+    <tr>
+      <td>केवल browser validation पर निर्भर रहना</td>
+      <td>Server-side validation भी करें</td>
+    </tr>
+  </table>
+
+  <div class="note">
+    <strong>Professional Tip:</strong>
+    Accessible forms users को कम confusion देती हैं
+    और website का overall experience बेहतर बनाती हैं।
+  </div>
+</section>
+
+<section class="lesson-section" id="practice">
+  <div class="section-number">Lesson 16</div>
+  <h2>Practice Questions</h2>
+
+  <h3>Beginner Level</h3>
+  <ol>
+    <li>HTML Form क्या होता है?</li>
+    <li>Form बनाने के लिए कौन-सा element इस्तेमाल होता है?</li>
+    <li>Input element का क्या काम है?</li>
+    <li>Label को input से कैसे connect करते हैं?</li>
+    <li>Textarea और Input में क्या अंतर है?</li>
+  </ol>
+
+  <h3>Intermediate Level</h3>
+  <ol>
+    <li>GET और POST methods में क्या अंतर है?</li>
+    <li>required attribute क्या करता है?</li>
+    <li>Radio और Checkbox में क्या अंतर है?</li>
+    <li>Fieldset और Legend का क्या उपयोग है?</li>
+    <li>Datalist और Select में क्या अंतर है?</li>
+    <li>Form validation क्यों जरूरी है?</li>
+    <li>name attribute का क्या महत्व है?</li>
+  </ol>
+
+  <h3>Practical Tasks</h3>
+  <ol>
+    <li>एक Login Form बनाइए।</li>
+    <li>एक Contact Form बनाइए।</li>
+    <li>एक Student Registration Form बनाइए।</li>
+    <li>Radio buttons से class selection बनाइए।</li>
+    <li>Checkboxes से hobbies selection बनाइए।</li>
+    <li>Textarea से feedback लेने वाला form बनाइए।</li>
+  </ol>
+
+  <div class="note">
+    <strong>Practice Tip:</strong>
+    इन tasks को SPCK Editor में खुद बनाइए और Preview में test कीजिए।
+  </div>
+</section>
+
+<section class="lesson-section" id="quiz">
+  <div class="section-number">Lesson 17</div>
+  <h2>HTML Forms – MCQ Quiz</h2>
+
+  <p>सभी 8 questions के सही answers चुनिए। फिर Submit Quiz पर click करें।</p>
+
+  <style>
+    .quiz-question {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 15px 0;
+    }
+
+    .quiz-question h3 {
+      margin: 0 0 12px;
+    }
+
+    .quiz-question label {
+      display: inline-block;
+      padding: 5px 0;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .quiz-question input {
+      accent-color: var(--primary);
+      margin-right: 6px;
+    }
+
+    .quiz-action {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px 5px 5px 0;
+    }
+  </style>
+
+  <div id="quizQuestions">
+
+    <div class="quiz-question" data-answer="b">
+      <h3>Q1. Which element creates an HTML form?</h3>
+      <label><input type="radio" name="q1" value="a"> &lt;input&gt;</label><br>
+      <label><input type="radio" name="q1" value="b"> &lt;form&gt;</label><br>
+      <label><input type="radio" name="q1" value="c"> &lt;label&gt;</label><br>
+      <label><input type="radio" name="q1" value="d"> &lt;button&gt;</label>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <h3>Q2. Which input type is used for email?</h3>
+      <label><input type="radio" name="q2" value="a"> email</label><br>
+      <label><input type="radio" name="q2" value="b"> text-area</label><br>
+      <label><input type="radio" name="q2" value="c"> mail</label><br>
+      <label><input type="radio" name="q2" value="d"> letter</label>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+      <h3>Q3. Which attribute makes a field compulsory?</h3>
+      <label><input type="radio" name="q3" value="a"> placeholder</label><br>
+      <label><input type="radio" name="q3" value="b"> readonly</label><br>
+      <label><input type="radio" name="q3" value="c"> required</label><br>
+      <label><input type="radio" name="q3" value="d"> disabled</label>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+      <h3>Q4. Which element creates a multi-line text field?</h3>
+      <label><input type="radio" name="q4" value="a"> &lt;input&gt;</label><br>
+      <label><input type="radio" name="q4" value="b"> &lt;textarea&gt;</label><br>
+      <label><input type="radio" name="q4" value="c"> &lt;select&gt;</label><br>
+      <label><input type="radio" name="q4" value="d"> &lt;option&gt;</label>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <h3>Q5. Which method sends form data in the request body?</h3>
+      <label><input type="radio" name="q5" value="a"> POST</label><br>
+      <label><input type="radio" name="q5" value="b"> GET</label><br>
+      <label><input type="radio" name="q5" value="c"> LINK</label><br>
+      <label><input type="radio" name="q5" value="d"> SEND</label>
+    </div>
+
+    <div class="quiz-question" data-answer="d">
+      <h3>Q6. Which element groups related form controls?</h3>
+      <label><input type="radio" name="q6" value="a"> &lt;group&gt;</label><br>
+      <label><input type="radio" name="q6" value="b"> &lt;section&gt;</label><br>
+      <label><input type="radio" name="q6" value="c"> &lt;legend&gt;</label><br>
+      <label><input type="radio" name="q6" value="d"> &lt;fieldset&gt;</label>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+      <h3>Q7. Which input type allows multiple independent selections?</h3>
+      <label><input type="radio" name="q7" value="a"> text</label><br>
+      <label><input type="radio" name="q7" value="b"> radio</label><br>
+      <label><input type="radio" name="q7" value="c"> checkbox</label><br>
+      <label><input type="radio" name="q7" value="d"> submit</label>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <h3>Q8. Which attribute connects a label to an input id?</h3>
+      <label><input type="radio" name="q8" value="a"> for</label><br>
+      <label><input type="radio" name="q8" value="b"> class</label><br>
+      <label><input type="radio" name="q8" value="c"> value</label><br>
+      <label><input type="radio" name="q8" value="d"> action</label>
+    </div>
+
+  </div>
+
+  <button class="quiz-action"
+    onclick="checkHTMLFormsQuiz()"
+    style="background:var(--primary);color:white;">
+    Submit Quiz
+  </button>
+
+  <button class="quiz-action"
+    onclick="resetHTMLFormsQuiz()"
+    style="background:var(--surface);color:var(--text);border:1px solid var(--border);">
+    Reset Quiz
+  </button>
+
+  <div id="quizResult" class="note" style="display:none;margin-top:18px;"></div>
+</section>
+
+<section class="lesson-section" id="project">
+  <div class="section-number">Mini Project</div>
+  <h2>Student Registration Form</h2>
+
+  <p>
+    अब हम एक complete Student Registration Form बनाएँगे।
+    इसमें Name, Email, Password, Class, Gender, Subjects और Message
+    जैसे fields शामिल होंगे।
+  </p>
+
+  <h3>Project Requirements</h3>
+  <ul>
+    <li>Student का नाम और email लेना।</li>
+    <li>Password field बनाना।</li>
+    <li>Class के लिए dropdown बनाना।</li>
+    <li>Gender के लिए radio buttons बनाना।</li>
+    <li>Subjects के लिए checkboxes बनाना।</li>
+    <li>Additional information के लिए textarea बनाना।</li>
+    <li>Required fields और submit button जोड़ना।</li>
+  </ul>
+
+  <h3>Complete Project Code</h3>
+
+  <div class="code-box">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+    content="width=device-width, initial-scale=1.0"&gt;
+
+  &lt;title&gt;Student Registration&lt;/title&gt;
+
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      background: #fffaf0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    }
+
+    h1 {
+      color: #a87916;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      margin-top: 6px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      width: auto;
+    }
+
+    .choice label {
+      display: inline-block;
+      margin-right: 12px;
+      font-weight: normal;
+    }
+
+    button {
+      background: #c99a32;
+      color: white;
+      border: 0;
+      padding: 12px 20px;
+      border-radius: 7px;
+      margin-top: 18px;
+      cursor: pointer;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;div class="container"&gt;
+
+    &lt;h1&gt;Student Registration&lt;/h1&gt;
+
+    &lt;form action="#" method="get"&gt;
+
+      &lt;label for="name"&gt;Full Name&lt;/label&gt;
+      &lt;input type="text" id="name"
+        name="name" required&gt;
+
+      &lt;label for="email"&gt;Email Address&lt;/label&gt;
+      &lt;input type="email" id="email"
+        name="email" required&gt;
+
+      &lt;label for="password"&gt;Password&lt;/label&gt;
+      &lt;input type="password" id="password"
+        name="password" required minlength="8"&gt;
+
+      &lt;label for="class"&gt;Select Class&lt;/label&gt;
+      &lt;select id="class" name="class" required&gt;
+        &lt;option value=""&gt;Choose Class&lt;/option&gt;
+        &lt;option value="9"&gt;Class 9&lt;/option&gt;
+        &lt;option value="10"&gt;Class 10&lt;/option&gt;
+        &lt;option value="11"&gt;Class 11&lt;/option&gt;
+        &lt;option value="12"&gt;Class 12&lt;/option&gt;
+      &lt;/select&gt;
+
+      &lt;label&gt;Gender&lt;/label&gt;
+
+      &lt;div class="choice"&gt;
+        &lt;label&gt;
+          &lt;input type="radio" name="gender"
+            value="male" required&gt;
+          Male
+        &lt;/label&gt;
+
+        &lt;label&gt;
+          &lt;input type="radio" name="gender"
+            value="female"&gt;
+          Female
+        &lt;/label&gt;
+
+        &lt;label&gt;
+          &lt;input type="radio" name="gender"
+            value="other"&gt;
+          Other
+        &lt;/label&gt;
+      &lt;/div&gt;
+
+      &lt;label&gt;Choose Subjects&lt;/label&gt;
+
+      &lt;div class="choice"&gt;
+        &lt;label&gt;
+          &lt;input type="checkbox" name="subject"
+            value="english"&gt;
+          English
+        &lt;/label&gt;
+
+        &lt;label&gt;
+          &lt;input type="checkbox" name="subject"
+            value="maths"&gt;
+          Mathematics
+        &lt;/label&gt;
+
+        &lt;label&gt;
+          &lt;input type="checkbox" name="subject"
+            value="science"&gt;
+          Science
+        &lt;/label&gt;
+      &lt;/div&gt;
+
+      &lt;label for="message"&gt;Additional Information&lt;/label&gt;
+      &lt;textarea id="message" name="message"
+        rows="4"&gt;&lt;/textarea&gt;
+
+      &lt;button type="submit"&gt;Register&lt;/button&gt;
+      &lt;button type="reset"&gt;Clear Form&lt;/button&gt;
+
+    &lt;/form&gt;
+
+  &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+  <div class="note">
+    <strong>Important Learning Note:</strong>
+    यह project HTML form structure और browser validation का अभ्यास है।
+    यह किसी real database में registration नहीं करता।
+    Real registration के लिए secure backend, server-side validation
+    और उचित password handling की जरूरत होती है।
+  </div>
+
+  <h3>Your Challenge</h3>
+  <ol>
+    <li>अपना नाम और details जोड़ें।</li>
+    <li>एक Date of Birth field जोड़ें।</li>
+    <li>एक file upload field जोड़ें।</li>
+    <li>Form को अपने हिसाब से CSS से design करें।</li>
+  </ol>
+</section>
+
+<section class="lesson-section">
+  <div class="section-number">Topic Complete</div>
+  <h2>Topic 09 – Quick Revision</h2>
+
+  <table class="example-table">
+    <tr><th>Element / Attribute</th><th>Purpose</th></tr>
+    <tr><td>&lt;form&gt;</td><td>Creates a form.</td></tr>
+    <tr><td>&lt;input&gt;</td><td>Creates an input control.</td></tr>
+    <tr><td>&lt;label&gt;</td><td>Labels a form control.</td></tr>
+    <tr><td>&lt;textarea&gt;</td><td>Multi-line text input.</td></tr>
+    <tr><td>&lt;select&gt;</td><td>Creates a dropdown.</td></tr>
+    <tr><td>&lt;option&gt;</td><td>Creates a dropdown option.</td></tr>
+    <tr><td>&lt;button&gt;</td><td>Creates a button.</td></tr>
+    <tr><td>&lt;fieldset&gt;</td><td>Groups related controls.</td></tr>
+    <tr><td>&lt;legend&gt;</td><td>Names a fieldset group.</td></tr>
+    <tr><td>&lt;datalist&gt;</td><td>Provides input suggestions.</td></tr>
+    <tr><td>required</td><td>Makes a field compulsory.</td></tr>
+    <tr><td>action</td><td>Specifies the form submission URL.</td></tr>
+    <tr><td>method</td><td>Specifies the HTTP submission method.</td></tr>
+  </table>
+
+  <button
+    onclick="completeHTMLFormsTopic()"
+    style="background:var(--primary);color:white;border:0;padding:13px 20px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:15px;">
+    ✓ Mark Topic as Completed
+  </button>
+
+  <p id="completionMessage"
+    style="color:var(--primary-dark);font-weight:bold;margin-top:12px;"></p>
+</section>
+
+<section class="lesson-section">
+  <h2>Continue Learning</h2>
+
+  <p>
+    अब आप HTML Forms की basic structure और important controls
+    सीख चुके हैं। अगले topic में हम Semantic HTML सीखेंगे।
+  </p>
+
+  <a href="html-semantic.html"
+    style="display:inline-block;background:var(--primary);color:white;text-decoration:none;padding:12px 20px;border-radius:9px;font-weight:bold;margin-top:10px;">
+    Next: Topic 10 – Semantic HTML →
+  </a>
+
+  <p style="margin-top:16px;">
+    <a href="html.html"
+      style="color:var(--primary-dark);text-decoration:none;font-weight:bold;">
+      ← Back to HTML Course
+    </a>
+  </p>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <p><strong>WEBSHIA Pathshala</strong></p>
+  <p>Learn. Practice. Build. Grow.</p>
+
+  <p style="margin-top:12px;">
+    <a href="index.html">Home</a>
+    <a href="html.html">HTML Course</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </p>
+
+  <p style="margin-top:12px;">
+    © 2026 WEBSHIA Pathshala. All Rights Reserved.
+  </p>
+</footer>
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  // =========================
+  // 1. DARK / LIGHT MODE
+  // =========================
+
+  const themeBtn = document.getElementById("themeBtn");
+
+  function updateThemeButton() {
+    if (!themeBtn) return;
+
+    themeBtn.textContent =
+      document.body.classList.contains("dark-mode")
+        ? "☀️ Light"
+        : "🌙 Dark";
+  }
+
+  let savedTheme = "light";
+
+  try {
+    savedTheme = localStorage.getItem("webshia-theme") || "light";
+  } catch (error) {}
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+
+  updateThemeButton();
+
+  window.toggleDarkMode = function () {
+    document.body.classList.toggle("dark-mode");
+
+    const theme =
+      document.body.classList.contains("dark-mode")
+        ? "dark"
+        : "light";
+
+    try {
+      localStorage.setItem("webshia-theme", theme);
+    } catch (error) {}
+
+    updateThemeButton();
+  };
+
+
+  // =========================
+  // 2. MOBILE NAVIGATION
+  // =========================
+
+  window.toggleMenu = function () {
+    const nav = document.getElementById("headerNav");
+
+    if (nav) {
+      nav.classList.toggle("show");
+    }
+  };
+
+
+  // =========================
+  // 3. READING PROGRESS BAR
+  // =========================
+
+  function updateProgress() {
+    const progressBar =
+      document.getElementById("readingProgress");
+
+    if (!progressBar) return;
+
+    const scrollTop = document.documentElement.scrollTop;
+
+    const scrollHeight =
+      document.documentElement.scrollHeight -
+      document.documentElement.clientHeight;
+
+    const progress = scrollHeight > 0
+      ? (scrollTop / scrollHeight) * 100
+      : 0;
+
+    progressBar.style.width = progress + "%";
+  }
+
+  window.addEventListener("scroll", updateProgress);
+  updateProgress();
+
+
+  // =========================
+  // 4. CHECK HTML FORMS QUIZ
+  // =========================
+
+  window.checkHTMLFormsQuiz = function () {
+    const questions =
+      document.querySelectorAll(".quiz-question");
+
+    let score = 0;
+    let attempted = 0;
+
+    questions.forEach(function (question) {
+      const correct = question.dataset.answer;
+
+      const selected = question.querySelector(
+        'input[type="radio"]:checked'
+      );
+
+      if (selected) {
+        attempted++;
+
+        if (selected.value === correct) {
+          score++;
+        }
+      }
+    });
+
+    const result = document.getElementById("quizResult");
+
+    if (!result) return;
+
+    result.style.display = "block";
+
+    if (attempted !== questions.length) {
+      result.textContent =
+        "Please answer all questions. Attempted: " +
+        attempted + " / " + questions.length;
+
+      return;
+    }
+
+    result.textContent =
+      "Your Score: " + score + " / " + questions.length +
+      (score === questions.length
+        ? " — Excellent! Perfect score!"
+        : " — Good effort! Review the lessons and try again.");
+  };
+
+
+  // =========================
+  // 5. RESET QUIZ
+  // =========================
+
+  window.resetHTMLFormsQuiz = function () {
+
+    document.querySelectorAll(
+      '#quizQuestions input[type="radio"]'
+    ).forEach(function (input) {
+      input.checked = false;
+    });
+
+    const result = document.getElementById("quizResult");
+
+    if (result) {
+      result.style.display = "none";
+      result.textContent = "";
+    }
+  };
+
+
+  // =========================
+  // 6. TOPIC COMPLETION
+  // =========================
+
+  window.completeHTMLFormsTopic = function () {
+
+    let completed = [];
+
+    try {
+      completed = JSON.parse(
+        localStorage.getItem("webshia-html-completed") || "[]"
+      );
+
+      if (!Array.isArray(completed)) {
+        completed = [];
+      }
+
+      if (!completed.includes("09")) {
+        completed.push("09");
+      }
+
+      localStorage.setItem(
+        "webshia-html-completed",
+        JSON.stringify(completed)
+      );
+
+    } catch (error) {}
+
+    const message =
+      document.getElementById("completionMessage");
+
+    if (message) {
+      message.textContent =
+        "✓ Topic 09 marked as completed!";
+    }
+  };
+
+});
+
+</script>

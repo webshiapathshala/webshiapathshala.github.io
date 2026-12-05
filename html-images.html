@@ -1,0 +1,2014 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>HTML Images & Multimedia | Topic 06 | WEBSHIA Pathshala</title>
+
+  <meta name="description" content="Learn HTML images, image attributes, audio, video, YouTube embedding and responsive images with WEBSHIA Pathshala.">
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <style>
+    :root {
+      --primary: #c99a32;
+      --primary-dark: #a87916;
+      --bg: #ffffff;
+      --surface: #fffaf0;
+      --text: #252525;
+      --muted: #666666;
+      --border: #e9e2d4;
+      --header: #ffffff;
+      --shadow: 0 5px 20px rgba(0,0,0,.06);
+    }
+
+    body.dark-mode {
+      --bg: #151515;
+      --surface: #242424;
+      --text: #f2f2f2;
+      --muted: #bbbbbb;
+      --border: #383838;
+      --header: #1c1c1c;
+      --shadow: 0 5px 20px rgba(0,0,0,.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: .3s;
+    }
+
+    a {
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    .logo img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .progress-track {
+      height: 4px;
+      background: var(--border);
+      position: sticky;
+      top: 65px;
+      z-index: 99;
+    }
+
+    #readingProgress {
+      height: 4px;
+      width: 0%;
+      background: var(--primary);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 45px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topic-label {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(25px, 5vw, 38px);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1150px;
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 90px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .sidebar h3 {
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .sidebar a:hover {
+      background: var(--border);
+    }
+
+    .lesson-content {
+      min-width: 0;
+    }
+
+    .lesson-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 90px;
+    }
+
+    .lesson-section h2 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: var(--primary-dark);
+    }
+
+    .lesson-section h3 {
+      margin: 18px 0 9px;
+      font-size: 17px;
+    }
+
+    .lesson-section p {
+      margin: 10px 0;
+      color: var(--text);
+    }
+
+    .lesson-section ul,
+    .lesson-section ol {
+      padding-left: 23px;
+      margin: 10px 0;
+    }
+
+    .lesson-section li {
+      margin: 7px 0;
+    }
+
+    .code-box {
+      margin: 15px 0;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .code-heading {
+      background: var(--border);
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: monospace;
+    }
+
+    .note {
+      background: rgba(201,154,50,.12);
+      border-left: 4px solid var(--primary);
+      padding: 13px;
+      margin: 15px 0;
+      border-radius: 5px;
+    }
+
+    .example-image {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 15px auto;
+      border-radius: 10px;
+    }
+
+    .footer {
+      background: var(--header);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 15px;
+      margin-top: 40px;
+    }
+
+    .footer-brand {
+      font-size: 21px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand span {
+      color: var(--primary);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 15px 0;
+    }
+
+    .copyright {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quiz-btn,
+    .next-topic {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 8px 5px 8px 0;
+      font-weight: bold;
+    }
+
+    .quiz-question {
+      padding: 15px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin: 15px 0;
+    }
+
+    .quiz-question label {
+      display: block;
+      margin: 9px 0;
+      cursor: pointer;
+    }
+
+    @media(max-width: 800px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .navbar {
+        padding: 10px 3%;
+      }
+
+      .logo {
+        font-size: 15px;
+      }
+
+      .logo img {
+        width: 34px;
+        height: 34px;
+      }
+
+      .nav-btn {
+        padding: 8px;
+        font-size: 12px;
+      }
+
+      .lesson-section {
+        padding: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="navbar">
+
+    <a href="index.html" class="logo">
+      <img src="logo1.png" alt="WEBSHIA Pathshala Logo">
+      <span>WEBSHIA Pathshala</span>
+    </a>
+
+    <div class="nav-actions">
+      <a href="html.html" class="nav-btn">
+        HTML Course
+      </a>
+
+      <button class="nav-btn" id="themeToggle"
+        type="button" onclick="toggleDarkMode()">
+        🌙 Dark Mode
+      </button>
+    </div>
+
+  </header>
+
+  <div class="progress-track">
+    <div id="readingProgress"></div>
+  </div>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <span class="topic-label">TOPIC 06</span>
+
+    <h1>HTML Images & Multimedia</h1>
+
+    <p>
+      Learn how to add images, audio, videos and
+      multimedia content to your web pages using HTML.
+    </p>
+
+  </section>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <h3>Topic Contents</h3>
+
+      <a href="#s1">01. Introduction</a>
+      <a href="#s2">02. Image Tag</a>
+      <a href="#s3">03. Image Source</a>
+      <a href="#s4">04. Alt Attribute</a>
+      <a href="#s5">05. Width and Height</a>
+      <a href="#s6">06. Image Paths</a>
+      <a href="#s7">07. Image Formats</a>
+      <a href="#s8">08. Figure and Caption</a>
+      <a href="#s9">09. Image Links</a>
+      <a href="#s10">10. Responsive Images</a>
+      <a href="#s11">11. Picture Element</a>
+      <a href="#s12">12. Audio Element</a>
+      <a href="#s13">13. Video Element</a>
+      <a href="#s14">14. Video Attributes</a>
+      <a href="#s15">15. YouTube Embed</a>
+      <a href="#s16">16. Iframe</a>
+      <a href="#s17">17. Accessibility</a>
+      <a href="#s18">18. Common Mistakes</a>
+      <a href="#s19">19. Practice Questions</a>
+      <a href="#s20">20. MCQ Quiz</a>
+      <a href="#s21">21. Mini Project</a>
+
+    </aside>
+
+    <!-- LESSON CONTENT -->
+
+    <div class="lesson-content">
+
+      <!-- SECTION 1 -->
+
+      <section class="lesson-section" id="s1">
+
+        <h2>01. Introduction to HTML Images & Multimedia</h2>
+
+        <p>
+          HTML allows us to add images, audio, videos
+          and other multimedia content to web pages.
+        </p>
+
+        <p>
+          Multimedia makes a website more informative,
+          attractive and interactive.
+        </p>
+
+        <h3>What is Multimedia?</h3>
+
+        <p>
+          Multimedia means using different types of
+          content such as text, images, sound and video
+          together.
+        </p>
+
+        <h3>Types of Multimedia in HTML</h3>
+
+        <ul>
+          <li><strong>Images:</strong> Photos, logos and illustrations.</li>
+          <li><strong>Audio:</strong> Music, voice recordings and sound.</li>
+          <li><strong>Video:</strong> Educational videos and tutorials.</li>
+          <li><strong>Embedded content:</strong> External content displayed using iframe.</li>
+        </ul>
+
+        <div class="note">
+          <strong>Remember:</strong>
+          HTML provides elements to place multimedia
+          content on a webpage. CSS can be used to style it.
+        </div>
+
+      </section>
+
+      <!-- SECTION 2 -->
+
+      <section class="lesson-section" id="s2">
+
+        <h2>02. What is the HTML Image Tag?</h2>
+
+        <p>
+          The HTML <code>&lt;img&gt;</code> tag is used
+          to display an image on a webpage.
+        </p>
+
+        <p>
+          The image tag is an empty element. It does
+          not need a separate closing tag.
+        </p>
+
+        <h3>Basic Syntax</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>HTML Image Syntax</span>
+          </div>
+
+          <pre><code>&lt;img src="photo.jpg" alt="A beautiful photo"&gt;</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Image Example</span>
+          </div>
+
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;My First Image&lt;/h1&gt;
+
+  &lt;img src="flower.jpg"
+       alt="A beautiful flower"&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <div class="note">
+          The image file must be available at the path
+          specified in the src attribute.
+        </div>
+
+      </section>
+
+      <!-- SECTION 3 -->
+
+      <section class="lesson-section" id="s3">
+
+        <h2>03. Understanding the src Attribute</h2>
+
+        <p>
+          The <code>src</code> attribute specifies
+          the location or path of an image file.
+        </p>
+
+        <h3>Example 1: Image in the Same Folder</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Same Folder</span>
+          </div>
+
+          <pre><code>&lt;img src="flower.jpg"
+     alt="Flower"&gt;</code></pre>
+        </div>
+
+        <h3>Example 2: Image in an Images Folder</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Folder Path</span>
+          </div>
+
+          <pre><code>&lt;img src="images/flower.jpg"
+     alt="Flower"&gt;</code></pre>
+        </div>
+
+        <h3>Example 3: Image from an Online URL</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Online Image</span>
+          </div>
+
+          <pre><code>&lt;img src="https://example.com/flower.jpg"
+     alt="Flower"&gt;</code></pre>
+        </div>
+
+        <div class="note">
+          <strong>Important:</strong>
+          An online image URL must point to an actual
+          image file or a valid image resource.
+        </div>
+
+      </section>
+
+      <!-- SECTION 4 -->
+
+      <section class="lesson-section" id="s4">
+
+        <h2>04. Understanding the Alt Attribute</h2>
+
+        <p>
+          The <code>alt</code> attribute provides alternative
+          text for an image.
+        </p>
+
+        <p>
+          If an image cannot load, the browser may display
+          the alternative text. Screen readers also use
+          this text to describe images.
+        </p>
+
+        <h3>Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Alt Attribute</span>
+          </div>
+
+          <pre><code>&lt;img src="school.jpg"
+     alt="Students studying in a classroom"&gt;</code></pre>
+        </div>
+
+        <h3>Why is alt Important?</h3>
+
+        <ul>
+          <li>It improves accessibility.</li>
+          <li>It describes images when they cannot load.</li>
+          <li>It helps search engines understand image content.</li>
+        </ul>
+
+        <div class="note">
+          Write meaningful alternative text that describes
+          the important information in the image. For
+          decorative images, use alt="".
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 5 -->
+
+      <section class="lesson-section" id="s5">
+
+        <h2>05. Image Width and Height</h2>
+
+        <p>
+          The <code>width</code> and <code>height</code>
+          attributes can specify the dimensions of an image.
+        </p>
+
+        <h3>Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Image Dimensions</span>
+          </div>
+
+          <pre><code>&lt;img src="flower.jpg"
+     alt="Flower"
+     width="300"
+     height="200"&gt;</code></pre>
+        </div>
+
+        <p>
+          In this example, the image is given a width of
+          300 pixels and a height of 200 pixels.
+        </p>
+
+        <h3>Using CSS for Image Size</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>CSS Image Size</span>
+          </div>
+
+          <pre><code>&lt;img src="flower.jpg"
+     alt="Flower"
+     style="width:300px; height:auto;"&gt;</code></pre>
+        </div>
+
+        <div class="note">
+          Using height:auto helps maintain the image's
+          original proportions when its width changes.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 6 -->
+
+      <section class="lesson-section" id="s6">
+
+        <h2>06. Understanding Image Paths</h2>
+
+        <p>
+          An image path tells the browser where the image
+          file is stored.
+        </p>
+
+        <h3>1. Same Folder</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Same Folder Example</span>
+          </div>
+
+          <pre><code>&lt;img src="photo.jpg" alt="Photo"&gt;</code></pre>
+        </div>
+
+        <h3>2. Inside a Folder</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Folder Example</span>
+          </div>
+
+          <pre><code>&lt;img src="images/photo.jpg" alt="Photo"&gt;</code></pre>
+        </div>
+
+        <h3>3. Parent Folder</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Parent Folder Example</span>
+          </div>
+
+          <pre><code>&lt;img src="../photo.jpg" alt="Photo"&gt;</code></pre>
+        </div>
+
+        <h3>Example Folder Structure</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Project Structure</span>
+          </div>
+
+          <pre><code>my-website/
+│
+├── index.html
+├── about.html
+│
+└── images/
+    ├── logo.png
+    ├── flower.jpg
+    └── school.jpg</code></pre>
+        </div>
+
+        <p>
+          To display logo.png from index.html, write:
+        </p>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Logo Image Path</span>
+          </div>
+
+          <pre><code>&lt;img src="images/logo.png"
+     alt="Website Logo"&gt;</code></pre>
+        </div>
+
+        <div class="note">
+          File names and folder names must match the actual
+          names in your project. Check uppercase and
+          lowercase letters too.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 7 -->
+
+      <section class="lesson-section" id="s7">
+
+        <h2>07. Common Image File Formats</h2>
+
+        <p>
+          Images are available in different file formats.
+          Each format has its own characteristics.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>Format</th>
+              <th>Common Use</th>
+            </tr>
+
+            <tr>
+              <td>JPG / JPEG</td>
+              <td>Photographs</td>
+            </tr>
+
+            <tr>
+              <td>PNG</td>
+              <td>Graphics and transparency</td>
+            </tr>
+
+            <tr>
+              <td>GIF</td>
+              <td>Simple animations</td>
+            </tr>
+
+            <tr>
+              <td>SVG</td>
+              <td>Logos and vector graphics</td>
+            </tr>
+
+            <tr>
+              <td>WebP</td>
+              <td>Web images with efficient compression</td>
+            </tr>
+
+            <tr>
+              <td>AVIF</td>
+              <td>Modern image format with efficient compression</td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>Example: Using a PNG Image</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>PNG Example</span>
+          </div>
+
+          <pre><code>&lt;img src="logo.png"
+     alt="Company Logo"&gt;</code></pre>
+        </div>
+
+        <div class="note">
+          Choose an image format according to the type of
+          image and the needs of your website.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 8 -->
+
+      <section class="lesson-section" id="s8">
+
+        <h2>08. Figure and Figcaption Elements</h2>
+
+        <p>
+          The <code>&lt;figure&gt;</code> element is used
+          to group self-contained content such as an image,
+          diagram or illustration.
+        </p>
+
+        <p>
+          The <code>&lt;figcaption&gt;</code> element
+          provides a caption or description for that content.
+        </p>
+
+        <h3>Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Figure and Caption</span>
+          </div>
+
+          <pre><code>&lt;figure&gt;
+
+  &lt;img src="nature.jpg"
+       alt="Green forest"
+       width="300"&gt;
+
+  &lt;figcaption&gt;
+    A beautiful green forest.
+  &lt;/figcaption&gt;
+
+&lt;/figure&gt;</code></pre>
+        </div>
+
+        <div class="note">
+          Use figure and figcaption when an image needs
+          a visible caption.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 9 -->
+
+      <section class="lesson-section" id="s9">
+
+        <h2>09. Making an Image Clickable</h2>
+
+        <p>
+          You can place an image inside an anchor
+          (<code>&lt;a&gt;</code>) element to make the
+          image clickable.
+        </p>
+
+        <h3>Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Clickable Image</span>
+          </div>
+
+          <pre><code>&lt;a href="about.html"&gt;
+
+  &lt;img src="logo.png"
+       alt="Visit About Page"
+       width="150"&gt;
+
+&lt;/a&gt;</code></pre>
+        </div>
+
+        <p>
+          When a visitor clicks the image, the browser
+          opens about.html.
+        </p>
+
+        <h3>Open an Image Link in a New Tab</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>New Tab Image Link</span>
+          </div>
+
+          <pre><code>&lt;a href="https://example.com"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+
+  &lt;img src="logo.png"
+       alt="Open Website"&gt;
+
+&lt;/a&gt;</code></pre>
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 10 -->
+
+      <section class="lesson-section" id="s10">
+
+        <h2>10. Responsive Images</h2>
+
+        <p>
+          A responsive image adjusts its size according
+          to the available screen space.
+        </p>
+
+        <p>
+          This helps images display properly on mobile
+          phones, tablets and computers.
+        </p>
+
+        <h3>CSS for Responsive Images</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Responsive Image CSS</span>
+          </div>
+
+          <pre><code>img {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+        </div>
+
+        <h3>Inline Style Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Responsive Image</span>
+          </div>
+
+          <pre><code>&lt;img src="nature.jpg"
+     alt="Nature"
+     style="max-width:100%; height:auto;"&gt;</code></pre>
+        </div>
+
+        <div class="note">
+          max-width:100% prevents an image from becoming
+          wider than its container.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 11 -->
+
+      <section class="lesson-section" id="s11">
+
+        <h2>11. HTML Picture Element</h2>
+
+        <p>
+          The <code>&lt;picture&gt;</code> element allows
+          you to provide different image sources for
+          different screen or display conditions.
+        </p>
+
+        <h3>Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Picture Element</span>
+          </div>
+
+          <pre><code>&lt;picture&gt;
+
+  &lt;source
+    media="(max-width:600px)"
+    srcset="small.jpg"&gt;
+
+  &lt;source
+    media="(min-width:601px)"
+    srcset="large.jpg"&gt;
+
+  &lt;img src="large.jpg"
+       alt="Beautiful landscape"&gt;
+
+&lt;/picture&gt;</code></pre>
+        </div>
+
+        <p>
+          The browser selects a suitable source according
+          to the media conditions. The img element provides
+          a fallback image.
+        </p>
+
+        <div class="note">
+          The picture element is useful when you want
+          to show different image versions on different
+          screen sizes.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 12 -->
+
+      <section class="lesson-section" id="s12">
+
+        <h2>12. Adding Audio in HTML</h2>
+
+        <p>
+          The <code>&lt;audio&gt;</code> element is used
+          to add sound or audio files to a webpage.
+        </p>
+
+        <h3>Basic Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Audio Element</span>
+          </div>
+
+          <pre><code>&lt;audio controls&gt;
+
+  &lt;source src="music.mp3"
+          type="audio/mpeg"&gt;
+
+  Your browser does not support audio.
+
+&lt;/audio&gt;</code></pre>
+        </div>
+
+        <h3>Important Audio Attributes</h3>
+
+        <ul>
+          <li><strong>controls:</strong> Shows audio controls.</li>
+          <li><strong>autoplay:</strong> Requests automatic playback.</li>
+          <li><strong>loop:</strong> Repeats the audio.</li>
+          <li><strong>muted:</strong> Starts the audio muted.</li>
+          <li><strong>preload:</strong> Gives the browser a loading hint.</li>
+        </ul>
+
+        <h3>Audio with Multiple Sources</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Multiple Audio Sources</span>
+          </div>
+
+          <pre><code>&lt;audio controls&gt;
+
+  &lt;source src="music.mp3"
+          type="audio/mpeg"&gt;
+
+  &lt;source src="music.ogg"
+          type="audio/ogg"&gt;
+
+  Your browser does not support audio.
+
+&lt;/audio&gt;</code></pre>
+        </div>
+
+        <div class="note">
+          Always provide controls so visitors can play,
+          pause and adjust the audio.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 13 -->
+
+      <section class="lesson-section" id="s13">
+
+        <h2>13. Adding Video in HTML</h2>
+
+        <p>
+          The <code>&lt;video&gt;</code> element is used
+          to display video files on a webpage.
+        </p>
+
+        <h3>Basic Video Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Video Element</span>
+          </div>
+
+          <pre><code>&lt;video controls width="400"&gt;
+
+  &lt;source src="video.mp4"
+          type="video/mp4"&gt;
+
+  Your browser does not support video.
+
+&lt;/video&gt;</code></pre>
+        </div>
+
+        <h3>Video with Multiple Sources</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Multiple Video Sources</span>
+          </div>
+
+          <pre><code>&lt;video controls width="400"&gt;
+
+  &lt;source src="video.mp4"
+          type="video/mp4"&gt;
+
+  &lt;source src="video.webm"
+          type="video/webm"&gt;
+
+  Your browser does not support video.
+
+&lt;/video&gt;</code></pre>
+        </div>
+
+        <div class="note">
+          The browser tries the available sources in order
+          and uses a format it supports.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 14 -->
+
+      <section class="lesson-section" id="s14">
+
+        <h2>14. Important Video Attributes</h2>
+
+        <p>
+          The video element supports several attributes
+          that control how a video is displayed and played.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <tr>
+              <th>Attribute</th>
+              <th>Purpose</th>
+            </tr>
+
+            <tr>
+              <td>controls</td>
+              <td>Displays video controls.</td>
+            </tr>
+
+            <tr>
+              <td>autoplay</td>
+              <td>Requests automatic playback.</td>
+            </tr>
+
+            <tr>
+              <td>muted</td>
+              <td>Mutes the video's audio.</td>
+            </tr>
+
+            <tr>
+              <td>loop</td>
+              <td>Repeats the video.</td>
+            </tr>
+
+            <tr>
+              <td>poster</td>
+              <td>Sets an image shown before playback.</td>
+            </tr>
+
+            <tr>
+              <td>preload</td>
+              <td>Gives the browser a loading hint.</td>
+            </tr>
+
+            <tr>
+              <td>width</td>
+              <td>Sets the video width.</td>
+            </tr>
+
+            <tr>
+              <td>height</td>
+              <td>Sets the video height.</td>
+            </tr>
+          </table>
+        </div>
+
+        <h3>Example with Attributes</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Video with Poster and Controls</span>
+          </div>
+
+          <pre><code>&lt;video
+  controls
+  width="500"
+  poster="thumbnail.jpg"&gt;
+
+  &lt;source src="lesson.mp4"
+          type="video/mp4"&gt;
+
+  Your browser does not support video.
+
+&lt;/video&gt;</code></pre>
+        </div>
+
+        <div class="note">
+          Browsers often restrict autoplay with sound.
+          If autoplay is needed, muted playback is generally
+          more likely to work. Always provide controls.
+        </div>
+
+      </section>
+
+      <!-- SECTION 15 -->
+
+      <section class="lesson-section" id="s15">
+
+        <h2>15. Embedding YouTube Videos</h2>
+
+        <p>
+          You can display a YouTube video on your webpage
+          using an iframe element and the video's embed URL.
+        </p>
+
+        <h3>Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>YouTube Embed</span>
+          </div>
+
+          <pre><code>&lt;iframe
+  width="560"
+  height="315"
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="YouTube video player"
+  allowfullscreen&gt;
+&lt;/iframe&gt;</code></pre>
+        </div>
+
+        <p>
+          Replace VIDEO_ID with the actual ID of the
+          YouTube video you want to embed.
+        </p>
+
+        <div class="note">
+          Use the embed URL format provided by YouTube.
+          Some videos may not allow embedding.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 16 -->
+
+      <section class="lesson-section" id="s16">
+
+        <h2>16. Understanding the iframe Element</h2>
+
+        <p>
+          The <code>&lt;iframe&gt;</code> element is used
+          to embed another webpage or external content
+          inside your webpage.
+        </p>
+
+        <h3>Basic Syntax</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Iframe Example</span>
+          </div>
+
+          <pre><code>&lt;iframe
+  src="https://example.com"
+  title="Example Website"
+  width="600"
+  height="400"&gt;
+&lt;/iframe&gt;</code></pre>
+        </div>
+
+        <h3>Important iframe Attributes</h3>
+
+        <ul>
+          <li><strong>src:</strong> Specifies the embedded page URL.</li>
+          <li><strong>title:</strong> Describes the embedded content.</li>
+          <li><strong>width:</strong> Sets the frame width.</li>
+          <li><strong>height:</strong> Sets the frame height.</li>
+          <li><strong>loading:</strong> Controls loading behaviour.</li>
+          <li><strong>allowfullscreen:</strong> Allows fullscreen display where supported.</li>
+        </ul>
+
+        <h3>Lazy Loading Example</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Iframe with Lazy Loading</span>
+          </div>
+
+          <pre><code>&lt;iframe
+  src="https://example.com"
+  title="Example Website"
+  width="600"
+  height="400"
+  loading="lazy"&gt;
+&lt;/iframe&gt;</code></pre>
+        </div>
+
+        <div class="note">
+          Some websites prevent their pages from being
+          displayed inside an iframe. This is controlled
+          by the website's security settings.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 17 -->
+
+      <section class="lesson-section" id="s17">
+
+        <h2>17. Multimedia Accessibility</h2>
+
+        <p>
+          Accessibility means making websites usable
+          by as many people as possible, including
+          people who use assistive technologies.
+        </p>
+
+        <h3>Important Accessibility Practices</h3>
+
+        <ul>
+          <li>Add meaningful alt text to informative images.</li>
+          <li>Use empty alt text for decorative images.</li>
+          <li>Provide captions for videos when needed.</li>
+          <li>Provide transcripts for important audio content.</li>
+          <li>Give every iframe a meaningful title.</li>
+          <li>Provide controls for audio and video.</li>
+        </ul>
+
+        <h3>Example: Video with Captions</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Video Track Example</span>
+          </div>
+
+          <pre><code>&lt;video controls width="500"&gt;
+
+  &lt;source src="lesson.mp4"
+          type="video/mp4"&gt;
+
+  &lt;track
+    src="captions-en.vtt"
+    kind="captions"
+    srclang="en"
+    label="English"
+    default&gt;
+
+  Your browser does not support video.
+
+&lt;/video&gt;</code></pre>
+        </div>
+
+        <p>
+          The track element can provide captions or
+          subtitles using a WebVTT file.
+        </p>
+
+        <div class="note">
+          Accessibility is an important part of
+          professional website development.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 18 -->
+
+      <section class="lesson-section" id="s18">
+
+        <h2>18. Common Mistakes in HTML Images & Multimedia</h2>
+
+        <ol>
+          <li>
+            <strong>Missing src:</strong>
+            Always provide the correct image or media path.
+          </li>
+
+          <li>
+            <strong>Missing alt:</strong>
+            Add an alt attribute to images.
+          </li>
+
+          <li>
+            <strong>Wrong file extension:</strong>
+            Check whether the file is JPG, PNG, MP3 or MP4.
+          </li>
+
+          <li>
+            <strong>Incorrect folder path:</strong>
+            Check the location of your image or media file.
+          </li>
+
+          <li>
+            <strong>Missing controls:</strong>
+            Provide controls for audio and video.
+          </li>
+
+          <li>
+            <strong>Fixed image dimensions:</strong>
+            Use responsive CSS to prevent overflow.
+          </li>
+
+          <li>
+            <strong>Incorrect YouTube URL:</strong>
+            Use the correct YouTube embed URL.
+          </li>
+        </ol>
+
+        <div class="note">
+          Always test your webpage in a browser after
+          adding images, audio or video.
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 19 -->
+
+      <section class="lesson-section" id="s19">
+
+        <h2>19. Practice Questions</h2>
+
+        <h3>Short Answer Questions</h3>
+
+        <ol>
+          <li>Which HTML tag is used to display an image?</li>
+          <li>What is the purpose of the src attribute?</li>
+          <li>Why is the alt attribute important?</li>
+          <li>Which element is used to add audio?</li>
+          <li>Which element is used to add video?</li>
+          <li>What is the purpose of the figure element?</li>
+          <li>What is the use of the picture element?</li>
+          <li>What is an iframe?</li>
+          <li>What does the controls attribute do?</li>
+          <li>How can you make an image responsive?</li>
+        </ol>
+
+        <h3>Practical Questions</h3>
+
+        <ol>
+          <li>Add a flower image to a webpage.</li>
+          <li>Set the image width to 300 pixels.</li>
+          <li>Add alternative text to an image.</li>
+          <li>Create an audio player.</li>
+          <li>Create a video player.</li>
+          <li>Embed a YouTube video.</li>
+        </ol>
+
+        <h3>Sample Answers</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Image Example</span>
+          </div>
+
+          <pre><code>&lt;img src="flower.jpg"
+     alt="Beautiful flower"
+     width="300"
+     height="200"&gt;</code></pre>
+        </div>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Audio Example</span>
+          </div>
+
+          <pre><code>&lt;audio controls&gt;
+  &lt;source src="music.mp3"
+          type="audio/mpeg"&gt;
+&lt;/audio&gt;</code></pre>
+        </div>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Video Example</span>
+          </div>
+
+          <pre><code>&lt;video controls width="400"&gt;
+  &lt;source src="video.mp4"
+          type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 20 -->
+
+      <section class="lesson-section" id="s20">
+
+        <h2>20. MCQ Quiz</h2>
+
+        <p>
+          Test your knowledge of HTML Images and Multimedia.
+        </p>
+
+        <div class="quiz-question">
+          <h3>Q1. Which tag displays an image?</h3>
+
+          <label>
+            <input type="radio" name="q1" value="a">
+            &lt;picture&gt;
+          </label>
+
+          <label>
+            <input type="radio" name="q1" value="b">
+            &lt;img&gt;
+          </label>
+
+          <label>
+            <input type="radio" name="q1" value="c">
+            &lt;image&gt;
+          </label>
+        </div>
+
+        <div class="quiz-question">
+          <h3>Q2. Which attribute specifies the image path?</h3>
+
+          <label>
+            <input type="radio" name="q2" value="a">
+            href
+          </label>
+
+          <label>
+            <input type="radio" name="q2" value="b">
+            alt
+          </label>
+
+          <label>
+            <input type="radio" name="q2" value="c">
+            src
+          </label>
+        </div>
+
+        <div class="quiz-question">
+          <h3>Q3. Which element adds audio?</h3>
+
+          <label>
+            <input type="radio" name="q3" value="a">
+            &lt;sound&gt;
+          </label>
+
+          <label>
+            <input type="radio" name="q3" value="b">
+            &lt;audio&gt;
+          </label>
+
+          <label>
+            <input type="radio" name="q3" value="c">
+            &lt;music&gt;
+          </label>
+        </div>
+
+        <div class="quiz-question">
+          <h3>Q4. Which attribute displays media controls?</h3>
+
+          <label>
+            <input type="radio" name="q4" value="a">
+            controls
+          </label>
+
+          <label>
+            <input type="radio" name="q4" value="b">
+            autoplay
+          </label>
+
+          <label>
+            <input type="radio" name="q4" value="c">
+            muted
+          </label>
+        </div>
+
+        <div class="quiz-question">
+          <h3>Q5. Which element embeds another webpage?</h3>
+
+          <label>
+            <input type="radio" name="q5" value="a">
+            &lt;section&gt;
+          </label>
+
+          <label>
+            <input type="radio" name="q5" value="b">
+            &lt;iframe&gt;
+          </label>
+
+          <label>
+            <input type="radio" name="q5" value="c">
+            &lt;article&gt;
+          </label>
+        </div>
+
+        <div class="quiz-question">
+          <h3>Q6. Which attribute provides alternative text?</h3>
+
+          <label>
+            <input type="radio" name="q6" value="a">
+            alt
+          </label>
+
+          <label>
+            <input type="radio" name="q6" value="b">
+            title
+          </label>
+
+          <label>
+            <input type="radio" name="q6" value="c">
+            width
+          </label>
+        </div>
+
+        <button type="button" class="quiz-btn"
+          onclick="checkHTMLImagesQuiz()">
+          Submit Quiz
+        </button>
+
+        <button type="button" class="quiz-btn"
+          onclick="resetHTMLImagesQuiz()">
+          Try Again
+        </button>
+
+        <div id="htmlImagesQuizResult"
+          class="note" style="display:none;">
+        </div>
+
+      </section>
+
+
+      <!-- SECTION 21 -->
+
+      <section class="lesson-section" id="s21">
+
+        <h2>21. Mini Project: My Multimedia Webpage</h2>
+
+        <p>
+          Now create a simple webpage containing an image,
+          audio player and video player.
+        </p>
+
+        <h3>Project Code</h3>
+
+        <div class="code-box">
+          <div class="code-heading">
+            <span>Multimedia Webpage</span>
+          </div>
+
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1.0"&gt;
+
+  &lt;title&gt;My Multimedia Page&lt;/title&gt;
+
+  &lt;style&gt;
+    img, video {
+      max-width: 100%;
+      height: auto;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;My Multimedia Webpage&lt;/h1&gt;
+
+  &lt;h2&gt;My Image&lt;/h2&gt;
+
+  &lt;img src="nature.jpg"
+       alt="Beautiful nature"
+       width="400"&gt;
+
+  &lt;h2&gt;My Audio&lt;/h2&gt;
+
+  &lt;audio controls&gt;
+    &lt;source src="music.mp3"
+            type="audio/mpeg"&gt;
+    Your browser does not support audio.
+  &lt;/audio&gt;
+
+  &lt;h2&gt;My Video&lt;/h2&gt;
+
+  &lt;video controls width="400"&gt;
+    &lt;source src="video.mp4"
+            type="video/mp4"&gt;
+    Your browser does not support video.
+  &lt;/video&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <h3>Project Tasks</h3>
+
+        <ol>
+          <li>Create a file named multimedia.html.</li>
+          <li>Add an image named nature.jpg.</li>
+          <li>Add an audio file named music.mp3.</li>
+          <li>Add a video file named video.mp4.</li>
+          <li>Test all three media elements in your browser.</li>
+          <li>Make sure the image and video fit on mobile screens.</li>
+        </ol>
+
+        <div class="note">
+          <strong>Challenge:</strong>
+          Add a figure caption below your image and
+          embed a YouTube video at the bottom of the page.
+        </div>
+
+      </section>
+
+
+      <!-- TOPIC COMPLETION -->
+
+      <section class="lesson-section" id="topic-completion">
+
+        <h2>Congratulations!</h2>
+
+        <p>
+          You have completed Topic 06:
+          HTML Images & Multimedia.
+        </p>
+
+        <p>
+          You learned about images, image paths,
+          audio, video, YouTube embedding, iframe
+          and accessibility.
+        </p>
+
+        <button type="button" class="quiz-btn"
+          onclick="completeHTMLImagesTopic()">
+          Mark Topic as Completed ✓
+        </button>
+
+        <p id="htmlImagesCompletionMessage"></p>
+
+        <a href="html-lists.html" class="next-topic">
+          Next Topic: Lists in HTML →
+        </a>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="footer-brand">
+      WEBSHIA <span>Pathshala</span>
+    </div>
+
+    <p>
+      Learn HTML step by step with WEBSHIA Pathshala.
+    </p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="html.html">HTML Course</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+
+    <p class="copyright">
+      © 2026 WEBSHIA Pathshala. All Rights Reserved.
+    </p>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      // DARK MODE
+
+      const themeButton =
+        document.getElementById("themeToggle");
+
+      function updateThemeButton() {
+        if (!themeButton) return;
+
+        themeButton.textContent =
+          document.body.classList.contains("dark-mode")
+            ? "☀️ Light Mode"
+            : "🌙 Dark Mode";
+      }
+
+      try {
+        if (localStorage.getItem("webshia-theme") === "dark") {
+          document.body.classList.add("dark-mode");
+        }
+      } catch (error) {
+        console.log("Theme preference unavailable.");
+      }
+
+      updateThemeButton();
+
+      window.toggleDarkMode = function () {
+
+        document.body.classList.toggle("dark-mode");
+
+        const currentTheme =
+          document.body.classList.contains("dark-mode")
+            ? "dark"
+            : "light";
+
+        try {
+          localStorage.setItem("webshia-theme", currentTheme);
+        } catch (error) {
+          console.log("Could not save theme preference.");
+        }
+
+        updateThemeButton();
+
+      };
+
+
+      // READING PROGRESS
+
+      function updateReadingProgress() {
+
+        const progress =
+          document.getElementById("readingProgress");
+
+        if (!progress) return;
+
+        const scrollable =
+          document.documentElement.scrollHeight -
+          window.innerHeight;
+
+        const percentage = scrollable > 0
+          ? (window.scrollY / scrollable) * 100
+          : 0;
+
+        progress.style.width =
+          Math.min(100, Math.max(0, percentage)) + "%";
+
+      }
+
+      window.addEventListener(
+        "scroll",
+        updateReadingProgress
+      );
+
+      updateReadingProgress();
+
+
+      // MCQ QUIZ
+
+      window.checkHTMLImagesQuiz = function () {
+
+        const answers = {
+          q1: "b",
+          q2: "c",
+          q3: "b",
+          q4: "a",
+          q5: "b",
+          q6: "a"
+        };
+
+        let score = 0;
+        let attempted = 0;
+
+        for (const question in answers) {
+
+          const selected =
+            document.querySelector(
+              'input[name="' + question + '"]:checked'
+            );
+
+          if (selected) {
+            attempted++;
+
+            if (selected.value === answers[question]) {
+              score++;
+            }
+          }
+
+        }
+
+        const result =
+          document.getElementById("htmlImagesQuizResult");
+
+        result.style.display = "block";
+
+        if (attempted < 6) {
+          result.textContent =
+            "Please answer all 6 questions. You have answered " +
+            attempted + " out of 6.";
+          return;
+        }
+
+        result.textContent =
+          "Your Score: " + score + " / 6. " +
+          (score === 6
+            ? "Excellent! All answers are correct."
+            : "Good effort! Review the lesson and try again.");
+
+      };
+
+
+      window.resetHTMLImagesQuiz = function () {
+
+        document.querySelectorAll(
+          '.quiz-question input[type="radio"]'
+        ).forEach(function (input) {
+          input.checked = false;
+        });
+
+        const result =
+          document.getElementById("htmlImagesQuizResult");
+
+        result.style.display = "none";
+        result.textContent = "";
+
+      };
+
+
+      // TOPIC COMPLETION
+
+      window.completeHTMLImagesTopic = function () {
+
+        const message =
+          document.getElementById(
+            "htmlImagesCompletionMessage"
+          );
+
+        try {
+
+          let completed = JSON.parse(
+            localStorage.getItem("webshia-html-completed") || "[]"
+          );
+
+          if (!Array.isArray(completed)) {
+            completed = [];
+          }
+
+          if (!completed.includes("06")) {
+            completed.push("06");
+          }
+
+          localStorage.setItem(
+            "webshia-html-completed",
+            JSON.stringify(completed)
+          );
+
+          message.textContent =
+            "Great! Topic 06 marked as completed.";
+
+        } catch (error) {
+
+          message.textContent =
+            "Congratulations! You completed Topic 06.";
+
+        }
+
+      };
+
+    });
+
+  </script>
+
+</body>
+</html>

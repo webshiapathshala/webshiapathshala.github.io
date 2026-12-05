@@ -1,0 +1,1611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HTML Tables Tutorial – Learn HTML Tables | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn HTML tables in Hindi and English. Understand table rows, columns, headings, borders, captions, colspan, rowspan and more with practical examples.">
+<meta name="theme-color" content="#ffffff">
+
+<link rel="icon" type="image/png" href="logo.png">
+
+<style>
+:root {
+  --primary: #c99a32;
+  --primary-dark: #a87916;
+  --bg: #ffffff;
+  --surface: #fffaf0;
+  --surface-2: #f7f5ef;
+  --text: #252525;
+  --muted: #707070;
+  --border: #e9e2d4;
+  --header: rgba(255,255,255,.96);
+  --code: #1e2430;
+  --shadow: 0 8px 30px rgba(0,0,0,.055);
+}
+
+body.dark-mode {
+  --bg: #141414;
+  --surface: #222222;
+  --surface-2: #292929;
+  --text: #f2f2f2;
+  --muted: #b9b9b9;
+  --border: #393939;
+  --header: rgba(25,25,25,.96);
+  --code: #10141c;
+  --shadow: 0 8px 30px rgba(0,0,0,.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  transition: background .25s, color .25s;
+}
+
+a {
+  color: inherit;
+}
+
+/* TOP PROGRESS BAR */
+.top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--primary);
+  z-index: 1000;
+}
+
+/* HEADER */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1250px;
+  min-height: 72px;
+  margin: auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brand img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+  white-space: nowrap;
+}
+
+.brand-name span {
+  color: var(--primary-dark);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.header-nav a:hover,
+.header-nav a.active {
+  color: var(--primary-dark);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-btn {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(201,154,50,.13), transparent 30%),
+    var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 55px 20px 45px;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--primary-dark);
+}
+
+.topic-label {
+  display: inline-block;
+  background: rgba(201,154,50,.14);
+  color: var(--primary-dark);
+  border: 1px solid rgba(201,154,50,.3);
+  border-radius: 30px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin-bottom: 14px;
+}
+
+.hero-description {
+  color: var(--muted);
+  max-width: 720px;
+  font-size: 16px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* MAIN LAYOUT */
+.page-layout {
+  max-width: 1250px;
+  margin: 38px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 95px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 19px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.sidebar-heading {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.sidebar-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 17px;
+}
+
+.sidebar a {
+  display: block;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 3px 0;
+  transition: .2s;
+}
+
+.sidebar a:hover {
+  color: var(--primary-dark);
+  background: var(--surface);
+}
+
+.lesson-content {
+  min-width: 0;
+}
+
+.lesson-section {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 27px;
+  margin-bottom: 24px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 100px;
+}
+
+.section-number {
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.lesson-section h2 {
+  font-size: 23px;
+  line-height: 1.35;
+  margin-bottom: 15px;
+}
+
+.lesson-section h3 {
+  font-size: 17px;
+  margin: 20px 0 9px;
+}
+
+.lesson-section p {
+  color: var(--text);
+  margin-bottom: 13px;
+}
+
+.lesson-section ul,
+.lesson-section ol {
+  padding-left: 24px;
+  margin: 10px 0 17px;
+}
+
+.lesson-section li {
+  margin: 5px 0;
+}
+
+.code-title {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  margin: 17px 0 7px;
+}
+
+.code-box {
+  background: var(--code);
+  color: #f1f3f8;
+  border-radius: 10px;
+  padding: 18px;
+  overflow-x: auto;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre;
+  margin: 8px 0 17px;
+}
+
+.output-box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+  padding: 18px;
+  margin: 10px 0 18px;
+  background: var(--surface);
+}
+
+.note {
+  background: var(--surface);
+  border-left: 4px solid var(--primary);
+  border-radius: 7px;
+  padding: 14px 16px;
+  margin: 17px 0;
+  font-size: 14px;
+}
+
+.table-demo {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 350px;
+  margin: 10px 0;
+}
+
+.table-demo th,
+.table-demo td {
+  border: 1px solid var(--border);
+  padding: 10px 13px;
+  text-align: left;
+}
+
+.table-demo th {
+  background: rgba(201,154,50,.16);
+}
+
+.table-demo tr:nth-child(even) {
+  background: rgba(201,154,50,.05);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  text-align: center;
+  padding: 28px 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer a {
+  color: var(--primary-dark);
+  text-decoration: none;
+  margin: 0 7px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .header-nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--header);
+    padding: 15px 24px;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .header-nav.show {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .page-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .sidebar-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 3px;
+  }
+}
+
+@media(max-width: 500px) {
+  .header-inner {
+    padding: 0 13px;
+    min-height: 65px;
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .brand img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .theme-btn {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+
+  .header-nav {
+    top: 65px;
+  }
+
+  .hero {
+    padding: 38px 17px;
+  }
+
+  .page-layout {
+    padding: 0 14px;
+    margin: 24px auto;
+  }
+
+  .lesson-section {
+    padding: 19px;
+  }
+
+  .lesson-section h2 {
+    font-size: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-progress" id="readingProgress"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+
+    <a href="index.html" class="brand">
+      <img src="logo1.png" alt="WEBSHIA Pathshala">
+      <div class="brand-name">WEBSHIA <span>Pathshala</span></div>
+    </a>
+
+    <nav class="header-nav" id="headerNav">
+      <a href="index.html">Home</a>
+      <a href="html.html" class="active">HTML Course</a>
+      <a href="python.html">Python</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" onclick="toggleDarkMode()">
+        🌙 Dark
+      </button>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">
+        ☰
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> /
+      <a href="html.html">HTML Course</a> /
+      Topic 08
+    </div>
+
+    <span class="topic-label">HTML COURSE · TOPIC 08</span>
+
+    <h1>Tables in HTML</h1>
+
+    <p class="hero-description">
+      Learn how to organize information into rows and columns using HTML tables.
+      Understand table structure, headings, borders, captions, colspan and rowspan
+      with practical examples.
+    </p>
+
+    <div class="hero-meta">
+      <span>📘 Beginner Level</span>
+      <span>⏱️ 30–40 Minutes</span>
+      <span>💻 Practical Learning</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="page-layout">
+
+<aside class="sidebar">
+  <div class="sidebar-heading">On This Page</div>
+  <div class="sidebar-subtitle">Topic 08 learning guide</div>
+
+  <nav class="sidebar-links">
+    <a href="#intro">01. Introduction</a>
+    <a href="#structure">02. Table Structure</a>
+    <a href="#rows">03. Rows and Cells</a>
+    <a href="#heading">04. Table Headings</a>
+    <a href="#border">05. Table Borders</a>
+    <a href="#caption">06. Table Caption</a>
+    <a href="#colspan">07. Colspan</a>
+    <a href="#rowspan">08. Rowspan</a>
+    <a href="#sections">09. Table Sections</a>
+    <a href="#styling">10. CSS Styling</a>
+    <a href="#practice">11. Practice</a>
+    <a href="#quiz">12. Quiz</a>
+    <a href="#project">13. Mini Project</a>
+  </nav>
+</aside>
+
+<main class="lesson-content">
+
+<section class="lesson-section" id="intro">
+  <div class="section-number">Lesson 01</div>
+  <h2>Introduction to HTML Tables</h2>
+
+  <p><strong>English:</strong> An HTML table is used to arrange data in rows and columns. It helps present information in a structured and readable format.</p>
+
+  <p><strong>हिंदी:</strong> HTML Table का उपयोग data को rows और columns में व्यवस्थित करके दिखाने के लिए किया जाता है। जैसे student marksheet, timetable, price list और result sheet।</p>
+
+  <h3>Where are HTML Tables Used?</h3>
+
+  <ul>
+    <li>Student marksheets</li>
+    <li>School timetables</li>
+    <li>Product price lists</li>
+    <li>Comparison charts</li>
+    <li>Sports scoreboards</li>
+  </ul>
+
+  <div class="note">
+    <strong>Important:</strong> HTML tables का उपयोग tabular data के लिए करें। पूरे webpage का layout बनाने के लिए modern CSS techniques जैसे Flexbox और Grid बेहतर हैं।
+  </div>
+</section>
+
+<section class="lesson-section" id="structure">
+  <div class="section-number">Lesson 02</div>
+  <h2>Basic Structure of an HTML Table</h2>
+
+  <p>HTML table बनाने के लिए मुख्य रूप से &lt;table&gt;, &lt;tr&gt;, &lt;th&gt; और &lt;td&gt; tags का उपयोग किया जाता है।</p>
+
+  <h3>Important Table Tags</h3>
+
+  <ul>
+    <li><strong>&lt;table&gt;</strong> — Creates a table.</li>
+    <li><strong>&lt;tr&gt;</strong> — Creates a table row.</li>
+    <li><strong>&lt;th&gt;</strong> — Defines a header cell.</li>
+    <li><strong>&lt;td&gt;</strong> — Defines a normal data cell.</li>
+  </ul>
+
+  <div class="code-title">HTML CODE</div>
+  <div class="code-box">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Class&lt;/th&gt;
+  &lt;/tr&gt;
+
+  &lt;tr&gt;
+    &lt;td&gt;Aman&lt;/td&gt;
+    &lt;td&gt;9&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</div>
+
+  <div class="code-title">OUTPUT</div>
+  <div class="output-box">
+    <table class="table-demo">
+      <tr>
+        <th>Name</th>
+        <th>Class</th>
+      </tr>
+      <tr>
+        <td>Aman</td>
+        <td>9</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>Remember:</strong> &lt;tr&gt; एक row बनाता है। उस row के अंदर &lt;th&gt; या &lt;td&gt; cells रखे जाते हैं।
+  </div>
+</section>
+
+<section class="lesson-section" id="rows">
+  <div class="section-number">Lesson 03</div>
+  <h2>Understanding Table Rows and Cells</h2>
+
+  <p>एक HTML table कई rows से मिलकर बनती है। हर row में एक या अधिक cells हो सकते हैं।</p>
+
+  <h3>Example: Student Information</h3>
+
+  <div class="code-box">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Subject&lt;/th&gt;
+    &lt;th&gt;Marks&lt;/th&gt;
+  &lt;/tr&gt;
+
+  &lt;tr&gt;
+    &lt;td&gt;Riya&lt;/td&gt;
+    &lt;td&gt;English&lt;/td&gt;
+    &lt;td&gt;90&lt;/td&gt;
+  &lt;/tr&gt;
+
+  &lt;tr&gt;
+    &lt;td&gt;Arjun&lt;/td&gt;
+    &lt;td&gt;Science&lt;/td&gt;
+    &lt;td&gt;85&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</div>
+
+  <div class="output-box">
+    <table class="table-demo">
+      <tr>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Marks</th>
+      </tr>
+      <tr>
+        <td>Riya</td>
+        <td>English</td>
+        <td>90</td>
+      </tr>
+      <tr>
+        <td>Arjun</td>
+        <td>Science</td>
+        <td>85</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>How to Understand This Table?</h3>
+
+  <ul>
+    <li>The first row contains three heading cells.</li>
+    <li>The second row contains Riya's information.</li>
+    <li>The third row contains Arjun's information.</li>
+    <li>Each &lt;td&gt; represents one data cell.</li>
+  </ul>
+</section>
+
+<section class="lesson-section" id="heading">
+  <div class="section-number">Lesson 04</div>
+  <h2>Table Headings in HTML</h2>
+
+  <p><strong>English:</strong> Table headings describe the information contained in each column or row.</p>
+
+  <p><strong>हिंदी:</strong> Table Heading से हमें पता चलता है कि किसी column या row में किस प्रकार का data दिया गया है। इसके लिए &lt;th&gt; tag इस्तेमाल होता है।</p>
+
+  <h3>Example</h3>
+
+  <div class="code-box">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Student Name&lt;/th&gt;
+    &lt;th&gt;Class&lt;/th&gt;
+    &lt;th&gt;Roll No.&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Aman&lt;/td&gt;
+    &lt;td&gt;9&lt;/td&gt;
+    &lt;td&gt;12&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</div>
+
+  <div class="output-box">
+    <table class="table-demo">
+      <tr>
+        <th>Student Name</th>
+        <th>Class</th>
+        <th>Roll No.</th>
+      </tr>
+      <tr>
+        <td>Aman</td>
+        <td>9</td>
+        <td>12</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>scope Attribute</h3>
+
+  <p>scope attribute screen readers को बताता है कि heading किस प्रकार के cells को describe करती है।</p>
+
+  <div class="code-box">&lt;th scope="col"&gt;Name&lt;/th&gt;
+&lt;th scope="row"&gt;Aman&lt;/th&gt;</div>
+
+  <ul>
+    <li><strong>scope="col"</strong> — Column heading.</li>
+    <li><strong>scope="row"</strong> — Row heading.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Best Practice:</strong> Table headings के लिए &lt;th&gt; का उपयोग करें और सही scope देने से accessibility बेहतर होती है।
+  </div>
+</section>
+
+<section class="lesson-section" id="border">
+  <div class="section-number">Lesson 05</div>
+  <h2>Adding Borders to HTML Tables</h2>
+
+  <p>HTML table में borders जोड़ने के लिए CSS की border property का उपयोग किया जाता है।</p>
+
+  <h3>HTML</h3>
+
+  <div class="code-box">&lt;table class="my-table"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Age&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Riya&lt;/td&gt;
+    &lt;td&gt;15&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</div>
+
+  <h3>CSS</h3>
+
+  <div class="code-box">.my-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.my-table th,
+.my-table td {
+  border: 1px solid #333;
+  padding: 10px;
+}</div>
+
+  <h3>Output</h3>
+
+  <div class="output-box">
+    <table class="table-demo">
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+      </tr>
+      <tr>
+        <td>Riya</td>
+        <td>15</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>Important CSS Properties</h3>
+
+  <ul>
+    <li><strong>border</strong> — Adds a border around cells.</li>
+    <li><strong>border-collapse</strong> — Combines adjacent cell borders.</li>
+    <li><strong>padding</strong> — Adds space inside cells.</li>
+    <li><strong>width</strong> — Controls the table width.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Remember:</strong> border-collapse: collapse; से adjacent cell borders एक single border की तरह दिखाई देते हैं।
+  </div>
+</section>
+
+<section class="lesson-section" id="caption">
+  <div class="section-number">Lesson 06</div>
+  <h2>Table Caption</h2>
+
+  <p><strong>English:</strong> The &lt;caption&gt; element adds a title or description to an HTML table.</p>
+
+  <p><strong>हिंदी:</strong> Caption का उपयोग table के ऊपर उसका title या नाम दिखाने के लिए किया जाता है।</p>
+
+  <h3>HTML Example</h3>
+
+  <div class="code-box">&lt;table&gt;
+  &lt;caption&gt;Student Marks&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Marks&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Aman&lt;/td&gt;
+    &lt;td&gt;90&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</div>
+
+  <h3>Output</h3>
+
+  <div class="output-box">
+    <table class="table-demo">
+      <caption style="font-weight:bold;padding:8px;">Student Marks</caption>
+      <tr>
+        <th>Name</th>
+        <th>Marks</th>
+      </tr>
+      <tr>
+        <td>Aman</td>
+        <td>90</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>Tip:</strong> हर table में caption जरूरी नहीं है, लेकिन जहाँ table का purpose स्पष्ट करना हो वहाँ caption उपयोगी होता है।
+  </div>
+</section>
+
+<section class="lesson-section" id="colspan">
+  <div class="section-number">Lesson 07</div>
+  <h2>Colspan Attribute</h2>
+
+  <p><strong>English:</strong> The colspan attribute allows a cell to span across multiple columns.</p>
+
+  <p><strong>हिंदी:</strong> colspan की मदद से एक table cell को एक से अधिक columns में फैलाया जा सकता है।</p>
+
+  <h3>HTML Example</h3>
+
+  <div class="code-box">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th colspan="2"&gt;Student Details&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Name&lt;/td&gt;
+    &lt;td&gt;Aman&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</div>
+
+  <h3>Output</h3>
+
+  <div class="output-box">
+    <table class="table-demo">
+      <tr>
+        <th colspan="2" style="text-align:center;">Student Details</th>
+      </tr>
+      <tr>
+        <td>Name</td>
+        <td>Aman</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>Understanding colspan</h3>
+
+  <ul>
+    <li>colspan="2" — Cell spans two columns.</li>
+    <li>colspan="3" — Cell spans three columns.</li>
+    <li>It is useful for grouped headings and combined cells.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Important:</strong> colspan एक cell को horizontally यानी columns के across फैलाता है।
+  </div>
+</section>
+
+<section class="lesson-section" id="rowspan">
+  <div class="section-number">Lesson 08</div>
+  <h2>Rowspan Attribute</h2>
+
+  <p><strong>English:</strong> The rowspan attribute allows a cell to span across multiple rows.</p>
+
+  <p><strong>हिंदी:</strong> rowspan की मदद से एक cell को कई rows में vertically फैलाया जा सकता है।</p>
+
+  <h3>HTML Example</h3>
+
+  <div class="code-box">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Subject&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td rowspan="2"&gt;Aman&lt;/td&gt;
+    &lt;td&gt;English&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Science&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</div>
+
+  <h3>Output</h3>
+
+  <div class="output-box">
+    <table class="table-demo">
+      <tr>
+        <th>Name</th>
+        <th>Subject</th>
+      </tr>
+      <tr>
+        <td rowspan="2">Aman</td>
+        <td>English</td>
+      </tr>
+      <tr>
+        <td>Science</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>Colspan vs Rowspan</h3>
+
+  <table class="table-demo">
+    <tr>
+      <th>Attribute</th>
+      <th>Purpose</th>
+    </tr>
+    <tr>
+      <td>colspan</td>
+      <td>Combines columns horizontally.</td>
+    </tr>
+    <tr>
+      <td>rowspan</td>
+      <td>Combines rows vertically.</td>
+    </tr>
+  </table>
+
+  <div class="note">
+    <strong>Easy Trick:</strong> colspan = Column, rowspan = Row. दोनों attributes cells को merge करने में मदद करते हैं।
+  </div>
+</section>
+
+<section class="lesson-section" id="sections">
+  <div class="section-number">Lesson 09</div>
+  <h2>Table Sections – thead, tbody and tfoot</h2>
+
+  <p>HTML table को logical sections में बाँटने के लिए तीन semantic elements उपलब्ध हैं।</p>
+
+  <ul>
+    <li><strong>&lt;thead&gt;</strong> — Contains the table header rows.</li>
+    <li><strong>&lt;tbody&gt;</strong> — Contains the main table data.</li>
+    <li><strong>&lt;tfoot&gt;</strong> — Contains summary or footer rows.</li>
+  </ul>
+
+  <h3>HTML Example</h3>
+
+  <div class="code-box">&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Item&lt;/th&gt;
+      &lt;th&gt;Price&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Book&lt;/td&gt;
+      &lt;td&gt;100&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Pen&lt;/td&gt;
+      &lt;td&gt;20&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Total&lt;/td&gt;
+      &lt;td&gt;120&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</div>
+
+  <h3>Output</h3>
+
+  <div class="output-box">
+    <table class="table-demo">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Book</td>
+          <td>100</td>
+        </tr>
+        <tr>
+          <td>Pen</td>
+          <td>20</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th>Total</th>
+          <th>120</th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>Best Practice:</strong> बड़े tables को समझने योग्य बनाने के लिए thead, tbody और tfoot का उपयोग करें।
+  </div>
+</section>
+
+<section class="lesson-section" id="styling">
+  <div class="section-number">Lesson 10</div>
+  <h2>Professional Table Styling with CSS</h2>
+
+  <p>CSS से हम tables को साफ, सुंदर और पढ़ने में आसान बना सकते हैं।</p>
+
+  <h3>HTML</h3>
+
+  <div class="code-box">&lt;table class="student-table"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Class&lt;/th&gt;
+    &lt;th&gt;Marks&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Riya&lt;/td&gt;
+    &lt;td&gt;9&lt;/td&gt;
+    &lt;td&gt;95&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Aman&lt;/td&gt;
+    &lt;td&gt;9&lt;/td&gt;
+    &lt;td&gt;88&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</div>
+
+  <h3>CSS</h3>
+
+  <div class="code-box">.student-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.student-table th {
+  background: #c99a32;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+.student-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.student-table tr:nth-child(even) {
+  background: #fffaf0;
+}
+
+.student-table tr:hover {
+  background: #f5edda;
+}</div>
+
+  <h3>Output</h3>
+
+  <div class="output-box">
+    <table class="table-demo">
+      <tr>
+        <th>Name</th>
+        <th>Class</th>
+        <th>Marks</th>
+      </tr>
+      <tr>
+        <td>Riya</td>
+        <td>9</td>
+        <td>95</td>
+      </tr>
+      <tr>
+        <td>Aman</td>
+        <td>9</td>
+        <td>88</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>Useful CSS Properties</h3>
+
+  <ul>
+    <li><strong>width</strong> — Sets table width.</li>
+    <li><strong>border-collapse</strong> — Combines borders.</li>
+    <li><strong>padding</strong> — Adds space inside cells.</li>
+    <li><strong>text-align</strong> — Aligns cell content.</li>
+    <li><strong>background</strong> — Changes background color.</li>
+    <li><strong>:nth-child(even)</strong> — Styles alternate rows.</li>
+    <li><strong>:hover</strong> — Applies styling when the pointer is over a row.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Mobile Tip:</strong> बड़ी tables को mobile screen पर दिखाने के लिए उन्हें overflow-x: auto वाले container में रखें।
+  </div>
+
+  <h3>Responsive Table Example</h3>
+
+  <div class="code-box">&lt;div class="table-container"&gt;
+  &lt;table&gt;
+    &lt;!-- Your table rows here --&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+
+/* CSS */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}</div>
+</section>
+
+<section class="lesson-section" id="practice">
+  <div class="section-number">Lesson 11</div>
+  <h2>Practice Questions</h2>
+
+  <p>इन questions को खुद solve करके HTML Tables की अपनी understanding जाँचें।</p>
+
+  <h3>Beginner Level</h3>
+  <ol>
+    <li>HTML Table क्या होती है?</li>
+    <li>Table बनाने के लिए कौन-सा tag इस्तेमाल होता है?</li>
+    <li>Table Row बनाने के लिए कौन-सा tag इस्तेमाल होता है?</li>
+    <li>&lt;th&gt; और &lt;td&gt; में क्या अंतर है?</li>
+    <li>Table में Caption जोड़ने के लिए कौन-सा tag इस्तेमाल होता है?</li>
+  </ol>
+
+  <h3>Intermediate Level</h3>
+  <ol>
+    <li>colspan attribute क्या करता है?</li>
+    <li>rowspan attribute क्या करता है?</li>
+    <li>thead, tbody और tfoot का क्या उपयोग है?</li>
+    <li>border-collapse property क्या करती है?</li>
+    <li>Table को mobile-friendly कैसे बनाएँगे?</li>
+  </ol>
+
+  <h3>Practical Tasks</h3>
+  <ol>
+    <li>तीन students की information वाली table बनाइए।</li>
+    <li>Student marksheet बनाइए।</li>
+    <li>colspan का इस्तेमाल करके एक combined heading बनाइए।</li>
+    <li>rowspan का इस्तेमाल करके एक cell को दो rows में फैलाइए।</li>
+    <li>CSS से एक professional timetable बनाइए।</li>
+  </ol>
+
+  <div class="note">
+    <strong>Learning Tip:</strong> हर practical task को SPCK Editor में खुद बनाकर Preview में check करें।
+  </div>
+</section>
+
+<section class="lesson-section" id="quiz">
+  <div class="section-number">Lesson 12</div>
+  <h2>HTML Tables – MCQ Quiz</h2>
+
+  <p>सभी छह questions के सही answers चुनें। अंत में Submit Quiz पर click करें।</p>
+
+  <div id="quizQuestions">
+
+    <div class="quiz-question" data-answer="b">
+      <h3>Q1. Which tag creates an HTML table?</h3>
+      <label><input type="radio" name="q1" value="a"> &lt;tr&gt;</label><br>
+      <label><input type="radio" name="q1" value="b"> &lt;table&gt;</label><br>
+      <label><input type="radio" name="q1" value="c"> &lt;td&gt;</label><br>
+      <label><input type="radio" name="q1" value="d"> &lt;th&gt;</label>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <h3>Q2. Which tag creates a table row?</h3>
+      <label><input type="radio" name="q2" value="a"> &lt;tr&gt;</label><br>
+      <label><input type="radio" name="q2" value="b"> &lt;td&gt;</label><br>
+      <label><input type="radio" name="q2" value="c"> &lt;table&gt;</label><br>
+      <label><input type="radio" name="q2" value="d"> &lt;caption&gt;</label>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+      <h3>Q3. Which tag defines a table heading cell?</h3>
+      <label><input type="radio" name="q3" value="a"> &lt;td&gt;</label><br>
+      <label><input type="radio" name="q3" value="b"> &lt;tr&gt;</label><br>
+      <label><input type="radio" name="q3" value="c"> &lt;th&gt;</label><br>
+      <label><input type="radio" name="q3" value="d"> &lt;thead&gt;</label>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+      <h3>Q4. Which attribute combines multiple columns?</h3>
+      <label><input type="radio" name="q4" value="a"> rowspan</label><br>
+      <label><input type="radio" name="q4" value="b"> colspan</label><br>
+      <label><input type="radio" name="q4" value="c"> scope</label><br>
+      <label><input type="radio" name="q4" value="d"> width</label>
+    </div>
+
+    <div class="quiz-question" data-answer="d">
+      <h3>Q5. Which element contains the main table data?</h3>
+      <label><input type="radio" name="q5" value="a"> &lt;thead&gt;</label><br>
+      <label><input type="radio" name="q5" value="b"> &lt;tfoot&gt;</label><br>
+      <label><input type="radio" name="q5" value="c"> &lt;caption&gt;</label><br>
+      <label><input type="radio" name="q5" value="d"> &lt;tbody&gt;</label>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <h3>Q6. Which CSS property combines table cell borders?</h3>
+      <label><input type="radio" name="q6" value="a"> border-collapse</label><br>
+      <label><input type="radio" name="q6" value="b"> text-align</label><br>
+      <label><input type="radio" name="q6" value="c"> padding</label><br>
+      <label><input type="radio" name="q6" value="d"> display</label>
+    </div>
+
+  </div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+    <button onclick="checkHTMLTablesQuiz()" style="background:var(--primary);color:white;border:0;padding:12px 19px;border-radius:8px;font-weight:bold;cursor:pointer;">
+      Submit Quiz
+    </button>
+
+    <button onclick="resetHTMLTablesQuiz()" style="background:var(--surface);color:var(--text);border:1px solid var(--border);padding:12px 19px;border-radius:8px;cursor:pointer;">
+      Reset Quiz
+    </button>
+  </div>
+
+  <div id="quizResult" class="note" style="display:none;margin-top:18px;"></div>
+</section>
+
+<section class="lesson-section" id="project">
+  <div class="section-number">Lesson 13</div>
+  <h2>Mini Project – Student Marksheet</h2>
+
+  <p>अब HTML Tables की मदद से एक professional Student Marksheet बनाएँगे। इसमें table headings, rows, columns, caption और CSS styling का इस्तेमाल होगा।</p>
+
+  <h3>Project Requirements</h3>
+  <ul>
+    <li>Marksheet का title होना चाहिए।</li>
+    <li>Student का नाम और class दिखनी चाहिए।</li>
+    <li>Subjects और marks की table बनानी है।</li>
+    <li>Total marks और percentage दिखानी है।</li>
+    <li>CSS से table को style करना है।</li>
+  </ul>
+
+  <h3>Complete HTML Project</h3>
+
+  <div class="code-box">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+  content="width=device-width, initial-scale=1.0"&gt;
+
+  &lt;title&gt;Student Marksheet&lt;/title&gt;
+
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      background: #fffaf0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #a87916;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #c99a32;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background: #fffaf0;
+    }
+
+    .result {
+      margin-top: 18px;
+      font-weight: bold;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;div class="container"&gt;
+
+    &lt;h1&gt;Student Marksheet&lt;/h1&gt;
+
+    &lt;p&gt;&lt;strong&gt;Name:&lt;/strong&gt; Riya&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;Class:&lt;/strong&gt; 9&lt;/p&gt;
+
+    &lt;table&gt;
+      &lt;caption&gt;Academic Result&lt;/caption&gt;
+
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Subject&lt;/th&gt;
+          &lt;th&gt;Marks&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td&gt;English&lt;/td&gt;
+          &lt;td&gt;90&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+          &lt;td&gt;Mathematics&lt;/td&gt;
+          &lt;td&gt;95&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+          &lt;td&gt;Science&lt;/td&gt;
+          &lt;td&gt;88&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+          &lt;td&gt;Social Science&lt;/td&gt;
+          &lt;td&gt;85&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+          &lt;td&gt;Hindi&lt;/td&gt;
+          &lt;td&gt;92&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+
+      &lt;tfoot&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Total&lt;/th&gt;
+          &lt;th&gt;450 / 500&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/tfoot&gt;
+    &lt;/table&gt;
+
+    &lt;p class="result"&gt;Percentage: 90%&lt;/p&gt;
+
+  &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+  <div class="note">
+    <strong>Your Challenge:</strong> इस project में अपने subjects, marks और student details डालकर अपनी खुद की marksheet बनाइए।
+  </div>
+</section>
+
+<section class="lesson-section">
+  <div class="section-number">Topic Complete</div>
+  <h2>Topic 08 – Quick Revision</h2>
+
+  <ul>
+    <li><strong>&lt;table&gt;</strong> — Creates a table.</li>
+    <li><strong>&lt;tr&gt;</strong> — Creates a row.</li>
+    <li><strong>&lt;th&gt;</strong> — Creates a heading cell.</li>
+    <li><strong>&lt;td&gt;</strong> — Creates a data cell.</li>
+    <li><strong>&lt;caption&gt;</strong> — Adds a table title.</li>
+    <li><strong>colspan</strong> — Spans multiple columns.</li>
+    <li><strong>rowspan</strong> — Spans multiple rows.</li>
+    <li><strong>&lt;thead&gt;</strong> — Groups header rows.</li>
+    <li><strong>&lt;tbody&gt;</strong> — Groups main data rows.</li>
+    <li><strong>&lt;tfoot&gt;</strong> — Groups footer rows.</li>
+    <li><strong>border-collapse</strong> — Combines cell borders.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Well Done!</strong> आपने HTML Tables का Topic 08 पूरा कर लिया है। अब आप structured और responsive data tables बना सकते हैं।
+  </div>
+
+  <button onclick="completeHTMLTablesTopic()" style="background:var(--primary);color:white;border:0;padding:13px 20px;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:15px;">
+    ✓ Mark Topic as Completed
+  </button>
+
+  <p id="completionMessage" style="color:var(--primary-dark);font-weight:bold;margin-top:12px;"></p>
+</section>
+
+<section class="lesson-section">
+  <h2>Continue Learning</h2>
+
+  <p>अगले topic में हम HTML Forms सीखेंगे, जिनकी मदद से website पर users से information collect की जाती है।</p>
+
+  <a href="html-forms.html" style="display:inline-block;background:var(--primary);color:white;text-decoration:none;padding:12px 20px;border-radius:9px;font-weight:bold;margin-top:10px;">
+    Next: Topic 09 – HTML Forms →
+  </a>
+
+  <p style="margin-top:16px;">
+    <a href="html.html" style="color:var(--primary-dark);text-decoration:none;font-weight:bold;">
+      ← Back to HTML Course
+    </a>
+  </p>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <p><strong>WEBSHIA Pathshala</strong></p>
+  <p>Learn. Practice. Build. Grow.</p>
+  <p style="margin-top:12px;">
+    <a href="index.html">Home</a>
+    <a href="html.html">HTML Course</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </p>
+  <p style="margin-top:12px;">© 2026 WEBSHIA Pathshala. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Theme
+  const themeBtn = document.getElementById("themeBtn");
+
+  function updateThemeButton() {
+    themeBtn.textContent =
+      document.body.classList.contains("dark-mode")
+        ? "☀️ Light"
+        : "🌙 Dark";
+  }
+
+  let savedTheme = "light";
+
+  try {
+    savedTheme = localStorage.getItem("webshia-theme") || "light";
+  } catch (error) {}
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+
+  updateThemeButton();
+
+  window.toggleDarkMode = function () {
+    document.body.classList.toggle("dark-mode");
+
+    const theme =
+      document.body.classList.contains("dark-mode")
+        ? "dark"
+        : "light";
+
+    try {
+      localStorage.setItem("webshia-theme", theme);
+    } catch (error) {}
+
+    updateThemeButton();
+  };
+
+  // Mobile navigation
+  window.toggleMenu = function () {
+    document.getElementById("headerNav").classList.toggle("show");
+  };
+
+  // Reading progress
+  function updateProgress() {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight =
+      document.documentElement.scrollHeight -
+      document.documentElement.clientHeight;
+
+    const progress = scrollHeight > 0
+      ? (scrollTop / scrollHeight) * 100
+      : 0;
+
+    document.getElementById("readingProgress").style.width =
+      progress + "%";
+  }
+
+  window.addEventListener("scroll", updateProgress);
+  updateProgress();
+
+  // Quiz
+  window.checkHTMLTablesQuiz = function () {
+    const questions = document.querySelectorAll(".quiz-question");
+    let score = 0;
+    let attempted = 0;
+
+    questions.forEach(function (question) {
+      const correct = question.dataset.answer;
+      const selected = question.querySelector(
+        'input[type="radio"]:checked'
+      );
+
+      if (selected) {
+        attempted++;
+
+        if (selected.value === correct) {
+          score++;
+        }
+      }
+    });
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "block";
+
+    if (attempted < questions.length) {
+      result.textContent =
+        "Please answer all questions. You have attempted " +
+        attempted + " out of " + questions.length + ".";
+      return;
+    }
+
+    result.textContent =
+      "Your Score: " + score + " / " + questions.length +
+      (score === questions.length
+        ? " — Excellent! Perfect score!"
+        : " — Good effort! Review the lessons and try again.");
+  };
+
+  window.resetHTMLTablesQuiz = function () {
+    document.querySelectorAll(
+      '#quizQuestions input[type="radio"]'
+    ).forEach(function (input) {
+      input.checked = false;
+    });
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "none";
+    result.textContent = "";
+  };
+
+  // Topic completion
+  window.completeHTMLTablesTopic = function () {
+    let completed = [];
+
+    try {
+      completed = JSON.parse(
+        localStorage.getItem("webshia-html-completed") || "[]"
+      );
+
+      if (!Array.isArray(completed)) {
+        completed = [];
+      }
+
+      if (!completed.includes("08")) {
+        completed.push("08");
+      }
+
+      localStorage.setItem(
+        "webshia-html-completed",
+        JSON.stringify(completed)
+      );
+    } catch (error) {}
+
+    document.getElementById("completionMessage").textContent =
+      "✓ Topic 08 marked as completed!";
+  };
+
+});
+</script>
+
+</body>
+</html>
+
+
+</main>
+</div>
+</body>
+</html>

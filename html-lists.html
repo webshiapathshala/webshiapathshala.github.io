@@ -1,0 +1,1139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HTML Lists – Ordered, Unordered & Description Lists | WEBSHIA Pathshala</title>
+
+<meta name="description" content="Learn HTML Lists in Hindi and English with examples, practice questions, quiz and mini projects.">
+
+<link rel="icon" type="image/png" href="logo.png">
+
+<style>
+:root {
+  --primary: #c99a32;
+  --primary-dark: #a87916;
+  --bg: #ffffff;
+  --surface: #fffaf0;
+  --text: #252525;
+  --muted: #666666;
+  --border: #e9e2d4;
+  --header: #ffffff;
+  --shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+body.dark-mode {
+  --bg: #151515;
+  --surface: #242424;
+  --text: #f2f2f2;
+  --muted: #bbbbbb;
+  --border: #383838;
+  --header: #1c1c1c;
+  --shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: .3s;
+}
+
+header {
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: bold;
+  font-size: 19px;
+}
+
+.logo-area img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+#themeBtn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 13px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topic-number {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 5vw, 40px);
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+}
+
+.progress-container {
+  max-width: 900px;
+  margin: 20px auto 0;
+  background: var(--border);
+  height: 7px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+}
+
+.container {
+  width: 92%;
+  max-width: 1150px;
+  margin: 30px auto;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  position: sticky;
+  top: 85px;
+}
+
+.sidebar h3 {
+  margin-bottom: 12px;
+  color: var(--primary-dark);
+}
+
+.sidebar a {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.sidebar a:hover {
+  background: var(--border);
+  color: var(--primary-dark);
+}
+
+.lesson-section {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 90px;
+}
+
+.lesson-section h2 {
+  color: var(--primary-dark);
+  font-size: 23px;
+  margin-bottom: 14px;
+}
+
+.lesson-section h3 {
+  margin: 18px 0 8px;
+  font-size: 18px;
+}
+
+.lesson-section p {
+  margin-bottom: 12px;
+}
+
+.lesson-section ul,
+.lesson-section ol {
+  padding-left: 25px;
+  margin: 10px 0 15px;
+}
+
+.code-box {
+  background: #202020;
+  color: #f5f5f5;
+  padding: 17px;
+  border-radius: 9px;
+  overflow-x: auto;
+  margin: 14px 0;
+  font-family: monospace;
+  font-size: 14px;
+  white-space: pre;
+}
+
+.note {
+  background: var(--surface);
+  border-left: 4px solid var(--primary);
+  padding: 13px 15px;
+  margin: 15px 0;
+  border-radius: 5px;
+}
+
+.example-output {
+  background: var(--surface);
+  border: 1px dashed var(--primary);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.example-output h4 {
+  margin-bottom: 8px;
+}
+
+.example-output ul,
+.example-output ol {
+  padding-left: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  margin-top: 35px;
+}
+
+footer a {
+  color: var(--primary-dark);
+  text-decoration: none;
+}
+
+@media(max-width: 800px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+
+  .lesson-section {
+    padding: 18px;
+  }
+}
+
+@media(max-width: 450px) {
+  header {
+    padding: 10px 4%;
+  }
+
+  .logo-area {
+    font-size: 15px;
+  }
+
+  .logo-area img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sidebar nav {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="html.html" class="logo-area">
+    <img src="logo1.png" alt="WEBSHIA Pathshala Logo">
+    <span>WEBSHIA Pathshala</span>
+  </a>
+
+  <button id="themeBtn" onclick="toggleDarkMode()">
+    🌙 Dark Mode
+  </button>
+</header>
+
+<section class="hero">
+  <span class="topic-number">TOPIC 07</span>
+  <h1>Lists in HTML</h1>
+  <p>Learn how to create Ordered Lists, Unordered Lists and Description Lists in HTML with simple Hindi and English explanations.</p>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="readingProgress"></div>
+  </div>
+</section>
+
+<div class="container">
+
+<aside class="sidebar">
+  <h3>📚 Topic Contents</h3>
+  <nav>
+    <a href="#intro">1. Introduction</a>
+    <a href="#types">2. Types of Lists</a>
+    <a href="#unordered">3. Unordered Lists</a>
+    <a href="#ordered">4. Ordered Lists</a>
+    <a href="#attributes">5. List Attributes</a>
+    <a href="#description">6. Description Lists</a>
+    <a href="#nested">7. Nested Lists</a>
+    <a href="#horizontal">8. Horizontal Lists</a>
+    <a href="#styling">9. Styling Lists</a>
+    <a href="#practice">10. Practice</a>
+    <a href="#quiz">11. Quiz</a>
+    <a href="#project">12. Mini Project</a>
+  </nav>
+</aside>
+
+<main>
+
+<section class="lesson-section" id="intro">
+  <h2>1. What are Lists in HTML?</h2>
+
+  <p><strong>English:</strong> An HTML list is used to display a collection of related items in an organized format.</p>
+
+  <p><strong>हिंदी:</strong> HTML List का उपयोग संबंधित चीजों को एक व्यवस्थित क्रम में दिखाने के लिए किया जाता है। जैसे shopping items, subjects, steps और menu items।</p>
+
+  <h3>Real-Life Examples</h3>
+  <ul>
+    <li>Shopping list</li>
+    <li>School subjects</li>
+    <li>Daily tasks</li>
+    <li>Steps to create a website</li>
+  </ul>
+
+  <div class="note">
+    <strong>Remember:</strong> HTML में Lists बनाने के लिए मुख्य रूप से तीन प्रकार के elements इस्तेमाल होते हैं — ul, ol और dl।
+  </div>
+</section>
+
+<section class="lesson-section" id="types">
+  <h2>2. Types of Lists in HTML</h2>
+
+  <p>HTML provides three main types of lists:</p>
+
+  <h3>1. Unordered List</h3>
+  <p>Items are displayed with bullets. इसका उपयोग तब होता है जब items का कोई निश्चित क्रम जरूरी नहीं होता।</p>
+
+  <h3>2. Ordered List</h3>
+  <p>Items are displayed with numbers or letters. इसका उपयोग तब होता है जब items एक निश्चित क्रम में हों।</p>
+
+  <h3>3. Description List</h3>
+  <p>It displays terms along with their descriptions. इसका उपयोग किसी शब्द और उसकी जानकारी को दिखाने के लिए होता है।</p>
+
+  <div class="example-output">
+    <h4>Visual Example</h4>
+    <p><strong>Unordered:</strong></p>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+    </ul>
+
+    <p><strong>Ordered:</strong></p>
+    <ol>
+      <li>Learn HTML</li>
+      <li>Learn CSS</li>
+    </ol>
+
+    <p><strong>Description:</strong></p>
+    <dl>
+      <dt><strong>HTML</strong></dt>
+      <dd>Language used to structure webpages.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="lesson-section" id="unordered">
+  <h2>3. Unordered Lists in HTML</h2>
+
+  <p><strong>English:</strong> An unordered list displays items with bullet points instead of numbers.</p>
+
+  <p><strong>हिंदी:</strong> Unordered List में items के आगे bullet points दिखाई देते हैं। इसमें items का क्रम महत्वपूर्ण नहीं होता।</p>
+
+  <h3>HTML Syntax</h3>
+
+  <div class="code-box">&lt;ul&gt;
+  &lt;li&gt;Apple&lt;/li&gt;
+  &lt;li&gt;Mango&lt;/li&gt;
+  &lt;li&gt;Banana&lt;/li&gt;
+&lt;/ul&gt;</div>
+
+  <h3>Output</h3>
+
+  <div class="example-output">
+    <ul>
+      <li>Apple</li>
+      <li>Mango</li>
+      <li>Banana</li>
+    </ul>
+  </div>
+
+  <h3>Important Tags</h3>
+  <ul>
+    <li><strong>&lt;ul&gt;</strong> — Creates an unordered list.</li>
+    <li><strong>&lt;li&gt;</strong> — Defines each list item.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Important:</strong> हर list item को लिखने के लिए &lt;li&gt; tag का इस्तेमाल किया जाता है।
+  </div>
+</section>
+
+<section class="lesson-section" id="ordered">
+  <h2>4. Ordered Lists in HTML</h2>
+
+  <p><strong>English:</strong> An ordered list displays items in a specific sequence using numbers or letters.</p>
+
+  <p><strong>हिंदी:</strong> Ordered List में items एक निश्चित क्रम में दिखाई देते हैं। इसमें सामान्यतः 1, 2, 3 जैसे numbers का उपयोग होता है।</p>
+
+  <h3>HTML Syntax</h3>
+
+  <div class="code-box">&lt;ol&gt;
+  &lt;li&gt;Wake up&lt;/li&gt;
+  &lt;li&gt;Brush teeth&lt;/li&gt;
+  &lt;li&gt;Go to school&lt;/li&gt;
+&lt;/ol&gt;</div>
+
+  <h3>Output</h3>
+
+  <div class="example-output">
+    <ol>
+      <li>Wake up</li>
+      <li>Brush teeth</li>
+      <li>Go to school</li>
+    </ol>
+  </div>
+
+  <h3>Important Tags</h3>
+  <ul>
+    <li><strong>&lt;ol&gt;</strong> — Creates an ordered list.</li>
+    <li><strong>&lt;li&gt;</strong> — Defines a list item.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Remember:</strong> Ordered List का इस्तेमाल instructions, recipes और step-by-step processes में किया जा सकता है।
+  </div>
+</section>
+
+<section class="lesson-section" id="attributes">
+  <h2>5. Ordered List Attributes</h2>
+
+  <p>HTML में Ordered List को customize करने के लिए कुछ useful attributes होते हैं।</p>
+
+  <h3>1. type Attribute</h3>
+  <p>यह तय करता है कि list में numbers या letters किस format में दिखेंगे।</p>
+
+  <div class="code-box">&lt;ol type="1"&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ol type="A"&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ol type="a"&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ol type="I"&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ol type="i"&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ol&gt;</div>
+
+  <h3>Available Values</h3>
+  <ul>
+    <li><strong>1</strong> — Numbers: 1, 2, 3</li>
+    <li><strong>A</strong> — Capital letters: A, B, C</li>
+    <li><strong>a</strong> — Small letters: a, b, c</li>
+    <li><strong>I</strong> — Roman numbers: I, II, III</li>
+    <li><strong>i</strong> — Small Roman numbers: i, ii, iii</li>
+  </ul>
+
+  <h3>2. start Attribute</h3>
+  <p>यह बताता है कि Ordered List किस number से शुरू होगी।</p>
+
+  <div class="code-box">&lt;ol start="5"&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ol&gt;</div>
+
+  <div class="example-output">
+    <strong>Output:</strong>
+    <ol start="5">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ol>
+  </div>
+
+  <h3>3. reversed Attribute</h3>
+  <p>यह list को उल्टे क्रम में दिखाता है।</p>
+
+  <div class="code-box">&lt;ol reversed&gt;
+  &lt;li&gt;Three&lt;/li&gt;
+  &lt;li&gt;Two&lt;/li&gt;
+  &lt;li&gt;One&lt;/li&gt;
+&lt;/ol&gt;</div>
+
+  <div class="example-output">
+    <strong>Output:</strong>
+    <ol reversed>
+      <li>Three</li>
+      <li>Two</li>
+      <li>One</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <strong>Note:</strong> type, start और reversed attributes को मुख्य रूप से &lt;ol&gt; tag में इस्तेमाल किया जाता है।
+  </div>
+</section>
+
+<section class="lesson-section" id="description">
+  <h2>6. Description Lists in HTML</h2>
+
+  <p><strong>English:</strong> A description list is used to display terms and their descriptions.</p>
+
+  <p><strong>हिंदी:</strong> Description List में किसी शब्द या विषय के साथ उसकी जानकारी दिखाई जाती है। जैसे HTML, CSS और JavaScript की definitions।</p>
+
+  <h3>Important Tags</h3>
+  <ul>
+    <li><strong>&lt;dl&gt;</strong> — Defines the description list.</li>
+    <li><strong>&lt;dt&gt;</strong> — Defines the term or name.</li>
+    <li><strong>&lt;dd&gt;</strong> — Provides the description.</li>
+  </ul>
+
+  <h3>HTML Syntax</h3>
+
+  <div class="code-box">&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;HTML structures webpages.&lt;/dd&gt;
+
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;CSS styles webpages.&lt;/dd&gt;
+&lt;/dl&gt;</div>
+
+  <h3>Output</h3>
+
+  <div class="example-output">
+    <dl>
+      <dt><strong>HTML</strong></dt>
+      <dd>HTML structures webpages.</dd>
+
+      <dt><strong>CSS</strong></dt>
+      <dd>CSS styles webpages.</dd>
+    </dl>
+  </div>
+
+  <div class="note">
+    <strong>Remember:</strong> Description List में &lt;dl&gt;, &lt;dt&gt; और &lt;dd&gt; तीनों tags का अपना अलग काम है।
+  </div>
+</section>
+
+<section class="lesson-section" id="nested">
+  <h2>7. Nested Lists in HTML</h2>
+
+  <p><strong>English:</strong> A nested list is a list placed inside another list.</p>
+
+  <p><strong>हिंदी:</strong> जब एक list के अंदर दूसरी list बनाई जाती है, तो उसे Nested List कहते हैं।</p>
+
+  <h3>HTML Syntax</h3>
+
+  <div class="code-box">&lt;ul&gt;
+  &lt;li&gt;Frontend
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+      &lt;li&gt;JavaScript&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;Backend
+    &lt;ul&gt;
+      &lt;li&gt;Python&lt;/li&gt;
+      &lt;li&gt;PHP&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</div>
+
+  <h3>Output</h3>
+
+  <div class="example-output">
+    <ul>
+      <li>Frontend
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </li>
+      <li>Backend
+        <ul>
+          <li>Python</li>
+          <li>PHP</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <h3>Where are Nested Lists Used?</h3>
+  <ul>
+    <li>Website navigation menus</li>
+    <li>Course outlines</li>
+    <li>Category and subcategory lists</li>
+    <li>Organized notes</li>
+  </ul>
+
+  <div class="note">
+    <strong>Tip:</strong> Nested List बनाते समय inner list को parent &lt;li&gt; के अंदर रखें।
+  </div>
+</section>
+
+<section class="lesson-section" id="horizontal">
+  <h2>8. Horizontal Lists</h2>
+
+  <p><strong>English:</strong> A horizontal list displays list items in a row instead of a vertical column.</p>
+
+  <p><strong>हिंदी:</strong> सामान्यतः lists vertical दिखाई देती हैं। CSS की मदद से हम उन्हें horizontal यानी एक ही लाइन में दिखा सकते हैं।</p>
+
+  <h3>HTML</h3>
+
+  <div class="code-box">&lt;ul class="menu"&gt;
+  &lt;li&gt;Home&lt;/li&gt;
+  &lt;li&gt;About&lt;/li&gt;
+  &lt;li&gt;Contact&lt;/li&gt;
+&lt;/ul&gt;</div>
+
+  <h3>CSS</h3>
+
+  <div class="code-box">.menu {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}</div>
+
+  <h3>Output</h3>
+
+  <div class="example-output">
+    <ul style="display:flex;gap:20px;list-style:none;flex-wrap:wrap;">
+      <li>Home</li>
+      <li>About</li>
+      <li>Contact</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <strong>Important:</strong> display: flex; items को एक row में व्यवस्थित करने में मदद करता है। list-style: none; bullets हटाता है।
+  </div>
+</section>
+
+<section class="lesson-section" id="styling">
+  <h2>9. Styling Lists with CSS</h2>
+
+  <p>CSS की मदद से हम list के bullets, spacing और appearance को बदल सकते हैं।</p>
+
+  <h3>1. list-style-type</h3>
+  <p>यह list के bullet या numbering का style बदलता है।</p>
+
+  <div class="code-box">ul {
+  list-style-type: square;
+}
+
+ol {
+  list-style-type: upper-roman;
+}</div>
+
+  <h3>Common list-style-type Values</h3>
+  <ul>
+    <li><strong>disc</strong> — Filled circle</li>
+    <li><strong>circle</strong> — Empty circle</li>
+    <li><strong>square</strong> — Square bullet</li>
+    <li><strong>none</strong> — No bullet</li>
+    <li><strong>decimal</strong> — 1, 2, 3</li>
+    <li><strong>upper-alpha</strong> — A, B, C</li>
+    <li><strong>upper-roman</strong> — I, II, III</li>
+  </ul>
+
+  <h3>2. list-style-position</h3>
+  <p>यह तय करता है कि bullet list item के अंदर होगा या बाहर।</p>
+
+  <div class="code-box">ul {
+  list-style-position: inside;
+}</div>
+
+  <p>इसके दो मुख्य values हैं:</p>
+  <ul>
+    <li><strong>inside</strong> — Bullet content के अंदर रहता है।</li>
+    <li><strong>outside</strong> — Bullet content के बाहर रहता है।</li>
+  </ul>
+
+  <h3>3. list-style</h3>
+  <p>इस shorthand property से एक साथ list styling की जा सकती है।</p>
+
+  <div class="code-box">ul {
+  list-style: square inside;
+}</div>
+
+  <div class="note">
+    <strong>Remember:</strong> HTML list की structure बनाता है और CSS उसकी appearance को customize करता है।
+  </div>
+</section>
+
+<section class="lesson-section" id="practice">
+  <h2>10. Practice Questions</h2>
+
+  <p>अब तक सीखी गई HTML Lists की knowledge को इन questions से practice करें।</p>
+
+  <h3>Beginner Level</h3>
+  <ol>
+    <li>HTML List क्या होती है?</li>
+    <li>HTML में कितने मुख्य प्रकार की Lists होती हैं?</li>
+    <li>Unordered List बनाने के लिए कौन-सा tag इस्तेमाल होता है?</li>
+    <li>Ordered List बनाने के लिए कौन-सा tag इस्तेमाल होता है?</li>
+    <li>List Item बनाने के लिए कौन-सा tag इस्तेमाल होता है?</li>
+  </ol>
+
+  <h3>Intermediate Level</h3>
+  <ol>
+    <li>Description List के तीन मुख्य tags के नाम लिखिए।</li>
+    <li>Ordered List में Roman numbers कैसे दिखाएँगे?</li>
+    <li>start attribute का क्या उपयोग है?</li>
+    <li>Nested List क्या होती है?</li>
+    <li>CSS में list के bullets हटाने के लिए क्या लिखेंगे?</li>
+  </ol>
+
+  <h3>Practical Tasks</h3>
+  <ol>
+    <li>अपने पाँच पसंदीदा subjects की Unordered List बनाइए।</li>
+    <li>अपने daily routine की Ordered List बनाइए।</li>
+    <li>HTML, CSS और JavaScript की Description List बनाइए।</li>
+    <li>Frontend और Backend की Nested List बनाइए।</li>
+    <li>CSS से एक horizontal navigation list बनाइए।</li>
+  </ol>
+
+  <div class="note">
+    <strong>Practice Tip:</strong> इन सभी tasks को SPCK Editor में खुद code लिखकर पूरा करें।
+  </div>
+</section>
+
+<section class="lesson-section" id="quiz">
+  <h2>11. MCQ Quiz</h2>
+
+  <p>नीचे दिए गए questions के सही answers चुनें और अपना knowledge test करें।</p>
+
+  <div id="quizQuestions">
+
+    <div class="quiz-question" data-answer="b">
+      <h3>Q1. Which tag creates an unordered list?</h3>
+      <label><input type="radio" name="q1" value="a"> &lt;ol&gt;</label><br>
+      <label><input type="radio" name="q1" value="b"> &lt;ul&gt;</label><br>
+      <label><input type="radio" name="q1" value="c"> &lt;li&gt;</label><br>
+      <label><input type="radio" name="q1" value="d"> &lt;dl&gt;</label>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+      <h3>Q2. Which tag defines a list item?</h3>
+      <label><input type="radio" name="q2" value="a"> &lt;ul&gt;</label><br>
+      <label><input type="radio" name="q2" value="b"> &lt;ol&gt;</label><br>
+      <label><input type="radio" name="q2" value="c"> &lt;li&gt;</label><br>
+      <label><input type="radio" name="q2" value="d"> &lt;dt&gt;</label>
+    </div>
+
+    <div class="quiz-question" data-answer="a">
+      <h3>Q3. Which tag creates an ordered list?</h3>
+      <label><input type="radio" name="q3" value="a"> &lt;ol&gt;</label><br>
+      <label><input type="radio" name="q3" value="b"> &lt;ul&gt;</label><br>
+      <label><input type="radio" name="q3" value="c"> &lt;dd&gt;</label><br>
+      <label><input type="radio" name="q3" value="d"> &lt;div&gt;</label>
+    </div>
+
+    <div class="quiz-question" data-answer="d">
+      <h3>Q4. Which tag defines a description term?</h3>
+      <label><input type="radio" name="q4" value="a"> &lt;dd&gt;</label><br>
+      <label><input type="radio" name="q4" value="b"> &lt;li&gt;</label><br>
+      <label><input type="radio" name="q4" value="c"> &lt;dl&gt;</label><br>
+      <label><input type="radio" name="q4" value="d"> &lt;dt&gt;</label>
+    </div>
+
+    <div class="quiz-question" data-answer="b">
+      <h3>Q5. Which attribute changes the starting number of an ordered list?</h3>
+      <label><input type="radio" name="q5" value="a"> type</label><br>
+      <label><input type="radio" name="q5" value="b"> start</label><br>
+      <label><input type="radio" name="q5" value="c"> value</label><br>
+      <label><input type="radio" name="q5" value="d"> class</label>
+    </div>
+
+    <div class="quiz-question" data-answer="c">
+      <h3>Q6. Which CSS property removes list bullets?</h3>
+      <label><input type="radio" name="q6" value="a"> display: none;</label><br>
+      <label><input type="radio" name="q6" value="b"> text-style: none;</label><br>
+      <label><input type="radio" name="q6" value="c"> list-style-type: none;</label><br>
+      <label><input type="radio" name="q6" value="d"> bullet: none;</label>
+    </div>
+
+  </div>
+
+  <button onclick="checkHTMLListsQuiz()" style="background:var(--primary);color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;margin-top:15px;">
+    Submit Quiz
+  </button>
+
+  <button onclick="resetHTMLListsQuiz()" style="background:var(--surface);color:var(--text);border:1px solid var(--border);padding:12px 20px;border-radius:8px;cursor:pointer;margin-top:15px;">
+    Reset Quiz
+  </button>
+
+  <div id="quizResult" class="note" style="display:none;margin-top:18px;"></div>
+</section>
+
+<section class="lesson-section" id="project">
+  <h2>12. Mini Project – My Learning Roadmap</h2>
+
+  <p>अब एक छोटा project बनाएँगे जिसमें आप HTML Lists का उपयोग करके अपनी Web Development Learning Roadmap तैयार करेंगे।</p>
+
+  <h3>Project Requirements</h3>
+  <ul>
+    <li>एक heading बनाइए।</li>
+    <li>Frontend की Unordered List बनाइए।</li>
+    <li>Backend की Ordered List बनाइए।</li>
+    <li>Technologies की Nested List बनाइए।</li>
+    <li>CSS से list को सुंदर बनाइए।</li>
+  </ul>
+
+  <h3>Complete Example</h3>
+
+  <div class="code-box">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+  content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My Learning Roadmap&lt;/title&gt;
+
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      background: #fffaf0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #a87916;
+    }
+
+    .roadmap {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    li {
+      margin: 8px 0;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;My Web Development Roadmap&lt;/h1&gt;
+
+  &lt;div class="roadmap"&gt;
+
+    &lt;h2&gt;Frontend&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+      &lt;li&gt;JavaScript&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h2&gt;Backend Learning Steps&lt;/h2&gt;
+    &lt;ol&gt;
+      &lt;li&gt;Learn Python&lt;/li&gt;
+      &lt;li&gt;Learn Databases&lt;/li&gt;
+      &lt;li&gt;Build Projects&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h2&gt;Technologies&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Web Development
+        &lt;ul&gt;
+          &lt;li&gt;HTML&lt;/li&gt;
+          &lt;li&gt;CSS&lt;/li&gt;
+          &lt;li&gt;JavaScript&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li&gt;Programming
+        &lt;ul&gt;
+          &lt;li&gt;Python&lt;/li&gt;
+          &lt;li&gt;C Programming&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+  &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+  <div class="note">
+    <strong>Your Challenge:</strong> इस project में अपनी पसंद के colors, subjects और technologies जोड़कर इसे और बेहतर बनाएँ।
+  </div>
+</section>
+
+<section class="lesson-section">
+  <h2>13. Topic 07 – Quick Revision</h2>
+
+  <ul>
+    <li><strong>&lt;ul&gt;</strong> — Unordered List</li>
+    <li><strong>&lt;ol&gt;</strong> — Ordered List</li>
+    <li><strong>&lt;li&gt;</strong> — List Item</li>
+    <li><strong>&lt;dl&gt;</strong> — Description List</li>
+    <li><strong>&lt;dt&gt;</strong> — Description Term</li>
+    <li><strong>&lt;dd&gt;</strong> — Description Details</li>
+    <li><strong>type</strong> — Ordered list numbering style</li>
+    <li><strong>start</strong> — Starting number</li>
+    <li><strong>reversed</strong> — Reverse numbering</li>
+    <li><strong>list-style-type</strong> — CSS list marker style</li>
+  </ul>
+
+  <div class="note">
+    <strong>Congratulations!</strong> आपने HTML Lists का Topic 07 पूरा कर लिया है। अब आप HTML में अलग-अलग प्रकार की Lists बना सकते हैं।
+  </div>
+
+  <button onclick="completeHTMLListsTopic()" style="background:var(--primary);color:white;border:0;padding:13px 20px;border-radius:8px;cursor:pointer;margin-top:15px;">
+    ✓ Mark Topic as Completed
+  </button>
+
+  <p id="completionMessage" style="margin-top:12px;color:var(--primary-dark);font-weight:bold;"></p>
+</section>
+
+<section class="lesson-section">
+  <h2>Next Topic</h2>
+  <p>अब अगले topic में HTML Tables सीखेंगे।</p>
+  <a href="html-tables.html" style="display:inline-block;background:var(--primary);color:white;text-decoration:none;padding:12px 20px;border-radius:8px;margin-top:10px;">
+    Next: Topic 08 – Tables in HTML →
+  </a>
+  <p style="margin-top:15px;">
+    <a href="html.html" style="color:var(--primary-dark);">← Back to HTML Course</a>
+  </p>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <p>© 2026 <strong>WEBSHIA Pathshala</strong>. All Rights Reserved.</p>
+  <p>
+    <a href="index.html">Home</a> |
+    <a href="about.html">About Us</a> |
+    <a href="contact.html">Contact Us</a> |
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Theme setup
+  const themeBtn = document.getElementById("themeBtn");
+
+  function updateThemeButton() {
+    if (document.body.classList.contains("dark-mode")) {
+      themeBtn.textContent = "☀️ Light Mode";
+    } else {
+      themeBtn.textContent = "🌙 Dark Mode";
+    }
+  }
+
+  let savedTheme = "light";
+
+  try {
+    savedTheme = localStorage.getItem("webshia-theme") || "light";
+  } catch (error) {}
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+
+  updateThemeButton();
+
+  window.toggleDarkMode = function () {
+    document.body.classList.toggle("dark-mode");
+
+    const theme = document.body.classList.contains("dark-mode")
+      ? "dark"
+      : "light";
+
+    try {
+      localStorage.setItem("webshia-theme", theme);
+    } catch (error) {}
+
+    updateThemeButton();
+  };
+
+  // Reading progress
+  function updateReadingProgress() {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight =
+      document.documentElement.scrollHeight -
+      document.documentElement.clientHeight;
+
+    const progress = scrollHeight > 0
+      ? (scrollTop / scrollHeight) * 100
+      : 0;
+
+    document.getElementById("readingProgress").style.width =
+      progress + "%";
+  }
+
+  window.addEventListener("scroll", updateReadingProgress);
+  updateReadingProgress();
+
+  // Quiz
+  window.checkHTMLListsQuiz = function () {
+    const questions = document.querySelectorAll(".quiz-question");
+    let score = 0;
+    let attempted = 0;
+
+    questions.forEach(function (question) {
+      const correctAnswer = question.dataset.answer;
+      const selected = question.querySelector(
+        'input[type="radio"]:checked'
+      );
+
+      if (selected) {
+        attempted++;
+
+        if (selected.value === correctAnswer) {
+          score++;
+        }
+      }
+    });
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "block";
+
+    if (attempted < questions.length) {
+      result.textContent =
+        "You attempted " + attempted + " out of " +
+        questions.length + " questions. Please answer all questions.";
+      return;
+    }
+
+    result.textContent =
+      "Your Score: " + score + " / " + questions.length +
+      (score === questions.length
+        ? " — Excellent! Perfect score!"
+        : " — Good effort! Review the lesson and try again.");
+  };
+
+  window.resetHTMLListsQuiz = function () {
+    document.querySelectorAll(
+      '#quizQuestions input[type="radio"]'
+    ).forEach(function (input) {
+      input.checked = false;
+    });
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "none";
+    result.textContent = "";
+  };
+
+  // Topic completion
+  window.completeHTMLListsTopic = function () {
+    let completed = [];
+
+    try {
+      completed = JSON.parse(
+        localStorage.getItem("webshia-html-completed") || "[]"
+      );
+
+      if (!Array.isArray(completed)) {
+        completed = [];
+      }
+
+      if (!completed.includes("07")) {
+        completed.push("07");
+      }
+
+      localStorage.setItem(
+        "webshia-html-completed",
+        JSON.stringify(completed)
+      );
+    } catch (error) {}
+
+    document.getElementById("completionMessage").textContent =
+      "✓ Topic 07 marked as completed!";
+  };
+
+});
+</script>
+
+</body>
+</html>
+
+</main>
+</div>
+</body>
+</html>
