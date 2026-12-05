@@ -1,0 +1,1049 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HTML Elements & Attributes | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn HTML elements, tags, nested elements, block and inline elements, and HTML attributes in Hindi and English.">
+
+<link rel="icon" type="image/png" href="logo.png">
+
+<style>
+:root {
+  --primary:#c99a32;
+  --primary-dark:#a87916;
+  --bg:#fff;
+  --surface:#fffaf0;
+  --text:#252525;
+  --muted:#666;
+  --border:#e9e2d4;
+  --shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+body.dark-mode {
+  --bg:#151515;
+  --surface:#242424;
+  --text:#f2f2f2;
+  --muted:#bbb;
+  --border:#383838;
+  --shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:.3s;
+}
+
+a {
+  color:var(--primary-dark);
+  text-decoration:none;
+}
+
+.top-progress {
+  height:4px;
+  background:var(--border);
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+}
+
+#readingProgress {
+  height:100%;
+  width:0;
+  background:var(--primary);
+}
+
+header {
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  padding:13px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  position:sticky;
+  top:4px;
+  z-index:100;
+}
+
+.brand {
+  font-size:19px;
+  font-weight:bold;
+  color:var(--text);
+}
+
+.brand span {
+  color:var(--primary);
+}
+
+.header-actions {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.header-actions a,
+.header-actions button {
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.hero {
+  padding:45px 6%;
+  text-align:center;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+
+.topic-label {
+  display:inline-block;
+  padding:5px 14px;
+  border-radius:30px;
+  background:rgba(201,154,50,.15);
+  color:var(--primary-dark);
+  font-weight:bold;
+  font-size:13px;
+}
+
+.hero h1 {
+  font-size:clamp(27px,5vw,42px);
+  margin:15px 0 8px;
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:650px;
+  margin:auto;
+}
+
+.layout {
+  max-width:1150px;
+  margin:30px auto;
+  padding:0 18px;
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:25px;
+  align-items:start;
+}
+
+aside {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  position:sticky;
+  top:85px;
+  max-height:80vh;
+  overflow:auto;
+}
+
+aside h3 {
+  margin-bottom:12px;
+  color:var(--primary-dark);
+}
+
+aside a {
+  display:block;
+  padding:7px 9px;
+  color:var(--text);
+  border-radius:6px;
+  font-size:13px;
+}
+
+aside a:hover {
+  background:rgba(201,154,50,.15);
+}
+
+main {
+  min-width:0;
+}
+
+.lesson-section {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:90px;
+}
+
+.lesson-section h2 {
+  font-size:22px;
+  margin-bottom:14px;
+  color:var(--primary-dark);
+}
+
+.lesson-section h3 {
+  margin:17px 0 8px;
+  font-size:17px;
+}
+
+.lesson-section p {
+  margin:10px 0;
+}
+
+.lesson-section ul,
+.lesson-section ol {
+  padding-left:23px;
+  margin:12px 0;
+}
+
+code {
+  background:var(--surface);
+  padding:2px 5px;
+  border-radius:4px;
+  color:var(--primary-dark);
+  overflow-wrap:anywhere;
+}
+
+.code-box {
+  background:#191b22;
+  color:#f5f5f5;
+  border-radius:9px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.code-heading {
+  padding:10px 14px;
+  background:#292c36;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+}
+
+.copy-btn {
+  background:var(--primary);
+  color:#171717;
+  border:0;
+  padding:5px 12px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+pre {
+  padding:17px;
+  overflow-x:auto;
+  line-height:1.6;
+  white-space:pre;
+}
+
+pre code {
+  background:none;
+  color:#f5f5f5;
+  padding:0;
+}
+
+.note {
+  padding:14px;
+  margin:16px 0;
+  background:var(--surface);
+  border-left:4px solid var(--primary);
+  border-radius:7px;
+}
+
+.table-wrap {
+  overflow-x:auto;
+}
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  min-width:400px;
+  margin:12px 0;
+}
+
+th,td {
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+
+th {
+  background:var(--surface);
+}
+
+.quiz-question {
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:15px;
+  margin:15px 0;
+}
+
+.quiz-option {
+  display:block;
+  padding:7px;
+  cursor:pointer;
+}
+
+.quiz-option input {
+  margin-right:7px;
+}
+
+.quiz-btn,
+.complete-btn {
+  padding:11px 18px;
+  border:0;
+  border-radius:7px;
+  background:var(--primary);
+  color:#171717;
+  font-weight:bold;
+  cursor:pointer;
+  margin:8px 5px 0 0;
+}
+
+#quizResult,
+#completionMessage {
+  margin-top:14px;
+  font-weight:bold;
+}
+
+.completion-box {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.lesson-navigation {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:25px 0;
+}
+
+.lesson-navigation a {
+  padding:10px 15px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-weight:bold;
+}
+
+footer {
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:25px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer p {
+  margin:7px;
+}
+
+footer a {
+  margin:5px;
+}
+
+@media(max-width:800px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  aside {
+    position:static;
+    max-height:none;
+  }
+}
+
+@media(max-width:500px) {
+  header {
+    padding:12px;
+  }
+
+  .brand {
+    font-size:15px;
+  }
+
+  .header-actions a,
+  .header-actions button {
+    padding:7px;
+    font-size:11px;
+  }
+
+  .lesson-section {
+    padding:17px;
+  }
+
+  .lesson-section h2 {
+    font-size:19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-progress">
+  <div id="readingProgress"></div>
+</div>
+
+<header>
+  <div class="brand">WEBSHIA <span>Pathshala</span></div>
+
+  <div class="header-actions">
+    <a href="html.html">Course Home</a>
+    <button id="themeToggle" type="button">🌙 Dark</button>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="topic-label">HTML COURSE · TOPIC 03</span>
+
+  <h1>HTML Elements & Attributes</h1>
+
+  <p>
+    Understand HTML tags, elements, nested elements
+    and attributes with simple examples.
+    HTML Elements और Attributes को आसान भाषा में सीखें।
+  </p>
+</section>
+
+<div class="layout">
+
+<aside>
+  <h3>📚 Topic Contents</h3>
+
+  <a href="#s1">01. HTML Element</a>
+  <a href="#s2">02. HTML Tag</a>
+  <a href="#s3">03. Opening & Closing Tags</a>
+  <a href="#s4">04. Element Structure</a>
+  <a href="#s5">05. Nested Elements</a>
+  <a href="#s6">06. Empty Elements</a>
+  <a href="#s7">07. Block Elements</a>
+  <a href="#s8">08. Inline Elements</a>
+  <a href="#s9">09. HTML Attributes</a>
+  <a href="#s10">10. ID Attribute</a>
+  <a href="#s11">11. Class Attribute</a>
+  <a href="#s12">12. Style Attribute</a>
+  <a href="#s13">13. Title Attribute</a>
+  <a href="#s14">14. Lang Attribute</a>
+  <a href="#s15">15. Boolean Attributes</a>
+  <a href="#s16">16. Global Attributes</a>
+  <a href="#s17">17. Common Mistakes</a>
+  <a href="#s18">18. Practice Questions</a>
+  <a href="#s19">19. MCQ Quiz</a>
+  <a href="#s20">20. Mini Project</a>
+</aside>
+
+<main>
+
+<!-- SECTION 1 -->
+
+<section class="lesson-section" id="s1">
+<h2>01. What is an HTML Element?</h2>
+
+<p>
+An HTML element is a complete part of an HTML document.
+It usually consists of an opening tag, content and a closing tag.
+</p>
+
+<p>
+Hindi: HTML Element webpage का एक पूरा हिस्सा होता है।
+इसमें आमतौर पर opening tag, content और closing tag होते हैं।
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>HTML Element</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></pre>
+</div>
+
+<p>In this example:</p>
+
+<ul>
+  <li><code>&lt;p&gt;</code> is the opening tag.</li>
+  <li><code>This is a paragraph.</code> is the content.</li>
+  <li><code>&lt;/p&gt;</code> is the closing tag.</li>
+  <li>The complete structure is the paragraph element.</li>
+</ul>
+
+<div class="note">
+  Remember: An HTML element is more than just a tag.
+  It includes the complete structure.
+</div>
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="lesson-section" id="s2">
+<h2>02. What is an HTML Tag?</h2>
+
+<p>
+An HTML tag is a keyword written inside angle brackets.
+Tags tell the browser how content is structured.
+</p>
+
+<p>
+Hindi: HTML Tag एक keyword होता है जो
+less-than और greater-than signs के बीच लिखा जाता है।
+</p>
+
+<h3>Examples of HTML Tags</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>HTML Tags</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;h1&gt;
+&lt;p&gt;
+&lt;div&gt;
+&lt;a&gt;
+&lt;img&gt;
+&lt;ul&gt;</code></pre>
+</div>
+
+<p>
+Different tags have different purposes.
+For example, <code>&lt;h1&gt;</code> represents a main heading
+and <code>&lt;p&gt;</code> represents a paragraph.
+</p>
+</section>
+
+<!-- SECTION 3 -->
+
+<section class="lesson-section" id="s3">
+<h2>03. Opening and Closing Tags</h2>
+
+<p>
+Many HTML elements use two tags:
+an opening tag and a closing tag.
+</p>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Opening and Closing</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;h1&gt;My Website&lt;/h1&gt;
+
+&lt;p&gt;Welcome to my website.&lt;/p&gt;</code></pre>
+</div>
+
+<h3>Difference</h3>
+
+<ul>
+  <li>Opening tag: <code>&lt;p&gt;</code></li>
+  <li>Closing tag: <code>&lt;/p&gt;</code></li>
+</ul>
+
+<p>
+A closing tag usually contains a forward slash
+before the tag name.
+</p>
+
+<div class="note">
+  Some HTML elements are void elements and do not
+  have closing tags. We will learn about them later.
+</div>
+</section>
+
+<!-- SECTION 4 -->
+
+<section class="lesson-section" id="s4">
+<h2>04. HTML Element Structure</h2>
+
+<p>
+Let's understand the structure of an HTML element.
+</p>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Element Structure</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;p&gt;Learn HTML with practice.&lt;/p&gt;</code></pre>
+</div>
+
+<div class="table-wrap">
+<table>
+<tr>
+  <th>Part</th>
+  <th>Meaning</th>
+</tr>
+<tr>
+  <td>&lt;p&gt;</td>
+  <td>Opening tag</td>
+</tr>
+<tr>
+  <td>Learn HTML with practice.</td>
+  <td>Content</td>
+</tr>
+<tr>
+  <td>&lt;/p&gt;</td>
+  <td>Closing tag</td>
+</tr>
+</table>
+</div>
+
+<p>
+The browser reads the HTML structure and displays
+the content as a webpage.
+</p>
+</section>
+
+<!-- SECTION 5 -->
+
+<section class="lesson-section" id="s5">
+<h2>05. Nested HTML Elements</h2>
+
+<p>
+An element placed inside another element is called
+a nested element.
+</p>
+
+<p>
+Hindi: जब एक HTML element के अंदर दूसरा element
+लिखा जाता है, तो उसे nested element कहते हैं।
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Nested Elements</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;div&gt;
+
+  &lt;h2&gt;About HTML&lt;/h2&gt;
+
+  &lt;p&gt;
+    HTML is a markup language.
+  &lt;/p&gt;
+
+&lt;/div&gt;</code></pre>
+</div>
+
+<p>
+Here, the heading and paragraph are placed inside
+the <code>&lt;div&gt;</code> element.
+</p>
+
+<div class="note">
+  Always close nested elements in the correct order.
+  The innermost element should generally be closed first.
+</div>
+</section>
+
+<!-- SECTION 6 -->
+
+<section class="lesson-section" id="s6">
+<h2>06. Empty HTML Elements</h2>
+
+<p>
+Some HTML elements do not contain content and do not
+need closing tags. These are called void elements.
+</p>
+
+<h3>Examples</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Void Elements</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;br&gt;
+
+&lt;hr&gt;
+
+&lt;img src="photo.jpg" alt="A photo"&gt;
+
+&lt;input type="text"&gt;
+
+&lt;meta charset="UTF-8"&gt;</code></pre>
+</div>
+
+<ul>
+  <li><code>&lt;br&gt;</code>: Creates a line break.</li>
+  <li><code>&lt;hr&gt;</code>: Represents a thematic break.</li>
+  <li><code>&lt;img&gt;</code>: Embeds an image.</li>
+  <li><code>&lt;input&gt;</code>: Creates an input control.</li>
+  <li><code>&lt;meta&gt;</code>: Provides metadata.</li>
+</ul>
+
+<div class="note">
+  In HTML, these are called void elements.
+  They do not require separate closing tags.
+</div>
+</section>
+
+<!-- SECTION 7 -->
+
+<section class="lesson-section" id="s7">
+<h2>07. Block-Level Elements</h2>
+
+<p>
+Block-level elements normally start on a new line
+and take up the available width of their containing block.
+</p>
+
+<h3>Examples</h3>
+
+<ul>
+  <li><code>&lt;div&gt;</code></li>
+  <li><code>&lt;p&gt;</code></li>
+  <li><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code></li>
+  <li><code>&lt;section&gt;</code></li>
+  <li><code>&lt;ul&gt;</code></li>
+  <li><code>&lt;ol&gt;</code></li>
+</ul>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Block Elements</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;h2&gt;First Heading&lt;/h2&gt;
+&lt;p&gt;First paragraph.&lt;/p&gt;
+&lt;p&gt;Second paragraph.&lt;/p&gt;</code></pre>
+</div>
+
+<p>
+Each of these elements normally appears on its own line.
+</p>
+</section>
+
+<!-- SECTION 8 -->
+
+<section class="lesson-section" id="s8">
+<h2>08. Inline Elements</h2>
+
+<p>
+Inline elements normally appear within the flow of text
+and do not automatically start on a new line.
+</p>
+
+<h3>Examples</h3>
+
+<ul>
+  <li><code>&lt;span&gt;</code></li>
+  <li><code>&lt;a&gt;</code></li>
+  <li><code>&lt;strong&gt;</code></li>
+  <li><code>&lt;em&gt;</code></li>
+  <li><code>&lt;img&gt;</code></li>
+</ul>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Inline Elements</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;p&gt;
+  Learn &lt;strong&gt;HTML&lt;/strong&gt;
+  and &lt;em&gt;CSS&lt;/em&gt;.
+&lt;/p&gt;</code></pre>
+</div>
+
+<p>
+The strong and em elements appear inside the paragraph.
+</p>
+
+<div class="note">
+  CSS can change how an element is displayed.
+  Block and inline describe common default display behaviour.
+</div>
+</section>
+
+<!-- SECTION 9 -->
+
+<section class="lesson-section" id="s9">
+<h2>09. What are HTML Attributes?</h2>
+
+<p>
+HTML attributes provide additional information
+or settings for an HTML element.
+</p>
+
+<p>
+Hindi: Attributes किसी HTML element के बारे में
+extra information देते हैं।
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>HTML Attribute</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;a href="https://example.com"&gt;
+  Visit Website
+&lt;/a&gt;</code></pre>
+</div>
+
+<p>
+In this example:
+</p>
+
+<ul>
+  <li><code>a</code> is the element name.</li>
+  <li><code>href</code> is the attribute name.</li>
+  <li><code>https://example.com</code> is its value.</li>
+</ul>
+
+<h3>General Syntax</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Attribute Syntax</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;element attribute="value"&gt;
+  Content
+&lt;/element&gt;</code></pre>
+</div>
+
+<div class="note">
+  Attribute values are commonly written inside quotation marks.
+</div>
+</section>
+
+<!-- SECTION 10 -->
+
+<section class="lesson-section" id="s10">
+<h2>10. The id Attribute</h2>
+
+<p>
+The <code>id</code> attribute gives an element a unique
+identifier within the document.
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>ID Attribute</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;h1 id="main-heading"&gt;
+  Welcome to My Website
+&lt;/h1&gt;</code></pre>
+</div>
+
+<p>
+You can use an ID to target an element with CSS or JavaScript.
+</p>
+
+<h3>CSS Example</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Target an ID</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>#main-heading {
+  color: goldenrod;
+}</code></pre>
+</div>
+
+<div class="note">
+  An ID should be unique in a document.
+  Do not use the same ID for multiple elements.
+</div>
+</section>
+
+<!-- SECTION 11 -->
+
+<section class="lesson-section" id="s11">
+<h2>11. The class Attribute</h2>
+
+<p>
+The <code>class</code> attribute assigns one or more
+class names to an element.
+</p>
+
+<p>
+You can use the same class on multiple elements.
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Class Attribute</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;p class="highlight"&gt;
+  First paragraph.
+&lt;/p&gt;
+
+&lt;p class="highlight"&gt;
+  Second paragraph.
+&lt;/p&gt;</code></pre>
+</div>
+
+<h3>CSS Example</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Target a Class</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>.highlight {
+  color: goldenrod;
+  font-weight: bold;
+}</code></pre>
+</div>
+
+<p>
+In CSS, a class selector starts with a dot (<code>.</code>).
+An ID selector starts with a hash (<code>#</code>).
+</p>
+</section>
+
+<!-- SECTION 12 -->
+
+<section class="lesson-section" id="s12">
+<h2>12. The style Attribute</h2>
+
+<p>
+The <code>style</code> attribute applies inline CSS
+directly to an HTML element.
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Style Attribute</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;p style="color: red;"&gt;
+  This is a red paragraph.
+&lt;/p&gt;
+
+&lt;h2 style="background-color: gold;"&gt;
+  Welcome
+&lt;/h2&gt;</code></pre>
+</div>
+
+<p>
+You can set properties such as colour, background,
+font size and text alignment.
+</p>
+
+<div class="note">
+  Inline styles are useful for small examples.
+  For larger websites, an external CSS file is usually easier to maintain.
+</div>
+</section>
+
+<!-- SECTION 13 -->
+
+<section class="lesson-section" id="s13">
+<h2>13. The title Attribute</h2>
+
+<p>
+The <code>title</code> attribute provides advisory
+information about an element.
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Title Attribute</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;p title="This is extra information"&gt;
+  Move your pointer over this text.
+&lt;/p&gt;</code></pre>
+</div>
+
+<p>
+On many desktop browsers, the title value can appear
+as a tooltip when the pointer is placed over the element.
+</p>
+
+<div class="note">
+  Do not use the title attribute as the only way to
+  provide important information.
+</div>
+</section>
+
+<!-- SECTION 14 -->
+
+<section class="lesson-section" id="s14">
+<h2>14. The lang Attribute</h2>
+
+<p>
+The <code>lang</code> attribute declares the language
+of an element's content.
+</p>
+
+<h3>Example: English Page</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>English Language</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;html lang="en"&gt;</code></pre>
+</div>
+
+<h3>Example: Hindi Page</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Hindi Language</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;html lang="hi"&gt;</code></pre>
+</div>
+
+<p>
+The language declaration can help browsers,
+search engines and assistive technologies understand
+the language of the page.
+</p>
+</section>
+
+<!-- SECTION 15 -->
+
+<section class="lesson-section" id="s15">
+<h2>15. Boolean Attributes</h2>
+
+<p>
+Boolean attributes represent true or false states.
+When a boolean attribute is present, it generally means true.
+When it is absent, it generally means false.
+</p>
+
+<h3>Examples</h3>
+
+<div class="code-box">
+  <div class="code-heading">
+    <span>Boolean Attributes</span>
+    <button class="copy-btn" type="button">Copy</button>
+  </div>
+  <pre><code>&lt;input 
