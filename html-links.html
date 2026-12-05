@@ -1,0 +1,1576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HTML Links & Navigation | WEBSHIA Pathshala</title>
+
+<meta name="description" content="Learn HTML links, anchor tags, href, internal links, external links, navigation menus and URL types in Hindi and English.">
+
+<link rel="icon" type="image/png" href="logo.png">
+
+<style>
+:root {
+  --primary:#c99a32;
+  --primary-dark:#a87916;
+  --bg:#fff;
+  --surface:#fffaf0;
+  --text:#252525;
+  --muted:#666;
+  --border:#e9e2d4;
+  --shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+body.dark-mode {
+  --bg:#151515;
+  --surface:#242424;
+  --text:#f2f2f2;
+  --muted:#bbb;
+  --border:#383838;
+  --shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:.3s;
+}
+
+a {
+  color:var(--primary-dark);
+}
+
+.top-progress {
+  height:4px;
+  background:var(--border);
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+}
+
+#readingProgress {
+  height:100%;
+  width:0;
+  background:var(--primary);
+}
+
+header {
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  padding:13px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  position:sticky;
+  top:4px;
+  z-index:100;
+}
+
+.brand {
+  font-size:19px;
+  font-weight:bold;
+  color:var(--text);
+}
+
+.brand span {
+  color:var(--primary);
+}
+
+.header-actions {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.header-actions a,
+.header-actions button {
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:13px;
+  text-decoration:none;
+}
+
+.hero {
+  padding:45px 6%;
+  text-align:center;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+
+.topic-label {
+  display:inline-block;
+  padding:5px 14px;
+  border-radius:30px;
+  background:rgba(201,154,50,.15);
+  color:var(--primary-dark);
+  font-weight:bold;
+  font-size:13px;
+}
+
+.hero h1 {
+  font-size:clamp(27px,5vw,42px);
+  margin:15px 0 8px;
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:650px;
+  margin:auto;
+}
+
+.layout {
+  max-width:1150px;
+  margin:30px auto;
+  padding:0 18px;
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:25px;
+  align-items:start;
+}
+
+aside {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  position:sticky;
+  top:85px;
+  max-height:80vh;
+  overflow:auto;
+}
+
+aside h3 {
+  margin-bottom:12px;
+  color:var(--primary-dark);
+}
+
+aside a {
+  display:block;
+  padding:7px 9px;
+  color:var(--text);
+  border-radius:6px;
+  font-size:13px;
+  text-decoration:none;
+}
+
+aside a:hover {
+  background:rgba(201,154,50,.15);
+}
+
+main {
+  min-width:0;
+}
+
+.lesson-section {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:90px;
+}
+
+.lesson-section h2 {
+  font-size:22px;
+  margin-bottom:14px;
+  color:var(--primary-dark);
+}
+
+.lesson-section h3 {
+  margin:17px 0 8px;
+  font-size:17px;
+}
+
+.lesson-section p {
+  margin:10px 0;
+}
+
+.lesson-section ul,
+.lesson-section ol {
+  padding-left:23px;
+  margin:12px 0;
+}
+
+code {
+  background:var(--surface);
+  padding:2px 5px;
+  border-radius:4px;
+  color:var(--primary-dark);
+  overflow-wrap:anywhere;
+}
+
+.code-box {
+  background:#191b22;
+  color:#f5f5f5;
+  border-radius:9px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.code-heading {
+  padding:10px 14px;
+  background:#292c36;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+}
+
+.copy-btn {
+  background:var(--primary);
+  color:#171717;
+  border:0;
+  padding:5px 12px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+pre {
+  padding:17px;
+  overflow-x:auto;
+  line-height:1.6;
+  white-space:pre;
+}
+
+pre code {
+  background:none;
+  color:#f5f5f5;
+  padding:0;
+}
+
+.note {
+  padding:14px;
+  margin:16px 0;
+  background:var(--surface);
+  border-left:4px solid var(--primary);
+  border-radius:7px;
+}
+
+.table-wrap {
+  overflow-x:auto;
+}
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  min-width:400px;
+  margin:12px 0;
+}
+
+th,td {
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+
+th {
+  background:var(--surface);
+}
+
+.demo-link {
+  display:inline-block;
+  padding:9px 14px;
+  border-radius:7px;
+  background:var(--primary);
+  color:#171717;
+  text-decoration:none;
+  font-weight:bold;
+  margin:5px;
+}
+
+.quiz-question {
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:15px;
+  margin:15px 0;
+}
+
+.quiz-option {
+  display:block;
+  padding:7px;
+  cursor:pointer;
+}
+
+.quiz-option input {
+  margin-right:7px;
+}
+
+.quiz-btn,
+.complete-btn {
+  padding:11px 18px;
+  border:0;
+  border-radius:7px;
+  background:var(--primary);
+  color:#171717;
+  font-weight:bold;
+  cursor:pointer;
+  margin:8px 5px 0 0;
+}
+
+#quizResult,
+#completionMessage {
+  margin-top:14px;
+  font-weight:bold;
+}
+
+.completion-box {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px;
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.lesson-navigation {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:25px 0;
+}
+
+.lesson-navigation a {
+  padding:10px 15px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+footer {
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:25px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer p {
+  margin:7px;
+}
+
+footer a {
+  margin:5px;
+}
+
+@media(max-width:800px) {
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  aside {
+    position:static;
+    max-height:none;
+  }
+}
+
+@media(max-width:500px) {
+  header {
+    padding:12px;
+  }
+
+  .brand {
+    font-size:15px;
+  }
+
+  .header-actions a,
+  .header-actions button {
+    padding:7px;
+    font-size:11px;
+  }
+
+  .lesson-section {
+    padding:17px;
+  }
+
+  .lesson-section h2 {
+    font-size:19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-progress">
+  <div id="readingProgress"></div>
+</div>
+
+<header>
+  <div class="brand">WEBSHIA <span>Pathshala</span></div>
+
+  <div class="header-actions">
+    <a href="html.html">Course Home</a>
+    <button id="themeToggle" type="button">🌙 Dark</button>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="topic-label">HTML COURSE · TOPIC 05</span>
+
+  <h1>HTML Links & Navigation</h1>
+
+  <p>
+    Learn how to connect webpages using HTML links.
+    HTML में एक page से दूसरे page पर जाना सीखें।
+  </p>
+</section>
+
+<div class="layout">
+
+<aside>
+<h3>📚 Topic Contents</h3>
+
+<a href="#s1">01. What are HTML Links?</a>
+<a href="#s2">02. Anchor Tag</a>
+<a href="#s3">03. href Attribute</a>
+<a href="#s4">04. External Links</a>
+<a href="#s5">05. Internal Links</a>
+<a href="#s6">06. Relative URLs</a>
+<a href="#s7">07. Absolute URLs</a>
+<a href="#s8">08. Open in New Tab</a>
+<a href="#s9">09. Link Another HTML Page</a>
+<a href="#s10">10. Link to a Section</a>
+<a href="#s11">11. Email Links</a>
+<a href="#s12">12. Telephone Links</a>
+<a href="#s13">13. Image as a Link</a>
+<a href="#s14">14. Download Links</a>
+<a href="#s15">15. Navigation Menu</a>
+<a href="#s16">16. Link States</a>
+<a href="#s17">17. Common Mistakes</a>
+<a href="#s18">18. Practice Questions</a>
+<a href="#s19">19. MCQ Quiz</a>
+<a href="#s20">20. Mini Project</a>
+</aside>
+
+<main>
+
+<!-- SECTION 1 -->
+
+<section class="lesson-section" id="s1">
+<h2>01. What are HTML Links?</h2>
+
+<p>
+HTML links are used to connect one webpage to another
+webpage, website, file or a particular section of a page.
+</p>
+
+<p>
+Hindi: Links की मदद से visitor एक webpage से दूसरे
+webpage या website पर जा सकता है।
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Simple Link</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="https://www.google.com"&gt;
+  Visit Google
+&lt;/a&gt;</code></pre>
+</div>
+
+<h3>Browser Output</h3>
+
+<div class="note">
+<a href="https://www.google.com" target="_blank" rel="noopener noreferrer">
+Visit Google
+</a>
+</div>
+
+<p>
+When a visitor clicks the link, the browser opens
+the destination specified in the href attribute.
+</p>
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="lesson-section" id="s2">
+<h2>02. Anchor Tag (a)</h2>
+
+<p>
+The <code>&lt;a&gt;</code> element is called the
+anchor element. It creates hyperlinks.
+</p>
+
+<p>
+Hindi: HTML में link बनाने के लिए anchor tag
+का इस्तेमाल किया जाता है।
+</p>
+
+<h3>Syntax</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Anchor Syntax</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="destination"&gt;
+  Link Text
+&lt;/a&gt;</code></pre>
+</div>
+
+<ul>
+<li><code>a</code> is the anchor element.</li>
+<li><code>href</code> specifies the destination.</li>
+<li>Link Text is the clickable text.</li>
+<li><code>&lt;/a&gt;</code> closes the anchor element.</li>
+</ul>
+
+<div class="note">
+An anchor element can also contain an image or
+other suitable HTML content, not just text.
+</div>
+</section>
+
+<!-- SECTION 3 -->
+
+<section class="lesson-section" id="s3">
+<h2>03. href Attribute</h2>
+
+<p>
+The <code>href</code> attribute specifies the URL
+or destination of a link.
+</p>
+
+<p>
+Hindi: href में उस page या website का address
+लिखा जाता है जहाँ visitor को भेजना है।
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>href Example</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="https://www.wikipedia.org"&gt;
+  Open Wikipedia
+&lt;/a&gt;</code></pre>
+</div>
+
+<div class="note">
+<a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">
+Open Wikipedia
+</a>
+</div>
+
+<p>
+If the href value is missing or incorrect,
+the link may not work as expected.
+</p>
+</section>
+
+<!-- SECTION 4 -->
+
+<section class="lesson-section" id="s4">
+<h2>04. External Links</h2>
+
+<p>
+An external link points to a page on another website.
+</p>
+
+<p>
+Hindi: जब हम अपनी website से किसी दूसरी website
+पर जाते हैं, तो उसे external link कहते हैं।
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>External Link</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="https://www.google.com"&gt;
+  Google
+&lt;/a&gt;
+
+&lt;a href="https://www.wikipedia.org"&gt;
+  Wikipedia
+&lt;/a&gt;</code></pre>
+</div>
+
+<div class="note">
+<a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google</a>
+<br>
+<a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+</div>
+
+<p>
+Always check that an external URL is correct and
+that it points to the intended website.
+</p>
+</section>
+
+<!-- SECTION 5 -->
+
+<section class="lesson-section" id="s5">
+<h2>05. Internal Links</h2>
+
+<p>
+An internal link connects pages or sections within
+the same website.
+</p>
+
+<p>
+Hindi: अपनी ही website के एक page से दूसरे page
+पर जाने के लिए internal link का उपयोग होता है।
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Internal Link</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="about.html"&gt;
+  About Us
+&lt;/a&gt;
+
+&lt;a href="contact.html"&gt;
+  Contact Us
+&lt;/a&gt;</code></pre>
+</div>
+
+<div class="note">
+<a href="about.html">About Us</a>
+<br>
+<a href="contact.html">Contact Us</a>
+</div>
+
+<p>
+These links work when the corresponding files exist
+at the specified paths in your website.
+</p>
+</section>
+
+<!-- SECTION 6 -->
+
+<section class="lesson-section" id="s6">
+<h2>06. Relative URLs</h2>
+
+<p>
+A relative URL describes the location of a file
+relative to the current page or website location.
+</p>
+
+<p>
+Hindi: Relative URL में आमतौर पर पूरी website address
+लिखने की जरूरत नहीं होती।
+</p>
+
+<h3>Examples</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Relative URL Examples</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;!-- Same folder --&gt;
+&lt;a href="about.html"&gt;About&lt;/a&gt;
+
+&lt;!-- File inside a folder --&gt;
+&lt;a href="pages/contact.html"&gt;
+  Contact
+&lt;/a&gt;
+
+&lt;!-- Go to parent folder --&gt;
+&lt;a href="../index.html"&gt;
+  Home
+&lt;/a&gt;</code></pre>
+</div>
+
+<h3>Folder Structure Example</h3>
+
+<div class="note">
+<pre>website/
+│
+├── index.html
+├── about.html
+│
+└── pages/
+    └── contact.html</pre>
+</div>
+
+<p>
+From index.html, the link to contact.html is
+<code>pages/contact.html</code>.
+</p>
+
+<p>
+From contact.html, the link to index.html is
+<code>../index.html</code>.
+</p>
+</section>
+
+<!-- SECTION 7 -->
+
+<section class="lesson-section" id="s7">
+<h2>07. Absolute URLs</h2>
+
+<p>
+An absolute URL contains the complete web address,
+including the protocol and domain name.
+</p>
+
+<p>
+Hindi: Absolute URL में website का पूरा address
+लिखा जाता है।
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Absolute URL</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="https://www.google.com"&gt;
+  Google
+&lt;/a&gt;</code></pre>
+</div>
+
+<h3>Difference</h3>
+
+<div class="table-wrap">
+<table>
+<tr>
+<th>Relative URL</th>
+<th>Absolute URL</th>
+</tr>
+<tr>
+<td>about.html</td>
+<td>https://example.com/about.html</td>
+</tr>
+<tr>
+<td>pages/contact.html</td>
+<td>https://example.com/contact.html</td>
+</tr>
+<tr>
+<td>../index.html</td>
+<td>https://example.com/index.html</td>
+</tr>
+</table>
+</div>
+
+<div class="note">
+Use relative URLs for pages within your own website.
+Use absolute URLs when linking to external websites.
+</div>
+</section>
+
+<!-- SECTION 8 -->
+
+<section class="lesson-section" id="s8">
+<h2>08. Open Link in New Tab</h2>
+
+<p>
+The <code>target="_blank"</code> attribute asks
+the browser to open the linked page in a new tab
+or browsing context.
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>New Tab Link</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="https://www.google.com"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+
+  Open Google
+
+&lt;/a&gt;</code></pre>
+</div>
+
+<div class="note">
+<a class="demo-link"
+href="https://www.google.com"
+target="_blank"
+rel="noopener noreferrer">
+Open Google in New Tab
+</a>
+</div>
+
+<p>
+The <code>rel="noopener noreferrer"</code>
+attribute is a useful security and privacy precaution
+when using target="_blank".
+</p>
+</section>
+
+<!-- SECTION 9 -->
+
+<section class="lesson-section" id="s9">
+<h2>09. Link to Another HTML Page</h2>
+
+<p>
+You can connect your own HTML files using anchor tags.
+</p>
+
+<p>
+Hindi: अपनी website में एक HTML file से दूसरी
+HTML file खोलने के लिए उस file का नाम href में लिखें।
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Link Between HTML Pages</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="index.html"&gt;
+  Home
+&lt;/a&gt;
+
+&lt;a href="html.html"&gt;
+  HTML Course
+&lt;/a&gt;
+
+&lt;a href="html-text.html"&gt;
+  Topic 04
+&lt;/a&gt;
+
+&lt;a href="html-links.html"&gt;
+  Topic 05
+&lt;/a&gt;</code></pre>
+</div>
+
+<div class="note">
+<strong>WEBSHIA Pathshala Example:</strong>
+<br><br>
+<a href="index.html">Home</a>
+<br>
+<a href="html.html">HTML Course Home</a>
+<br>
+<a href="html-text.html">Previous Topic</a>
+<br>
+<a href="html-links.html">Current Topic</a>
+</div>
+
+<p>
+Make sure the linked file exists and its spelling
+matches exactly, including uppercase and lowercase
+letters where your hosting server is case-sensitive.
+</p>
+</section>
+
+<!-- SECTION 10 -->
+
+<section class="lesson-section" id="s10">
+<h2>10. Link to a Section</h2>
+
+<p>
+You can create a link that jumps to a specific
+section on the same page.
+</p>
+
+<p>
+This is done using an element's id attribute.
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Jump Link</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="#about"&gt;
+  Go to About Section
+&lt;/a&gt;
+
+&lt;section id="about"&gt;
+  &lt;h2&gt;About Us&lt;/h2&gt;
+  &lt;p&gt;Welcome to our website.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</div>
+
+<h3>Try This Example</h3>
+
+<div class="note">
+<a href="#demo-about">Go to Demo About Section ↓</a>
+</div>
+
+<div style="height:180px;"></div>
+
+<div class="note" id="demo-about">
+<h3>Demo About Section</h3>
+<p>You have reached this section using an anchor link.</p>
+<a href="#s10">Back to Section 10 ↑</a>
+</div>
+
+<div class="note">
+The id value should be unique on the page.
+The href value must match that id and start with #.
+</div>
+</section>
+
+<!-- SECTION 11 -->
+
+<section class="lesson-section" id="s11">
+<h2>11. Email Links</h2>
+
+<p>
+You can create an email link using the
+<code>mailto:</code> URL scheme.
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Email Link</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="mailto:hello@example.com"&gt;
+  Send Email
+&lt;/a&gt;</code></pre>
+</div>
+
+<div class="note">
+<a href="mailto:hello@example.com">Send Email</a>
+</div>
+
+<p>
+When clicked, the link may open an email application
+if one is configured on the device.
+</p>
+</section>
+
+<!-- SECTION 12 -->
+
+<section class="lesson-section" id="s12">
+<h2>12. Telephone Links</h2>
+
+<p>
+The <code>tel:</code> URL scheme creates a link
+that can open a calling application on supported devices.
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Telephone Link</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="tel:+911234567890"&gt;
+  Call Us
+&lt;/a&gt;</code></pre>
+</div>
+
+<div class="note">
+<a href="tel:+911234567890">Call Us</a>
+</div>
+
+<p>
+Replace the sample number with the correct number
+when building your own website.
+</p>
+</section>
+
+<!-- SECTION 13 -->
+
+<section class="lesson-section" id="s13">
+<h2>13. Image as a Link</h2>
+
+<p>
+You can place an image inside an anchor element
+to make the image clickable.
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Image Link</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="index.html"&gt;
+
+  &lt;img src="logo.png"
+       alt="WEBSHIA Pathshala Logo"
+       width="150"&gt;
+
+&lt;/a&gt;</code></pre>
+</div>
+
+<p>
+In this example, clicking the image opens index.html.
+The alt attribute describes the image for accessibility.
+</p>
+
+<div class="note">
+<strong>Remember:</strong>
+The image file must exist at the path used in src.
+</div>
+</section>
+
+<!-- SECTION 14 -->
+
+<section class="lesson-section" id="s14">
+<h2>14. Download Links</h2>
+
+<p>
+The <code>download</code> attribute suggests that
+the linked resource should be downloaded instead
+of opened in the browser.
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Download Link</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;a href="notes.pdf" download&gt;
+  Download Notes
+&lt;/a&gt;</code></pre>
+</div>
+
+<p>
+Here, notes.pdf should exist in the same folder
+as the HTML file.
+</p>
+
+<div class="note">
+The download attribute works subject to browser
+and server rules. It is not guaranteed for every
+cross-origin URL.
+</div>
+</section>
+
+<!-- SECTION 15 -->
+
+<section class="lesson-section" id="s15">
+<h2>15. Navigation Menu</h2>
+
+<p>
+A navigation menu helps visitors move between
+important pages of a website.
+</p>
+
+<p>
+The semantic <code>&lt;nav&gt;</code> element
+is commonly used for a group of navigation links.
+</p>
+
+<h3>Example</h3>
+
+<div class="code-box">
+<div class="code-heading">
+<span>Navigation Menu HTML</span>
+<button class="copy-btn" type="button">Copy</button>
+</div>
+<pre><code>&lt;nav&gt;
+
+  &lt;a href="index.html"&gt;Home&lt;/a&gt;
+
+  &lt;a href="about.html"&gt;About&lt;/a&gt;
+
+  &lt;a href="contact.html"&gt;Contact&lt;/a&gt;
+
+  &lt;a href="html.html"&gt;HTML Course&lt;/a&gt;
+
+&lt;/nav&gt;</code>
+</pre>
+</div>
+
+<p>
+  The navigation menu helps visitors move between
+  different pages of a website. You can style it
+  using CSS to make it look professional.
+</p>
+
+<div class="note">
+  <strong>Important:</strong>
+  Always check that the HTML file names in your
+  href attributes match the actual file names.
+</div>
+
+</section>
+
+<!-- SECTION 19 -->
+<section class="lesson-section" id="s19">
+
+  <h2>19. Absolute and Relative URLs</h2>
+
+  <p>
+    HTML links can use two main types of URLs:
+    absolute URLs and relative URLs.
+  </p>
+
+  <h3>1. Absolute URL</h3>
+
+  <p>
+    An absolute URL contains the complete web address
+    of a page.
+  </p>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>Absolute URL Example</span>
+    </div>
+    <pre><code>&lt;a href="https://www.google.com"&gt;
+  Visit Google
+&lt;/a&gt;</code></pre>
+  </div>
+
+  <h3>2. Relative URL</h3>
+
+  <p>
+    A relative URL points to another file in your
+    website or project.
+  </p>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>Relative URL Example</span>
+    </div>
+    <pre><code>&lt;a href="about.html"&gt;
+  About Us
+&lt;/a&gt;</code></pre>
+  </div>
+
+  <div class="note">
+    Use relative URLs to connect pages inside
+    your own website.
+  </div>
+
+</section>
+<!-- SECTION 20 -->
+<section class="lesson-section" id="s20">
+
+  <h2>20. Practice Questions</h2>
+
+  <h3>Short Answer Questions</h3>
+
+  <ol>
+    <li>What is a hyperlink in HTML?</li>
+    <li>Which HTML tag is used to create a link?</li>
+    <li>What is the purpose of the href attribute?</li>
+    <li>What is the difference between absolute and relative URLs?</li>
+    <li>How can you open a link in a new tab?</li>
+  </ol>
+
+  <h3>Practical Questions</h3>
+
+  <ol>
+    <li>Create a link to Google.</li>
+    <li>Create a link to about.html.</li>
+    <li>Create an email link using mailto.</li>
+    <li>Create a link that opens in a new tab.</li>
+  </ol>
+
+  <h3>Answers</h3>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>Practice Answers</span>
+    </div>
+    <pre><code>&lt;!-- Google Link --&gt;
+&lt;a href="https://www.google.com"&gt;
+  Google
+&lt;/a&gt;
+
+&lt;!-- About Page --&gt;
+&lt;a href="about.html"&gt;
+  About Us
+&lt;/a&gt;
+
+&lt;!-- Email Link --&gt;
+&lt;a href="mailto:example@gmail.com"&gt;
+  Send Email
+&lt;/a&gt;
+
+&lt;!-- Open in New Tab --&gt;
+&lt;a href="https://www.google.com"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+  Open Google
+&lt;/a&gt;</code></pre>
+  </div>
+
+</section>
+
+
+<!-- SECTION 21 -->
+<section class="lesson-section" id="s21">
+
+  <h2>21. MCQ Quiz</h2>
+
+  <p>Test your understanding of HTML Links.</p>
+
+  <div class="quiz-question">
+    <h3>Q1. Which tag creates a hyperlink?</h3>
+
+    <label>
+      <input type="radio" name="q1" value="a">
+      &lt;link&gt;
+    </label>
+
+    <label>
+      <input type="radio" name="q1" value="b">
+      &lt;a&gt;
+    </label>
+
+    <label>
+      <input type="radio" name="q1" value="c">
+      &lt;href&gt;
+    </label>
+  </div>
+
+  <div class="quiz-question">
+    <h3>Q2. Which attribute contains the link address?</h3>
+
+    <label>
+      <input type="radio" name="q2" value="a">
+      src
+    </label>
+
+    <label>
+      <input type="radio" name="q2" value="b">
+      alt
+    </label>
+
+    <label>
+      <input type="radio" name="q2" value="c">
+      href
+    </label>
+  </div>
+
+  <div class="quiz-question">
+    <h3>Q3. Which value opens a link in a new tab?</h3>
+
+    <label>
+      <input type="radio" name="q3" value="a">
+      _self
+    </label>
+
+    <label>
+      <input type="radio" name="q3" value="b">
+      _blank
+    </label>
+
+    <label>
+      <input type="radio" name="q3" value="c">
+      _parent
+    </label>
+  </div>
+
+  <div class="quiz-question">
+    <h3>Q4. Which link is used to send an email?</h3>
+
+    <label>
+      <input type="radio" name="q4" value="a">
+      mailto:
+    </label>
+
+    <label>
+      <input type="radio" name="q4" value="b">
+      https:
+    </label>
+
+    <label>
+      <input type="radio" name="q4" value="c">
+      file:
+    </label>
+  </div>
+
+  <div class="quiz-question">
+    <h3>Q5. Which attribute is used for an in-page link?</h3>
+
+    <label>
+      <input type="radio" name="q5" value="a">
+      class
+    </label>
+
+    <label>
+      <input type="radio" name="q5" value="b">
+      id
+    </label>
+
+    <label>
+      <input type="radio" name="q5" value="c">
+      style
+    </label>
+  </div>
+
+  <button type="button" class="quiz-btn"
+    onclick="checkHTMLLinksQuiz()">
+    Submit Quiz
+  </button>
+
+  <button type="button" class="quiz-btn"
+    onclick="resetHTMLLinksQuiz()">
+    Try Again
+  </button>
+
+  <div id="htmlLinksQuizResult" class="note"
+    style="display:none;">
+  </div>
+
+</section>
+
+
+<!-- SECTION 22 -->
+<section class="lesson-section" id="s22">
+
+  <h2>22. Mini Project: Personal Navigation Menu</h2>
+
+  <p>
+    Now create a simple navigation menu using HTML links.
+    This project will help you understand how multiple
+    website pages are connected.
+  </p>
+
+  <h3>Project Code</h3>
+
+  <div class="code-box">
+    <div class="code-heading">
+      <span>Navigation Menu Project</span>
+    </div>
+
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My Website&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;h1&gt;My Personal Website&lt;/h1&gt;
+
+  &lt;nav&gt;
+    &lt;a href="index.html"&gt;Home&lt;/a&gt; |
+    &lt;a href="about.html"&gt;About&lt;/a&gt; |
+    &lt;a href="contact.html"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;h2&gt;Welcome to My Website&lt;/h2&gt;
+
+  &lt;p&gt;
+    I am learning HTML and creating my first website.
+  &lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </div>
+
+  <h3>Project Tasks</h3>
+
+  <ol>
+    <li>Create three HTML files: index.html, about.html and contact.html.</li>
+    <li>Add navigation links to all three pages.</li>
+    <li>Click each link and check that the correct page opens.</li>
+    <li>Add a heading and paragraph to every page.</li>
+  </ol>
+
+  <div class="note">
+    <strong>Challenge:</strong>
+    Add a link that takes visitors back to the Home page
+    from both About and Contact pages.
+  </div>
+
+</section>
+
+
+<!-- TOPIC COMPLETION -->
+<section class="lesson-section" id="topic-completion">
+
+  <h2>Congratulations!</h2>
+
+  <p>
+    You have completed Topic 05: HTML Links & Navigation.
+  </p>
+
+  <p>
+    You learned about hyperlinks, href, target,
+    email links, in-page links, absolute URLs,
+    relative URLs and navigation menus.
+  </p>
+
+  <button type="button" class="quiz-btn"
+    onclick="completeHTMLLinksTopic()">
+    Mark Topic as Completed ✓
+  </button>
+
+  <p id="htmlLinksCompletionMessage"></p>
+
+  <a href="html-images.html" class="next-topic">
+    Next Topic: Images & Multimedia →
+  </a>
+
+</section>
+
+
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    WEBSHIA <span>Pathshala</span>
+  </div>
+
+  <p>
+    Learn HTML step by step with WEBSHIA Pathshala.
+  </p>
+
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </div>
+
+  <p class="copyright">
+    © 2026 WEBSHIA Pathshala. All Rights Reserved.
+  </p>
+</footer>
+
+
+<script>
+// DARK MODE FUNCTION
+
+const savedTheme = localStorage.getItem("webshia-theme");
+
+if (savedTheme === "dark") {
+  document.body.classList.add("dark-mode");
+}
+
+window.toggleDarkMode = function () {
+
+  document.body.classList.toggle("dark-mode");
+
+  const currentTheme =
+    document.body.classList.contains("dark-mode")
+      ? "dark"
+      : "light";
+
+  localStorage.setItem("webshia-theme", currentTheme);
+
+};
+document.addEventListener("DOMContentLoaded", function () {
+
+  window.checkHTMLLinksQuiz = function () {
+
+    const answers = {
+      q1: "b",
+      q2: "c",
+      q3: "b",
+      q4: "a",
+      q5: "b"
+    };
+
+    let score = 0;
+
+    for (let question in answers) {
+      const selected = document.querySelector(
+        'input[name="' + question + '"]:checked'
+      );
+
+      if (selected && selected.value === answers[question]) {
+        score++;
+      }
+    }
+
+    const result = document.getElementById(
+      "htmlLinksQuizResult"
+    );
+
+    result.style.display = "block";
+    result.textContent =
+      "Your Score: " + score + " / 5";
+
+  };
+
+
+  window.resetHTMLLinksQuiz = function () {
+
+    document.querySelectorAll(
+      '.quiz-question input[type="radio"]'
+    ).forEach(function (input) {
+      input.checked = false;
+    });
+
+    const result = document.getElementById(
+      "htmlLinksQuizResult"
+    );
+
+    result.style.display = "none";
+    result.textContent = "";
+
+  };
+
+
+  window.completeHTMLLinksTopic = function () {
+
+    const message = document.getElementById(
+      "htmlLinksCompletionMessage"
+    );
+
+    try {
+      let completed = JSON.parse(
+        localStorage.getItem("webshia-html-completed") || "[]"
+      );
+
+      if (!completed.includes("05")) {
+        completed.push("05");
+      }
+
+      localStorage.setItem(
+        "webshia-html-completed",
+        JSON.stringify(completed)
+      );
+
+      message.textContent =
+        "Great! Topic 05 marked as completed.";
+
+    } catch (error) {
+      message.textContent =
+        "Your topic is complete!";
+
+    }
+
+  };
+
+});
+</script>
+
+</body>
+</html>
