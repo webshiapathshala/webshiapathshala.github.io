@@ -189,3 +189,6 @@ window.addEventListener("scroll", function (e) {
   }
   if (h - ch > 0) bar.style.width = Math.min(100, Math.max(0, (top / (h - ch)) * 100)) + "%";
 }, true);
+let score = 0;
+const total = Object.keys(answers).length;
+
