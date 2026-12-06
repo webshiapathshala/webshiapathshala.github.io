@@ -1,0 +1,1700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HTML Layout Tutorial in Hindi | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn HTML page layout, containers, header, navigation, main content, sidebars and footer with Hindi-English explanations and examples.">
+<link rel="icon" type="image/png" href="logo.png">
+
+<style>
+:root {
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --bg:#f5f6f8;
+  --surface:#ffffff;
+  --surface-2:#fbf8f0;
+  --text:#20242b;
+  --muted:#687080;
+  --border:#e7e8eb;
+  --header:#ffffff;
+  --code:#171a20;
+  --code-text:#f4f4f5;
+  --shadow:0 8px 28px rgba(25,30,40,.055);
+  --radius:16px;
+}
+
+body.dark-mode {
+  --bg:#111419;
+  --surface:#1b2027;
+  --surface-2:#29271f;
+  --text:#f1f3f5;
+  --muted:#aeb6c2;
+  --border:#343b45;
+  --header:#1b2027;
+  --code:#0c0f13;
+  --code-text:#f4f4f5;
+  --shadow:0 8px 28px rgba(0,0,0,.2);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:105px;
+}
+
+body {
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  transition:background .25s,color .25s;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  font:inherit;
+}
+
+/* TOP READING BAR */
+#readingProgress {
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  width:0;
+  background:var(--gold);
+  z-index:5000;
+}
+
+/* HEADER */
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:4000;
+  width:100%;
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 3px 16px rgba(0,0,0,.045);
+}
+
+.header-inner {
+  width:100%;
+  max-width:1320px;
+  min-height:78px;
+  margin:auto;
+  padding:10px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+  flex-shrink:0;
+}
+
+.brand img {
+  width:46px;
+  height:46px;
+  object-fit:contain;
+}
+
+.brand-name {
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:-.3px;
+  color:var(--text);
+  white-space:nowrap;
+}
+
+.brand-name span {
+  color:var(--gold-dark);
+}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+.header-nav {
+  display:flex;
+  align-items:center;
+  gap:23px;
+}
+
+.header-nav a {
+  font-size:13px;
+  font-weight:700;
+  color:var(--muted);
+  transition:color .2s;
+}
+
+.header-nav a:hover {
+  color:var(--gold-dark);
+}
+
+.header-controls {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.theme-btn,
+.menu-btn {
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  color:var(--text);
+  border-radius:10px;
+  padding:9px 13px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+.theme-btn:hover,
+.menu-btn:hover {
+  border-color:var(--gold);
+}
+
+.menu-btn {
+  display:none;
+  font-size:18px;
+  padding:6px 12px;
+}
+
+/* HERO */
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%,rgba(201,154,50,.15),transparent 30%),
+    linear-gradient(120deg,#fff8e9,#ffffff 65%);
+  border-bottom:1px solid var(--border);
+}
+
+body.dark-mode .hero {
+  background:
+    radial-gradient(circle at 85% 20%,rgba(201,154,50,.12),transparent 30%),
+    linear-gradient(120deg,#29251d,#1b2027 65%);
+}
+
+.hero-inner {
+  max-width:1150px;
+  margin:auto;
+  padding:48px 25px 45px;
+}
+
+.breadcrumb {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+
+.breadcrumb a {
+  color:var(--gold-dark);
+}
+
+.topic-label {
+  display:inline-block;
+  background:var(--gold);
+  color:#fff;
+  border-radius:30px;
+  padding:6px 13px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin-bottom:16px;
+}
+
+.hero h1 {
+  font-size:clamp(32px,5vw,49px);
+  line-height:1.15;
+  letter-spacing:-1.2px;
+  margin-bottom:14px;
+}
+
+.hero-description {
+  max-width:680px;
+  color:var(--muted);
+  font-size:16px;
+}
+
+.hero-meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
+}
+
+.meta-item {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:7px 13px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* CONTENT LAYOUT */
+.page-layout {
+  width:100%;
+  max-width:1320px;
+  margin:35px auto 65px;
+  padding:0 28px;
+  display:grid;
+  grid-template-columns:265px minmax(0,1fr);
+  gap:28px;
+  align-items:start;
+}
+
+.sidebar {
+  position:sticky;
+  top:100px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px 16px;
+  box-shadow:var(--shadow);
+  max-height:calc(100vh - 120px);
+  overflow-y:auto;
+}
+
+.sidebar-heading {
+  font-size:15px;
+  font-weight:800;
+  margin:0 8px 5px;
+}
+
+.sidebar-subtitle {
+  color:var(--muted);
+  font-size:11px;
+  margin:0 8px 15px;
+}
+
+.sidebar-links a {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 10px;
+  margin:3px 0;
+  border-radius:8px;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.sidebar-links a span {
+  color:var(--gold-dark);
+  font-size:11px;
+  font-weight:800;
+}
+
+.sidebar-links a:hover {
+  background:var(--surface-2);
+  color:var(--text);
+}
+
+.sidebar-tip {
+  margin-top:17px;
+  padding:13px;
+  border-radius:10px;
+  background:var(--surface-2);
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* LESSON CARDS */
+.lesson-section {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:30px;
+  margin-bottom:23px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:105px;
+}
+
+.lesson-topline {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--gold-dark);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin-bottom:10px;
+}
+
+.lesson-topline::before {
+  content:"";
+  width:23px;
+  height:2px;
+  background:var(--gold);
+}
+
+.lesson-section h2 {
+  font-size:24px;
+  line-height:1.35;
+  letter-spacing:-.4px;
+  margin-bottom:15px;
+}
+
+.lesson-section h3 {
+  font-size:17px;
+  color:var(--gold-dark);
+  margin:23px 0 9px;
+}
+
+.lesson-section p {
+  margin:11px 0;
+  color:var(--text);
+}
+
+.lesson-section ul,
+.lesson-section ol {
+  padding-left:24px;
+  margin:12px 0;
+}
+
+.lesson-section li {
+  padding:3px 0;
+}
+
+.code-title {
+  font-size:12px;
+  font-weight:800;
+  color:var(--muted);
+  margin:17px 0 7px;
+}
+
+.code-box {
+  background:var(--code);
+  color:var(--code-text);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;
+  padding:19px;
+  margin:10px 0 17px;
+  overflow-x:auto;
+  white-space:pre;
+  font-family:Consolas,monospace;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.note {
+  background:var(--surface-2);
+  border:1px solid rgba(201,154,50,.25);
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  padding:14px 16px;
+  margin:18px 0;
+  color:var(--text);
+  font-size:14px;
+}
+
+.example-output {
+  background:var(--surface-2);
+  border:1px dashed var(--gold);
+  border-radius:11px;
+  padding:18px;
+  margin:14px 0;
+}
+
+/* VISUAL LAYOUT DIAGRAM */
+.layout-diagram {
+  border:1px solid var(--border);
+  background:var(--bg);
+  border-radius:12px;
+  padding:13px;
+  margin:17px 0;
+}
+
+.diagram-block {
+  text-align:center;
+  padding:13px 8px;
+  border-radius:7px;
+  margin:6px 0;
+  font-size:12px;
+  font-weight:800;
+  border:1px solid rgba(201,154,50,.4);
+  background:var(--surface-2);
+}
+
+.diagram-content {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:7px;
+}
+
+.diagram-main {
+  min-height:100px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:6px;
+  text-align:center;
+  border:1px solid rgba(201,154,50,.4);
+  border-radius:7px;
+  background:var(--surface);
+  font-size:12px;
+  font-weight:800;
+}
+
+.diagram-side {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border:1px solid rgba(201,154,50,.4);
+  border-radius:7px;
+  background:var(--surface-2);
+  font-size:12px;
+  font-weight:800;
+  padding:8px;
+}
+
+/* FOOTER */
+.site-footer {
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:34px 18px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.footer-brand {
+  color:var(--text);
+  font-size:18px;
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.footer-links {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:18px;
+  margin:15px 0;
+}
+
+.footer-links a {
+  font-size:12px;
+  color:var(--gold-dark);
+  font-weight:700;
+}
+
+.site-footer small {
+  font-size:11px;
+}
+
+/* RESPONSIVE */
+@media(max-width:950px) {
+  .header-inner {
+    padding:10px 18px;
+  }
+
+  .header-right {
+    gap:10px;
+  }
+
+  .header-nav {
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:var(--header);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:12px 20px 18px;
+    box-shadow:var(--shadow);
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+  }
+
+  .header-nav.show {
+    display:flex;
+  }
+
+  .header-nav a {
+    padding:12px 5px;
+    border-bottom:1px solid var(--border);
+  }
+
+  .menu-btn {
+    display:block;
+  }
+
+  .page-layout {
+    grid-template-columns:1fr;
+  }
+
+  .sidebar {
+    position:static;
+    max-height:none;
+  }
+
+  .sidebar-links {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:3px 8px;
+  }
+
+  .sidebar-tip {
+    display:none;
+  }
+}
+
+@media(max-width:520px) {
+  .header-inner {
+    min-height:66px;
+    padding:8px 12px;
+    gap:6px;
+  }
+
+  .brand {
+    gap:7px;
+  }
+
+  .brand img {
+    width:36px;
+    height:36px;
+  }
+
+  .brand-name {
+    font-size:14px;
+  }
+
+  .header-controls {
+    gap:6px;
+  }
+
+  .theme-btn {
+    padding:8px 9px;
+    font-size:11px;
+  }
+
+  .menu-btn {
+    padding:6px 10px;
+    font-size:17px;
+  }
+
+  .hero-inner {
+    padding:33px 18px;
+  }
+
+  .hero h1 {
+    font-size:34px;
+  }
+
+  .hero-description {
+    font-size:14px;
+  }
+
+  .page-layout {
+    padding:0 12px;
+    margin:22px auto 45px;
+    gap:18px;
+  }
+
+  .lesson-section {
+    padding:20px 17px;
+  }
+
+  .lesson-section h2 {
+    font-size:21px;
+  }
+
+  .code-box {
+    padding:14px;
+    font-size:12px;
+  }
+
+  .sidebar {
+    padding:16px 12px;
+  }
+
+  .sidebar-links {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .meta-item {
+    font-size:11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="readingProgress"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+
+    <a href="index.html" class="brand">
+      <img src="logo1.png" alt="WEBSHIA Pathshala Logo">
+      <span class="brand-name">WEBSHIA <span>Pathshala</span></span>
+    </a>
+
+    <div class="header-right">
+
+      <nav class="header-nav" id="headerNav">
+        <a href="index.html">Home</a>
+        <a href="html.html">HTML Course</a>
+        <a href="python.html">Python</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-btn" id="themeBtn"
+          onclick="toggleDarkMode()">🌙 Dark</button>
+
+        <button class="menu-btn" id="menuBtn"
+          onclick="toggleMenu()" aria-label="Toggle navigation">
+          ☰
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> /
+      <a href="html.html">HTML Course</a> /
+      Topic 11
+    </div>
+
+    <span class="topic-label">HTML COURSE · TOPIC 11</span>
+
+    <h1>HTML Layout</h1>
+
+    <p class="hero-description">
+      Learn how to organize a webpage into meaningful areas
+      such as header, navigation, main content, sidebar and footer.
+      Build clean and professional page structures with HTML.
+    </p>
+
+    <div class="hero-meta">
+      <span class="meta-item">📘 Beginner Friendly</span>
+      <span class="meta-item">🌐 Hindi + English</span>
+      <span class="meta-item">💻 Practical Examples</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAGE CONTENT -->
+<div class="page-layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-heading">📚 Topic Contents</div>
+    <div class="sidebar-subtitle">HTML Layout · 11 Lessons</div>
+
+    <div class="sidebar-links">
+      <a href="#lesson1"><span>01</span> Introduction</a>
+      <a href="#lesson2"><span>02</span> Page Structure</a>
+      <a href="#lesson3"><span>03</span> Header Area</a>
+      <a href="#lesson4"><span>04</span> Navigation</a>
+      <a href="#lesson5"><span>05</span> Main Content</a>
+      <a href="#lesson6"><span>06</span> Sidebar Layout</a>
+      <a href="#lesson7"><span>07</span> Footer Area</a>
+      <a href="#lesson8"><span>08</span> Div Containers</a>
+      <a href="#lesson9"><span>09</span> Layout Methods</a>
+      <a href="#lesson10"><span>10</span> Complete Example</a>
+      <a href="#lesson11"><span>11</span> Responsive Layout</a>
+      <a href="#practice"><span>12</span> Practice</a>
+      <a href="#quiz"><span>13</span> Quiz</a>
+      <a href="#project"><span>14</span> Mini Project</a>
+    </div>
+
+    <div class="sidebar-tip">
+      💡 <b>Learning Tip</b><br>
+      हर code example को SPCK Editor में खुद लिखकर Preview में देखो।
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- LESSON 01 -->
+    <section class="lesson-section" id="lesson1">
+      <div class="lesson-topline">LESSON 01</div>
+      <h2>Introduction to HTML Layout</h2>
+
+      <p>
+        HTML Layout का अर्थ है webpage के अलग-अलग content areas
+        को सही तरीके से arrange और organize करना।
+      </p>
+
+      <p>
+        In English: An HTML layout defines how different parts
+        of a webpage are organized and structured.
+      </p>
+
+      <p>
+        एक सामान्य website में Header, Navigation, Main Content,
+        Sidebar और Footer जैसे हिस्से हो सकते हैं।
+      </p>
+
+      <h3>Common Parts of a Webpage</h3>
+
+      <div class="layout-diagram">
+        <div class="diagram-block">HEADER</div>
+        <div class="diagram-block">NAVIGATION</div>
+
+        <div class="diagram-content">
+          <div class="diagram-main">
+            <div>MAIN CONTENT</div>
+            <small>Articles · Sections · Information</small>
+          </div>
+          <div class="diagram-side">SIDEBAR</div>
+        </div>
+
+        <div class="diagram-block">FOOTER</div>
+      </div>
+
+      <div class="note">
+        Remember: HTML content का structure बनाता है।
+        CSS उस structure को style और arrange करने में मदद करता है।
+      </div>
+    </section>
+
+    <!-- LESSON 02 -->
+    <section class="lesson-section" id="lesson2">
+      <div class="lesson-topline">LESSON 02</div>
+      <h2>Basic Structure of a Webpage</h2>
+
+      <p>
+        एक webpage को अलग-अलग semantic elements में divide
+        किया जा सकता है। इससे code समझना और maintain करना आसान होता है।
+      </p>
+
+      <h3>Basic Layout Example</h3>
+
+      <div class="code-title">HTML Code</div>
+
+      <div class="code-box">&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;h1&gt;My Website&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;nav&gt;
+    &lt;a href="#"&gt;Home&lt;/a&gt;
+    &lt;a href="#"&gt;About&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;main&gt;
+    &lt;h2&gt;Welcome&lt;/h2&gt;
+    &lt;p&gt;This is the main content.&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Copyright 2026&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;</div>
+
+      <h3>Understanding the Structure</h3>
+
+      <ul>
+        <li><b>Header:</b> Website का introductory area.</li>
+        <li><b>Nav:</b> Navigation links.</li>
+        <li><b>Main:</b> Main page content.</li>
+        <li><b>Footer:</b> Copyright और related information.</li>
+      </ul>
+    </section>
+
+    <!-- LESSON 03 -->
+    <section class="lesson-section" id="lesson3">
+      <div class="lesson-topline">LESSON 03</div>
+      <h2>Creating a Website Header</h2>
+
+      <p>
+        Header webpage का शुरुआती हिस्सा होता है।
+        इसमें website का logo, name, heading या introductory content हो सकता है।
+      </p>
+
+      <h3>HTML Example</h3>
+
+      <div class="code-box">&lt;header&gt;
+  &lt;h1&gt;WEBSHIA Pathshala&lt;/h1&gt;
+  &lt;p&gt;Learn Coding Step by Step&lt;/p&gt;
+&lt;/header&gt;</div>
+
+      <h3>Preview Concept</h3>
+
+      <div class="example-output">
+        <h2 style="margin:0;color:var(--gold-dark);">WEBSHIA Pathshala</h2>
+        <p>Learn Coding Step by Step</p>
+      </div>
+
+      <h3>What Can a Header Contain?</h3>
+
+      <ul>
+        <li>Website logo</li>
+        <li>Website name</li>
+        <li>Tagline</li>
+        <li>Introductory information</li>
+        <li>Navigation area</li>
+      </ul>
+
+      <div class="note">
+        Header element का उपयोग पूरे webpage के लिए या किसी
+        article/section के introductory area के लिए भी हो सकता है।
+      </div>
+    </section>
+
+    <!-- LESSON 04 -->
+    <section class="lesson-section" id="lesson4">
+      <div class="lesson-topline">LESSON 04</div>
+      <h2>Creating a Navigation Area</h2>
+
+      <p>
+        Navigation area users को website के अलग-अलग pages
+        तक पहुँचने में मदद करता है।
+      </p>
+
+      <h3>HTML Example</h3>
+
+      <div class="code-box">&lt;nav&gt;
+  &lt;a href="index.html"&gt;Home&lt;/a&gt;
+  &lt;a href="about.html"&gt;About&lt;/a&gt;
+  &lt;a href="contact.html"&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;</div>
+
+      <h3>Simple Preview</h3>
+
+      <div class="example-output">
+        <a href="index.html">Home</a>
+        &nbsp; | &nbsp;
+        <a href="about.html">About</a>
+        &nbsp; | &nbsp;
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <p>
+        CSS की मदद से navigation links को horizontal menu,
+        vertical menu या mobile menu में बदला जा सकता है।
+      </p>
+    </section>
+
+    <!-- LESSON 05 -->
+    <section class="lesson-section" id="lesson5">
+      <div class="lesson-topline">LESSON 05</div>
+      <h2>Creating the Main Content Area</h2>
+
+      <p>
+        Main element webpage के सबसे महत्वपूर्ण content को
+        represent करता है।
+      </p>
+
+      <h3>HTML Example</h3>
+
+      <div class="code-box">&lt;main&gt;
+
+  &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+
+  &lt;section&gt;
+    &lt;h2&gt;About HTML&lt;/h2&gt;
+    &lt;p&gt;HTML structures webpages.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section&gt;
+    &lt;h2&gt;About CSS&lt;/h2&gt;
+    &lt;p&gt;CSS styles webpages.&lt;/p&gt;
+  &lt;/section&gt;
+
+&lt;/main&gt;</div>
+
+      <h3>Important Points</h3>
+
+      <ul>
+        <li>Main content should be the primary content of the page.</li>
+        <li>Use headings to organize information.</li>
+        <li>Use sections for related content groups.</li>
+      </ul>
+
+      <div class="note">
+        सामान्यतः एक webpage में एक visible main element रखें।
+      </div>
+    </section>
+
+    <!-- LESSON 06 -->
+    <section class="lesson-section" id="lesson6">
+      <div class="lesson-topline">LESSON 06</div>
+      <h2>Creating a Sidebar Layout</h2>
+
+      <p>
+        Sidebar में मुख्य content से जुड़ी अतिरिक्त information,
+        related links या useful resources रखे जा सकते हैं।
+      </p>
+
+      <p>
+        HTML में aside element sidebar content को represent
+        करने के लिए उपयोगी है। उसकी position CSS से तय होती है।
+      </p>
+
+      <h3>HTML Example</h3>
+
+      <div class="code-box">&lt;main&gt;
+
+  &lt;article&gt;
+    &lt;h2&gt;Learn HTML&lt;/h2&gt;
+    &lt;p&gt;HTML is used to structure webpages.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;aside&gt;
+    &lt;h3&gt;Related Topics&lt;/h3&gt;
+    &lt;p&gt;Learn CSS and JavaScript.&lt;/p&gt;
+  &lt;/aside&gt;
+
+&lt;/main&gt;</div>
+
+      <h3>Layout Preview</h3>
+
+      <div class="layout-diagram">
+        <div class="diagram-content">
+          <div class="diagram-main">MAIN ARTICLE</div>
+          <div class="diagram-side">RELATED SIDEBAR</div>
+        </div>
+      </div>
+
+      <div class="note">
+        Aside element अपने आप sidebar को right side में नहीं रखता।
+        इसके लिए CSS Grid या Flexbox जैसी techniques की जरूरत होती है।
+      </div>
+    </section>
+
+    <!-- LESSON 07 -->
+    <section class="lesson-section" id="lesson7">
+      <div class="lesson-topline">LESSON 07</div>
+      <h2>Creating a Website Footer</h2>
+
+      <p>
+        Footer webpage का अंतिम area होता है।
+        इसमें copyright, contact links, privacy policy और
+        दूसरी useful information रखी जा सकती है।
+      </p>
+
+      <h3>HTML Example</h3>
+
+      <div class="code-box">&lt;footer&gt;
+  &lt;p&gt;Copyright © 2026 WEBSHIA Pathshala&lt;/p&gt;
+
+  &lt;a href="about.html"&gt;About Us&lt;/a&gt;
+  &lt;a href="contact.html"&gt;Contact&lt;/a&gt;
+  &lt;a href="privacy-policy.html"&gt;Privacy Policy&lt;/a&gt;
+&lt;/footer&gt;</div>
+
+      <h3>Footer Preview</h3>
+
+      <div class="example-output" style="text-align:center;">
+        <b>WEBSHIA Pathshala</b>
+        <p>About Us | Contact | Privacy Policy</p>
+        <small>© 2026 All Rights Reserved</small>
+      </div>
+
+      <div class="note">
+        Footer पूरे webpage का भी हो सकता है और किसी article
+        या section का भी।
+      </div>
+    </section>
+
+    <!-- SECTION 2 WILL CONTINUE HERE -->
+
+    <!-- LESSON 08 -->
+    <section class="lesson-section" id="lesson8">
+      <div class="lesson-topline">LESSON 08</div>
+      <h2>Using Div Containers for Layout</h2>
+
+      <p>
+        The <b>&lt;div&gt;</b> element is a container used to group
+        HTML elements. It is commonly used with CSS to create layouts.
+      </p>
+
+      <p>
+        Hindi: Div एक container है जिसमें हम कई HTML elements को
+        एक साथ रख सकते हैं और CSS से उनका layout बना सकते हैं।
+      </p>
+
+      <h3>HTML Example</h3>
+
+      <div class="code-box">&lt;div class="container"&gt;
+
+  &lt;div class="box"&gt;
+    &lt;h2&gt;HTML&lt;/h2&gt;
+    &lt;p&gt;Structure of webpages.&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class="box"&gt;
+    &lt;h2&gt;CSS&lt;/h2&gt;
+    &lt;p&gt;Design of webpages.&lt;/p&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</div>
+
+      <h3>CSS Example</h3>
+
+      <div class="code-box">.container {
+  display: flex;
+  gap: 15px;
+}
+
+.box {
+  background: #fff5dc;
+  padding: 20px;
+  border-radius: 10px;
+}</div>
+
+      <div class="example-output">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:100px;background:var(--surface);padding:15px;border:1px solid var(--gold);border-radius:9px;">
+            <b>HTML</b>
+            <p>Structure</p>
+          </div>
+          <div style="flex:1;min-width:100px;background:var(--surface);padding:15px;border:1px solid var(--gold);border-radius:9px;">
+            <b>CSS</b>
+            <p>Design</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        Div का अपना कोई specific semantic meaning नहीं होता।
+        इसका उपयोग grouping और layout बनाने के लिए किया जाता है।
+      </div>
+    </section>
+
+    <!-- LESSON 09 -->
+    <section class="lesson-section" id="lesson9">
+      <div class="lesson-topline">LESSON 09</div>
+      <h2>Modern CSS Layout Methods</h2>
+
+      <p>
+        HTML elements को सही position और arrangement में दिखाने
+        के लिए CSS में अलग-अलग layout methods उपलब्ध हैं।
+      </p>
+
+      <h3>1. CSS Flexbox</h3>
+
+      <p>
+        Flexbox एक one-dimensional layout system है।
+        इसका उपयोग items को row या column में arrange करने के लिए होता है।
+      </p>
+
+      <div class="code-box">.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}</div>
+
+      <div class="example-output">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div style="background:var(--gold);color:#fff;padding:12px 18px;border-radius:7px;">Item 1</div>
+          <div style="background:var(--gold);color:#fff;padding:12px 18px;border-radius:7px;">Item 2</div>
+          <div style="background:var(--gold);color:#fff;padding:12px 18px;border-radius:7px;">Item 3</div>
+        </div>
+      </div>
+
+      <h3>2. CSS Grid</h3>
+
+      <p>
+        CSS Grid एक two-dimensional layout system है।
+        इसका उपयोग rows और columns दोनों में layout बनाने के लिए होता है।
+      </p>
+
+      <div class="code-box">.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}</div>
+
+      <div class="example-output">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+          <div style="background:var(--surface);border:1px solid var(--gold);padding:14px 3px;border-radius:7px;">1</div>
+          <div style="background:var(--surface);border:1px solid var(--gold);padding:14px 3px;border-radius:7px;">2</div>
+          <div style="background:var(--surface);border:1px solid var(--gold);padding:14px 3px;border-radius:7px;">3</div>
+        </div>
+      </div>
+
+      <h3>3. CSS Position</h3>
+
+      <p>
+        Position property का उपयोग elements की positioning
+        control करने के लिए होता है।
+      </p>
+
+      <ul>
+        <li><b>static:</b> Default positioning.</li>
+        <li><b>relative:</b> अपनी सामान्य position के अनुसार adjust होता है।</li>
+        <li><b>absolute:</b> Positioned ancestor के अनुसार place होता है।</li>
+        <li><b>fixed:</b> Viewport के अनुसार fixed रहता है।</li>
+        <li><b>sticky:</b> Scroll करते समय निर्धारित सीमा पर stick हो सकता है।</li>
+      </ul>
+
+      <div class="note">
+        Flexbox, Grid और Position CSS की properties हैं।
+        इन्हें HTML tags के साथ confuse मत करना।
+      </div>
+    </section>
+
+    <!-- LESSON 10 -->
+    <section class="lesson-section" id="lesson10">
+      <div class="lesson-topline">LESSON 10</div>
+      <h2>Build a Complete Website Layout</h2>
+
+      <p>
+        अब हम Header, Navigation, Main Content, Sidebar और Footer
+        को मिलाकर एक complete webpage structure बनाएँगे।
+      </p>
+
+      <h3>Complete HTML Code</h3>
+
+      <div class="code-box">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+        content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My Website&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;h1&gt;My Learning Website&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;nav&gt;
+    &lt;a href="#"&gt;Home&lt;/a&gt;
+    &lt;a href="#"&gt;Courses&lt;/a&gt;
+    &lt;a href="#"&gt;About&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;div class="layout"&gt;
+
+    &lt;main&gt;
+      &lt;section&gt;
+        &lt;h2&gt;Welcome&lt;/h2&gt;
+        &lt;p&gt;Learn HTML and CSS.&lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;article&gt;
+        &lt;h2&gt;Latest Lesson&lt;/h2&gt;
+        &lt;p&gt;HTML Layout Tutorial.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/main&gt;
+
+    &lt;aside&gt;
+      &lt;h3&gt;Related Courses&lt;/h3&gt;
+      &lt;p&gt;Python, CSS, JavaScript&lt;/p&gt;
+    &lt;/aside&gt;
+
+  &lt;/div&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Copyright 2026&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+      <h3>CSS Code</h3>
+
+      <div class="code-box">* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+header, footer {
+  background: #222;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+nav {
+  background: #c99a32;
+  padding: 15px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 20px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+main, aside {
+  padding: 20px;
+  background: #f5f5f5;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}</div>
+
+      <div class="note">
+        इस example में HTML structure बनाता है और CSS
+        layout, spacing, colors और responsive behavior control करती है।
+      </div>
+    </section>
+
+    <!-- LESSON 11 -->
+    <section class="lesson-section" id="lesson11">
+      <div class="lesson-topline">LESSON 11</div>
+      <h2>Responsive Webpage Layout</h2>
+
+      <p>
+        Responsive layout का मतलब है webpage का अलग-अलग screen
+        sizes जैसे mobile, tablet और desktop पर सही तरह से दिखाई देना।
+      </p>
+
+      <h3>Viewport Meta Tag</h3>
+
+      <div class="code-box">&lt;meta name="viewport"
+content="width=device-width, initial-scale=1.0"&gt;</div>
+
+      <h3>Media Query Example</h3>
+
+      <div class="code-box">.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}</div>
+
+      <h3>How It Works</h3>
+
+      <ul>
+        <li>Large screens पर two-column layout दिखाई देगा।</li>
+        <li>600px या उससे कम width पर one-column layout होगा।</li>
+        <li>Content available screen width के अनुसार arrange होगा।</li>
+      </ul>
+
+      <div class="note">
+        Responsive design में flexible widths, CSS Grid, Flexbox
+        और media queries का उपयोग किया जाता है।
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section class="lesson-section" id="practice">
+      <div class="lesson-topline">PRACTICE TIME</div>
+      <h2>Practice Questions</h2>
+
+      <p>नीचे दिए गए questions के answers खुद लिखने की कोशिश करो।</p>
+
+      <ol>
+        <li>What is an HTML layout?</li>
+        <li>Name five common parts of a webpage.</li>
+        <li>What is the purpose of the header element?</li>
+        <li>What is the difference between nav and main?</li>
+        <li>What is a sidebar?</li>
+        <li>What is the purpose of the footer element?</li>
+        <li>What is the use of a div container?</li>
+        <li>What is the difference between Flexbox and Grid?</li>
+        <li>What is a media query?</li>
+        <li>Why is responsive layout important?</li>
+      </ol>
+
+      <div class="note">
+        Practice: एक webpage बनाओ जिसमें header, nav, main,
+        aside और footer हों।
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="lesson-section" id="quiz">
+      <div class="lesson-topline">KNOWLEDGE CHECK</div>
+      <h2>HTML Layout Quiz</h2>
+
+      <p>सभी 8 questions के सही answers select करो।</p>
+
+      <div id="quizQuestions">
+
+        <div class="quiz-question" data-answer="b">
+          <h3>1. Which element represents the main content?</h3>
+          <label><input type="radio" name="q1" value="a"> &lt;aside&gt;</label><br>
+          <label><input type="radio" name="q1" value="b"> &lt;main&gt;</label><br>
+          <label><input type="radio" name="q1" value="c"> &lt;footer&gt;</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <h3>2. Which element is commonly used for navigation?</h3>
+          <label><input type="radio" name="q2" value="a"> &lt;nav&gt;</label><br>
+          <label><input type="radio" name="q2" value="b"> &lt;article&gt;</label><br>
+          <label><input type="radio" name="q2" value="c"> &lt;mark&gt;</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <h3>3. Which element represents footer information?</h3>
+          <label><input type="radio" name="q3" value="a"> &lt;main&gt;</label><br>
+          <label><input type="radio" name="q3" value="b"> &lt;nav&gt;</label><br>
+          <label><input type="radio" name="q3" value="c"> &lt;footer&gt;</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <h3>4. Which CSS method is one-dimensional?</h3>
+          <label><input type="radio" name="q4" value="a"> Grid</label><br>
+          <label><input type="radio" name="q4" value="b"> Flexbox</label><br>
+          <label><input type="radio" name="q4" value="c"> Float</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <h3>5. Which CSS method supports rows and columns?</h3>
+          <label><input type="radio" name="q5" value="a"> CSS Grid</label><br>
+          <label><input type="radio" name="q5" value="b"> Text Align</label><br>
+          <label><input type="radio" name="q5" value="c"> Font Size</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <h3>6. Which element can represent sidebar content?</h3>
+          <label><input type="radio" name="q6" value="a"> &lt;title&gt;</label><br>
+          <label><input type="radio" name="q6" value="b"> &lt;strong&gt;</label><br>
+          <label><input type="radio" name="q6" value="c"> &lt;aside&gt;</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <h3>7. Which CSS rule is used for responsive breakpoints?</h3>
+          <label><input type="radio" name="q7" value="a"> @font-face</label><br>
+          <label><input type="radio" name="q7" value="b"> @media</label><br>
+          <label><input type="radio" name="q7" value="c"> @keyframes</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <h3>8. Which element groups HTML content without semantic meaning?</h3>
+          <label><input type="radio" name="q8" value="a"> &lt;div&gt;</label><br>
+          <label><input type="radio" name="q8" value="b"> &lt;nav&gt;</label><br>
+          <label><input type="radio" name="q8" value="c"> &lt;footer&gt;</label>
+        </div>
+
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+        <button class="theme-btn" onclick="checkLayoutQuiz()">
+          Check Answers
+        </button>
+
+        <button class="theme-btn" onclick="resetLayoutQuiz()">
+          Reset Quiz
+        </button>
+      </div>
+
+      <div id="quizResult" class="note" style="display:none;"></div>
+    </section>
+
+    <!-- MINI PROJECT -->
+    <section class="lesson-section" id="project">
+      <div class="lesson-topline">MINI PROJECT</div>
+      <h2>Create a Professional Page Layout</h2>
+
+      <p>
+        अब एक simple educational website layout बनाओ।
+        इस project में HTML और CSS दोनों का उपयोग करना है।
+      </p>
+
+      <h3>Project Requirements</h3>
+
+      <ol>
+        <li>Website का header और name बनाओ।</li>
+        <li>Navigation menu में Home, Courses और About links रखो।</li>
+        <li>Main area में दो content sections बनाओ।</li>
+        <li>एक sidebar में related links रखो।</li>
+        <li>Footer में copyright information लिखो।</li>
+        <li>CSS Grid या Flexbox से layout बनाओ।</li>
+        <li>Media query से mobile responsive बनाओ।</li>
+      </ol>
+
+      <h3>Project Challenge</h3>
+
+      <div class="note">
+        अपनी website में logo, colors, spacing और typography
+        जोड़कर इसे WEBSHIA Pathshala जैसी professional look देने
+        की कोशिश करो।
+      </div>
+    </section>
+
+    <!-- REVISION -->
+    <section class="lesson-section" id="revision">
+      <div class="lesson-topline">QUICK REVISION</div>
+      <h2>Important Points to Remember</h2>
+
+      <ul>
+        <li><b>Header:</b> Introductory area of a page.</li>
+        <li><b>Nav:</b> Navigation links.</li>
+        <li><b>Main:</b> Primary content.</li>
+        <li><b>Aside:</b> Related additional content.</li>
+        <li><b>Footer:</b> Footer information.</li>
+        <li><b>Div:</b> General-purpose container.</li>
+        <li><b>Flexbox:</b> One-dimensional layout.</li>
+        <li><b>Grid:</b> Two-dimensional layout.</li>
+        <li><b>Media Query:</b> Applies CSS based on conditions such as screen width.</li>
+        <li><b>Responsive Layout:</b> Adapts to different screen sizes.</li>
+      </ul>
+    </section>
+
+    <!-- COMPLETION -->
+    <section class="lesson-section" id="completion">
+      <div class="lesson-topline">TOPIC COMPLETION</div>
+      <h2>🎉 You Have Completed Topic 11!</h2>
+
+      <p>
+        सभी lessons पढ़ने और practice करने के बाद नीचे दिए
+        button पर click करके अपनी progress save करो।
+      </p>
+
+      <button class="theme-btn" onclick="completeLayoutTopic()">
+        Mark Topic as Completed ✓
+      </button>
+
+      <p id="completionMessage" style="margin-top:14px;color:var(--gold-dark);font-weight:700;"></p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;">
+        <a class="theme-btn" href="html-semantic.html">← Previous Topic</a>
+        <a class="theme-btn" href="html-media.html">Next Topic →</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-brand">WEBSHIA Pathshala</div>
+  <p>Learn • Practice • Grow</p>
+
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="html.html">HTML Course</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </div>
+
+  <small>© 2026 WEBSHIA Pathshala. All Rights Reserved.</small>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // THEME
+  const themeBtn = document.getElementById("themeBtn");
+
+  function updateThemeButton() {
+    if (!themeBtn) return;
+
+    themeBtn.textContent =
+      document.body.classList.contains("dark-mode")
+        ? "☀️ Light"
+        : "🌙 Dark";
+  }
+
+  let savedTheme = "light";
+
+  try {
+    savedTheme = localStorage.getItem("webshia-theme") || "light";
+  } catch (error) {}
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+
+  updateThemeButton();
+
+  window.toggleDarkMode = function () {
+    document.body.classList.toggle("dark-mode");
+
+    const theme = document.body.classList.contains("dark-mode")
+      ? "dark"
+      : "light";
+
+    try {
+      localStorage.setItem("webshia-theme", theme);
+    } catch (error) {}
+
+    updateThemeButton();
+  };
+
+  // MOBILE MENU
+  window.toggleMenu = function () {
+    const nav = document.getElementById("headerNav");
+
+    if (nav) {
+      nav.classList.toggle("show");
+    }
+  };
+
+  document.querySelectorAll("#headerNav a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      const nav = document.getElementById("headerNav");
+
+      if (nav) {
+        nav.classList.remove("show");
+      }
+    });
+  });
+
+  // READING PROGRESS
+  function updateProgress() {
+    const bar = document.getElementById("readingProgress");
+
+    if (!bar) return;
+
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight =
+      document.documentElement.scrollHeight -
+      document.documentElement.clientHeight;
+
+    const progress = scrollHeight > 0
+      ? (scrollTop / scrollHeight) * 100
+      : 0;
+
+    bar.style.width = progress + "%";
+  }
+
+  window.addEventListener("scroll", updateProgress);
+  updateProgress();
+
+  // QUIZ CHECK
+  window.checkLayoutQuiz = function () {
+    const questions = document.querySelectorAll(".quiz-question");
+
+    let score = 0;
+    let attempted = 0;
+
+    questions.forEach(function (question) {
+      const correct = question.dataset.answer;
+
+      const selected = question.querySelector(
+        'input[type="radio"]:checked'
+      );
+
+      if (selected) {
+        attempted++;
+
+        if (selected.value === correct) {
+          score++;
+        }
+      }
+    });
+
+    const result = document.getElementById("quizResult");
+
+    if (!result) return;
+
+    result.style.display = "block";
+
+    if (attempted !== questions.length) {
+      result.textContent =
+        "Please answer all questions. Attempted: " +
+        attempted + " / " + questions.length;
+
+      return;
+    }
+
+    result.textContent =
+      "Your Score: " + score + " / " + questions.length +
+      (score === questions.length
+        ? " — Excellent! Perfect score!"
+        : " — Good effort! Review the lessons and try again.");
+  };
+
+  // QUIZ RESET
+  window.resetLayoutQuiz = function () {
+    document.querySelectorAll(
+      '#quizQuestions input[type="radio"]'
+    ).forEach(function (input) {
+      input.checked = false;
+    });
+
+    const result = document.getElementById("quizResult");
+
+    if (result) {
+      result.style.display = "none";
+      result.textContent = "";
+    }
+  };
+
+  // TOPIC COMPLETION
+  window.completeLayoutTopic = function () {
+    let completed = [];
+
+    try {
+      completed = JSON.parse(
+        localStorage.getItem("webshia-html-completed") || "[]"
+      );
+
+      if (!Array.isArray(completed)) {
+        completed = [];
+      }
+
+      if (!completed.includes("11")) {
+        completed.push("11");
+      }
+
+      localStorage.setItem(
+        "webshia-html-completed",
+        JSON.stringify(completed)
+      );
+
+    } catch (error) {}
+
+    const message = document.getElementById("completionMessage");
+
+    if (message) {
+      message.textContent = "✓ Topic 11 marked as completed!";
+    }
+  };
+
+});
+</script>
+
+</body>
+</html>
