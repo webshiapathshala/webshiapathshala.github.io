@@ -1,0 +1,1250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HTML Media and Embedding Tutorial | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn HTML audio, video, iframe, YouTube embedding and multimedia elements with Hindi-English examples.">
+<link rel="icon" type="image/png" href="logo.png">
+
+<style>
+:root {
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --bg:#f5f6f8;
+  --surface:#fff;
+  --surface-2:#fbf8f0;
+  --text:#20242b;
+  --muted:#687080;
+  --border:#e7e8eb;
+  --header:#fff;
+  --code:#171a20;
+  --code-text:#f4f4f5;
+  --shadow:0 8px 28px rgba(25,30,40,.055);
+  --radius:16px;
+}
+body.dark-mode {
+  --bg:#111419;
+  --surface:#1b2027;
+  --surface-2:#29271f;
+  --text:#f1f3f5;
+  --muted:#aeb6c2;
+  --border:#343b45;
+  --header:#1b2027;
+  --code:#0c0f13;
+  --code-text:#f4f4f5;
+  --shadow:0 8px 28px rgba(0,0,0,.2);
+}
+* {margin:0;padding:0;box-sizing:border-box;}
+html {scroll-behavior:smooth;scroll-padding-top:105px;}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  transition:background .25s,color .25s;
+}
+a {text-decoration:none;color:inherit;}
+button {font:inherit;}
+
+/* READING PROGRESS */
+#readingProgress {
+  position:fixed;top:0;left:0;height:4px;width:0;
+  background:var(--gold);z-index:5000;
+}
+
+/* HEADER */
+.site-header {
+  position:sticky;top:0;z-index:4000;width:100%;
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 3px 16px rgba(0,0,0,.045);
+}
+.header-inner {
+  width:100%;max-width:1320px;min-height:78px;margin:auto;
+  padding:10px 28px;display:flex;align-items:center;
+  justify-content:space-between;gap:22px;
+}
+.brand {
+  display:flex;align-items:center;gap:11px;
+  min-width:0;flex-shrink:0;
+}
+.brand img {width:46px;height:46px;object-fit:contain;}
+.brand-name {
+  font-size:18px;font-weight:800;letter-spacing:-.3px;
+  color:var(--text);white-space:nowrap;
+}
+.brand-name span {color:var(--gold-dark);}
+.header-right {display:flex;align-items:center;gap:22px;}
+.header-nav {display:flex;align-items:center;gap:23px;}
+.header-nav a {
+  font-size:13px;font-weight:700;color:var(--muted);
+  transition:color .2s;
+}
+.header-nav a:hover {color:var(--gold-dark);}
+.header-controls {display:flex;align-items:center;gap:9px;}
+.theme-btn,.menu-btn {
+  border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);
+  border-radius:10px;padding:9px 13px;
+  font-size:13px;font-weight:700;cursor:pointer;
+  white-space:nowrap;
+}
+.theme-btn:hover,.menu-btn:hover {border-color:var(--gold);}
+.menu-btn {display:none;font-size:18px;padding:6px 12px;}
+
+/* HERO */
+.hero {
+  background:radial-gradient(circle at 85% 20%,rgba(201,154,50,.15),transparent 30%),
+  linear-gradient(120deg,#fff8e9,#fff 65%);
+  border-bottom:1px solid var(--border);
+}
+body.dark-mode .hero {
+  background:radial-gradient(circle at 85% 20%,rgba(201,154,50,.12),transparent 30%),
+  linear-gradient(120deg,#29251d,#1b2027 65%);
+}
+.hero-inner {max-width:1150px;margin:auto;padding:48px 25px 45px;}
+.breadcrumb {font-size:12px;color:var(--muted);margin-bottom:22px;}
+.breadcrumb a {color:var(--gold-dark);}
+.topic-label {
+  display:inline-block;background:var(--gold);color:#fff;
+  border-radius:30px;padding:6px 13px;font-size:11px;
+  font-weight:800;letter-spacing:1px;margin-bottom:16px;
+}
+.hero h1 {
+  font-size:clamp(32px,5vw,49px);line-height:1.15;
+  letter-spacing:-1.2px;margin-bottom:14px;
+}
+.hero-description {max-width:680px;color:var(--muted);font-size:16px;}
+.hero-meta {display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;}
+.meta-item {
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:30px;padding:7px 13px;font-size:12px;color:var(--muted);
+}
+
+/* PAGE LAYOUT */
+.page-layout {
+  width:100%;max-width:1320px;margin:35px auto 65px;
+  padding:0 28px;display:grid;
+  grid-template-columns:265px minmax(0,1fr);
+  gap:28px;align-items:start;
+}
+.sidebar {
+  position:sticky;top:100px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px 16px;box-shadow:var(--shadow);
+  max-height:calc(100vh - 120px);overflow-y:auto;
+}
+.sidebar-heading {font-size:15px;font-weight:800;margin:0 8px 5px;}
+.sidebar-subtitle {color:var(--muted);font-size:11px;margin:0 8px 15px;}
+.sidebar-links a {
+  display:flex;align-items:center;gap:10px;padding:9px 10px;
+  margin:3px 0;border-radius:8px;color:var(--muted);
+  font-size:12px;font-weight:600;transition:.2s;
+}
+.sidebar-links a span {color:var(--gold-dark);font-size:11px;font-weight:800;}
+.sidebar-links a:hover {background:var(--surface-2);color:var(--text);}
+.sidebar-tip {
+  margin-top:17px;padding:13px;border-radius:10px;
+  background:var(--surface-2);color:var(--muted);font-size:11px;
+}
+
+/* LESSONS */
+.lesson-section {
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:30px;margin-bottom:23px;
+  box-shadow:var(--shadow);scroll-margin-top:105px;
+}
+.lesson-topline {
+  display:flex;align-items:center;gap:9px;color:var(--gold-dark);
+  font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:10px;
+}
+.lesson-topline::before {content:"";width:23px;height:2px;background:var(--gold);}
+.lesson-section h2 {
+  font-size:24px;line-height:1.35;letter-spacing:-.4px;margin-bottom:15px;
+}
+.lesson-section h3 {font-size:17px;color:var(--gold-dark);margin:23px 0 9px;}
+.lesson-section p {margin:11px 0;color:var(--text);}
+.lesson-section ul,.lesson-section ol {padding-left:24px;margin:12px 0;}
+.lesson-section li {padding:3px 0;}
+.code-title {font-size:12px;font-weight:800;color:var(--muted);margin:17px 0 7px;}
+.code-box {
+  background:var(--code);color:var(--code-text);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;padding:19px;margin:10px 0 17px;
+  overflow-x:auto;white-space:pre;
+  font-family:Consolas,monospace;font-size:13px;line-height:1.8;
+}
+.note {
+  background:var(--surface-2);border:1px solid rgba(201,154,50,.25);
+  border-left:4px solid var(--gold);border-radius:9px;
+  padding:14px 16px;margin:18px 0;color:var(--text);font-size:14px;
+}
+.example-output {
+  background:var(--surface-2);border:1px dashed var(--gold);
+  border-radius:11px;padding:18px;margin:14px 0;
+}
+.media-placeholder {
+  min-height:130px;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;gap:8px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:10px;text-align:center;padding:20px;
+}
+.media-placeholder strong {font-size:32px;}
+
+/* FOOTER */
+.site-footer {
+  background:var(--surface);border-top:1px solid var(--border);
+  padding:34px 18px;text-align:center;color:var(--muted);
+}
+.footer-brand {color:var(--text);font-size:18px;font-weight:800;margin-bottom:5px;}
+.footer-links {
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:18px;margin:15px 0;
+}
+.footer-links a {font-size:12px;color:var(--gold-dark);font-weight:700;}
+.site-footer small {font-size:11px;}
+
+/* RESPONSIVE */
+@media(max-width:950px) {
+  .header-inner {padding:10px 18px;}
+  .header-right {gap:10px;}
+  .header-nav {
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:var(--header);border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);padding:12px 20px 18px;
+    box-shadow:var(--shadow);flex-direction:column;
+    align-items:stretch;gap:0;
+  }
+  .header-nav.show {display:flex;}
+  .header-nav a {padding:12px 5px;border-bottom:1px solid var(--border);}
+  .menu-btn {display:block;}
+  .page-layout {grid-template-columns:1fr;}
+  .sidebar {position:static;max-height:none;}
+  .sidebar-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;}
+  .sidebar-tip {display:none;}
+}
+@media(max-width:520px) {
+  .header-inner {min-height:66px;padding:8px 12px;gap:6px;}
+  .brand {gap:7px;}
+  .brand img {width:36px;height:36px;}
+  .brand-name {font-size:14px;}
+  .header-controls {gap:6px;}
+  .theme-btn {padding:8px 9px;font-size:11px;}
+  .menu-btn {padding:6px 10px;font-size:17px;}
+  .hero-inner {padding:33px 18px;}
+  .hero h1 {font-size:34px;}
+  .hero-description {font-size:14px;}
+  .page-layout {padding:0 12px;margin:22px auto 45px;gap:18px;}
+  .lesson-section {padding:20px 17px;}
+  .lesson-section h2 {font-size:21px;}
+  .code-box {padding:14px;font-size:12px;}
+  .sidebar {padding:16px 12px;}
+  .sidebar-links {grid-template-columns:1fr 1fr;}
+  .meta-item {font-size:11px;}
+}
+</style>
+</head>
+
+<body>
+<div id="readingProgress"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+
+    <a href="index.html" class="brand">
+      <img src="logo1.png" alt="WEBSHIA Pathshala Logo">
+      <span class="brand-name">WEBSHIA <span>Pathshala</span></span>
+    </a>
+
+    <div class="header-right">
+      <nav class="header-nav" id="headerNav">
+        <a href="index.html">Home</a>
+        <a href="html.html">HTML Course</a>
+        <a href="python.html">Python</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <button class="theme-btn" id="themeBtn"
+          onclick="toggleDarkMode()">🌙 Dark</button>
+        <button class="menu-btn" onclick="toggleMenu()"
+          aria-label="Toggle navigation">☰</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> /
+      <a href="html.html">HTML Course</a> /
+      Topic 12
+    </div>
+
+    <span class="topic-label">HTML COURSE · TOPIC 12</span>
+    <h1>HTML Media &amp; Embedding</h1>
+
+    <p class="hero-description">
+      Learn how to add audio, video, images and embedded content
+      to your webpages using HTML multimedia elements.
+    </p>
+
+    <div class="hero-meta">
+      <span class="meta-item">📘 Beginner Friendly</span>
+      <span class="meta-item">🌐 Hindi + English</span>
+      <span class="meta-item">🎬 Practical Examples</span>
+    </div>
+  </div>
+</section>
+
+<div class="page-layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-heading">📚 Topic Contents</div>
+    <div class="sidebar-subtitle">HTML Media · 14 Lessons</div>
+
+    <div class="sidebar-links">
+      <a href="#lesson1"><span>01</span> Introduction</a>
+      <a href="#lesson2"><span>02</span> Audio Element</a>
+      <a href="#lesson3"><span>03</span> Audio Attributes</a>
+      <a href="#lesson4"><span>04</span> Audio Formats</a>
+      <a href="#lesson5"><span>05</span> Video Element</a>
+      <a href="#lesson6"><span>06</span> Video Attributes</a>
+      <a href="#lesson7"><span>07</span> Video Formats</a>
+      <a href="#lesson8"><span>08</span> Track & Captions</a>
+      <a href="#lesson9"><span>09</span> Iframe</a>
+      <a href="#lesson10"><span>10</span> YouTube Embed</a>
+      <a href="#lesson11"><span>11</span> Google Maps</a>
+      <a href="#lesson12"><span>12</span> Accessibility</a>
+      <a href="#practice"><span>13</span> Practice</a>
+      <a href="#quiz"><span>14</span> Quiz</a>
+    </div>
+
+    <div class="sidebar-tip">
+      💡 <b>Learning Tip</b><br>
+      Media examples को अपनी HTML file में test करो।
+      File names और paths सही रखना।
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- LESSON 01 -->
+    <section class="lesson-section" id="lesson1">
+      <div class="lesson-topline">LESSON 01</div>
+      <h2>Introduction to HTML Media</h2>
+
+      <p>
+        HTML Media का उपयोग webpage में audio, video और दूसरे
+        multimedia content को add करने के लिए किया जाता है।
+      </p>
+
+      <p>
+        In English: HTML provides elements that allow developers
+        to include multimedia content in webpages.
+      </p>
+
+      <h3>Common HTML Media Elements</h3>
+
+      <ul>
+        <li><b>&lt;audio&gt;:</b> Audio files play करने के लिए।</li>
+        <li><b>&lt;video&gt;:</b> Video files play करने के लिए।</li>
+        <li><b>&lt;source&gt;:</b> Media file का source बताने के लिए।</li>
+        <li><b>&lt;track&gt;:</b> Captions और subtitles जोड़ने के लिए।</li>
+        <li><b>&lt;iframe&gt;:</b> दूसरे webpage या supported content को embed करने के लिए।</li>
+      </ul>
+
+      <div class="note">
+        Remember: HTML media elements browser में multimedia
+        content को display और play करने में मदद करते हैं।
+      </div>
+    </section>
+
+    <!-- LESSON 02 -->
+    <section class="lesson-section" id="lesson2">
+      <div class="lesson-topline">LESSON 02</div>
+      <h2>Adding Audio to a Webpage</h2>
+
+      <p>
+        HTML का audio element webpage में sound या music file
+        play करने के लिए इस्तेमाल होता है।
+      </p>
+
+      <h3>Basic Audio Syntax</h3>
+
+      <div class="code-box">&lt;audio controls&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+  Your browser does not support audio.
+&lt;/audio&gt;</div>
+
+      <h3>Understanding the Code</h3>
+
+      <ul>
+        <li><b>audio:</b> Audio player बनाता है।</li>
+        <li><b>controls:</b> Play, pause और volume controls दिखाता है।</li>
+        <li><b>source:</b> Audio file का path और type बताता है।</li>
+      </ul>
+
+      <h3>Audio Player Preview</h3>
+
+      <div class="example-output">
+        <div class="media-placeholder">
+          <strong>🎵</strong>
+          <b>HTML Audio Player</b>
+          <small>Actual audio चलाने के लिए अपनी audio file का path जोड़ें।</small>
+        </div>
+      </div>
+
+      <div class="note">
+        Example में audio.mp3 की जगह अपनी audio file का सही
+        filename और path लिखना होगा।
+      </div>
+    </section>
+
+    <!-- LESSON 03 -->
+    <section class="lesson-section" id="lesson3">
+      <div class="lesson-topline">LESSON 03</div>
+      <h2>Audio Element Attributes</h2>
+
+      <p>
+        Audio element के attributes player के behavior को control
+        करते हैं।
+      </p>
+
+      <h3>Important Attributes</h3>
+
+      <ul>
+        <li><b>controls:</b> Player controls दिखाता है।</li>
+        <li><b>autoplay:</b> Media को automatically start करने का request करता है।</li>
+        <li><b>loop:</b> Audio खत्म होने पर फिर से play करता है।</li>
+        <li><b>muted:</b> Audio को muted रखता है।</li>
+        <li><b>preload:</b> Browser को loading preference बताता है।</li>
+      </ul>
+
+      <h3>Example: Loop Audio</h3>
+
+      <div class="code-box">&lt;audio controls loop&gt;
+  &lt;source src="music.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;</div>
+
+      <h3>Example: Muted Audio</h3>
+
+      <div class="code-box">&lt;audio controls muted&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;</div>
+
+      <div class="note">
+        Browsers अक्सर autoplay with sound को block करते हैं।
+        इसलिए user controls देना बेहतर रहता है।
+      </div>
+    </section>
+
+    <!-- LESSON 04 -->
+    <section class="lesson-section" id="lesson4">
+      <div class="lesson-topline">LESSON 04</div>
+      <h2>Audio File Formats</h2>
+
+      <p>
+        Audio files अलग-अलग formats में उपलब्ध होती हैं।
+        Browser support और file size के अनुसार format चुनना चाहिए।
+      </p>
+
+      <ul>
+        <li><b>MP3:</b> बहुत commonly used audio format.</li>
+        <li><b>WAV:</b> अक्सर uncompressed audio format.</li>
+        <li><b>OGG:</b> Open multimedia container format.</li>
+        <li><b>AAC:</b> Common compressed audio format.</li>
+      </ul>
+
+      <h3>Multiple Audio Sources</h3>
+
+      <div class="code-box">&lt;audio controls&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+  &lt;source src="audio.ogg" type="audio/ogg"&gt;
+  Your browser does not support audio.
+&lt;/audio&gt;</div>
+
+      <p>
+        Browser available sources में से supported format
+        select करने की कोशिश करता है।
+      </p>
+
+      <div class="note">
+        सभी formats हर browser और device में समान रूप से supported
+        नहीं होते। जरूरत पड़ने पर multiple sources provide करो।
+      </div>
+    </section>
+
+    <!-- LESSON 05 -->
+    <section class="lesson-section" id="lesson5">
+      <div class="lesson-topline">LESSON 05</div>
+      <h2>Adding Video to a Webpage</h2>
+
+      <p>
+        HTML का video element webpage में video file play करने
+        के लिए इस्तेमाल किया जाता है।
+      </p>
+
+      <h3>Basic Video Syntax</h3>
+
+      <div class="code-box">&lt;video controls width="500"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+  Your browser does not support video.
+&lt;/video&gt;</div>
+
+      <h3>Understanding the Code</h3>
+
+      <ul>
+        <li><b>video:</b> Video player बनाता है।</li>
+        <li><b>controls:</b> Playback controls दिखाता है।</li>
+        <li><b>width:</b> Video की width set करता है।</li>
+        <li><b>source:</b> Video file का path बताता है।</li>
+      </ul>
+
+      <h3>Video Preview Concept</h3>
+
+      <div class="example-output">
+        <div class="media-placeholder">
+          <strong>▶️</strong>
+          <b>HTML Video Player</b>
+          <small>अपनी video file का path जोड़कर player चलाएँ।</small>
+        </div>
+      </div>
+
+      <div class="note">
+        Video file का नाम और location सही होना जरूरी है।
+        Example में video.mp4 एक sample filename है।
+      </div>
+    </section>
+
+    <!-- LESSON 06 -->
+    <section class="lesson-section" id="lesson6">
+      <div class="lesson-topline">LESSON 06</div>
+      <h2>Video Element Attributes</h2>
+
+      <p>
+        Video attributes player के display और playback behavior
+        को control करते हैं।
+      </p>
+
+      <h3>Important Attributes</h3>
+
+      <ul>
+        <li><b>controls:</b> Play, pause और volume controls दिखाता है।</li>
+        <li><b>width:</b> Video की width तय करता है।</li>
+        <li><b>height:</b> Video की height तय करता है।</li>
+        <li><b>poster:</b> Video शुरू होने से पहले preview image दिखाता है।</li>
+        <li><b>autoplay:</b> Automatically play करने का request करता है।</li>
+        <li><b>muted:</b> Video की audio mute करता है।</li>
+        <li><b>loop:</b> Video खत्म होने पर फिर से play करता है।</li>
+        <li><b>playsinline:</b> Supported mobile browsers में inline playback की अनुमति देता है।</li>
+      </ul>
+
+      <h3>Example</h3>
+
+      <div class="code-box">&lt;video
+  controls
+  width="500"
+  poster="thumbnail.jpg"
+&gt;
+  &lt;source src="lesson.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</div>
+
+      <h3>Autoplay Muted Example</h3>
+
+      <div class="code-box">&lt;video autoplay muted loop playsinline&gt;
+  &lt;source src="background.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</div>
+
+      <div class="note">
+        Autoplay behavior browser policies पर depend करता है।
+        Muted autoplay सामान्यतः अधिक reliably काम करता है।
+      </div>
+    </section>
+
+    <!-- LESSON 07 -->
+    <section class="lesson-section" id="lesson7">
+      <div class="lesson-topline">LESSON 07</div>
+      <h2>Video File Formats</h2>
+
+      <p>
+        Video files के भी अलग-अलग formats और codecs होते हैं।
+        सही format चुनने से browser compatibility बेहतर हो सकती है।
+      </p>
+
+      <ul>
+        <li><b>MP4:</b> Common video container, अक्सर H.264 video के साथ।</li>
+        <li><b>WebM:</b> Web के लिए इस्तेमाल होने वाला media format.</li>
+        <li><b>OGV:</b> Ogg video format.</li>
+      </ul>
+
+      <h3>Multiple Video Sources</h3>
+
+      <div class="code-box">&lt;video controls width="500"&gt;
+
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+
+  &lt;source src="video.webm" type="video/webm"&gt;
+
+  Your browser does not support video.
+
+&lt;/video&gt;</div>
+
+      <div class="note">
+        एक ही video के compatible versions उपलब्ध कराने से
+        अलग-अलग browsers में playback की संभावना बेहतर होती है।
+      </div>
+    </section>
+
+    <!-- SECTION 2 WILL CONTINUE HERE -->
+
+    <!-- LESSON 08 -->
+    <section class="lesson-section" id="lesson8">
+      <div class="lesson-topline">LESSON 08</div>
+      <h2>Adding Subtitles with the Track Element</h2>
+
+      <p>
+        HTML का <b>&lt;track&gt;</b> element video में subtitles,
+        captions और दूसरे text-based timed data को add करने के लिए
+        इस्तेमाल होता है।
+      </p>
+
+      <h3>Basic Syntax</h3>
+
+      <div class="code-box">&lt;video controls width="500"&gt;
+  &lt;source src="lesson.mp4" type="video/mp4"&gt;
+
+  &lt;track
+    src="subtitles-en.vtt"
+    kind="subtitles"
+    srclang="en"
+    label="English"
+    default
+  &gt;
+&lt;/video&gt;</div>
+
+      <h3>Track Attributes</h3>
+
+      <ul>
+        <li><b>src:</b> Subtitle file का path बताता है।</li>
+        <li><b>kind:</b> Track का प्रकार बताता है।</li>
+        <li><b>srclang:</b> Track की language बताता है।</li>
+        <li><b>label:</b> User को दिखाई देने वाला नाम।</li>
+        <li><b>default:</b> Default track select करने का संकेत देता है।</li>
+      </ul>
+
+      <h3>Common Track Kinds</h3>
+
+      <ul>
+        <li><b>subtitles:</b> दूसरी भाषा में dialogue का text.</li>
+        <li><b>captions:</b> Dialogue और relevant sound information.</li>
+        <li><b>descriptions:</b> Video के visual content का वर्णन।</li>
+        <li><b>chapters:</b> Video के sections या chapters.</li>
+        <li><b>metadata:</b> Script द्वारा इस्तेमाल किया जाने वाला metadata.</li>
+      </ul>
+
+      <h3>WebVTT File Example</h3>
+
+      <div class="code-box">WEBVTT
+
+00:00:01.000 --> 00:00:04.000
+Welcome to our HTML lesson.
+
+00:00:05.000 --> 00:00:08.000
+Today we are learning HTML media.</div>
+
+      <div class="note">
+        Subtitle file को .vtt extension से save करना होता है।
+        Video और subtitle file के paths सही होने चाहिए।
+      </div>
+    </section>
+
+    <!-- LESSON 09 -->
+    <section class="lesson-section" id="lesson9">
+      <div class="lesson-topline">LESSON 09</div>
+      <h2>Embedding Content with Iframe</h2>
+
+      <p>
+        HTML का <b>&lt;iframe&gt;</b> element किसी दूसरे webpage
+        या supported external content को अपने webpage के अंदर
+        embed करने के लिए इस्तेमाल होता है।
+      </p>
+
+      <h3>Basic Iframe Syntax</h3>
+
+      <div class="code-box">&lt;iframe
+  src="https://example.com"
+  width="600"
+  height="400"
+  title="Example Website"
+&gt;
+&lt;/iframe&gt;</div>
+
+      <h3>Important Attributes</h3>
+
+      <ul>
+        <li><b>src:</b> Embed किए जाने वाले page का URL.</li>
+        <li><b>width:</b> Frame की width.</li>
+        <li><b>height:</b> Frame की height.</li>
+        <li><b>title:</b> Frame के content का accessible description.</li>
+        <li><b>loading:</b> Loading behavior, जैसे lazy.</li>
+        <li><b>allowfullscreen:</b> Fullscreen की permission देता है, जहाँ supported हो।</li>
+      </ul>
+
+      <h3>Responsive Iframe</h3>
+
+      <div class="code-box">&lt;div class="video-container"&gt;
+  &lt;iframe
+    src="https://www.youtube.com/embed/VIDEO_ID"
+    title="HTML Tutorial"
+    allowfullscreen
+  &gt;
+  &lt;/iframe&gt;
+&lt;/div&gt;</div>
+
+      <h3>CSS</h3>
+
+      <div class="code-box">.video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.video-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}</div>
+
+      <div class="note">
+        कुछ websites security settings के कारण iframe में
+        खुलने की अनुमति नहीं देतीं। यह HTML की गलती नहीं होती।
+      </div>
+    </section>
+
+    <!-- LESSON 10 -->
+    <section class="lesson-section" id="lesson10">
+      <div class="lesson-topline">LESSON 10</div>
+      <h2>Embedding YouTube Videos</h2>
+
+      <p>
+        YouTube videos को webpage में embed करने के लिए
+        YouTube का embed URL और iframe इस्तेमाल किया जाता है।
+      </p>
+
+      <h3>Step 1: Get the Video ID</h3>
+
+      <p>Example YouTube URL:</p>
+
+      <div class="code-box">https://www.youtube.com/watch?v=ABC123XYZ</div>
+
+      <p>
+        इस example में <b>ABC123XYZ</b> video ID है।
+        यह केवल समझाने के लिए sample ID है।
+      </p>
+
+      <h3>Step 2: Create Embed URL</h3>
+
+      <div class="code-box">https://www.youtube.com/embed/ABC123XYZ</div>
+
+      <h3>Step 3: Add Iframe</h3>
+
+      <div class="code-box">&lt;iframe
+  width="560"
+  height="315"
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="YouTube video player"
+  allowfullscreen
+&gt;
+&lt;/iframe&gt;</div>
+
+      <h3>Responsive YouTube Video</h3>
+
+      <div class="code-box">&lt;div class="video-container"&gt;
+  &lt;iframe
+    src="https://www.youtube.com/embed/VIDEO_ID"
+    title="Learning Video"
+    loading="lazy"
+    allowfullscreen
+  &gt;
+  &lt;/iframe&gt;
+&lt;/div&gt;</div>
+
+      <div class="note">
+        VIDEO_ID की जगह वास्तविक YouTube video ID डालना।
+        Video की embedding permission enabled होनी चाहिए।
+      </div>
+    </section>
+
+    <!-- LESSON 11 -->
+    <section class="lesson-section" id="lesson11">
+      <div class="lesson-topline">LESSON 11</div>
+      <h2>Embedding Google Maps</h2>
+
+      <p>
+        Google Maps को iframe की मदद से webpage में embed किया
+        जा सकता है। इससे visitors किसी location को webpage पर
+        ही देख सकते हैं।
+      </p>
+
+      <h3>How to Get Embed Code</h3>
+
+      <ol>
+        <li>Google Maps खोलो।</li>
+        <li>अपनी required location search करो।</li>
+        <li>Share option select करो।</li>
+        <li>Embed a map option चुनो।</li>
+        <li>HTML code copy करके अपनी webpage में paste करो।</li>
+      </ol>
+
+      <h3>Basic Example</h3>
+
+      <div class="code-box">&lt;iframe
+  src="YOUR_GOOGLE_MAPS_EMBED_URL"
+  width="600"
+  height="400"
+  style="border:0;"
+  loading="lazy"
+  title="Map Location"
+  allowfullscreen
+&gt;
+&lt;/iframe&gt;</div>
+
+      <div class="note">
+        YOUR_GOOGLE_MAPS_EMBED_URL की जगह Google Maps से
+        मिला वास्तविक embed URL डालना होगा।
+      </div>
+    </section>
+
+    <!-- LESSON 12 -->
+    <section class="lesson-section" id="lesson12">
+      <div class="lesson-topline">LESSON 12</div>
+      <h2>Media Accessibility and Best Practices</h2>
+
+      <p>
+        Accessibility का अर्थ है कि अलग-अलग abilities वाले लोग
+        भी website के content को आसानी से समझ और इस्तेमाल कर सकें।
+      </p>
+
+      <h3>Important Best Practices</h3>
+
+      <ol>
+        <li>Audio और video के लिए user controls provide करो।</li>
+        <li>Videos में captions या subtitles उपलब्ध कराओ।</li>
+        <li>Iframe के लिए meaningful title लिखो।</li>
+        <li>Media files के सही paths इस्तेमाल करो।</li>
+        <li>Mobile screens के लिए responsive media बनाओ।</li>
+        <li>जहाँ उचित हो, video के लिए poster image इस्तेमाल करो।</li>
+        <li>बिना जरूरत autoplay से बचो।</li>
+        <li>Large media files को optimize करो।</li>
+      </ol>
+
+      <h3>Accessible Video Example</h3>
+
+      <div class="code-box">&lt;video controls width="100%"
+       poster="thumbnail.jpg"&gt;
+
+  &lt;source src="lesson.mp4" type="video/mp4"&gt;
+
+  &lt;track
+    src="captions-en.vtt"
+    kind="captions"
+    srclang="en"
+    label="English"
+  &gt;
+
+  Your browser does not support video.
+&lt;/video&gt;</div>
+
+      <div class="note">
+        याद रखो: अच्छा multimedia webpage केवल media दिखाने
+        तक सीमित नहीं होता। उसे accessible, responsive और
+        user-friendly भी होना चाहिए।
+      </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section class="lesson-section" id="practice">
+      <div class="lesson-topline">PRACTICE TIME</div>
+      <h2>HTML Media Practice Questions</h2>
+
+      <p>इन questions के answers अपनी notebook में लिखो।</p>
+
+      <ol>
+        <li>What is HTML Media?</li>
+        <li>What is the use of the audio element?</li>
+        <li>What is the purpose of the controls attribute?</li>
+        <li>Name four common audio attributes.</li>
+        <li>What is the purpose of the video element?</li>
+        <li>What is the use of the poster attribute?</li>
+        <li>What is the purpose of the source element?</li>
+        <li>What is the use of the track element?</li>
+        <li>What is an iframe?</li>
+        <li>How can you embed a YouTube video?</li>
+        <li>Why should an iframe have a title?</li>
+        <li>What does responsive media mean?</li>
+      </ol>
+
+      <div class="note">
+        Practical Task: अपनी webpage में एक audio player,
+        एक video player और एक responsive iframe बनाओ।
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="lesson-section" id="quiz">
+      <div class="lesson-topline">KNOWLEDGE CHECK</div>
+      <h2>HTML Media Quiz</h2>
+
+      <p>सभी 8 questions के सही options select करो।</p>
+
+      <div id="quizQuestions">
+
+        <div class="quiz-question" data-answer="b">
+          <h3>1. Which element is used to add audio?</h3>
+          <label><input type="radio" name="q1" value="a"> &lt;sound&gt;</label><br>
+          <label><input type="radio" name="q1" value="b"> &lt;audio&gt;</label><br>
+          <label><input type="radio" name="q1" value="c"> &lt;music&gt;</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <h3>2. Which attribute displays player controls?</h3>
+          <label><input type="radio" name="q2" value="a"> controls</label><br>
+          <label><input type="radio" name="q2" value="b"> display</label><br>
+          <label><input type="radio" name="q2" value="c"> player</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <h3>3. Which element is used for video?</h3>
+          <label><input type="radio" name="q3" value="a"> &lt;movie&gt;</label><br>
+          <label><input type="radio" name="q3" value="b"> &lt;media&gt;</label><br>
+          <label><input type="radio" name="q3" value="c"> &lt;video&gt;</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <h3>4. Which attribute sets a preview image for video?</h3>
+          <label><input type="radio" name="q4" value="a"> thumbnail</label><br>
+          <label><input type="radio" name="q4" value="b"> poster</label><br>
+          <label><input type="radio" name="q4" value="c"> preview</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <h3>5. Which element provides media file sources?</h3>
+          <label><input type="radio" name="q5" value="a"> &lt;source&gt;</label><br>
+          <label><input type="radio" name="q5" value="b"> &lt;file&gt;</label><br>
+          <label><input type="radio" name="q5" value="c"> &lt;path&gt;</label>
+        </div>
+
+        <div class="quiz-question" data-answer="c">
+          <h3>6. Which element adds subtitles or captions?</h3>
+          <label><input type="radio" name="q6" value="a"> &lt;caption&gt;</label><br>
+          <label><input type="radio" name="q6" value="b"> &lt;text&gt;</label><br>
+          <label><input type="radio" name="q6" value="c"> &lt;track&gt;</label>
+        </div>
+
+        <div class="quiz-question" data-answer="b">
+          <h3>7. Which element can embed another webpage?</h3>
+          <label><input type="radio" name="q7" value="a"> &lt;embedpage&gt;</label><br>
+          <label><input type="radio" name="q7" value="b"> &lt;iframe&gt;</label><br>
+          <label><input type="radio" name="q7" value="c"> &lt;framepage&gt;</label>
+        </div>
+
+        <div class="quiz-question" data-answer="a">
+          <h3>8. Which attribute describes iframe content?</h3>
+          <label><input type="radio" name="q8" value="a"> title</label><br>
+          <label><input type="radio" name="q8" value="b"> color</label><br>
+          <label><input type="radio" name="q8" value="c"> name-only</label>
+        </div>
+
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+        <button class="theme-btn" onclick="checkHTMLMediaQuiz()">
+          Check Answers
+        </button>
+
+        <button class="theme-btn" onclick="resetHTMLMediaQuiz()">
+          Reset Quiz
+        </button>
+      </div>
+
+      <div id="quizResult" class="note" style="display:none;"></div>
+    </section>
+
+    <!-- MINI PROJECT -->
+    <section class="lesson-section" id="project">
+      <div class="lesson-topline">MINI PROJECT</div>
+      <h2>Create a Multimedia Learning Page</h2>
+
+      <p>
+        अब एक ऐसी educational webpage बनाओ जिसमें अलग-अलग
+        multimedia elements का इस्तेमाल हो।
+      </p>
+
+      <h3>Project Requirements</h3>
+
+      <ol>
+        <li>एक heading और introduction paragraph बनाओ।</li>
+        <li>एक audio player add करो।</li>
+        <li>एक video player add करो।</li>
+        <li>Video में subtitle track जोड़ो।</li>
+        <li>एक YouTube video iframe से embed करो।</li>
+        <li>एक Google Maps embed section बनाओ।</li>
+        <li>Media को mobile screen के लिए responsive बनाओ।</li>
+        <li>हर iframe को meaningful title दो।</li>
+      </ol>
+
+      <h3>Project Challenge</h3>
+
+      <div class="note">
+        अपनी multimedia learning website को professional look दो।
+        White background, gold headings, proper spacing और
+        responsive layout इस्तेमाल कर सकते हो।
+      </div>
+    </section>
+
+    <!-- QUICK REVISION -->
+    <section class="lesson-section" id="revision">
+      <div class="lesson-topline">QUICK REVISION</div>
+      <h2>Important Points to Remember</h2>
+
+      <ul>
+        <li><b>&lt;audio&gt;:</b> Audio playback.</li>
+        <li><b>&lt;video&gt;:</b> Video playback.</li>
+        <li><b>&lt;source&gt;:</b> Media source file.</li>
+        <li><b>&lt;track&gt;:</b> Captions and subtitles.</li>
+        <li><b>&lt;iframe&gt;:</b> Embedded external content.</li>
+        <li><b>controls:</b> Shows media controls.</li>
+        <li><b>poster:</b> Video preview image.</li>
+        <li><b>muted:</b> Mutes media audio.</li>
+        <li><b>loop:</b> Repeats media playback.</li>
+        <li><b>loading="lazy":</b> Defers loading where supported.</li>
+      </ul>
+    </section>
+
+    <!-- COMPLETION -->
+    <section class="lesson-section" id="completion">
+      <div class="lesson-topline">TOPIC COMPLETION</div>
+      <h2>🎉 Topic 12 Completed!</h2>
+
+      <p>
+        सभी lessons पढ़ने और practice करने के बाद अपनी
+        learning progress save करो।
+      </p>
+
+      <button class="theme-btn" onclick="completeHTMLMediaTopic()">
+        Mark Topic as Completed ✓
+      </button>
+
+      <p id="completionMessage"
+         style="margin-top:14px;color:var(--gold-dark);font-weight:700;">
+      </p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;">
+        <a class="theme-btn" href="html-layout.html">← Previous Topic</a>
+        <a class="theme-btn" href="html-meta-seo.html">Next Topic →</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-brand">WEBSHIA Pathshala</div>
+  <p>Learn • Practice • Grow</p>
+
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="html.html">HTML Course</a>
+    <a href="python.html">Python</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </div>
+
+  <small>© 2026 WEBSHIA Pathshala. All Rights Reserved.</small>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // THEME
+  const themeBtn = document.getElementById("themeBtn");
+
+  function updateThemeButton() {
+    if (!themeBtn) return;
+
+    themeBtn.textContent =
+      document.body.classList.contains("dark-mode")
+        ? "☀️ Light"
+        : "🌙 Dark";
+  }
+
+  let savedTheme = "light";
+
+  try {
+    savedTheme = localStorage.getItem("webshia-theme") || "light";
+  } catch (error) {}
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+
+  updateThemeButton();
+
+  window.toggleDarkMode = function () {
+    document.body.classList.toggle("dark-mode");
+
+    const theme = document.body.classList.contains("dark-mode")
+      ? "dark"
+      : "light";
+
+    try {
+      localStorage.setItem("webshia-theme", theme);
+    } catch (error) {}
+
+    updateThemeButton();
+  };
+
+  // MOBILE MENU
+  window.toggleMenu = function () {
+    const nav = document.getElementById("headerNav");
+
+    if (nav) {
+      nav.classList.toggle("show");
+    }
+  };
+
+  document.querySelectorAll("#headerNav a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      const nav = document.getElementById("headerNav");
+
+      if (nav) {
+        nav.classList.remove("show");
+      }
+    });
+  });
+
+  // READING PROGRESS
+  function updateProgress() {
+    const bar = document.getElementById("readingProgress");
+
+    if (!bar) return;
+
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight =
+      document.documentElement.scrollHeight -
+      document.documentElement.clientHeight;
+
+    const progress = scrollHeight > 0
+      ? (scrollTop / scrollHeight) * 100
+      : 0;
+
+    bar.style.width = progress + "%";
+  }
+
+  window.addEventListener("scroll", updateProgress);
+  updateProgress();
+
+  // QUIZ CHECK
+  window.checkHTMLMediaQuiz = function () {
+    const questions = document.querySelectorAll(".quiz-question");
+
+    let score = 0;
+    let attempted = 0;
+
+    questions.forEach(function (question) {
+      const correct = question.dataset.answer;
+
+      const selected = question.querySelector(
+        'input[type="radio"]:checked'
+      );
+
+      if (selected) {
+        attempted++;
+
+        if (selected.value === correct) {
+          score++;
+        }
+      }
+    });
+
+    const result = document.getElementById("quizResult");
+
+    if (!result) return;
+
+    result.style.display = "block";
+
+    if (attempted !== questions.length) {
+      result.textContent =
+        "Please answer all questions. Attempted: " +
+        attempted + " / " + questions.length;
+
+      return;
+    }
+
+    result.textContent =
+      "Your Score: " + score + " / " + questions.length +
+      (score === questions.length
+        ? " — Excellent! Perfect score!"
+        : " — Good effort! Review the lessons and try again.");
+  };
+
+  // QUIZ RESET
+  window.resetHTMLMediaQuiz = function () {
+    document.querySelectorAll(
+      '#quizQuestions input[type="radio"]'
+    ).forEach(function (input) {
+      input.checked = false;
+    });
+
+    const result = document.getElementById("quizResult");
+
+    if (result) {
+      result.style.display = "none";
+      result.textContent = "";
+    }
+  };
+
+  // TOPIC COMPLETION
+  window.completeHTMLMediaTopic = function () {
+    let completed = [];
+
+    try {
+      completed = JSON.parse(
+        localStorage.getItem("webshia-html-completed") || "[]"
+      );
+
+      if (!Array.isArray(completed)) {
+        completed = [];
+      }
+
+      if (!completed.includes("12")) {
+        completed.push("12");
+      }
+
+      localStorage.setItem(
+        "webshia-html-completed",
+        JSON.stringify(completed)
+      );
+
+    } catch (error) {}
+
+    const message = document.getElementById("completionMessage");
+
+    if (message) {
+      message.textContent = "✓ Topic 12 marked as completed!";
+    }
+  };
+
+});
+</script>
+
+</body>
+</html>
