@@ -5,46 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>WEBSHIA Pathshala | Learn, Explore and Grow</title>
-  <meta name="description" content="Learn NCERT Classes 6 to 12 and programming with easy lessons, books, chapter solutions and practical courses.">
+  <meta name="description" content="Learn NCERT Classes 6 to 12 and programming with easy lessons, books, chapter solutions and practical courses of programming languages.">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:image" content="https://webshiapathshala.github.io/logo.png">
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+  <meta property="og:image" content=" logo.png">
+  <link rel="icon" type="image/png" href="https://webshiapathshala.github.io/logo.png">
+  <link rel="apple-touch-icon" href="https://webshiapathshala.github.io/logo.png">
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "name": "WEBSHIA Pathshala",
-      "alternateName": ["WEBSHIA", "webshiapathshala.github.io"],
-      "url": "https://webshiapathshala.github.io/"
-    },
-    {
-      "@type": "EducationalOrganization",
-      "name": "WEBSHIA Pathshala",
-      "url": "https://webshiapathshala.github.io/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://webshiapathshala.github.io/logo.png"
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "WEBSHIA Pathshala",
+        "alternateName": ["WEBSHIA", "webshiapathshala.github.io"],
+        "url": "https://webshiapathshala.github.io/"
+      },
+      {
+        "@type": "EducationalOrganization",
+        "name": "WEBSHIA Pathshala",
+        "url": "https://webshiapathshala.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://webshiapathshala.github.io/logo.png"
+        }
       }
-    }
-  ]
-}
-</script>
+    ]
+  }
+  </script>
 
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-H2CFPZ8Q5G"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-H2CFPZ8Q5G');
-</script>
-
-
+  <!-- Google Analytics 4 -->
+  <script async src="https://googletagmanager.com"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H2CFPZ8Q5G');
+  </script>
 
   <style>
     /* ===== GLOBAL ===== */
@@ -140,28 +137,57 @@
 
     /* ===== HERO ===== */
 
+        /* ===== HERO ===== */
+
     .hero {
-      min-height: 440px;
-      padding: 65px 8%;
+      padding: 40px 8% 65px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 55px;
+      flex-direction: column;    /* बैनर को ऊपर और टेक्स्ट को नीचे रखेगा */
+      align-items: center;       /* सब कुछ बीच में (Center) अलाइन करेगा */
+      text-align: center;        /* टेक्स्ट को भी सेंटर में लाएगा */
+      gap: 35px;
       background:
-        radial-gradient(circle at 10% 20%, #fff0c8 0, transparent 35%),
+        radial-gradient(circle at 50% 15%, #fff0c8 0, transparent 45%),
         var(--surface, #fffaf0);
     }
 
-    .logo-img {
-      width: 190px;
-      max-width: 35%;
-      height: auto;
-      object-fit: contain;
+    .hero-banner-box {
+      width: 100%;               /* पूरी स्क्रीन की चौड़ाई लेगा */
+      max-width: 1100px;         /* बड़े मॉनिटर पर बहुत ज्यादा न फैले इसके लिए लिमिट */
+      aspect-ratio: 16 / 7;      /* लैपटॉप स्क्रीन पर स्लिम और प्रोफेशनल बैनर लुक */
+      background: #0d0d0d;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(201, 154, 50, 0.22);
+    }
+
+    .hero-banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;         /* इमेज पूरे बॉक्स में बिना किसी खाली जगह के फिट होगी */
     }
 
     .hero-content {
-      max-width: 650px;
+      max-width: 750px;
+      margin: 0 auto;
     }
+
+    .welcome {
+      color: var(--muted-text);
+      font-size: 16px;
+      line-height: 1.8;
+      margin: 0 auto;
+    }
+
+
+    .hero-banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    
 
     .tagline {
       color: var(--gold-dark);
@@ -456,6 +482,7 @@
     }
 
     .programming-section .learning-card {
+
       background: var(--bg, #fff);
     }
 
@@ -584,9 +611,9 @@
         gap: 25px;
       }
 
-      .logo-img {
-        width: 125px;
-        max-width: 60%;
+      .hero-banner-box {
+        width: 100%;
+        max-width: 360px;
       }
 
       .welcome {
@@ -646,8 +673,9 @@
     <!-- HERO -->
     <section class="hero">
 
-      <img src="logo1.png"
-        alt="WEBSHIA Pathshala Logo" class="logo-img">
+      <div class="hero-banner-box">
+        <img src="logo1.png" alt="WEBSHIA Pathshala Banner">
+      </div>
 
       <div class="hero-content">
 
