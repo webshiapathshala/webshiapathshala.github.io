@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn C Programming from beginner to advanced with easy explanations, practical programs, examples and exercises at WEBSHIA Pathshala.">
+<title>C Programming Complete Course | WEBSHIA Pathshala</title>
+<link rel="icon" href="logo.png">
+
+<style>
+
+:root {
+  --gold: #c99a32;
+  --gold-dark: #a87916;
+  --gold-light: #fff4d8;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #242424;
+  --muted: #777777;
+  --border: #eeeeea;
+  --header: #ffffff;
+  --shadow: 0 4px 18px rgba(0,0,0,0.045);
+  --font-size: 15px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--font-size);
+  line-height: 1.6;
+  transition: background .25s, color .25s;
+}
+
+body.dark-mode {
+  --bg: #151515;
+  --surface: #202020;
+  --text: #f2f2f2;
+  --muted: #bdbdbd;
+  --border: #383838;
+  --header: #1c1c1c;
+  --gold-light: #382d18;
+  --shadow: 0 4px 18px rgba(0,0,0,0.2);
+}
+
+/* HEADER */
+
+.site-header {
+  width: 100%;
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1150px;
+  margin: auto;
+  min-height: 76px;
+  padding: 10px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.brand strong {
+  color: var(--gold);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.header-actions button,
+.home-btn {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 7px;
+}
+
+.header-actions button:hover,
+.home-btn:hover {
+  background: var(--gold-light);
+  color: var(--gold-dark);
+}
+
+/* MAIN */
+
+.course-container {
+  max-width: 1150px;
+  width: 92%;
+  margin: auto;
+}
+
+/* HERO */
+
+.course-hero {
+  text-align: center;
+  padding: 65px 15px 40px;
+}
+
+.section-tag {
+  display: inline-block;
+  color: var(--gold-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.course-hero h1 {
+  font-size: clamp(27px, 5vw, 42px);
+  line-height: 1.2;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.hero-subtitle {
+  color: var(--gold-dark);
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.hero-description {
+  max-width: 650px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.explore-btn {
+  display: inline-block;
+  margin-top: 23px;
+  padding: 10px 22px;
+  background: var(--gold);
+  color: #ffffff;
+  text-decoration: none;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.explore-btn:hover {
+  background: var(--gold-dark);
+}
+
+/* COURSE INFO */
+
+.course-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 10px 0 55px;
+}
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 15px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.info-number {
+  display: block;
+  color: var(--gold-dark);
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.info-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* MODULE SECTION */
+
+.modules-section {
+  padding: 15px 0 50px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: clamp(23px, 4vw, 32px);
+  color: var(--gold-dark);
+  margin: 4px 0 7px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* SEARCH */
+
+.module-search {
+  max-width: 450px;
+  margin: 0 auto 25px;
+}
+
+.module-search input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.module-search input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold-light);
+}
+
+/* MODULE CARDS */
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.module-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  min-width: 0;
+  min-height: 210px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: var(--text);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 7px 20px rgba(201,154,50,0.12);
+}
+
+.module-number {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: var(--gold-light);
+  color: var(--gold-dark);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.module-icon {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.module-card h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  margin-bottom: 7px;
+}
+
+.module-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.module-link {
+  color: var(--gold-dark);
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+#noResults {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+}
+
+/* COURSE NOTE */
+
+.course-note {
+  background: var(--gold-light);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+  margin: 10px 0 45px;
+}
+
+.course-note h2 {
+  color: var(--gold-dark);
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+.course-note p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  background: #171717;
+  color: #eeeeee;
+  text-align: center;
+  padding: 25px 15px;
+  font-size: 13px;
+}
+
+.site-footer a {
+  display: inline-block;
+  color: #e4b84f;
+  text-decoration: none;
+  margin-top: 8px;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-container {
+    width: 94%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .header-inner {
+    min-height: 66px;
+    padding: 8px 3%;
+    gap: 5px;
+  }
+
+  .brand {
+    font-size: 13px;
+    gap: 7px;
+  }
+
+  .brand img {
+    width: 39px;
+    height: 39px;
+  }
+
+  .header-actions {
+    gap: 2px;
+  }
+
+  .header-actions button,
+  .home-btn {
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+
+  .course-hero {
+    padding: 38px 5px 28px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .course-info {
+    gap: 8px;
+    margin-bottom: 35px;
+  }
+
+  .info-card {
+    padding: 13px 5px;
+    border-radius: 9px;
+  }
+
+  .info-number {
+    font-size: 16px;
+  }
+
+  .info-card p {
+    font-size: 11px;
+  }
+
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .module-card {
+    min-height: 190px;
+    padding: 14px 12px;
+    border-radius: 10px;
+  }
+
+  .module-icon {
+    font-size: 23px;
+  }
+
+  .module-card h3 {
+    font-size: 14px;
+  }
+
+  .module-card p {
+    font-size: 12px;
+  }
+
+  .module-number {
+    top: 10px;
+    right: 9px;
+    font-size: 10px;
+    padding: 3px 7px;
+  }
+
+  .section-heading {
+    margin-bottom: 20px;
+  }
+
+  .module-search {
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 350px) {
+  .brand {
+    font-size: 11px;
+  }
+
+  .header-actions button,
+  .home-btn {
+    padding: 6px 4px;
+    font-size: 11px;
+  }
+}
+</style>
+""</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="WEBSHIA Logo">
+        <span>WEBSHIA <strong>Pathshala</strong></span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="home-btn">Home</a>
+        <button id="fontDecrease" type="button" aria-label="Decrease font size">A−</button>
+        <button id="fontIncrease" type="button" aria-label="Increase font size">A+</button>
+        <button id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="course-container">
+
+    <!-- HERO SECTION -->
+    <section class="course-hero">
+      <span class="section-tag">PROGRAMMING COURSE</span>
+      <h1>C Programming Language</h1>
+      <p class="hero-subtitle">Learn. Practice. Build.</p>
+
+      <p class="hero-description">
+        Start your programming journey with C language.
+        Learn every concept step by step with easy explanations,
+        examples, programs and practical exercises.
+      </p>
+
+      <a href="#modules" class="explore-btn">Explore Course ↓</a>
+    </section>
+
+    <!-- COURSE INFORMATION -->
+    <section class="course-info">
+      <div class="info-card">
+        <span class="info-number">12</span>
+        <p>Learning Modules</p>
+      </div>
+
+      <div class="info-card">
+        <span class="info-number">Beginner</span>
+        <p>To Advanced</p>
+      </div>
+
+      <div class="info-card">
+        <span class="info-number">Practical</span>
+        <p>Code Examples</p>
+      </div>
+    </section>
+
+    <!-- COURSE MODULES -->
+    <section class="modules-section" id="modules">
+
+      <div class="section-heading">
+        <span class="section-tag">YOUR LEARNING PATH</span>
+        <h2>Explore C Programming</h2>
+        <p>Choose a topic and start learning.</p>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="module-search">
+        <input
+          type="search"
+          id="moduleSearch"
+          placeholder="Search a topic..."
+          aria-label="Search course topics">
+      </div>
+
+      <!-- MODULE GRID -->
+      <div class="module-grid" id="moduleGrid">
+
+        <a href="c-introduction.html" class="module-card">
+          <span class="module-number">01</span>
+          <div class="module-icon">📘</div>
+          <h3>Introduction to C</h3>
+          <p>History, features, uses and introduction to C language.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+        <a href="c-getting-started.html" class="module-card">
+          <span class="module-number">02</span>
+          <div class="module-icon">💻</div>
+          <h3>Getting Started</h3>
+          <p>Compiler, IDE, first program and basic structure.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+        <a href="c-variables.html" class="module-card">
+          <span class="module-number">03</span>
+          <div class="module-icon">📦</div>
+          <h3>Variables & Data Types</h3>
+          <p>Variables, constants, keywords and data types.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+        <a href="c-operators.html" class="module-card">
+          <span class="module-number">04</span>
+          <div class="module-icon">➗</div>
+          <h3>Operators</h3>
+          <p>Arithmetic, relational, logical and assignment operators.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+        <a href="c-input-output.html" class="module-card">
+          <span class="module-number">05</span>
+          <div class="module-icon">⌨️</div>
+          <h3>Input & Output</h3>
+          <p>printf(), scanf() and format specifiers.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+        <a href="c-decision-making.html" class="module-card">
+          <span class="module-number">06</span>
+          <div class="module-icon">🔀</div>
+          <h3>Decision Making</h3>
+          <p>if, else, else-if, nested if and switch statements.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+        <a href="c-loops.html" class="module-card">
+          <span class="module-number">07</span>
+          <div class="module-icon">🔁</div>
+          <h3>Loops</h3>
+          <p>for, while, do-while, break and continue.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+        <a href="c-functions.html" class="module-card">
+          <span class="module-number">08</span>
+          <div class="module-icon">⚙️</div>
+          <h3>Functions</h3>
+          <p>Function declaration, definition, arguments and recursion.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+        <a href="c-arrays-strings.html" class="module-card">
+          <span class="module-number">09</span>
+          <div class="module-icon">🧮</div>
+          <h3>Arrays & Strings</h3>
+          <p>Arrays, multidimensional arrays and strings.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+        <a href="c-pointers.html" class="module-card">
+          <span class="module-number">10</span>
+          <div class="module-icon">📍</div>
+          <h3>Pointers</h3>
+          <p>Pointer basics, memory addresses and dereferencing.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+        <a href="c-advanced.html" class="module-card">
+          <span class="module-number">11</span>
+          <div class="module-icon">🚀</div>
+          <h3>Advanced C</h3>
+          <p>Structures, unions, file handling and preprocessor.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+        <a href="c-projects.html" class="module-card">
+          <span class="module-number">12</span>
+          <div class="module-icon">🛠️</div>
+          <h3>Practical Projects</h3>
+          <p>Build practical projects using C programming.</p>
+          <span class="module-link">Start Learning →</span>
+        </a>
+
+      </div>
+
+      <p id="noResults" hidden>No topics found. Try another search.</p>
+
+    </section>
+
+    <!-- COURSE MESSAGE -->
+    <section class="course-note">
+      <h2>Keep Learning, Keep Growing!</h2>
+      <p>
+        Learn every concept step by step, practise regularly
+        and build your programming skills.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>© 2026 WEBSHIA Pathshala</p>
+    <p>Learn, Explore and Grow.</p>
+    <a href="index.html">Back to Home ↑</a>
+  </footer>
+
+  <!-- MODULE SEARCH -->
+  <script>
+  
+document.addEventListener("DOMContentLoaded", function () {
+
+  // FONT SIZE CONTROL
+  let fontSize = 15;
+
+  const decreaseBtn = document.getElementById("fontDecrease");
+  const increaseBtn = document.getElementById("fontIncrease");
+
+  function updateFontSize() {
+    document.documentElement.style.setProperty(
+      "--font-size",
+      fontSize + "px"
+    );
+  }
+
+  if (decreaseBtn) {
+    decreaseBtn.addEventListener("click", function () {
+      if (fontSize > 12) {
+        fontSize--;
+        updateFontSize();
+      }
+    });
+  }
+
+  if (increaseBtn) {
+    increaseBtn.addEventListener("click", function () {
+      if (fontSize < 20) {
+        fontSize++;
+        updateFontSize();
+      }
+    });
+  }
+
+  // DARK / LIGHT MODE
+  const themeToggle = document.getElementById("themeToggle");
+
+  function updateTheme() {
+    const isDark = document.body.classList.contains("dark-mode");
+
+    if (themeToggle) {
+      themeToggle.textContent = isDark ? "☀️" : "🌙";
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+  }
+
+  // Load saved theme
+  const savedTheme = localStorage.getItem("webshia-theme");
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+  } else {
+    document.body.classList.remove("dark-mode");
+  }
+
+  updateTheme();
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
+
+      const isDark = document.body.classList.contains("dark-mode");
+
+      localStorage.setItem(
+        "webshia-theme",
+        isDark ? "dark" : "light"
+      );
+
+      updateTheme();
+    });
+  }
+
+  // TOPIC SEARCH
+  const searchInput = document.getElementById("moduleSearch");
+  const moduleCards = document.querySelectorAll(".module-card");
+  const noResults = document.getElementById("noResults");
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      const query = this.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      moduleCards.forEach(function (card) {
+        const text = card.textContent.toLowerCase();
+        const match = text.includes(query);
+
+        card.style.display = match ? "" : "none";
+
+        if (match) visibleCount++;
+      });
+
+      if (noResults) {
+        noResults.hidden = visibleCount !== 0;
+      }
+    });
+  }
+
+});
+</script>
+
+
+</body>
+
+</html>
+
