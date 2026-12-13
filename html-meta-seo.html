@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>HTML Meta Tags & SEO Tutorial | Topic 13 | WEBSHIA Pathshala</title>
+
+  <meta name="description" content="Learn HTML meta tags and SEO in Hindi and English. Understand title tags, meta descriptions, canonical URLs, robots tags, Open Graph and structured data with practical examples.">
+
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="WEBSHIA Pathshala">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="s.css" />
+  <link rel="canonical" href="https://webshiapathshala.github.io/html-meta-seo.html">
+  <link rel="icon" type="image/png" href="logo1.png">
+  <link rel="apple-touch-icon" href="logo1.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WEBSHIA Pathshala">
+  <meta property="og:title" content="HTML Meta Tags & SEO | WEBSHIA Pathshala">
+  <meta property="og:description" content="Learn HTML meta tags, SEO basics, canonical URLs, robots directives and social sharing metadata with practical examples.">
+  <meta property="og:url" content="https://webshiapathshala.github.io/html-meta-seo.html">
+  <meta property="og:image" content="https://webshiapathshala.github.io/logo1.png">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HTML Meta Tags & SEO | WEBSHIA Pathshala">
+  <meta name="twitter:description" content="Learn HTML meta tags and SEO step by step with practical examples.">
+  <meta name="twitter:image" content="https://webshiapathshala.github.io/logo1.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "WEBSHIA Pathshala",
+        "url": "https://webshiapathshala.github.io/"
+      },
+      {
+        "@type": "LearningResource",
+        "name": "HTML Meta Tags and SEO",
+        "description": "A beginner-friendly lesson explaining HTML meta tags, search engine optimization, canonical URLs, robots directives and Open Graph metadata.",
+        "learningResourceType": "Tutorial",
+        "educationalLevel": "Beginner",
+        "inLanguage": ["en", "hi"],
+        "isPartOf": {
+          "@type": "Course",
+          "name": "Complete HTML Course",
+          "url": "https://webshiapathshala.github.io/"
+        },
+        "url": "https://webshiapathshala.github.io/html-meta-seo.html",
+        "publisher": {
+          "@type": "Organization",
+          "name": "WEBSHIA Pathshala",
+          "url": "https://webshiapathshala.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://webshiapathshala.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Learn HTML",
+            "item": "https://webshiapathshala.github.io/html-course.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "HTML Meta Tags & SEO",
+            "item": "https://webshiapathshala.github.io/html-meta-seo.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+
+  <style>
+  /* 1. ठोस रंगों के लिए CSS Variables */
+  :root {
+    --bg: #ffffff;
+    --surface: #fffaf0;
+    --header: #ffffff; /* लाइट मोड में हेडर के लिए ठोस सफेद रंग */
+    --text: #252525;
+    --muted: #666666;
+    --border: #e9e2d4;
+    --primary: #c99a32;
+    --primary-dark: #a87916;
+    --code-bg: #1e1b18;
+    --code-text: #f8fafc;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  body.dark-mode {
+    --bg: #151515;
+    --surface: #242424;
+    --header: #1c1c1c; /* डार्क मोड में हेडर के लिए ठोस गहरा रंग */
+    --text: #f2f2f2;
+    --muted: #bbbbbb;
+    --border: #383838;
+    --primary: #e7bd61;
+    --primary-dark: #c99a32;
+    --code-bg: #0c0a09;
+    --code-text: #eeeeee;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 155px; /* Sticky Header + Progress Bar के लिए जगह */
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button, input {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* 2. STICKY HEADER (आपके असली क्लास नामों के साथ) */
+  header {
+    background-color: var(--header);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .nav-wrap {
+    max-width: 1200px;
+    margin: auto;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .brand span span {
+    color: var(--primary);
+  }
+
+  .header-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .pill-btn {
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .pill-btn:hover {
+    border-color: var(--primary);
+  }
+
+  /* 3. HERO SECTION */
+  .hero {
+    max-width: 1160px;
+    margin: 22px auto;
+    padding: 40px 22px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 0%, #fff0c8, transparent 65%), var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+
+  body.dark-mode .hero {
+    background: radial-gradient(circle at 50% 0%, #3a3020, transparent 65%), var(--surface);
+  }
+
+  .course-label {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 30px;
+    background: rgba(201, 154, 50, 0.14);
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  body.dark-mode .course-label {
+    color: #e7bd61;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 span {
+    color: var(--primary);
+  }
+
+  .hero-description {
+    max-width: 700px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .hero-meta span {
+    padding: 6px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .start-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 9px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+  .start-btn:hover {
+    background: var(--primary-dark);
+  }
+
+  /* 4. PAGE LAYOUT & STICKY SIDEBAR */
+  .page-layout {
+    max-width: 1200px;
+    padding: 0 20px 55px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 78px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 15px;
+  }
+
+  .sidebar h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 9px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .sidebar a:hover {
+    background: rgba(201, 154, 50, 0.12);
+    color: var(--primary-dark);
+  }
+
+  body.dark-mode .sidebar a:hover {
+    color: #e7bd61;
+  }
+
+  .sidebar .sidebar-label {
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 17px 0 8px;
+  }
+
+  body.dark-mode .sidebar .sidebar-label {
+    color: #e7bd61;
+  }
+
+  .lesson-content {
+    min-width: 0;
+  }
+
+  /* 5. STICKY PROGRESS BOX (हेडर के ठीक नीचे चिपका रहेगा) */
+  .progress-box {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    position: sticky;
+    top: 66px; /* हेडर की ऊंचाई के ठीक नीचे */
+    z-index: 900;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .progress-track {
+    height: 9px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.3s;
+  }
+
+  /* 6. LESSON SECTIONS */
+  .lesson-section {
+    padding: 24px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    scroll-margin-top: 150px;
+  }
+
+  .lesson-section h2 {
+    font-size: 22px;
+    line-height: 1.4;
+    margin-bottom: 13px;
+  }
+
+  .lesson-section h2 span {
+    color: var(--primary);
+  }
+
+  .lesson-section h3 {
+    font-size: 17px;
+    margin: 20px 0 8px;
+  }
+
+  .lesson-section p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .lesson-section ul,
+  .lesson-section ol {
+    padding-left: 23px;
+    margin: 10px 0 15px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .lesson-section li {
+    margin-bottom: 7px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .note-box {
+    padding: 15px 17px;
+    background: var(--surface);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    margin: 17px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .note-box strong {
+    color: var(--text);
+  }
+
+  /* CODE BOX */
+  .code-box {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    overflow: hidden;
+    margin: 15px 0 20px;
+    background: var(--code-bg);
+  }
+
+  .code-header {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .copy-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .copy-btn:hover {
+    background: var(--primary-dark);
+  }
+
+  .code-box pre {
+    padding: 17px;
+    overflow-x: auto;
+    color: var(--code-text);
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre;
+    tab-size: 2;
+  }
+
+  /* TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 17px 0;
+  }
+
+  .lesson-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 430px;
+    font-size: 13px;
+  }
+
+  .lesson-table th,
+  .lesson-table td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+  }
+
+  .lesson-table th {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .lesson-table td {
+    color: var(--muted);
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin: 15px 0;
+  }
+
+  .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .checklist input {
+    accent-color: var(--primary);
+    margin-top: 4px;
+  }
+
+  /* FAQ */
+  .faq-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .faq-item h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+  }
+
+  .faq-item p {
+    margin: 0;
+  }
+
+  /* COMPLETION */
+  .complete-box {
+    text-align: center;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin: 25px 0;
+  }
+
+  .complete-box h3 {
+    margin: 0 0 8px;
+  }
+
+  .complete-box p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .complete-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 9px;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+
+  .complete-btn:hover {
+    background: var(--primary-dark);
+  }
+
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 850px) {
+    .hero {
+      margin: 16px;
+      padding: 32px 18px;
+    }
+    .page-layout {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      position: static;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .brand {
+      font-size: 15px;
+      gap: 7px;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+    }
+    .pill-btn {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+  }
+</style>
+
+</head>
+
+<body>
+
+
+    <!-- HEADER -->
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="WEBSHIA Pathshala Logo" />
+        <span>WEBSHIA <span>Pathshala</span></span>
+      </a>
+      <div class="header-btns">
+        <a href="index.html" class="pill-btn">⌂ Home</a>
+        <button id="themeToggle" type="button" class="pill-btn theme-btn">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <span class="course-label">HTML COURSE • TOPIC 13</span>
+
+    <h1>HTML Meta Tags <span>& SEO</span></h1>
+
+    <p class="hero-description">
+      Learn how to make your webpages understandable to search engines
+      and social platforms. Explore HTML metadata, SEO fundamentals
+      and practical examples step by step.
+    </p>
+
+    <div class="hero-meta">
+      <span>📚 Beginner Friendly</span>
+      <span>🌐 Hindi + English</span>
+      <span>⏱️ 20–30 Minutes</span>
+      <span>💻 Practical Learning</span>
+    </div>
+
+    <a href="#lesson-start" class="start-btn">
+      Start Learning →
+    </a>
+
+  </section>
+
+  <!-- MAIN PAGE -->
+
+  <main class="page-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <h3>📖 Lesson Contents</h3>
+
+     
+
+      <div class="sidebar-links">
+
+        <a href="#introduction">01. Introduction</a>
+        <a href="#meta-basics">02. Meta Tags</a>
+        <a href="#title-tag">03. Title Tag</a>
+        <a href="#description">04. Meta Description</a>
+        <a href="#viewport">05. Viewport</a>
+        <a href="#robots">06. Robots Tag</a>
+        <a href="#canonical">07. Canonical URL</a>
+        <a href="#open-graph">08. Open Graph</a>
+        <a href="#structured-data">09. Structured Data</a>
+        <a href="#best-practices">10. SEO Practices</a>
+        <a href="#checklist">11. SEO Checklist</a>
+        <a href="#faq">12. FAQs</a>
+
+      </div>
+
+      <p class="sidebar-label">COURSE</p>
+
+      <a href="html-media.html">← Previous: Topic 12</a>
+      <a href="html-best-practices.html">Next: Topic 14 →</a>
+
+    </aside>
+
+    <!-- LESSON CONTENT -->
+
+    <div class="lesson-content" id="lesson-start">
+
+      <!-- PROGRESS -->
+
+      <div class="progress-box">
+
+        <div class="progress-info">
+          <strong>Your Lesson Progress</strong>
+          <strong id="progressText">0% Complete</strong>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+      </div>
+
+      <!-- INTRODUCTION -->
+
+      <section class="lesson-section searchable" id="introduction">
+
+        <h2>01. Introduction to <span>SEO</span></h2>
+
+        <p>
+          SEO stands for <strong>Search Engine Optimization</strong>.
+          It refers to improving a website so that search engines
+          can understand its content and users can discover relevant pages.
+        </p>
+
+        <p>
+          Imagine that you create a website about learning HTML.
+          When someone searches for an HTML tutorial, you want your
+          useful lesson to be understandable and discoverable.
+          SEO helps you work towards this goal.
+        </p>
+
+        <h3>What is HTML Metadata?</h3>
+
+        <p>
+          Metadata means information about a webpage.
+          HTML provides several elements that describe a page to
+          browsers, search engines and social platforms.
+        </p>
+
+        <div class="note-box">
+          <strong>Remember:</strong>
+          Meta tags do not automatically make a website rank higher.
+          They help provide information about your webpage.
+          Useful content, accessibility, technical quality and
+          relevance are also important for SEO.
+        </div>
+
+        <h3>What You Will Learn</h3>
+
+        <ul>
+          <li>What HTML meta tags are.</li>
+          <li>How to write a proper page title.</li>
+          <li>How to create a meta description.</li>
+          <li>How viewport metadata supports responsive design.</li>
+          <li>How robots and canonical tags work.</li>
+          <li>How social sharing metadata works.</li>
+          <li>What structured data means.</li>
+        </ul>
+
+      </section>
+
+      <!-- META TAGS -->
+
+      <section class="lesson-section searchable" id="meta-basics">
+
+        <h2>02. What Are HTML <span>Meta Tags?</span></h2>
+
+        <p>
+          Meta tags are HTML elements placed inside the
+          <code>&lt;head&gt;</code> section of an HTML document.
+          They provide information about the webpage.
+        </p>
+
+        <p>
+          Most meta tags are not directly displayed on the webpage.
+          Instead, they communicate useful information to browsers
+          and other services.
+        </p>
+
+        <h3>Basic Syntax</h3>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>HTML Example</span>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+
+          <pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+
+  &lt;meta name="description"
+    content="Learn HTML easily."&gt;
+
+  &lt;meta name="author"
+    content="WEBSHIA Pathshala"&gt;
+&lt;/head&gt;</code></pre>
+        </div>
+
+        <h3>Important Meta Tags</h3>
+
+        <div class="table-wrap">
+          <table class="lesson-table">
+            <thead>
+              <tr>
+                <th>Meta Tag</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>charset</td>
+                <td>Defines character encoding.</td>
+              </tr>
+              <tr>
+                <td>description</td>
+                <td>Describes webpage content.</td>
+              </tr>
+              <tr>
+                <td>viewport</td>
+                <td>Controls mobile viewport behavior.</td>
+              </tr>
+              <tr>
+                <td>robots</td>
+                <td>Provides crawling and indexing directives.</td>
+              </tr>
+              <tr>
+                <td>author</td>
+                <td>Identifies the content author.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- TITLE -->
+
+      <section class="lesson-section searchable" id="title-tag">
+
+        <h2>03. HTML <span>Title Tag</span></h2>
+
+        <p>
+          The title tag defines the title of an HTML document.
+          It is written inside the head section.
+        </p>
+
+        <p>
+          Browsers commonly display it in the browser tab.
+          Search engines may also use it when creating search result titles.
+        </p>
+
+        <h3>Example</h3>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>HTML Code</span>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+
+          <pre><code>&lt;title&gt;
+  Learn HTML - Complete Beginner Course |
+  WEBSHIA Pathshala
+&lt;/title&gt;</code></pre>
+        </div>
+
+        <h3>Good Title Writing Tips</h3>
+
+        <ul>
+          <li>Write a unique title for every important page.</li>
+          <li>Clearly explain what the page is about.</li>
+          <li>Include relevant keywords naturally.</li>
+          <li>Avoid repeating the same keywords unnecessarily.</li>
+          <li>Keep the title clear and useful for visitors.</li>
+        </ul>
+
+        <div class="note-box">
+          <strong>SEO Tip:</strong>
+          Google may generate a different title link in search results.
+          Your HTML title is an important input, not a guarantee
+          of the exact displayed title.
+        </div>
+
+      </section>
+
+      <!-- DESCRIPTION -->
+
+      <section class="lesson-section searchable" id="description">
+
+        <h2>04. Meta <span>Description</span></h2>
+
+        <p>
+          A meta description provides a short summary of a webpage.
+          Search engines may use this information to create the
+          description snippet shown in search results.
+        </p>
+
+        <h3>Example</h3>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>HTML Code</span>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+
+          <pre><code>&lt;meta name="description"
+content="Learn HTML from beginner to advanced
+with simple explanations, practical examples
+and projects on WEBSHIA Pathshala."&gt;</code></pre>
+        </div>
+
+        <h3>How to Write a Good Description</h3>
+
+        <ul>
+          <li>Summarize the actual content of the page.</li>
+          <li>Write naturally for human readers.</li>
+          <li>Make each important page description unique.</li>
+          <li>Include relevant keywords where appropriate.</li>
+          <li>Avoid misleading information and keyword stuffing.</li>
+        </ul>
+
+        <div class="note-box">
+          <strong>Important:</strong>
+          Google does not guarantee that it will display your
+          exact meta description. It may generate a snippet
+          from the page content instead.
+        </div>
+
+      </section>
+
+      <!-- VIEWPORT -->
+
+      <section class="lesson-section searchable" id="viewport">
+
+        <h2>05. Viewport Meta <span>Tag</span></h2>
+
+        <p>
+          The viewport meta tag helps browsers display webpages
+          correctly on mobile devices.
+        </p>
+
+        <p>
+          Without an appropriate viewport setting, a mobile browser
+          may render a webpage using a wider virtual layout.
+        </p>
+
+        <h3>Recommended Code</h3>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>HTML Code</span>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+
+          <pre><code>&lt;meta name="viewport"
+content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+        </div>
+
+        <h3>Meaning of the Attributes</h3>
+
+        <ul>
+          <li>
+            <strong>width=device-width:</strong>
+            Sets the viewport width to the device width.
+          </li>
+          <li>
+            <strong>initial-scale=1.0:</strong>
+            Sets the initial zoom level.
+          </li>
+        </ul>
+
+        <div class="note-box">
+          <strong>Remember:</strong>
+          The viewport tag is only one part of responsive design.
+          CSS media queries, flexible layouts and responsive images
+          are also necessary.
+        </div>
+
+      </section>
+
+      <!-- ROBOTS -->
+
+      <section class="lesson-section searchable" id="robots">
+
+        <h2>06. Robots Meta <span>Tag</span></h2>
+
+        <p>
+          The robots meta tag gives search engine crawlers
+          instructions about indexing and following links on a page.
+        </p>
+
+        <h3>Example: Index and Follow</h3>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>HTML Code</span>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+
+          <pre><code>&lt;meta name="robots"
+content="index, follow"&gt;</code></pre>
+        </div>
+
+        <p>
+          Here, <strong>index</strong> allows a compliant search engine
+          to index the page, while <strong>follow</strong> allows it
+          to follow links on that page.
+        </p>
+
+        <h3>Other Directives</h3>
+
+        <div class="table-wrap">
+          <table class="lesson-table">
+            <thead>
+              <tr>
+                <th>Directive</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>index</td>
+                <td>Allows indexing.</td>
+              </tr>
+              <tr>
+                <td>noindex</td>
+                <td>Requests that the page not be indexed.</td>
+              </tr>
+              <tr>
+                <td>follow</td>
+                <td>Allows links to be followed.</td>
+              </tr>
+              <tr>
+                <td>nofollow</td>
+                <td>Requests that links not be followed.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box">
+          <strong>Important:</strong>
+          Robots meta directives are not a security mechanism.
+          A noindex directive is also not a guarantee of removal
+          from search results. Crawlers must be able to access the
+          page to read the directive.
+        </div>
+
+      </section>
+
+      <!-- CANONICAL -->
+
+      <section class="lesson-section searchable" id="canonical">
+
+        <h2>07. Canonical <span>URL</span></h2>
+
+        <p>
+          A canonical link helps indicate the preferred URL when
+          multiple URLs contain identical or very similar content.
+        </p>
+
+        <h3>Example</h3>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>HTML Code</span>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+
+          <pre><code>&lt;link rel="canonical"
+href="https://example.com/html-tutorial/"&gt;</code></pre>
+        </div>
+
+        <h3>Why Is It Useful?</h3>
+
+        <ul>
+          <li>Identifies the preferred version of a page.</li>
+          <li>Helps search engines understand duplicate URLs.</li>
+          <li>Supports consolidation of URL signals.</li>
+        </ul>
+
+        <div class="note-box">
+          <strong>Important:</strong>
+          Use the correct absolute URL of your own page.
+          A canonical URL is a hint to search engines, not
+          an instruction they must always follow.
+        </div>
+
+      </section>
+
+      <!-- OPEN GRAPH -->
+
+      <section class="lesson-section searchable" id="open-graph">
+
+        <h2>08. Open Graph <span>Meta Tags</span></h2>
+
+        <p>
+          Open Graph metadata helps control how a webpage is
+          represented when its link is shared on supported
+          social platforms and messaging services.
+        </p>
+
+        <h3>Example</h3>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>HTML Code</span>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+
+          <pre><code>&lt;meta property="og:type" content="website"&gt;
+
+&lt;meta property="og:title"
+content="Learn HTML | WEBSHIA Pathshala"&gt;
+
+&lt;meta property="og:description"
+content="Learn HTML step by step."&gt;
+
+&lt;meta property="og:url"
+content="https://example.com/"&gt;
+
+&lt;meta property="og:image"
+content="https://example.com/preview.png"&gt;</code></pre>
+        </div>
+
+        <h3>Important Open Graph Properties</h3>
+
+        <ul>
+          <li><strong>og:title:</strong> Sharing title.</li>
+          <li><strong>og:description:</strong> Sharing summary.</li>
+          <li><strong>og:image:</strong> Preview image.</li>
+          <li><strong>og:url:</strong> Preferred shared URL.</li>
+          <li><strong>og:type:</strong> Type of content.</li>
+        </ul>
+
+        <div class="note-box">
+          <strong>Tip:</strong>
+          Use a clear, relevant image with a publicly accessible
+          absolute URL. Social platforms may cache link previews.
+        </div>
+
+      </section>
+
+      <!-- STRUCTURED DATA -->
+
+      <section class="lesson-section searchable" id="structured-data">
+
+        <h2>09. Structured <span>Data</span></h2>
+
+        <p>
+          Structured data is a standardized way of describing
+          webpage content so that search engines can better
+          understand the information.
+        </p>
+
+        <p>
+          Schema.org provides vocabulary that can be used with
+          formats such as JSON-LD.
+        </p>
+
+        <h3>Example: WebPage Schema</h3>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>JSON-LD Example</span>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+
+          <pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Learn HTML",
+  "description": "A beginner HTML tutorial.",
+  "url": "https://example.com/html/"
+}
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <h3>Benefits</h3>
+
+        <ul>
+          <li>Provides additional context about webpage content.</li>
+          <li>Uses a standardized vocabulary.</li>
+          <li>May make eligible pages qualify for rich results.</li>
+        </ul>
+
+        <div class="note-box">
+          <strong>Remember:</strong>
+          Structured data does not guarantee rich results or
+          better rankings. It must accurately represent visible
+          page content and follow search engine guidelines.
+        </div>
+
+      </section>
+
+      <!-- SEO BEST PRACTICES -->
+
+      <section class="lesson-section searchable" id="best-practices">
+
+        <h2>10. Important <span>SEO Best Practices</span></h2>
+
+        <p>
+          Adding meta tags is only one part of SEO.
+          A good website should also provide a useful experience
+          for visitors.
+        </p>
+
+        <h3>Technical and Content Practices</h3>
+
+        <ul>
+          <li>Write original, useful and relevant content.</li>
+          <li>Use descriptive page titles and headings.</li>
+          <li>Create meaningful internal links.</li>
+          <li>Use descriptive alt text for meaningful images.</li>
+          <li>Make pages mobile-friendly.</li>
+          <li>Improve loading speed and Core Web Vitals.</li>
+          <li>Use HTTPS for secure connections.</li>
+          <li>Keep URLs understandable and consistent.</li>
+          <li>Create and submit an XML sitemap when appropriate.</li>
+          <li>Check indexing and technical issues in Google Search Console.</li>
+        </ul>
+
+        <h3>Example: Complete Basic Head Section</h3>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>HTML Example</span>
+            <button class="copy-btn" type="button">Copy Code</button>
+          </div>
+
+          <pre><code>&lt;head&gt;
+
+  &lt;meta charset="UTF-8"&gt;
+
+  &lt;meta name="viewport"
+  content="width=device-width, initial-scale=1.0"&gt;
+
+  &lt;title&gt;Learn HTML | Example Website&lt;/title&gt;
+
+  &lt;meta name="description"
+  content="Learn HTML with practical examples."&gt;
+
+  &lt;meta name="robots"
+  content="index, follow"&gt;
+
+  &lt;link rel="canonical"
+  href="https://example.com/html/"&gt;
+
+  &lt;meta property="og:title"
+  content="Learn HTML"&gt;
+
+  &lt;meta property="og:description"
+  content="Learn HTML step by step."&gt;
+
+&lt;/head&gt;</code></pre>
+        </div>
+
+        <div class="note-box">
+          <strong>Practical Advice:</strong>
+          Do not blindly copy metadata from another website.
+          Every page should have metadata that accurately describes
+          its own content.
+        </div>
+
+      </section>
+
+      <!-- SEO CHECKLIST -->
+
+      <section class="lesson-section searchable" id="checklist">
+
+        <h2>11. Your <span>SEO Checklist</span></h2>
+
+        <p>
+          Test your understanding by checking the items below.
+          This checklist is saved on your device.
+        </p>
+
+        <div class="checklist" id="seoChecklist">
+
+          <label>
+            <input type="checkbox" data-check="1">
+            Every important page has a unique title.
+          </label>
+
+          <label>
+            <input type="checkbox" data-check="2">
+            A useful meta description is included.
+          </label>
+
+          <label>
+            <input type="checkbox" data-check="3">
+            Viewport metadata is correctly configured.
+          </label>
+
+          <label>
+            <input type="checkbox" data-check="4">
+            Robots directives are appropriate.
+   
+        </label>
+
+        <label>
+          <input type="checkbox" data-check="5">
+          Canonical URL is correctly configured.
+        </label>
+
+        <label>
+          <input type="checkbox" data-check="6">
+          Open Graph and social sharing metadata are included.
+        </label>
+
+        <label>
+          <input type="checkbox" data-check="7">
+          Images have meaningful and descriptive alt text.
+        </label>
+
+        <label>
+          <input type="checkbox" data-check="8">
+          The webpage is mobile-friendly and responsive.
+        </label>
+
+      </div>
+
+      
+
+    
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-brand">WEBSHIA Pathshala</div>
+  <p>Learn • Practice • Grow</p>
+
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="html.html">HTML Course</a>
+    <a href="python.html">Python</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </div>
+
+  <small>© 2026 WEBSHIA Pathshala. All Rights Reserved.</small>
+</footer>
+
+<script>
+
+/* =====================================
+   TOPIC 13 - SEO COURSE JAVASCRIPT
+   WEBSHIA Pathshala
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* =================================
+     1. READING PROGRESS BAR
+  ================================= */
+
+  const readingBar = document.createElement("div");
+
+  readingBar.id = "readingProgress";
+
+  readingBar.style.cssText = `
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, #c99a32, #f2cc70);
+    z-index: 99999;
+    transition: width 0.1s linear;
+  `;
+
+  document.body.appendChild(readingBar);
+
+  function updateReadingProgress() {
+
+    const scrollTop = window.scrollY;
+
+    const pageHeight =
+      document.documentElement.scrollHeight -
+      window.innerHeight;
+
+    const progress = pageHeight > 0
+      ? (scrollTop / pageHeight) * 100
+      : 100;
+
+    readingBar.style.width = progress + "%";
+  }
+
+  window.addEventListener(
+    "scroll",
+    updateReadingProgress,
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "resize",
+    updateReadingProgress
+  );
+
+  updateReadingProgress();
+
+
+  /* =================================
+     2. SEO CHECKLIST
+  ================================= */
+
+  const checkboxes = document.querySelectorAll(
+    '[data-check]'
+  );
+
+  const progressText = document.getElementById(
+    "checklistProgress"
+  );
+
+  const totalChecks = checkboxes.length;
+
+
+  /* =================================
+     3. CONGRATULATIONS CARD
+  ================================= */
+
+  const completionCard = document.createElement("section");
+
+  completionCard.id = "topicCompletion";
+
+  completionCard.style.cssText = `
+    display: none;
+    width: 90%;
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px 20px;
+    text-align: center;
+    background: var(--surface, #fffaf0);
+    color: var(--text, #252525);
+    border: 1px solid var(--border, #e9e2d4);
+    border-radius: 18px;
+    box-shadow: var(--shadow, 0 5px 20px rgba(0,0,0,.06));
+  `;
+
+  completionCard.innerHTML = `
+
+    <div style="font-size:48px; margin-bottom:15px;">
+      🏆
+    </div>
+
+    <h2 style="color:#c99a32; margin-bottom:12px;">
+      Congratulations!
+    </h2>
+
+    <h3 style="margin-bottom:12px;">
+      HTML Topic 13 Completed!
+    </h3>
+
+    <p style="color:var(--muted,#666); line-height:1.8;">
+      Excellent work! You have successfully completed
+      HTML Meta Tags & SEO.
+
+      Keep learning, keep practising and keep building
+      better websites!
+    </p>
+
+    <div style="
+      margin-top:20px;
+      font-weight:bold;
+      color:#c99a32;
+    ">
+      🎉 13 / 15 Topics Journey
+    </div>
+
+    <p style="margin-top:15px; font-size:13px;">
+      WEBSHIA Pathshala
+    </p>
+
+  `;
+
+
+  /* Put card immediately before footer */
+
+  const footer = document.querySelector("footer");
+
+  if (footer && footer.parentNode) {
+
+    footer.parentNode.insertBefore(
+      completionCard,
+      footer
+    );
+
+  } else {
+
+    document.body.appendChild(completionCard);
+
+  }
+
+
+  /* =================================
+     4. UPDATE CHECKLIST
+  ================================= */
+
+  function updateChecklist() {
+
+    let completed = 0;
+
+    checkboxes.forEach(function (checkbox) {
+
+      const key = "seo-check-" + checkbox.dataset.check;
+
+      if (checkbox.checked) {
+        completed++;
+      }
+
+      if (localStorage.getItem(key) === "true") {
+        checkbox.checked = true;
+      }
+
+    });
+
+    // Recalculate after restoring saved values
+    completed = Array.from(checkboxes).filter(
+      checkbox => checkbox.checked
+    ).length;
+
+    if (progressText) {
+
+      progressText.textContent =
+        `Checklist completed: ${completed}/${totalChecks}`;
+
+    }
+
+    updateCompletionMessage(completed);
+
+  }
+
+
+  /* =================================
+     5. SAVE CHECKLIST PROGRESS
+  ================================= */
+
+  checkboxes.forEach(function (checkbox) {
+
+    const key = "seo-check-" + checkbox.dataset.check;
+
+    checkbox.checked =
+      localStorage.getItem(key) === "true";
+
+    checkbox.addEventListener("change", function () {
+
+      localStorage.setItem(
+        key,
+        checkbox.checked ? "true" : "false"
+      );
+
+      updateChecklist();
+
+    });
+
+  });
+
+
+  /* =================================
+     6. COMPLETION MESSAGE
+  ================================= */
+
+  function updateCompletionMessage(completed) {
+
+    if (
+      totalChecks > 0 &&
+      completed === totalChecks
+    ) {
+
+      completionCard.style.display = "block";
+
+    } else {
+
+      completionCard.style.display = "none";
+
+    }
+
+  }
+
+
+  /* INITIALIZE */
+
+  updateChecklist();
+
+  updateReadingProgress();
+
+
+  /* =================================
+     7. DARK / LIGHT MODE
+  ================================= */
+
+  const themeToggle = document.getElementById(
+    "themeToggle"
+  );
+
+  function setTheme(theme) {
+
+    document.body.classList.toggle(
+      "dark-mode",
+      theme === "dark"
+    );
+
+    if (themeToggle) {
+
+      themeToggle.textContent =
+        theme === "dark" ? "☀️ Light" : "🌙 Dark";
+
+      themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark"
+          ? "Switch to light mode"
+          : "Switch to dark mode"
+      );
+
+    }
+
+    const themeColor = document.querySelector(
+      'meta[name="theme-color"]'
+    );
+
+    if (themeColor) {
+
+      themeColor.content =
+        theme === "dark" ? "#151515" : "#ffffff";
+
+    }
+
+    localStorage.setItem("wps-theme", theme);
+
+  }
+
+
+  // Load saved theme
+
+  const savedTheme =
+    localStorage.getItem("wps-theme") || "light";
+
+  setTheme(savedTheme);
+
+
+  // Toggle theme
+
+  if (themeToggle) {
+
+    themeToggle.addEventListener("click", function () {
+
+      const isDark =
+        document.body.classList.contains("dark-mode");
+
+      setTheme(isDark ? "light" : "dark");
+
+    });
+
+  }
+
+});
+
+</script>
+
+
+</body>

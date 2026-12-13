@@ -1,0 +1,1285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HTML Best Practices & Accessibility | WEBSHIA Pathshala</title>
+
+<meta name="description" content="Learn HTML best practices and accessibility with simple examples. Understand semantic HTML, heading structure, alt text, accessible forms and keyboard navigation.">
+
+<meta name="keywords" content="HTML Best Practices, HTML Accessibility, Semantic HTML, HTML Course, Learn HTML">
+
+<meta name="author" content="WEBSHIA Pathshala">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://webshiapathshala.github.io/html-best-practices.html">
+
+<meta property="og:title" content="HTML Best Practices & Accessibility | WEBSHIA Pathshala">
+<meta property="og:description" content="Learn to write clean, semantic and accessible HTML.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://webshiapathshala.github.io/html-best-practices.html">
+
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+
+<style>
+
+/* =========================
+   1. ROOT & THEME
+========================= */
+
+:root {
+  --primary: #c99a32;
+  --primary-dark: #a87916;
+  --bg: #ffffff;
+  --surface: #fffaf0;
+  --card: #ffffff;
+  --text: #252525;
+  --muted: #666666;
+  --border: #e9e2d4;
+  --header: #ffffff;
+  --shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+body.dark-mode {
+  --bg: #151515;
+  --surface: #222222;
+  --card: #1d1d1d;
+  --text: #f2f2f2;
+  --muted: #b8b8b8;
+  --border: #383838;
+  --header: #1c1c1c;
+  --shadow: 0 5px 20px rgba(0,0,0,0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.3s, color 0.3s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+/* =========================
+   2. HEADER
+========================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 70px;
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 12px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#themeToggle,
+.menu-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#themeToggle:hover,
+.menu-btn:hover {
+  border-color: var(--primary);
+}
+
+.menu-btn {
+  display: none;
+  font-size: 20px;
+}
+
+#navLinks {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+#navLinks a {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+#navLinks a:hover {
+  color: var(--primary-dark);
+}
+
+/* =========================
+   3. PAGE LAYOUT
+========================= */
+
+.page-layout {
+  max-width: 1450px;
+  margin: auto;
+  padding: 30px 5%;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 30px;
+}
+
+.sidebar {
+  align-self: start;
+  position: sticky;
+  top: 95px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.sidebar h3 {
+  color: var(--primary-dark);
+  margin-bottom: 5px;
+}
+
+.sidebar-subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.sidebar > a {
+  display: block;
+  padding: 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.sidebar > a:hover,
+.sidebar > a.active {
+  background: var(--primary);
+  color: #171717;
+  font-weight: bold;
+}
+
+.sidebar-note {
+  margin-top: 20px;
+  padding: 13px;
+  border-left: 3px solid var(--primary);
+  background: var(--card);
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.sidebar-note p {
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* =========================
+   4. MAIN CONTENT & HERO
+========================= */
+
+.main-content {
+  min-width: 0;
+}
+
+.hero {
+  padding: 38px;
+  background: linear-gradient(135deg, var(--surface), var(--card));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 25px;
+}
+
+.topic-label {
+  display: inline-block;
+  background: var(--primary);
+  color: #171717;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.hero > p {
+  color: var(--muted);
+  max-width: 700px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* =========================
+   5. READING PROGRESS
+========================= */
+
+
+/* यदि progressBar के बाहर कोई container div है (जैसे .progress-container) */
+.progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  z-index: 9999;
+}
+
+/* मुख्य progressBar की स्टाइल */
+#progressBar {
+  position: fixed; /* अगर container नहीं है तो यह सीधे काम करेगा */
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background-color:goldenrod; /* अपना मनचाहा रंग रखें */
+  z-index: 9999;
+  transition: width 0.1s ease;
+}
+
+
+/* =========================
+   6. LESSON SECTIONS
+========================= */
+
+.lesson-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 27px;
+  margin-bottom: 23px;
+  box-shadow: var(--shadow);
+}
+
+.lesson-section h2 {
+  font-size: 23px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+.lesson-section h2::first-letter {
+  color: var(--primary-dark);
+}
+
+.lesson-section h3 {
+  margin: 20px 0 10px;
+  font-size: 17px;
+}
+
+.lesson-section p {
+  margin-bottom: 13px;
+  color: var(--muted);
+}
+
+.lesson-section ul {
+  padding-left: 23px;
+  margin: 12px 0;
+}
+
+.lesson-section li {
+  margin-bottom: 8px;
+}
+
+code {
+  background: var(--surface);
+  color: var(--primary-dark);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-family: Consolas, monospace;
+}
+
+pre {
+  background: #202124;
+  color: #f5f5f5;
+  padding: 18px;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 13px 0;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.info-card,
+.warning-card {
+  padding: 16px;
+  margin: 18px 0;
+  border-radius: 9px;
+  background: var(--surface);
+  border-left: 4px solid var(--primary);
+}
+
+.warning-card {
+  border-left-color: #d58a32;
+}
+
+.example-card {
+  background: var(--surface);
+  padding: 18px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.example-card h3 {
+  margin-top: 0;
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.bad-example,
+.good-example {
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.bad-example strong {
+  color: #d66a55;
+}
+
+.good-example strong {
+  color: #299b68;
+}
+
+.bad-example p,
+.good-example p {
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+
+/* =========================
+   7. CHECKLIST
+========================= */
+
+.checklist {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.checklist input {
+  accent-color: var(--primary-dark);
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+#checkProgress {
+  margin-top: 15px;
+  font-weight: bold;
+  color: var(--primary-dark);
+}
+
+/* =========================
+   8. QUIZ & COMPLETION
+========================= */
+
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 17px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.quiz-card p {
+  margin-bottom: 8px;
+}
+
+.completion-card {
+  display: none;
+  text-align: center;
+  padding: 30px 20px;
+  margin: 30px 0;
+  border: 2px solid var(--primary);
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.completion-icon {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+.completion-card h2 {
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+}
+
+.completion-card p {
+  color: var(--muted);
+}
+
+/* =========================
+   9. TOPIC NAVIGATION
+========================= */
+
+.topic-navigation {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.topic-navigation a {
+  padding: 11px 18px;
+  background: var(--primary);
+  color: #171717;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+.topic-navigation a:hover {
+  background: var(--primary-dark);
+  color: white;
+}
+
+/* =========================
+   10. FOOTER
+========================= */
+
+footer {
+  text-align: center;
+  padding: 27px 15px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer p {
+  margin: 4px 0;
+}
+
+/* =========================
+   11. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 850px) {
+
+  .page-layout {
+    grid-template-columns: 1fr;
+    padding: 20px 4%;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .sidebar-note {
+    display: none;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .navbar {
+    padding: 12px 4%;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  #navLinks {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-top: 10px;
+  }
+
+  #navLinks.show {
+    display: flex;
+  }
+
+  #navLinks a {
+    width: 100%;
+    padding: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero {
+    padding: 25px 20px;
+  }
+
+  .lesson-section {
+    padding: 20px 16px;
+  }
+
+  .lesson-section h2 {
+    font-size: 20px;
+  }
+
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-meta {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .topic-navigation a {
+    font-size: 13px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="navbar">
+
+  <a href="index.html" class="logo">
+    WEBSHIA <span>Pathshala</span>
+  </a>
+
+  <div class="nav-actions">
+
+    <button id="themeToggle" type="button">
+      🌙 Dark
+    </button>
+
+    <button class="menu-btn" id="menuBtn"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false">
+      ☰
+    </button>
+
+  </div>
+
+  <nav id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="html-course.html">HTML Course</a>
+    <a href="about.html">About</a>
+  </nav>
+
+</header>
+
+
+<div class="page-layout">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+
+    <h3>HTML Course</h3>
+    <p class="sidebar-subtitle">Your Learning Journey</p>
+
+    <a href="html-meta-seo.html">
+      Topic 13: Meta Tags & SEO
+    </a>
+
+    <a href="#introduction" class="active">
+      Topic 14: Best Practices
+    </a>
+
+    <div class="sidebar-note">
+      <strong>Learning Tip</strong>
+      <p>
+        Write clean code, use meaningful elements
+        and always consider accessibility.
+      </p>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main-content">
+
+    <!-- HERO -->
+
+    <section class="hero" id="introduction">
+
+      <span class="topic-label">
+        HTML COURSE • TOPIC 14
+      </span>
+
+      <h1>HTML Best Practices & Accessibility</h1>
+
+      <p>
+        Learn how to write clean, organized and accessible HTML
+        to create better websites for everyone.
+      </p>
+
+      <div class="hero-meta">
+        <span>📘 Beginner Friendly</span>
+        <span>⏱️ 20–25 Minutes</span>
+        <span>♿ Accessibility</span>
+      </div>
+
+    </section>
+
+
+    <!-- READING PROGRESS -->
+
+    <div class="reading-progress">
+      <div id="progressBar"></div>
+    </div>
+
+
+    <!-- LESSON 1 -->
+
+    <section class="lesson-section">
+
+      <h2>1. What Are HTML Best Practices?</h2>
+
+      <p>
+        HTML best practices are recommended ways of writing HTML
+        that make webpages easier to understand, maintain and improve.
+      </p>
+
+      <p>
+        Good HTML code is properly structured, meaningful,
+        readable and works well across different browsers and devices.
+      </p>
+
+      <div class="info-card">
+        <strong>Remember:</strong>
+        Good HTML is not only about making a webpage work.
+        It is also about making its structure understandable.
+      </div>
+
+    </section>
+
+
+    <!-- LESSON 2 -->
+
+    <section class="lesson-section">
+
+      <h2>2. Use Semantic HTML</h2>
+
+      <p>
+        Semantic HTML elements clearly describe the purpose
+        of the content they contain.
+      </p>
+
+      <div class="example-card">
+
+        <h3>Common Semantic Elements</h3>
+
+        <ul>
+          <li><code>&lt;header&gt;</code> – Introductory content or page header.</li>
+          <li><code>&lt;nav&gt;</code> – Navigation links.</li>
+          <li><code>&lt;main&gt;</code> – Main content of the page.</li>
+          <li><code>&lt;section&gt;</code> – A thematic section.</li>
+          <li><code>&lt;article&gt;</code> – Independent content.</li>
+          <li><code>&lt;aside&gt;</code> – Related supporting content.</li>
+          <li><code>&lt;footer&gt;</code> – Footer information.</li>
+        </ul>
+
+      </div>
+
+      <h3>Example</h3>
+
+      <pre><code>&lt;header&gt;
+  &lt;h1&gt;My Website&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+  &lt;a href="index.html"&gt;Home&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;About Us&lt;/h2&gt;
+    &lt;p&gt;Welcome to my website.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;Copyright 2026&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+
+    </section>
+
+
+    <!-- LESSON 3 -->
+
+    <section class="lesson-section">
+
+      <h2>3. Maintain Proper Heading Hierarchy</h2>
+
+      <p>
+        Use headings from <code>&lt;h1&gt;</code> to
+        <code>&lt;h6&gt;</code> in a logical order.
+        Headings help visitors understand how content is organized.
+      </p>
+
+      <div class="example-card">
+
+        <h3>Good Heading Structure</h3>
+
+        <pre><code>&lt;h1&gt;HTML Course&lt;/h1&gt;
+  &lt;h2&gt;HTML Basics&lt;/h2&gt;
+    &lt;h3&gt;HTML Elements&lt;/h3&gt;
+    &lt;h3&gt;HTML Attributes&lt;/h3&gt;
+  &lt;h2&gt;HTML Forms&lt;/h2&gt;</code></pre>
+
+      </div>
+
+      <div class="warning-card">
+        Avoid choosing heading levels only because of their
+        visual size. Use CSS to control appearance.
+      </div>
+
+    </section>
+
+
+    <!-- LESSON 4 -->
+
+    <section class="lesson-section">
+
+      <h2>4. Always Add Alt Text to Images</h2>
+
+      <p>
+        The <code>alt</code> attribute provides a text alternative
+        for an image. It is useful for people using screen readers
+        and when an image cannot load.
+      </p>
+
+      <h3>Example</h3>
+
+      <pre><code>&lt;img src="school.jpg"
+     alt="Students studying in a classroom"&gt;</code></pre>
+
+      <p>
+        For an image that is purely decorative and adds no information,
+        an empty alt attribute can be appropriate.
+      </p>
+
+      <pre><code>&lt;img src="decoration.png" alt=""&gt;</code></pre>
+
+    </section>
+
+
+    <!-- LESSON 5 -->
+
+    <section class="lesson-section">
+
+      <h2>5. Create Meaningful Links</h2>
+
+      <p>
+        Link text should explain where the link leads.
+        Avoid vague text when a descriptive label is possible.
+      </p>
+
+      <div class="comparison">
+
+        <div class="bad-example">
+          <strong>Less Helpful</strong>
+          <p>
+            <code>&lt;a href="about.html"&gt;Click here&lt;/a&gt;</code>
+          </p>
+        </div>
+
+        <div class="good-example">
+          <strong>Better</strong>
+          <p>
+            <code>&lt;a href="about.html"&gt;About our website&lt;/a&gt;</code>
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- LESSON 6 -->
+
+    <section class="lesson-section">
+
+      <h2>6. Make Forms Accessible</h2>
+
+      <p>
+        Every form field should have a clear label.
+        The <code>for</code> attribute of a label should match
+        the <code>id</code> of its input.
+      </p>
+
+      <h3>Example</h3>
+
+      <pre><code>&lt;form&gt;
+  &lt;label for="username"&gt;Your Name:&lt;/label&gt;
+
+  &lt;input type="text"
+         id="username"
+         name="username"&gt;
+
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+    </section>
+
+
+    <!-- LESSON 7 -->
+
+    <section class="lesson-section">
+
+      <h2>7. Support Keyboard Navigation</h2>
+
+      <p>
+        Some visitors navigate websites using a keyboard instead
+        of a mouse. Use native HTML links and buttons so they
+        can be accessed with a keyboard.
+      </p>
+
+      <ul>
+        <li>Use <code>&lt;button&gt;</code> for actions.</li>
+        <li>Use <code>&lt;a&gt;</code> for navigation.</li>
+        <li>Keep interactive elements keyboard accessible.</li>
+        <li>Make keyboard focus clearly visible.</li>
+      </ul>
+
+    </section>
+
+
+    <!-- LESSON 8 -->
+
+    <section class="lesson-section">
+
+      <h2>8. Write Clean and Readable Code</h2>
+
+      <p>
+        Proper indentation, lowercase element names, quoted
+        attribute values and meaningful class names make
+        HTML easier to maintain.
+      </p>
+
+      <h3>Good Example</h3>
+
+      <pre><code>&lt;div class="student-card"&gt;
+  &lt;h2&gt;Student Name&lt;/h2&gt;
+  &lt;p&gt;Learning HTML.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+    </section>
+
+
+    <!-- LESSON 9 -->
+
+    <section class="lesson-section">
+
+      <h2>9. Use Language and Document Information</h2>
+
+      <p>
+        Set the page language using the <code>lang</code>
+        attribute on the HTML element. Include a descriptive
+        page title and correct character encoding.
+      </p>
+
+      <pre><code>&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My HTML Page&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+
+    </section>
+
+
+    <!-- CHECKLIST -->
+
+    <section class="lesson-section">
+
+      <h2>10. HTML Best Practices Checklist</h2>
+
+      <p>Tick each point after you understand it.</p>
+
+      <div class="checklist">
+
+        <label>
+          <input type="checkbox" data-check="1">
+          Use semantic HTML elements.
+        </label>
+
+        <label>
+          <input type="checkbox" data-check="2">
+          Maintain a logical heading hierarchy.
+        </label>
+
+        <label>
+          <input type="checkbox" data-check="3">
+          Add suitable alt text to informative images.
+        </label>
+
+        <label>
+          <input type="checkbox" data-check="4">
+          Write meaningful link text.
+        </label>
+
+        <label>
+          <input type="checkbox" data-check="5">
+          Connect form labels with inputs.
+        </label>
+
+        <label>
+          <input type="checkbox" data-check="6">
+          Support keyboard navigation.
+        </label>
+
+        <label>
+          <input type="checkbox" data-check="7">
+          Keep code clean and readable.
+        </label>
+
+        <label>
+          <input type="checkbox" data-check="8">
+          Set the correct page language and title.
+        </label>
+
+      </div>
+
+      <p id="checkProgress">0 of 8 completed</p>
+
+    </section>
+
+
+    <!-- QUIZ -->
+
+    <section class="lesson-section">
+
+      <h2>11. Quick Knowledge Check</h2>
+
+      <div class="quiz-card">
+        <p><strong>1. Which element contains the main content of a webpage?</strong></p>
+        <p>A. <code>&lt;footer&gt;</code></p>
+        <p>B. <code>&lt;main&gt;</code></p>
+        <p>C. <code>&lt;aside&gt;</code></p>
+      </div>
+
+      
+  <div class="quiz-card">
+  <p><strong>2. Which attribute provides alternative text for an image?</strong></p>
+  <p>A. <code>title</code></p>
+  <p>B. <code>src</code></p>
+  <p>C. <code>alt</code></p>
+</div>
+
+<div class="quiz-card">
+  <p><strong>3. Which element should be used for a clickable action?</strong></p>
+  <p>A. <code>&lt;button&gt;</code></p>
+  <p>B. <code>&lt;span&gt;</code></p>
+  <p>C. <code>&lt;div&gt;</code></p>
+</div>
+
+<div class="info-card">
+  <strong>Answers:</strong>
+  1. B &nbsp; 2. C &nbsp; 3. A
+</div>
+
+</section>
+
+<!-- SUMMARY -->
+
+<section class="lesson-section">
+
+  <h2>12. What Have You Learned?</h2>
+
+  <p>
+    In this topic, you learned how to write clean and meaningful
+    HTML, use semantic elements, organize headings, add image
+    alternatives, create accessible forms and support keyboard
+    navigation.
+  </p>
+
+</section>
+
+
+</section>
+
+<!-- CONGRATULATIONS -->
+<div class="completion-card" id="completionCard">
+  <div class="completion-icon">🎉</div>
+  <h2>Congratulations!</h2>
+  <p>
+    You have completed HTML Topic 14: Best Practices &amp; Accessibility.
+  </p>
+  <p>
+    Keep practising and make the web better for everyone!
+  </p>
+</div>
+
+<!-- TOPIC NAVIGATION -->
+<div class="topic-navigation">
+  <a href="html-meta-seo.html">
+    &larr; Previous Topic
+  </a>
+  <a href="html-course.html">
+    All Topics
+  </a>
+</div>
+
+</main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 WEBSHIA Pathshala. All Rights Reserved.</p>
+  <p>Learn &bull; Create &bull; Grow</p>
+</footer>
+
+<!-- ====================
+     JAVASCRIPT
+     ==================== -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ====================
+     1. DARK / LIGHT MODE
+     ==================== */
+  const themeToggle = document.getElementById("themeToggle");
+  const savedTheme = localStorage.getItem("wps-theme");
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+
+  function updateThemeButton() {
+    themeToggle.textContent = document.body.classList.contains("dark-mode")
+      ? "☀️ Light"
+      : "🌙 Dark";
+  }
+
+  updateThemeButton();
+
+  themeToggle.addEventListener("click", function () {
+    document.body.classList.toggle("dark-mode");
+
+    const isDark = document.body.classList.contains("dark-mode");
+
+    localStorage.setItem(
+      "wps-theme",
+      isDark ? "dark" : "light"
+    );
+
+    updateThemeButton();
+
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    if (themeColor) {
+      themeColor.setAttribute(
+        "content",
+        isDark ? "#151515" : "#ffffff"
+      );
+    }
+  });
+
+  /* ====================
+     2. MOBILE MENU
+     ==================== */
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", function () {
+    navLinks.classList.toggle("show");
+
+    const expanded = navLinks.classList.contains("show");
+
+    menuBtn.setAttribute("aria-expanded", expanded);
+
+    menuBtn.setAttribute(
+      "aria-label",
+      expanded ? "Close navigation menu" : "Open navigation menu"
+    );
+  });
+
+  /* ====================
+     3. READING PROGRESS
+     ==================== */
+  const progressBar = document.getElementById("progressBar");
+
+  function updateReadingProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+    let progress = 0;
+
+    if (scrollHeight > 0) {
+      progress = (scrollTop / scrollHeight) * 100;
+    }
+
+    progressBar.style.width = Math.min(progress, 100) + "%";
+  }
+
+  window.addEventListener("scroll", updateReadingProgress);
+  window.addEventListener("resize", updateReadingProgress);
+
+  updateReadingProgress();
+
+  /* ====================
+     4. CHECKLIST & SAVING
+     ==================== */
+  const checkboxes = document.querySelectorAll("[data-check]");
+  const checkProgress = document.getElementById("checkProgress");
+  const completionCard = document.getElementById("completionCard");
+  const totalChecks = checkboxes.length;
+  const storageKey = "wps-topic14-checklist";
+
+  let savedChecks = {};
+
+  try {
+    savedChecks = JSON.parse(
+      localStorage.getItem(storageKey) || "{}"
+    );
+  } catch (error) {
+    savedChecks = {};
+  }
+
+  checkboxes.forEach(function (checkbox) {
+    const id = checkbox.dataset.check;
+    checkbox.checked = savedChecks[id] === true;
+  });
+
+  function updateChecklist() {
+    let completed = 0;
+
+    checkboxes.forEach(function (checkbox) {
+      if (checkbox.checked) {
+        completed++;
+      }
+    });
+
+    checkProgress.textContent = completed + " of " + totalChecks + " completed";
+
+    const currentChecks = {};
+
+    checkboxes.forEach(function (checkbox) {
+      currentChecks[checkbox.dataset.check] = checkbox.checked;
+    });
+
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify(currentChecks)
+    );
+
+    if (totalChecks > 0 && completed === totalChecks) {
+      completionCard.style.display = "block";
+    } else {
+      completionCard.style.display = "none";
+    }
+  }
+
+  checkboxes.forEach(function (checkbox) {
+    checkbox.addEventListener("change", updateChecklist);
+  });
+
+  updateChecklist();
+
+  /* ====================
+     5. CLOSE MOBILE MENU
+     ==================== */
+  navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navLinks.classList.remove("show");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute(
+        "aria-label",
+        "Open navigation menu"
+      );
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>
+  

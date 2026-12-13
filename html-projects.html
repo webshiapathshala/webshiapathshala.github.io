@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- 100% SEO & Social Meta Tags -->
+  <title>HTML Revision &amp; Mini Projects (Topic 15) | WEBSHIA Pathshala</title>
+  <meta name="description" content="Complete HTML5 revision from Topic 1 to 14 with 4 step-by-step real-world mini projects: Personal Portfolio, Registration Form, Study Timetable, and Product Landing Page." />
+  <meta name="keywords" content="HTML revision, HTML5 mini projects, HTML projects for beginners, WEBSHIA Pathshala, HTML course topic 15, Hindi English HTML tutorial" />
+  <meta name="author" content="WEBSHIA Pathshala" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://webshiapathshala.com" />
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="HTML Revision &amp; Mini Projects | WEBSHIA Pathshala" />
+  <meta property="og:description" content="Revise all HTML5 concepts and build 4 complete mini projects step by step." />
+  <meta property="og:image" content="logo.png" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fbf7ed;
+      --header: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e6dec8;
+      --primary: #b88924;
+      --primary-dark: #966d17;
+      --pill-warm: #fdf3d7;
+      --code-bg: #1e1b18;
+      --code-text: #f8fafc;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    body.dark-mode {
+      --bg: #141414;
+      --surface: #201e1a;
+      --header: #1a1917;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --border: #363126;
+      --primary: #e0b453;
+      --primary-dark: #c49635;
+      --pill-warm: #2e2718;
+      --code-bg: #0c0a09;
+      --code-text: #e7e5e4;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    /* TOP FIXED PROGRESS BAR */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: transparent;
+      z-index: 1100;
+    }
+
+    #progressBar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.15s ease;
+    }
+
+    /* STICKY SOLID HEADER */
+    header {
+      background-color: var(--header);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-wrap {
+      max-width: 960px;
+      margin: auto;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    /* CIRCLE LOGO IMAGE */
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+    }
+
+    .header-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-btn {
+      background: var(--pill-warm);
+      border-color: #e6d29c;
+    }
+
+    body.dark-mode .theme-btn { border-color: #4d3f22; }
+
+    /* CONTAINER & HERO CARD */
+    .container { max-width: 960px; margin: auto; padding: 20px 18px 40px; }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 24px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .topic-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(184, 137, 36, 0.14);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-bottom: 14px;
+    }
+
+    body.dark-mode .topic-pill { color: var(--primary); }
+
+    .hero-card h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.25;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      max-width: 660px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .meta-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .meta-pill {
+      padding: 8px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 34px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .cta-btn:hover { background: var(--primary-dark); }
+
+    /* CONTENTS CARD */
+    .contents-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .contents-card h2 { font-size: 18px; margin-bottom: 14px; }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--primary); }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      transition: 0.2s;
+    }
+
+    .toc-link:hover { border-color: var(--primary); color: var(--primary-dark); }
+    body.dark-mode .toc-link:hover { color: var(--primary); }
+
+    /* LESSON SECTIONS */
+    .lesson-section {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 85px;
+    }
+
+    .lesson-section h2 { font-size: 21px; line-height: 1.4; margin-bottom: 12px; }
+    .lesson-section p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+
+    .revision-list, .lesson-section ul {
+      padding-left: 22px;
+      margin: 10px 0 15px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .lesson-section li { margin-bottom: 8px; }
+
+    code {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--primary-dark);
+    }
+
+    body.dark-mode code { color: var(--primary); }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; margin: 15px 0; }
+    table { width: 100%; border-collapse: collapse; min-width: 440px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 12px; text-align: left; }
+    th { background: var(--surface); color: var(--text); }
+    td { color: var(--muted); }
+
+    /* CODE BOX */
+    .code-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 15px 0;
+      background: var(--code-bg);
+    }
+
+    .code-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .copy-btn:hover { background: var(--primary-dark); }
+
+    .code-box pre {
+      padding: 16px;
+      overflow-x: auto;
+      color: var(--code-text);
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.75;
+      white-space: pre;
+    }
+
+    /* QUIZ, CHECKLIST & CONGRATS */
+    .quiz-item, .checklist-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    .quiz-item p { color: var(--text); font-weight: 600; margin-bottom: 8px; }
+    .quiz-item details summary { cursor: pointer; color: var(--primary-dark); font-weight: 700; font-size: 13px; }
+    body.dark-mode .quiz-item details summary { color: var(--primary); }
+
+    .checklist-box label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .checklist-box input { accent-color: var(--primary); margin-top: 4px; }
+
+    .congrats-card {
+      text-align: center;
+      padding: 32px 22px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      margin: 26px 0 20px;
+    }
+
+    .congrats-icon { font-size: 46px; margin-bottom: 10px; }
+    .congrats-card h2 { font-size: 24px; color: var(--text); margin-bottom: 10px; }
+    .congrats-card p { font-size: 14.5px; color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+    /* BOTTOM NAVIGATION & FOOTER */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0 10px;
+    }
+
+    .bottom-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 15px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: border-color 0.2s;
+    }
+
+    .bottom-nav a:hover { border-color: var(--primary); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 26px 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 25px;
+    }
+
+    footer p { margin: 4px 0; }
+
+    @media (max-width: 600px) {
+      .toc-grid { grid-template-columns: 1fr; }
+      .meta-pills { flex-direction: column; align-items: center; }
+      .meta-pill { min-width: 195px; }
+      .cta-btn { width: 100%; max-width: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIXED TOP PROGRESS BAR -->
+  <div class="progress-container">
+    <div id="progressBar"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="WEBSHIA Pathshala Logo" />
+        <span>WEBSHIA Pathshala</span>
+      </a>
+      <div class="header-btns">
+        <a href="index.html" class="pill-btn">⌂ Home</a>
+        <button id="themeToggle" type="button" class="pill-btn theme-btn">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+
+      <!-- HERO SECTION -->
+      <section class="hero-card">
+        <span class="topic-pill">HTML COURSE • TOPIC 15</span>
+        <h1>HTML Revision &amp; Mini Projects</h1>
+        <p class="hero-desc">
+          Revise every essential concept from Topic 1 to Topic 14 and build 4 complete, real-world HTML5 mini projects step by step. Strengthen your foundation before moving to CSS.
+        </p>
+
+        <div class="meta-pills">
+          <span class="meta-pill">📚 Beginner Friendly</span>
+          <span class="meta-pill">🌐 Hindi + English</span>
+          <span class="meta-pill">⏱ 45–60 Minutes</span>
+          <span class="meta-pill">💻 4 Full Projects</span>
+        </div>
+
+        <a href="#sec1" class="cta-btn">Start Learning &rarr;</a>
+      </section>
+
+      <!-- LESSON CONTENTS CARD -->
+      <section class="contents-card">
+        <h2>📖 Lesson Contents</h2>
+        <input type="text" id="lessonSearch" class="search-input" placeholder="Search lesson..." aria-label="Search lesson" />
+        <div class="toc-grid">
+          <a href="#sec1" class="toc-link">01. Complete Course Revision</a>
+          <a href="#sec2" class="toc-link">02. HTML5 Tags Cheat Sheet</a>
+          <a href="#sec3" class="toc-link">03. Project 1: Personal Portfolio</a>
+          <a href="#sec4" class="toc-link">04. Project 2: Registration Form</a>
+          <a href="#sec5" class="toc-link">05. Project 3: Study Timetable</a>
+          <a href="#sec6" class="toc-link">06. Project 4: Product Landing Page</a>
+          <a href="#sec7" class="toc-link">07. Common Beginner Mistakes</a>
+          <a href="#sec8" class="toc-link">08. Quick Practice Quiz</a>
+          <a href="#sec9" class="toc-link">09. Project Completion Checklist</a>
+          <a href="#sec10" class="toc-link">10. What Next After HTML?</a>
+        </div>
+      </section>
+
+      <!-- SECTION 01 -->
+      <section class="lesson-section" id="sec1">
+        <h2>01. Complete HTML Course Revision</h2>
+        <p>You have covered 14 core modules of HTML5. Before writing project code, review these essential rules that every clean webpage follows:</p>
+        <ul class="revision-list">
+          <li><strong>Document Skeleton:</strong> Always start with <code>&lt;!DOCTYPE html&gt;</code>, set <code>&lt;html lang="en"&gt;</code>, and keep metadata inside <code>&lt;head&gt;</code> while visible content stays inside <code>&lt;body&gt;</code>.</li>
+          <li><strong>SEO &amp; Responsive Meta Tags:</strong> Include <code>&lt;meta charset="UTF-8"&gt;</code>, <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>, and a clear <code>&lt;title&gt;</code>.</li>
+          <li><strong>Proper Heading Hierarchy:</strong> Use only one <code>&lt;h1&gt;</code> per webpage for the main title, then structure sections with <code>&lt;h2&gt;</code> and <code>&lt;h3&gt;</code>.</li>
+          <li><strong>Semantic Landmarks:</strong> Replace unnecessary <code>&lt;div&gt;</code> wrappers with meaningful tags like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code>.</li>
+          <li><strong>Media &amp; Accessibility:</strong> Always write descriptive <code>alt</code> attributes on <code>&lt;img&gt;</code> tags so screen readers and search engines understand your images.</li>
+          <li><strong>Accessible Forms:</strong> Connect every <code>&lt;label for="id"&gt;</code> with its matching input <code>id</code> and use HTML5 validation attributes like <code>required</code>, <code>type="email"</code>, and <code>minlength</code>.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 02 -->
+      <section class="lesson-section" id="sec2">
+        <h2>02. HTML5 Quick Reference Cheat Sheet</h2>
+        <p>Keep this quick summary table handy while building your projects:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Key Tags</th>
+                <th>Primary Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Structure</strong></td>
+                <td><code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code></td>
+                <td>Defines clear page layout landmarks</td>
+              </tr>
+              <tr>
+                <td><strong>Text &amp; Links</strong></td>
+                <td><code>&lt;h1&gt;–&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;a&gt;</code></td>
+                <td>Headings, paragraphs, and hyperlinks</td>
+              </tr>
+              <tr>
+                <td><strong>Lists</strong></td>
+                <td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code></td>
+                <td>Bullet points and numbered steps</td>
+              </tr>
+              <tr>
+                <td><strong>Tables</strong></td>
+                <td><code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code></td>
+                <td>Structured rows and columns of data</td>
+              </tr>
+              <tr>
+                <td><strong>Forms</strong></td>
+                <td><code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;button&gt;</code></td>
+                <td>Collects and validates user input</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 03 -->
+      <section class="lesson-section" id="sec3">
+        <h2>03. Project 1: Personal Portfolio Webpage</h2>
+        <p><strong>Concepts Used:</strong> Semantic tags (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>), internal links, image with <code>alt</code>, lists, and article cards.</p>
+        <div class="code-box">
+          <div class="code-header">
+            <span>portfolio.html</span>
+            <button type="button" class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+          </div>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Aarav Sharma | Web Developer Portfolio&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Aarav Sharma&lt;/h1&gt;
+    &lt;p&gt;Frontend Web Developer &amp; Student&lt;/p&gt;
+    &lt;nav&gt;
+      &lt;a href="#about"&gt;About&lt;/a&gt; |
+      &lt;a href="#skills"&gt;Skills&lt;/a&gt; |
+      &lt;a href="#projects"&gt;Projects&lt;/a&gt; |
+      &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="about"&gt;
+      &lt;h2&gt;About Me&lt;/h2&gt;
+      &lt;img src="profile.jpg" alt="Portrait of Aarav Sharma" width="140" /&gt;
+      &lt;p&gt;Hello! I am learning HTML5 and building clean, accessible websites.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section id="skills"&gt;
+      &lt;h2&gt;My Skills&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Semantic HTML5 Structure&lt;/li&gt;
+        &lt;li&gt;SEO Meta Tags &amp; Accessibility&lt;/li&gt;
+        &lt;li&gt;HTML Forms &amp; Data Tables&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section id="projects"&gt;
+      &lt;h2&gt;Mini Projects&lt;/h2&gt;
+      &lt;article&gt;
+        &lt;h3&gt;1. Student Registration Form&lt;/h3&gt;
+        &lt;p&gt;Built with HTML5 input validation and accessible labels.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer id="contact"&gt;
+    &lt;p&gt;Email: aarav@example.com | &amp;copy; 2026 Aarav Sharma&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- SECTION 04 -->
+      <section class="lesson-section" id="sec4">
+        <h2>04. Project 2: Student Course Registration Form</h2>
+        <p><strong>Concepts Used:</strong> <code>&lt;form&gt;</code>, <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>, radio buttons, checkboxes, dropdown <code>&lt;select&gt;</code>, and built-in validation.</p>
+        <div class="code-box">
+          <div class="code-header">
+            <span>registration-form.html</span>
+            <button type="button" class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+          </div>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Course Registration Form&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;WEBSHIA Pathshala — Course Registration&lt;/h1&gt;
+    &lt;form action="#" method="post"&gt;
+      &lt;fieldset&gt;
+        &lt;legend&gt;Student Details&lt;/legend&gt;
+
+        &lt;label for="fname"&gt;Full Name:&lt;/label&gt;&lt;br /&gt;
+        &lt;input type="text" id="fname" name="fname" required minlength="3" /&gt;&lt;br /&gt;&lt;br /&gt;
+
+        &lt;label for="email"&gt;Email Address:&lt;/label&gt;&lt;br /&gt;
+        &lt;input type="email" id="email" name="email" required /&gt;&lt;br /&gt;&lt;br /&gt;
+
+        &lt;label for="course"&gt;Select Course:&lt;/label&gt;&lt;br /&gt;
+        &lt;select id="course" name="course"&gt;
+          &lt;option value="html"&gt;HTML5 Complete Course&lt;/option&gt;
+          &lt;option value="css"&gt;CSS3 Modern Design&lt;/option&gt;
+          &lt;option value="js"&gt;JavaScript Basics&lt;/option&gt;
+        &lt;/select&gt;&lt;br /&gt;&lt;br /&gt;
+
+        &lt;p&gt;Preferred Mode:&lt;/p&gt;
+        &lt;input type="radio" id="online" name="mode" value="online" checked /&gt;
+        &lt;label for="online"&gt;Online&lt;/label&gt;
+        &lt;input type="radio" id="offline" name="mode" value="offline" /&gt;
+        &lt;label for="offline"&gt;Offline&lt;/label&gt;&lt;br /&gt;&lt;br /&gt;
+
+        &lt;input type="checkbox" id="agree" required /&gt;
+        &lt;label for="agree"&gt;I confirm all details are correct.&lt;/label&gt;&lt;br /&gt;&lt;br /&gt;
+
+        &lt;button type="submit"&gt;Submit Application&lt;/button&gt;
+      &lt;/fieldset&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- SECTION 05 -->
+      <section class="lesson-section" id="sec5">
+        <h2>05. Project 3: Weekly Study Timetable</h2>
+        <p><strong>Concepts Used:</strong> <code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>colspan</code>, and <code>rowspan</code>.</p>
+        <div class="code-box">
+          <div class="code-header">
+            <span>timetable.html</span>
+            <button type="button" class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+          </div>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Weekly Study Timetable&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Web Development Study Timetable&lt;/h1&gt;
+    &lt;table border="1" cellpadding="10"&gt;
+      &lt;caption&gt;Daily 2-Hour Practice Schedule&lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Day&lt;/th&gt;
+          &lt;th&gt;Morning (8–9 AM)&lt;/th&gt;
+          &lt;th&gt;Evening (6–7 PM)&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Monday&lt;/td&gt;
+          &lt;td&gt;HTML Tags Revision&lt;/td&gt;
+          &lt;td&gt;Portfolio Project&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Wednesday&lt;/td&gt;
+          &lt;td&gt;Forms &amp; Inputs&lt;/td&gt;
+          &lt;td&gt;Registration Form Build&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Sunday&lt;/td&gt;
+          &lt;td colspan="2"&gt;Full Week Revision &amp; Mini Quiz&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- SECTION 06 -->
+      <section class="lesson-section" id="sec6">
+        <h2>06. Project 4: Product Landing Page</h2>
+        <p><strong>Concepts Used:</strong> <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>, pricing details, and call-to-action links.</p>
+        <div class="code-box">
+          <div class="code-header">
+            <span>product-landing.html</span>
+            <button type="button" class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+          </div>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;SmartFocus Desk Lamp | Product Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;SmartFocus LED Study Lamp&lt;/h1&gt;
+    &lt;p&gt;Eye-care lighting designed for students and coders.&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;figure&gt;
+      &lt;img src="lamp.jpg" alt="SmartFocus LED Study Lamp on desk" width="260" /&gt;
+      &lt;figcaption&gt;3 Brightness Modes &amp; USB-C Fast Charging&lt;/figcaption&gt;
+    &lt;/figure&gt;
+
+    &lt;section&gt;
+      &lt;h2&gt;Key Features&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Zero screen glare technology&lt;/li&gt;
+        &lt;li&gt;12-hour rechargeable battery backup&lt;/li&gt;
+        &lt;li&gt;Flexible 360-degree neck&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+      &lt;h2&gt;Frequently Asked Questions&lt;/h2&gt;
+      &lt;details&gt;
+        &lt;summary&gt;Does it include a charging cable?&lt;/summary&gt;
+        &lt;p&gt;Yes, a 1.5m USB-C cable is included inside the box.&lt;/p&gt;
+      &lt;/details&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Price: &amp;#8377;1,299 | &lt;a href="#order"&gt;Order Now&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </section>
+      <!-- SECTION 07 -->
+      <section class="lesson-section" id="sec7">
+        <h2>07. Common Beginner Mistakes to Avoid</h2>
+        <ul>
+          <li><strong>Missing Closing Tags:</strong> Always close tags like <code>&lt;/p&gt;</code>, <code>&lt;/div&gt;</code>, and <code>&lt;/section&gt;</code> properly so the layout never breaks.</li>
+          <li><strong>Multiple &lt;h1&gt; Tags:</strong> Use <code>&lt;h1&gt;</code> once for the main page title; use <code>&lt;h2&gt;</code> and <code>&lt;h3&gt;</code> for subheadings.</li>
+          <li><strong>Empty alt Attribute on Content Images:</strong> Search engines and screen readers rely on <code>alt="description"</code> to understand what an image shows.</li>
+          <li><strong>Using &lt;br&gt; for Layout Spacing:</strong> Avoid stacking multiple <code>&lt;br&gt;</code> tags to create gaps; use semantic sections and CSS margins instead.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 08 -->
+      <section class="lesson-section" id="sec8">
+        <h2>08. Quick Practice Quiz</h2>
+        <div class="quiz-item">
+          <p>Q1. Which HTML5 tag is best for the main unique content of a webpage?</p>
+          <details>
+            <summary>Show Answer</summary>
+            <p style="margin-top:6px; font-weight:400;"><code>&lt;main&gt;</code> — Every page should have one <code>&lt;main&gt;</code> landmark wrapping its core content.</p>
+          </details>
+        </div>
+
+        <div class="quiz-item">
+          <p>Q2. Which attribute makes an input field mandatory before form submission?</p>
+          <details>
+            <summary>Show Answer</summary>
+            <p style="margin-top:6px; font-weight:400;"><code>required</code> — Example: <code>&lt;input type="email" required /&gt;</code>.</p>
+          </details>
+        </div>
+
+        <div class="quiz-item">
+          <p>Q3. Which attribute merges two columns horizontally inside an HTML table?</p>
+          <details>
+            <summary>Show Answer</summary>
+            <p style="margin-top:6px; font-weight:400;"><code>colspan="2"</code> — Used on <code>&lt;td&gt;</code> or <code>&lt;th&gt;</code> cells.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 09 -->
+      <section class="lesson-section" id="sec9">
+        <h2>09. Project Completion Checklist</h2>
+        <p>Tick each item as you complete your practice:</p>
+        <div class="checklist-box">
+          <label><input type="checkbox" /> Built Project 1 (Personal Portfolio) with semantic HTML5 tags</label>
+          <label><input type="checkbox" /> Built Project 2 (Registration Form) with labels and validation</label>
+          <label><input type="checkbox" /> Built Project 3 (Study Timetable) using thead, tbody, and colspan</label>
+          <label><input type="checkbox" /> Built Project 4 (Product Landing Page) with figure and details tags</label>
+        </div>
+      </section>
+
+      <!-- SECTION 10 -->
+      <section class="lesson-section" id="sec10">
+        <h2>10. What Next After HTML?</h2>
+        <p>HTML builds the skeleton and structure of every website. Now that you can create clean, semantic, and SEO-friendly HTML5 pages, your next step is <strong>CSS3 (Cascading Style Sheets)</strong> to control colors, fonts, Flexbox, Grid layouts, animations, and mobile responsiveness.</p>
+      </section>
+
+      <!-- CONGRATULATIONS CARD -->
+      <section class="congrats-card">
+        <div class="congrats-icon">🏆</div>
+        <h2>Congratulations! HTML Course Completed!</h2>
+        <p>
+          You have successfully completed Topic 15: Revision &amp; Mini Projects and built 4 real HTML5 projects. Keep practising and get ready to start CSS!
+        </p>
+      </section>
+
+      <!-- BOTTOM TOPIC NAVIGATION -->
+      <nav class="bottom-nav" aria-label="Lesson navigation">
+        <a href="html-meta-seo.html">&larr; Previous Topic</a>
+        <a href="index.html">All Topics</a>
+      </nav>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 WEBSHIA Pathshala. All Rights Reserved.</p>
+    <p>Learn &bull; Create &bull; Grow</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      themeToggle.textContent = "☀️ Light";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      themeToggle.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    });
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("progressBar").style.width = progress + "%";
+    });
+
+    const lessonSearch = document.getElementById("lessonSearch");
+    const tocLinks = document.querySelectorAll(".toc-link");
+    lessonSearch.addEventListener("input", () => {
+      const query = lessonSearch.value.toLowerCase().trim();
+      tocLinks.forEach((link) => {
+        link.style.display = link.textContent.toLowerCase().includes(query) ? "block" : "none";
+      });
+    });
+
+    function copyCode(btn) {
+      const code = btn.closest(".code-box").querySelector("code").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const oldText = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = oldText), 1500);
+      });
+    }
+  </script>
+</body>
+</html>

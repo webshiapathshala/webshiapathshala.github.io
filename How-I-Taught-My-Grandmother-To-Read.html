@@ -61,33 +61,26 @@
 
 
 <body>
-    
-  <!-- HEADER -->
-  <header class="site-header">
-
-    <a href="index.html" class="logo">
-      <img src="logo1.png" alt="WEBSHIA Pathshala Logo">
-      <span>WEBSHIA <b>Pathshala</b></span>
+  <header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="WEBSHIA Pathshala Logo" />
+      <span>WEBSHIA Pathshala</span>
     </a>
-
-    <div class="header-actions">
-      <button class="theme-toggle" id="themeToggle" type="button"
-        aria-label="Switch to dark mode">🌙</button>
-
-      <button class="menu-btn" id="menuBtn" type="button"
+    <div class="header-btns">
+      <a href="index.html" class="pill-btn">⌂ Home</a>
+      <button id="themeToggle" type="button" class="pill-btn theme-btn">🌙 Dark</button
+       <button class="menu-btn" id="menuBtn" type="button"
         aria-label="Open navigation menu">☰</button>
     </div>
-
-    <nav class="nav-links" id="navLinks">
+  </div>
+  <nav class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
 
       <div class="dropdown">
         <button class="drop-btn" type="button">Chapters ▾</button>
-
         <div class="dropdown-content">
-          <a href="How-I-Taught-My-Grandmother-To-Read.html">
-            How I Taught My Grandmother to Read
-          </a>
+          <a href="How-I-Taught-My-Grandmother-To-Read.html">How I Taught My Grandmother to Read</a>
           <a href="Bharat-Our-Land.html">Bharat Our Land</a>
           <a href="The-Pot-Maker.html">The Pot Maker</a>
           <a href="Gifts-Of-Grace.html">Gifts of Grace</a>
@@ -100,8 +93,10 @@
       <a href="contact.html">Contact</a>
       <a href="privacy-policy.html">Privacy Policy</a>
     </nav>
+</header>
 
-  </header>
+    
+
   
 <nav class="breadcrumb" aria-label="Breadcrumb">
   <a href="index.html">Home</a>
