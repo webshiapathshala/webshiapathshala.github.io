@@ -23,6 +23,54 @@
   </script>
 
   <style>
+          /* ===== HERO ===== */
+
+    .hero {
+      padding: 40px 8% 65px;
+      display: flex;
+      flex-direction: column;    /* बैनर को ऊपर और टेक्स्ट को नीचे रखेगा */
+      align-items: center;       /* सब कुछ बीच में (Center) अलाइन करेगा */
+      text-align: center;        /* टेक्स्ट को भी सेंटर में लाएगा */
+      gap: 35px;
+      background:
+        radial-gradient(circle at 50% 15%, #fff0c8 0, transparent 45%),
+        var(--surface, #fffaf0);
+    }
+
+    .hero-banner-box {
+      width: 100%;               /* पूरी स्क्रीन की चौड़ाई लेगा */
+      max-width: 1100px;         /* बड़े मॉनिटर पर बहुत ज्यादा न फैले इसके लिए लिमिट */
+      aspect-ratio: 16 / 7;      /* लैपटॉप स्क्रीन पर स्लिम और प्रोफेशनल बैनर लुक */
+      background: #0d0d0d;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(201, 154, 50, 0.22);
+    }
+
+    .hero-banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;         /* इमेज पूरे बॉक्स में बिना किसी खाली जगह के फिट होगी */
+    }
+    body.dark-mode .hero {
+      background:
+        radial-gradient(circle at 10% 20%, #3a3020 0, transparent 35%),
+        #202020;
+    }
+    
+
+
+    .hero-content {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+     .hero-banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     :root {
       --primary: #c99a32;
       --primary-dark: #a87916;
@@ -543,9 +591,10 @@
     <div class="header-inner">
 
       <a href="index.html" class="logo">
-        <img src="logo1.png" alt="WEBSHIA Pathshala Logo">
+        <img src="logo.png" alt="WEBSHIA Pathshala Logo">
         <span>WEBSHIA Pathshala</span>
       </a>
+      
 
       <div class="header-actions">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
@@ -578,12 +627,16 @@
       </nav>
 
     </div>
-  </header>
+    </header>
+  
 
   <main>
 
     <!-- CONTACT HERO -->
-    <section class="contact-hero">
+    <section class="hero">
+        <div class="hero-banner-box">
+        <img src="logo2.png" alt="WEBSHIA Pathshala Banner">
+      </div>
       <span class="eyebrow">WE ARE HERE TO LISTEN</span>
 
       <h1>Get in <span>Touch</span></h1>
