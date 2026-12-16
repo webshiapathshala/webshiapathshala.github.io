@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>C Variables and Data Types | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn C programming variables, data types, constants, declaration, initialization and practical examples.">
+<meta name="keywords" content="C variables, C data types, C programming tutorial, int float char, WEBSHIA Pathshala">
+<meta name="author" content="WEBSHIA Pathshala">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#c99a32">
+
+<link rel="canonical" href="https://webshiapathshala.github.io/c-variables.html">
+<link rel="icon" href="logo.png">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="C Variables and Data Types | WEBSHIA Pathshala">
+<meta property="og:description" content="Learn variables and data types in C programming with examples and practice.">
+<meta property="og:url" content="https://webshiapathshala.github.io/c-variables.html">
+<meta property="og:image" content="https://webshiapathshala.github.io/logo.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "C Programming - Variables and Data Types",
+  "description": "Learn variables, data types and constants in C programming.",
+  "learningResourceType": "Lesson",
+  "educationalLevel": "Beginner",
+  "isAccessibleForFree": true,
+  "inLanguage": ["en", "hi"],
+  "provider": {
+    "@type": "Organization",
+    "name": "WEBSHIA Pathshala",
+    "url": "https://webshiapathshala.github.io/"
+  }
+}
+</script>
+
+<style>
+:root {
+  --gold: #c99a32;
+  --gold-dark: #a87916;
+  --gold-light: #fff4d8;
+  --bg: #fff;
+  --surface: #fff;
+  --text: #222;
+  --muted: #777;
+  --border: #eaeaea;
+  --header: #fff;
+}
+
+body.dark-mode {
+  --bg: #151515;
+  --surface: #202020;
+  --text: #f2f2f2;
+  --muted: #bdbdbd;
+  --border: #383838;
+  --header: #1c1c1c;
+  --gold-light: #382f1d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  max-width: 900px;
+  margin: auto;
+  padding: 9px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.brand img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-actions button {
+  border: none;
+  background: var(--gold-light);
+  color: var(--text);
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.nav-actions .home-btn {
+  background: var(--gold);
+  color: white;
+}
+
+.container {
+  max-width: 850px;
+  padding: 18px 15px;
+  margin: auto;
+}
+
+.breadcrumb {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.breadcrumb a {
+  color: var(--gold-dark);
+  text-decoration: none;
+}
+
+.lesson-heading {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 17px;
+}
+
+.lesson-label {
+  color: var(--gold-dark);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.lesson-heading h1 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin: 7px 0;
+}
+
+.lesson-heading p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.progress-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px;
+  margin-bottom: 20px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.progress-track {
+  height: 7px;
+  background: var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  transition: width .3s;
+}
+
+.lesson-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+
+.lesson-section h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.lesson-section h3 {
+  font-size: 14px;
+  margin: 15px 0 6px;
+}
+
+.lesson-section p,
+.lesson-section li {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lesson-section ul,
+.lesson-section ol {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.highlight {
+  background: var(--gold-light);
+  border-left: 3px solid var(--gold);
+  padding: 11px;
+  border-radius: 5px;
+  margin: 12px 0;
+  font-size: 12px;
+}
+
+.code-box {
+  background: #171717;
+  color: #f2f2f2;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 10px 0;
+  overflow-x: auto;
+  position: relative;
+}
+
+.code-box pre {
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre;
+}
+
+.copy-btn {
+  background: var(--gold);
+  color: white;
+  border: none;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  cursor: pointer;
+  margin-bottom: 9px;
+}
+
+.example-output {
+  background: var(--gold-light);
+  padding: 10px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 12px;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--border);
+  padding: 9px;
+  text-align: left;
+}
+
+.data-table th {
+  background: var(--gold-light);
+  color: var(--text);
+}
+
+.quiz-question {
+  border-bottom: 1px solid var(--border);
+  padding: 13px 0;
+}
+
+.quiz-question p {
+  color: var(--text);
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.quiz-question label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 4px 0;
+}
+
+.quiz-question input {
+  accent-color: var(--gold);
+  margin-right: 6px;
+}
+
+.action-btn {
+  background: var(--gold);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.lesson-nav a {
+  text-decoration: none;
+  color: var(--gold-dark);
+  background: var(--gold-light);
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+}
+
+@media(max-width:480px) {
+  .brand {font-size:12px}
+  .brand img {width:28px;height:28px}
+  .nav-actions button {padding:7px 6px;font-size:10px}
+  .lesson-heading h1 {font-size:21px}
+  .lesson-section {padding:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <div>WEBSHIA <span>Pathshala</span></div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="home-btn" onclick="location.href='c-programming.html'">Home</button>
+      <button onclick="changeFont(-1)">A−</button>
+      <button onclick="changeFont(1)">A+</button>
+      <button onclick="toggleTheme()" id="themeBtn">🌙</button>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+  <div class="breadcrumb">
+    <a href="c-programming.html">C Programming</a> ›
+    <a href="c-getting-started.html">Module 02</a> ›
+    Module 03
+  </div>
+
+  <section class="lesson-heading">
+    <div class="lesson-label">C PROGRAMMING • MODULE 03</div>
+    <h1>Variables and Data Types in C</h1>
+    <p>
+      Learn how to store information in C programs
+      using variables, data types and constants.
+    </p>
+  </section>
+
+  <section class="progress-card">
+    <div class="progress-top">
+      <strong>Course Progress</strong>
+      <span id="progressText">0% Completed</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
+
+  <section class="lesson-section">
+    <h2>1. What is a Variable?</h2>
+
+    <p>
+      A variable is a named memory location used to store
+      data in a C program. The value stored in a variable
+      can change while the program is running.
+    </p>
+
+    <div class="highlight">
+      <strong>Simple Example:</strong>
+      Think of a variable as a labelled box. The label is
+      the variable name and the value is the information
+      stored inside it.
+    </div>
+
+    <h3>Example</h3>
+
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+      <pre>#include &lt;stdio.h&gt;
+
+int main() {
+    int age = 16;
+
+    printf("Age = %d", age);
+
+    return 0;
+}</pre>
+    </div>
+
+    <div class="example-output">
+      Output:<br>
+      Age = 16
+    </div>
+
+    <p>
+      Here, <strong>age</strong> is the variable name,
+      <strong>int</strong> is its data type and
+      <strong>16</strong> is its value.
+    </p>
+  </section>
+
+  <section class="lesson-section">
+    <h2>2. Declaring a Variable</h2>
+
+    <p>
+      Declaring a variable means telling the compiler
+      its data type and name.
+    </p>
+
+    <div class="highlight">
+      <strong>Syntax:</strong><br>
+      data_type variable_name;
+    </div>
+
+    <h3>Examples</h3>
+
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+      <pre>int age;
+float marks;
+char grade;
+double salary;</pre>
+    </div>
+
+    <h3>Variable Initialization</h3>
+
+    <p>
+      Giving a variable its first value is called
+      initialization.
+    </p>
+
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+      <pre>int age = 16;
+float marks = 85.5;
+char grade = 'A';</pre>
+    </div>
+  </section>
+
+  <section class="lesson-section">
+    <h2>3. Rules for Naming Variables</h2>
+
+    <p>Follow these rules when naming variables in C:</p>
+
+    <ul>
+      <li>A variable name can contain letters, digits and underscores.</li>
+      <li>It cannot start with a digit.</li>
+      <li>Spaces are not allowed.</li>
+      <li>C keywords cannot be used as variable names.</li>
+      <li>Variable names are case-sensitive.</li>
+    </ul>
+
+    <h3>Valid Names</h3>
+    <div class="example-output">
+      age<br>
+      student_marks<br>
+      total1<br>
+      myNumber
+    </div>
+
+    <h3>Invalid Names</h3>
+    <div class="example-output">
+      1age — starts with a digit<br>
+      student marks — contains a space<br>
+      float — keyword
+    </div>
+  </section>
+
+  <section class="lesson-section">
+    <h2>4. Data Types in C</h2>
+
+    <p>
+      A data type tells the compiler what kind of value
+      a variable can store.
+    </p>
+
+    <table class="data-table">
+      <tr>
+        <th>Data Type</th>
+        <th>Use</th>
+        <th>Example</th>
+      </tr>
+      <tr>
+        <td>int</td>
+        <td>Whole numbers</td>
+        <td>25</td>
+      </tr>
+      <tr>
+        <td>float</td>
+        <td>Decimal numbers</td>
+        <td>85.5f</td>
+      </tr>
+      <tr>
+        <td>char</td>
+        <td>Single character</td>
+        <td>'A'</td>
+      </tr>
+      <tr>
+        <td>double</td>
+        <td>Decimal values with greater precision</td>
+        <td>123.456</td>
+      </tr>
+    </table>
+
+    <div class="highlight">
+      Note: The exact size and range of C data types
+      depend on the compiler and platform.
+    </div>
+  </section>
+
+  <section class="lesson-section">
+    <h2>5. Using Data Types in a Program</h2>
+
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+      <pre>#include &lt;stdio.h&gt;
+
+int main() {
+    int age = 16;
+    float marks = 85.5f;
+    char grade = 'A';
+    double price = 125.75;
+
+    printf("Age: %d\n", age);
+    printf("Marks: %.2f\n", marks);
+    printf("Grade: %c\n", grade);
+    printf("Price: %.2lf\n", price);
+
+    return 0;
+}</pre>
+    </div>
+
+    <div class="example-output">
+      Output:<br>
+      Age: 16<br>
+      Marks: 85.50<br>
+      Grade: A<br>
+      Price: 125.75
+    </div>
+  </section>
+</main>
+
+<main class="container">
+
+  <section class="lesson-section">
+    <h2>6. Constants in C</h2>
+
+    <p>
+      A constant is a value that should not be changed
+      during the program's execution.
+    </p>
+
+    <p>
+      In C, we can use the <strong>const</strong> keyword
+      to declare a variable whose value should not be
+      modified after initialization.
+    </p>
+
+    <h3>Example</h3>
+
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+      <pre>#include &lt;stdio.h&gt;
+
+int main() {
+    const float PI = 3.14f;
+
+    printf("PI = %.2f", PI);
+
+    return 0;
+}</pre>
+    </div>
+
+    <div class="example-output">
+      Output:<br>
+      PI = 3.14
+    </div>
+  </section>
+
+  <section class="lesson-section">
+    <h2>7. Taking Input Using scanf()</h2>
+
+    <p>
+      The <strong>scanf()</strong> function is used to
+      take input from the user.
+    </p>
+
+    <h3>Example: Taking Age as Input</h3>
+
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+      <pre>#include &lt;stdio.h&gt;
+
+int main() {
+    int age;
+
+    printf("Enter your age: ");
+    scanf("%d", &amp;age);
+
+    printf("Your age is %d", age);
+
+    return 0;
+}</pre>
+    </div>
+
+    <div class="example-output">
+      Example Input: 16<br>
+      Output:<br>
+      Enter your age: 16<br>
+      Your age is 16
+    </div>
+
+    <div class="highlight">
+      Remember: In this example, &amp;age gives scanf()
+      the address of the variable where the input
+      value should be stored.
+    </div>
+  </section>
+
+  <section class="lesson-section">
+    <h2>8. Format Specifiers</h2>
+
+    <p>
+      Format specifiers tell printf() and scanf()
+      what kind of data is being used.
+    </p>
+
+    <table class="data-table">
+      <tr>
+        <th>Specifier</th>
+        <th>Data Type</th>
+      </tr>
+      <tr>
+        <td>%d</td>
+        <td>int</td>
+      </tr>
+      <tr>
+        <td>%f</td>
+        <td>float (printf)</td>
+      </tr>
+      <tr>
+        <td>%c</td>
+        <td>char</td>
+      </tr>
+      <tr>
+        <td>%lf</td>
+        <td>double (scanf)</td>
+      </tr>
+      <tr>
+        <td>%s</td>
+        <td>String (character array)</td>
+      </tr>
+    </table>
+
+    <div class="highlight">
+      Note: For printf(), %f is used to print a double
+      value as well. In scanf(), use %lf for double.
+    </div>
+  </section>
+
+  <section class="lesson-section">
+    <h2>9. Quick Revision</h2>
+
+    <ul>
+      <li>Variable stores data in a program.</li>
+      <li>Declaration tells the compiler the variable's type and name.</li>
+      <li>Initialization gives a variable its first value.</li>
+      <li>int stores whole numbers.</li>
+      <li>float and double store decimal values.</li>
+      <li>char stores a single character.</li>
+      <li>const is used to declare a non-modifiable variable.</li>
+      <li>scanf() takes input from the user.</li>
+    </ul>
+  </section>
+
+  <section class="lesson-section" id="quiz">
+    <h2>10. Test Your Knowledge</h2>
+    <p>Choose the correct answer for each question.</p>
+
+    <form id="quizForm">
+
+      <div class="quiz-question">
+        <p>Q1. Which data type is used for whole numbers?</p>
+        <label><input type="radio" name="q1" value="a"> float</label>
+        <label><input type="radio" name="q1" value="b"> int</label>
+        <label><input type="radio" name="q1" value="c"> char</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>Q2. Which symbol is used to get a variable's address?</p>
+        <label><input type="radio" name="q2" value="a"> *</label>
+        <label><input type="radio" name="q2" value="b"> #</label>
+        <label><input type="radio" name="q2" value="c"> &amp;</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>Q3. Which keyword is used to declare a constant?</p>
+        <label><input type="radio" name="q3" value="a"> const</label>
+        <label><input type="radio" name="q3" value="b"> change</label>
+        <label><input type="radio" name="q3" value="c"> fixed</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>Q4. Which data type stores a single character?</p>
+        <label><input type="radio" name="q4" value="a"> int</label>
+        <label><input type="radio" name="q4" value="b"> char</label>
+        <label><input type="radio" name="q4" value="c"> double</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>Q5. Which function is used to take input?</p>
+        <label><input type="radio" name="q5" value="a"> printf()</label>
+        <label><input type="radio" name="q5" value="b"> main()</label>
+        <label><input type="radio" name="q5" value="c"> scanf()</label>
+      </div>
+
+      <button type="submit" class="action-btn">
+        Submit Quiz
+      </button>
+
+    </form>
+
+    <div id="quizResult" class="highlight" style="display:none"></div>
+  </section>
+
+  <section class="lesson-section">
+    <h2>11. Lesson Completed?</h2>
+    <p>
+      Complete this lesson and its quiz to mark
+      Module 03 as completed.
+    </p>
+
+    <button class="action-btn" id="completeBtn" onclick="completeLesson()">
+      Mark Lesson as Completed ✓
+    </button>
+
+    <p id="completeMessage" style="margin-top:10px"></p>
+  </section>
+
+  <div class="lesson-nav">
+    <a href="c-getting-started.html">← Previous Topic</a>
+    <a href="c-functions.html">Next Topic →</a>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 WEBSHIA Pathshala. Learn. Explore. Grow.
+</footer>
+
+<script>
+/* FONT SIZE */
+let fontSize = 14;
+
+function changeFont(change) {
+  fontSize = Math.max(12, Math.min(20, fontSize + change));
+  document.body.style.fontSize = fontSize + "px";
+}
+
+/* THEME */
+function applyTheme() {
+  const theme = localStorage.getItem("webshia-theme") || "light";
+
+  document.body.classList.toggle("dark-mode", theme === "dark");
+
+  document.getElementById("themeBtn").textContent =
+    theme === "dark" ? "☀️" : "🌙";
+}
+
+function toggleTheme() {
+  const current = localStorage.getItem("webshia-theme") || "light";
+
+  localStorage.setItem(
+    "webshia-theme",
+    current === "dark" ? "light" : "dark"
+  );
+
+  applyTheme();
+}
+
+/* COPY CODE */
+function copyCode(button) {
+  const code = button.parentElement.querySelector("pre").innerText;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(code).then(() => {
+      button.textContent = "Copied!";
+      setTimeout(() => button.textContent = "Copy Code", 1500);
+    }).catch(() => {
+      button.textContent = "Copy failed";
+    });
+  } else {
+    const temp = document.createElement("textarea");
+    temp.value = code;
+    document.body.appendChild(temp);
+    temp.select();
+
+    try {
+      document.execCommand("copy");
+      button.textContent = "Copied!";
+    } catch (error) {
+      button.textContent = "Copy failed";
+    }
+
+    temp.remove();
+    setTimeout(() => button.textContent = "Copy Code", 1500);
+  }
+}
+
+/* PROGRESS */
+const progressKey = "webshia-c-progress";
+
+function getCompleted() {
+  try {
+    const data = JSON.parse(localStorage.getItem(progressKey)) || [];
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function updateProgress() {
+  const completed = getCompleted().filter(
+    (value, index, array) =>
+      Number.isInteger(value) &&
+      value >= 1 &&
+      value <= 12 &&
+      array.indexOf(value) === index
+  );
+
+  const percent = Math.round((completed.length / 12) * 100);
+
+  document.getElementById("progressFill").style.width =
+    percent + "%";
+
+  document.getElementById("progressText").textContent =
+    percent + "% Completed";
+}
+
+function completeLesson() {
+  const completed = getCompleted();
+
+  if (!completed.includes(3)) {
+    completed.push(3);
+  }
+
+  localStorage.setItem(progressKey, JSON.stringify(completed));
+
+  document.getElementById("completeMessage").textContent =
+    "Module 03 completed successfully!";
+
+  document.getElementById("completeBtn").textContent =
+    "Lesson Completed ✓";
+
+  updateProgress();
+}
+
+/* QUIZ */
+let quizPassed = false;
+
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const answers = {
+    q1: "b",
+    q2: "c",
+    q3: "a",
+    q4: "b",
+    q5: "c"
+  };
+
+  let score = 0;
+  let attempted = 0;
+
+  for (const question in answers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (selected) {
+      attempted++;
+      if (selected.value === answers[question]) {
+        score++;
+      }
+    }
+  }
+
+  const result = document.getElementById("quizResult");
+  result.style.display = "block";
+
+  if (attempted < 5) {
+    result.textContent = "Please answer all 5 questions first.";
+    quizPassed = false;
+    return;
+  }
+
+  result.textContent = "Your Score: " + score + " / 5";
+
+  if (score >= 4) {
+    result.textContent += " — Excellent! Quiz passed.";
+    quizPassed = true;
+  } else {
+    result.textContent += " — Revise the lesson and try again.";
+    quizPassed = false;
+  }
+});
+
+applyTheme();
+updateProgress();
+</script>
+
+</body>
+</html>
+

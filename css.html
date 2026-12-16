@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>CSS Course for Beginners to Advanced | WEBSHIA Pathshala</title>
+
+  <meta name="description"
+    content="Learn CSS from beginner to advanced with easy lessons, practical examples, selectors, colors, layouts, Flexbox, Grid, responsive design and CSS projects at WEBSHIA Pathshala.">
+
+  <meta name="keywords"
+    content="CSS course, learn CSS, CSS tutorials, CSS for beginners, CSS lessons, CSS Flexbox, CSS Grid, responsive web design, WEBSHIA Pathshala">
+
+  <meta name="author" content="WEBSHIA Pathshala">
+
+  <meta name="robots" content="index, follow">
+
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="canonical"
+    href="https://webshiapathshala.github.io/css.html">
+
+  <link rel="icon" type="image/png"
+    href="https://webshiapathshala.github.io/logo.png">
+
+  <link rel="apple-touch-icon"
+    href="https://webshiapathshala.github.io/logo.png">
+
+  <!-- OPEN GRAPH -->
+  <meta property="og:type" content="website">
+
+  <meta property="og:title"
+    content="Learn CSS from Beginner to Advanced | WEBSHIA Pathshala">
+
+  <meta property="og:description"
+    content="Master CSS with easy lessons, practical examples and projects. Learn styling, layouts, animations and responsive web design.">
+
+  <meta property="og:url"
+    content="https://webshiapathshala.github.io/css.html">
+
+  <meta property="og:site_name"
+    content="WEBSHIA Pathshala">
+
+  <meta property="og:image"
+    content="https://webshiapathshala.github.io/logo.png">
+
+  <meta property="og:image:alt"
+    content="WEBSHIA Pathshala Logo">
+
+  <!-- TWITTER CARD -->
+  <meta name="twitter:card" content="summary">
+
+  <meta name="twitter:title"
+    content="CSS Course | WEBSHIA Pathshala">
+
+  <meta name="twitter:description"
+    content="Learn CSS step by step with practical lessons and projects.">
+
+  <meta name="twitter:image"
+    content="https://webshiapathshala.github.io/logo.png">
+
+  <!-- WEBSITE SCHEMA -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://webshiapathshala.github.io/#website",
+        "name": "WEBSHIA Pathshala",
+        "alternateName": [
+          "WEBSHIA",
+          "webshiapathshala.github.io"
+        ],
+        "url": "https://webshiapathshala.github.io/"
+      },
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://webshiapathshala.github.io/#organization",
+        "name": "WEBSHIA Pathshala",
+        "url": "https://webshiapathshala.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://webshiapathshala.github.io/logo.png"
+        }
+      },
+      {
+        "@type": "Course",
+        "@id": "https://webshiapathshala.github.io/css.html#course",
+        "name": "CSS Course for Beginners to Advanced",
+        "description": "Learn CSS from the basics to advanced concepts, including selectors, colors, typography, box model, Flexbox, Grid, responsive design, animations and practical projects.",
+        "url": "https://webshiapathshala.github.io/css.html",
+        "provider": {
+          "@id": "https://webshiapathshala.github.io/#organization"
+        },
+        "inLanguage": [
+          "en",
+          "hi"
+        ],
+        "educationalLevel": "Beginner to Advanced",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webshiapathshala.github.io/css.html#webpage",
+        "url": "https://webshiapathshala.github.io/css.html",
+        "name": "CSS Course | WEBSHIA Pathshala",
+        "description": "Learn CSS through structured lessons and practical examples.",
+        "isPartOf": {
+          "@id": "https://webshiapathshala.github.io/#website"
+        },
+        "about": {
+          "@id": "https://webshiapathshala.github.io/css.html#course"
+        }
+      }
+    ]
+  }
+  </script>
+
+
+<style>
+:root {
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --gold-light:#fff4d8;
+  --bg:#fff;
+  --surface:#fff;
+  --text:#242424;
+  --muted:#777;
+  --border:#eaeaea;
+  --header:#fff;
+  --font-size:15px;
+}
+body.dark-mode {
+  --bg:#151515;
+  --surface:#202020;
+  --text:#f2f2f2;
+  --muted:#bdbdbd;
+  --border:#383838;
+  --header:#1c1c1c;
+  --gold-light:#382d18;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:var(--font-size);
+  line-height:1.6;
+  transition:.2s;
+}
+header{
+  position:sticky;top:0;z-index:100;
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{
+  max-width:1100px;margin:auto;padding:9px 4%;
+  min-height:66px;display:flex;align-items:center;
+  justify-content:space-between;gap:8px;
+}
+.brand{
+  display:flex;align-items:center;gap:8px;
+  text-decoration:none;color:var(--text);
+  font-weight:bold;font-size:15px;
+}
+.brand img{
+  width:40px;height:40px;
+  border-radius:50%;object-fit:cover;
+}
+.brand strong{color:var(--gold)}
+.header-actions{display:flex;gap:3px}
+.header-actions button{
+  border:0;background:transparent;color:var(--text);
+  padding:8px 7px;border-radius:6px;cursor:pointer;
+  font-size:13px;
+}
+.header-actions button:hover{background:var(--gold-light)}
+.container{max-width:1050px;width:92%;margin:auto}
+.breadcrumb{
+  padding:20px 0 12px;
+  color:var(--muted);font-size:13px;
+}
+.breadcrumb a{color:var(--gold-dark);text-decoration:none}
+.hero{
+  padding:25px 0 30px;
+  border-bottom:1px solid var(--border);
+}
+.hero-tag{
+  display:inline-block;background:var(--gold-light);
+  color:var(--gold-dark);padding:5px 11px;
+  border-radius:5px;font-size:11px;
+  font-weight:bold;letter-spacing:1px;
+}
+.hero h1{
+  font-size:clamp(29px,5vw,42px);
+  line-height:1.25;margin:13px 0 10px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);max-width:650px}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.primary-btn,.secondary-btn{
+  display:inline-block;text-decoration:none;
+  border:0;border-radius:7px;padding:11px 18px;
+  font-weight:bold;font-size:13px;cursor:pointer;
+}
+.primary-btn{background:var(--gold);color:white}
+.secondary-btn{background:var(--gold-light);color:var(--gold-dark)}
+.course-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:22px 0;
+}
+.stat-card{
+  border:1px solid var(--border);
+  background:var(--surface);border-radius:9px;
+  padding:15px;text-align:center;
+}
+.stat-card strong{display:block;font-size:21px;color:var(--gold-dark)}
+.stat-card span{font-size:12px;color:var(--muted)}
+.progress-card{
+  padding:17px;border:1px solid var(--border);
+  border-radius:10px;background:var(--surface);
+  margin:22px 0 30px;
+}
+.progress-top{
+  display:flex;justify-content:space-between;
+  gap:10px;font-size:13px;font-weight:bold;margin-bottom:10px;
+}
+.progress-percent{color:var(--gold-dark)}
+.progress-track{
+  height:9px;background:var(--border);
+  border-radius:20px;overflow:hidden;
+}
+.progress-fill{
+  width:0;height:100%;background:var(--gold);
+  border-radius:20px;transition:.3s;
+}
+.progress-caption{font-size:12px;color:var(--muted);margin-top:8px}
+.section-heading{margin:30px 0 17px}
+.section-heading small{
+  color:var(--gold-dark);font-size:11px;
+  font-weight:bold;letter-spacing:1.5px;
+}
+.section-heading h2{font-size:24px;margin:5px 0}
+.section-heading p{font-size:13px;color:var(--muted)}
+.search-box{margin:18px 0}
+.search-box input{
+  width:100%;padding:13px 15px;
+  border:1px solid var(--border);border-radius:8px;
+  outline:none;background:var(--surface);
+  color:var(--text);font-size:14px;
+}
+.search-box input:focus{border-color:var(--gold)}
+.module-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-bottom:35px;
+}
+.module-card{
+  display:block;text-decoration:none;color:var(--text);
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;padding:17px;
+  transition:.2s;
+}
+.module-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--gold);
+}
+.module-number{
+  color:var(--gold-dark);font-size:11px;
+  font-weight:bold;letter-spacing:1px;
+}
+.module-icon{font-size:25px;margin:10px 0 5px}
+.module-card h3{font-size:16px;margin:4px 0}
+.module-card p{
+  color:var(--muted);font-size:12px;
+  line-height:1.6;min-height:40px;
+}
+.module-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-top:13px;
+  padding-top:10px;border-top:1px solid var(--border);
+}
+.module-bottom span{font-size:11px;color:var(--muted)}
+.module-bottom strong{font-size:12px;color:var(--gold-dark)}
+.empty-message{
+  display:none;text-align:center;
+  padding:25px;color:var(--muted);
+}
+.info-box{
+  background:var(--gold-light);
+  border-left:4px solid var(--gold);
+  padding:16px;border-radius:7px;margin:25px 0;
+}
+.info-box p{font-size:13px;color:var(--text)}
+footer{
+  margin-top:40px;background:#171717;
+  color:#eee;text-align:center;
+  padding:25px 12px;font-size:13px;
+}
+footer a{color:#e4b84f;text-decoration:none}
+@media(max-width:800px){
+  .module-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+  .header-inner{padding:8px 3%}
+  .brand{font-size:12px;gap:6px}
+  .brand img{width:36px;height:36px}
+  .header-actions button{padding:7px 5px;font-size:12px}
+  .course-stats{gap:7px}
+  .stat-card{padding:11px 5px}
+  .stat-card strong{font-size:18px}
+  .stat-card span{font-size:10px}
+  .module-grid{grid-template-columns:1fr;gap:11px}
+  .module-card{padding:15px}
+  .section-heading h2{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <div class="header-actions">
+      <button id="homeBtn">Home</button>
+      <button id="fontDecrease">A−</button>
+      <button id="fontIncrease">A+</button>
+      <button id="themeToggle">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="breadcrumb">
+    <a href="index.html">Home</a> ›
+    <a href="index.html#programming">Programming</a> ›
+    <strong>CSS</strong>
+  </div>
+
+  <section class="hero">
+    <span class="hero-tag">WEB DEVELOPMENT · COURSE 02</span>
+
+    <h1>Learn <span>CSS</span> From Beginner to Advanced</h1>
+
+    <p>
+      Master website styling, colours, layouts, responsive design,
+      animations and modern CSS techniques with step-by-step lessons
+      and practical examples.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#modules" class="primary-btn">Explore Lessons →</a>
+      <a href="#progress" class="secondary-btn">View Progress</a>
+    </div>
+  </section>
+
+  <section class="course-stats">
+    <div class="stat-card">
+      <strong>12</strong>
+      <span>Learning Modules</span>
+    </div>
+    <div class="stat-card">
+      <strong>Beginner</strong>
+      <span>Starting Level</span>
+    </div>
+    <div class="stat-card">
+      <strong>Practical</strong>
+      <span>Learning Style</span>
+    </div>
+  </section>
+
+  <section class="progress-card" id="progress">
+    <div class="progress-top">
+      <span>Your CSS Course Progress</span>
+      <span class="progress-percent" id="progressPercent">0%</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <p class="progress-caption" id="progressCaption">
+      0 of 12 modules completed
+    </p>
+  </section>
+
+  <section id="modules">
+
+    <div class="section-heading">
+      <small>YOUR LEARNING PATH</small>
+      <h2>CSS Course Modules</h2>
+      <p>Select a topic to open its complete lesson.</p>
+    </div>
+
+    <div class="search-box">
+      <input type="search" id="moduleSearch"
+        placeholder="Search CSS topic, lesson or concept...">
+    </div>
+
+    <div class="module-grid" id="moduleGrid">
+
+      <a href="css-introduction.html" class="module-card">
+        <span class="module-number">MODULE 01</span>
+        <div class="module-icon">🎨</div>
+        <h3>Introduction to CSS</h3>
+        <p>What is CSS, its history, features and how styling works.</p>
+        <div class="module-bottom"><span>Beginner</span><strong>Explore →</strong></div>
+      </a>
+
+      <a href="css-syntax.html" class="module-card">
+        <span class="module-number">MODULE 02</span>
+        <div class="module-icon">📝</div>
+        <h3>CSS Syntax & Selectors</h3>
+        <p>Rules, selectors, declarations, classes and IDs.</p>
+        <div class="module-bottom"><span>Beginner</span><strong>Explore →</strong></div>
+      </a>
+
+      <a href="css-colors-backgrounds.html" class="module-card">
+        <span class="module-number">MODULE 03</span>
+        <div class="module-icon">🌈</div>
+        <h3>Colors & Backgrounds</h3>
+        <p>Color values, backgrounds, gradients and images.</p>
+        <div class="module-bottom"><span>Beginner</span><strong>Explore →</strong></div>
+      </a>
+
+      <a href="css-text-fonts.html" class="module-card">
+        <span class="module-number">MODULE 04</span>
+        <div class="module-icon">🔤</div>
+        <h3>Text & Fonts</h3>
+        <p>Typography, font properties, alignment and spacing.</p>
+        <div class="module-bottom"><span>Beginner</span><strong>Explore →</strong></div>
+      </a>
+
+      <a href="css-box-model.html" class="module-card">
+        <span class="module-number">MODULE 05</span>
+        <div class="module-icon">📦</div>
+        <h3>CSS Box Model</h3>
+        <p>Content, padding, border, margin and box sizing.</p>
+        <div class="module-bottom"><span>Beginner</span><strong>Explore →</strong></div>
+      </a>
+
+      <a href="css-display-position.html" class="module-card">
+        <span class="module-number">MODULE 06</span>
+        <div class="module-icon">📐</div>
+        <h3>Display & Position</h3>
+        <p>Block, inline, flex basics, position and z-index.</p>
+        <div class="module-bottom"><span>Intermediate</span><strong>Explore →</strong></div>
+      </a>
+
+      <a href="css-flexbox.html" class="module-card">
+        <span class="module-number">MODULE 07</span>
+        <div class="module-icon">↔️</div>
+        <h3>CSS Flexbox</h3>
+        <p>Build flexible layouts with rows, columns and alignment.</p>
+        <div class="module-bottom"><span>Intermediate</span><strong>Explore →</strong></div>
+      </a>
+
+      <a href="css-grid.html" class="module-card">
+        <span class="module-number">MODULE 08</span>
+        <div class="module-icon">▦</div>
+        <h3>CSS Grid</h3>
+        <p>Create powerful two-dimensional layouts.</p>
+        <div class="module-bottom"><span>Intermediate</span><strong>Explore →</strong></div>
+      </a>
+
+      <a href="css-responsive.html" class="module-card">
+        <span class="module-number">MODULE 09</span>
+        <div class="module-icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Media queries and layouts for mobile, tablet and desktop.</p>
+        <div class="module-bottom"><span>Intermediate</span><strong>Explore →</strong></div>
+      </a>
+
+      <a href="css-transitions.html" class="module-card">
+        <span class="module-number">MODULE 10</span>
+        <div class="module-icon">✨</div>
+        <h3>Transitions & Animations</h3>
+        <p>Effects, transforms, transitions and keyframe animations.</p>
+        <div class="module-bottom"><span>Advanced</span><strong>Explore →</strong></div>
+      </a>
+
+      <a href="css-advanced.html" class="module-card">
+        <span class="module-number">MODULE 11</span>
+        <div class="module-icon">⚙️</div>
+        <h3>Advanced CSS</h3>
+        <p>Variables, pseudo-classes, pseudo-elements and more.</p>
+        <div class="module-bottom"><span>Advanced</span><strong>Explore →</strong></div>
+      </a>
+
+      <a href="css-projects.html" class="module-card">
+        <span class="module-number">MODULE 12</span>
+        <div class="module-icon">🚀</div>
+        <h3>Practical Projects</h3>
+        <p>Apply your CSS skills by building real web layouts.</p>
+        <div class="module-bottom"><span>Practice</span><strong>Explore →</strong></div>
+      </a>
+
+    </div>
+
+    <p class="empty-message" id="emptyMessage">
+      No matching CSS topics found.
+    </p>
+
+  </section>
+
+  <div class="info-box">
+    <p>
+      <strong>Learning Tip:</strong> Complete each lesson in order.
+      Read the explanation, try the examples and practise the concepts
+      before moving to the next module.
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 WEBSHIA Pathshala</p>
+  <p>Learn, Explore and Grow.</p>
+  <a href="index.html">Back to Home ↑</a>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  // HOME BUTTON
+  document.getElementById("homeBtn").addEventListener("click", function() {
+    window.location.href = "index.html";
+  });
+
+  // DARK / LIGHT MODE
+  const themeBtn = document.getElementById("themeToggle");
+
+  function updateTheme() {
+    const dark = document.body.classList.contains("dark-mode");
+    themeBtn.textContent = dark ? "☀️" : "🌙";
+  }
+
+  if (localStorage.getItem("webshia-theme") === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+
+  updateTheme();
+
+  themeBtn.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+
+    localStorage.setItem(
+      "webshia-theme",
+      document.body.classList.contains("dark-mode") ? "dark" : "light"
+    );
+
+    updateTheme();
+  });
+
+  // FONT SIZE
+  let fontSize = 15;
+
+  document.getElementById("fontDecrease").addEventListener("click", function() {
+    if (fontSize > 12) {
+      fontSize--;
+      document.documentElement.style.setProperty(
+        "--font-size", fontSize + "px"
+      );
+    }
+  });
+
+  document.getElementById("fontIncrease").addEventListener("click", function() {
+    if (fontSize < 20) {
+      fontSize++;
+      document.documentElement.style.setProperty(
+        "--font-size", fontSize + "px"
+      );
+    }
+  });
+
+  // TOPIC SEARCH
+  const search = document.getElementById("moduleSearch");
+  const cards = document.querySelectorAll(".module-card");
+  const emptyMessage = document.getElementById("emptyMessage");
+
+  search.addEventListener("input", function() {
+    const query = this.value.toLowerCase().trim();
+    let visible = 0;
+
+    cards.forEach(function(card) {
+      const match = card.textContent.toLowerCase().includes(query);
+      card.style.display = match ? "" : "none";
+
+      if (match) visible++;
+    });
+
+    emptyMessage.style.display = visible === 0 ? "block" : "none";
+  });
+
+  // CSS COURSE PROGRESS
+  const progressKey = "webshia-css-progress";
+
+  function getCompleted() {
+    try {
+      const data = JSON.parse(localStorage.getItem(progressKey) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch(error) {
+      return [];
+    }
+  }
+
+  function updateProgress() {
+    const completed = getCompleted();
+    const total = 12;
+    const percent = Math.round((completed.length / total) * 100);
+
+    document.getElementById("progressPercent").textContent =
+      percent + "%";
+
+    document.getElementById("progressFill").style.width =
+      percent + "%";
+
+    document.getElementById("progressCaption").textContent =
+      completed.length + " of " + total + " modules completed";
+  }
+
+  updateProgress();
+
+});
+</script>
+
+</body>
+</html>

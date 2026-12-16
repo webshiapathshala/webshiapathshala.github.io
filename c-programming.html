@@ -490,6 +490,163 @@ body.dark-mode {
     font-size: 11px;
   }
 }
+
+/* C PRACTICE MODE */
+
+.c-practice {
+  max-width: 900px;
+  margin: 45px auto;
+  padding: 25px 0;
+}
+
+.practice-heading {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.practice-tag {
+  color: var(--gold-dark);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.practice-heading h2 {
+  font-size: 26px;
+  margin: 8px 0;
+  color: var(--text);
+}
+
+.practice-heading p,
+.practice-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.editor-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.editor-top {
+  background: #202020;
+  color: #e8c46d;
+  padding: 13px 16px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+#cCode {
+  display: block;
+  width: 100%;
+  min-height: 270px;
+  resize: vertical;
+  padding: 17px;
+  border: 0;
+  outline: none;
+  background: #191919;
+  color: #e8e8e8;
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  tab-size: 4;
+}
+
+.input-label {
+  display: block;
+  padding: 13px 15px 5px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.input-area {
+  display: block;
+  width: calc(100% - 30px);
+  margin: 7px 15px 12px;
+  min-height: 65px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: monospace;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 15px;
+}
+
+.editor-actions button {
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  background: var(--gold);
+  color: white;
+}
+
+#resetCCode {
+  background: var(--gold-light);
+  color: var(--gold-dark);
+}
+
+.output-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 15px;
+  background: var(--gold-light);
+  color: var(--gold-dark);
+  font-size: 13px;
+}
+
+#cOutput {
+  min-height: 100px;
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 15px;
+  background: #191919;
+  color: #b8e6b8;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.practice-note {
+  margin-top: 12px;
+}
+
+@media(max-width:600px) {
+  .c-practice {
+    width: 100%;
+    padding: 20px 0;
+  }
+
+  .practice-heading h2 {
+    font-size: 22px;
+  }
+
+  #cCode {
+    min-height: 240px;
+    font-size: 13px;
+  }
+
+  .editor-actions button {
+    flex: 1;
+    padding: 11px 8px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -563,6 +720,9 @@ body.dark-mode {
           placeholder="Search a topic..."
           aria-label="Search course topics">
       </div>
+      
+
+
 
       <!-- MODULE GRID -->
       <div class="module-grid" id="moduleGrid">
@@ -679,6 +839,55 @@ body.dark-mode {
     </section>
 
   </main>
+  <section class="c-practice" id="c-practice">
+
+  <div class="practice-heading">
+    <span class="practice-tag">INTERACTIVE CODING</span>
+    <h2>C Programming Practice</h2>
+    <p>Write your C code, provide input and run your program.</p>
+  </div>
+
+  <div class="editor-card">
+
+    <div class="editor-top">
+      <span>● main.c</span>
+      <span id="compilerStatus">C Compiler</span>
+    </div>
+
+    <textarea id="cCode" spellcheck="false" autocapitalize="off" autocomplete="off">#include <stdio.h>
+
+int main() {
+    printf("Hello, World!");
+    return 0;
+}</textarea>
+
+    <label class="input-label" for="cInput">
+      Custom Input (stdin)
+    </label>
+
+    <textarea id="cInput" class="input-area"
+      placeholder="Enter input here, for example: 10 20"></textarea>
+
+    <div class="editor-actions">
+      <button id="runCCode" type="button">▶ Run Code</button>
+      <button id="resetCCode" type="button">Reset</button>
+    </div>
+
+    <div class="output-heading">
+      <strong>Program Output</strong>
+      <span id="runStatus">Ready</span>
+    </div>
+
+    <pre id="cOutput">Your program output will appear here...</pre>
+
+  </div>
+
+  <p class="practice-note">
+    Your code is sent to an external compiler service for execution.
+    An internet connection is required.
+  </p>
+
+</section>
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -790,6 +999,146 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const codeBox = document.getElementById("cCode");
+  const inputBox = document.getElementById("cInput");
+  const outputBox = document.getElementById("cOutput");
+  const runButton = document.getElementById("runCCode");
+  const resetButton = document.getElementById("resetCCode");
+  const status = document.getElementById("runStatus");
+  const compilerStatus = document.getElementById("compilerStatus");
+
+  if (!codeBox || !runButton) return;
+
+  const defaultCode = codeBox.value;
+
+  let cCompiler = null;
+
+  // FIND AVAILABLE C COMPILER
+  async function loadCompiler() {
+    if (cCompiler) return cCompiler;
+
+    const response = await fetch(
+      "https://wandbox.org/api/list.json"
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load C compiler.");
+    }
+
+    const compilers = await response.json();
+
+    cCompiler = compilers.find(function (item) {
+      return item.language === "C" &&
+        /^gcc/.test(item.name) &&
+        !item.name.includes("head");
+    });
+
+    if (!cCompiler) {
+      throw new Error("No suitable C compiler found.");
+    }
+
+    compilerStatus.textContent =
+      "GCC " + cCompiler.version;
+
+    return cCompiler;
+  }
+
+  // RUN C PROGRAM
+  runButton.addEventListener("click", async function () {
+
+    const code = codeBox.value.trim();
+
+    if (!code) {
+      outputBox.textContent = "Please write some C code first.";
+      return;
+    }
+
+    runButton.disabled = true;
+    runButton.textContent = "Running...";
+    status.textContent = "Compiling...";
+    outputBox.textContent = "Please wait...";
+
+    try {
+
+      const compiler = await loadCompiler();
+
+      const response = await fetch(
+        "https://wandbox.org/api/compile.json",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            compiler: compiler.name,
+            code: code,
+            stdin: inputBox.value
+          })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Compiler service error: " + response.status);
+      }
+
+      const result = await response.json();
+
+      let output = "";
+
+      if (result.compiler_message) {
+        output += "COMPILER MESSAGE:\n" +
+          result.compiler_message + "\n";
+      }
+
+      if (result.program_message) {
+        output += "\nPROGRAM OUTPUT:\n" +
+          result.program_message;
+      }
+
+      if (result.signal) {
+        output += "\n\nProcess signal: " + result.signal;
+      }
+
+      if (result.status !== undefined && result.status !== 0) {
+        output += "\n\nExit status: " + result.status;
+      }
+
+      outputBox.textContent =
+        output.trim() || "Program executed. No output.";
+
+      status.textContent =
+        result.status === 0 ? "Finished" : "Completed with errors";
+
+    } catch (error) {
+
+      outputBox.textContent =
+        "ERROR:\n" + error.message +
+        "\n\nPlease check your internet connection and try again.";
+
+      status.textContent = "Error";
+
+    } finally {
+
+      runButton.disabled = false;
+      runButton.textContent = "▶ Run Code";
+
+    }
+
+  });
+
+  // RESET
+  resetButton.addEventListener("click", function () {
+    codeBox.value = defaultCode;
+    inputBox.value = "";
+    outputBox.textContent = "Your program output will appear here...";
+    status.textContent = "Ready";
+  });
+
+});
+
 </script>
 
 

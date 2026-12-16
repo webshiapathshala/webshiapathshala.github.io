@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>Introduction to C Programming | WEBSHIA Pathshala</title>
+
+<style>
+:root {
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --gold-light:#fff4d8;
+  --bg:#fff;
+  --surface:#fff;
+  --text:#242424;
+  --muted:#777;
+  --border:#eaeaea;
+  --header:#fff;
+  --font-size:15px;
+}
+
+body.dark-mode {
+  --bg:#151515;
+  --surface:#202020;
+  --text:#f2f2f2;
+  --muted:#bdbdbd;
+  --border:#383838;
+  --header:#1c1c1c;
+  --gold-light:#382d18;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:var(--font-size);
+  line-height:1.7;
+  transition:.2s;
+}
+
+/* HEADER */
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--header);
+  border-bottom:1px solid var(--border);
+}
+
+.header-inner {
+  max-width:1100px;
+  min-height:68px;
+  margin:auto;
+  padding:8px 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:16px;
+  font-weight:bold;
+}
+
+.brand img {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.brand strong {
+  color:var(--gold);
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+
+.header-actions button {
+  border:0;
+  background:transparent;
+  color:var(--text);
+  padding:8px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.header-actions button:hover {
+  background:var(--gold-light);
+}
+
+/* MAIN */
+
+.container {
+  max-width:900px;
+  width:92%;
+  margin:auto;
+}
+
+/* BREADCRUMB */
+
+.breadcrumb {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+  padding:22px 0 12px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.breadcrumb a {
+  color:var(--gold-dark);
+  text-decoration:none;
+}
+
+/* LESSON HERO */
+
+.lesson-hero {
+  padding:28px 0 25px;
+  border-bottom:1px solid var(--border);
+}
+
+.lesson-label {
+  display:inline-block;
+  background:var(--gold-light);
+  color:var(--gold-dark);
+  padding:5px 11px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.lesson-hero h1 {
+  font-size:clamp(27px,5vw,38px);
+  line-height:1.25;
+  margin:15px 0 10px;
+}
+
+.lesson-hero p {
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* PROGRESS */
+
+.progress-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:10px;
+  margin:22px 0;
+}
+
+.progress-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.progress-percent {
+  color:var(--gold-dark);
+}
+
+.progress-track {
+  height:8px;
+  background:var(--border);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:var(--gold);
+  border-radius:20px;
+  transition:width .3s;
+}
+
+.progress-caption {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
+}
+
+/* CONTENT */
+
+.lesson-content {
+  padding:12px 0 35px;
+}
+
+.lesson-section {
+  margin:28px 0;
+  scroll-margin-top:90px;
+}
+
+.lesson-section h2 {
+  font-size:23px;
+  line-height:1.35;
+  margin-bottom:13px;
+  padding-left:12px;
+  border-left:4px solid var(--gold);
+}
+
+.lesson-section h3 {
+  font-size:17px;
+  margin:20px 0 8px;
+}
+
+.lesson-section p {
+  color:var(--muted);
+  margin:9px 0;
+}
+
+.lesson-section ul {
+  padding-left:23px;
+  color:var(--muted);
+  margin:10px 0;
+}
+
+.lesson-section li {
+  margin:7px 0;
+}
+
+.highlight-box {
+  background:var(--gold-light);
+  border-left:4px solid var(--gold);
+  padding:15px;
+  border-radius:7px;
+  margin:17px 0;
+}
+
+.highlight-box p {
+  color:var(--text);
+  margin:0;
+}
+
+/* CODE */
+
+.code-card {
+  background:#191919;
+  color:#f5f5f5;
+  border-radius:9px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.code-heading {
+  padding:10px 14px;
+  background:#292929;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+  color:#e8c46d;
+}
+
+.copy-btn {
+  background:transparent;
+  border:0;
+  color:#e8c46d;
+  cursor:pointer;
+  font-size:12px;
+}
+
+pre {
+  padding:17px;
+  overflow-x:auto;
+  font-size:13px;
+  line-height:1.8;
+}
+
+code {
+  font-family:monospace;
+}
+
+.output-box {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px;
+  margin:12px 0;
+}
+
+.output-box strong {
+  color:var(--gold-dark);
+  display:block;
+  margin-bottom:6px;
+}
+
+.output-box code {
+  color:var(--text);
+}
+
+/* TABLE */
+
+.info-table {
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  font-size:13px;
+}
+
+.info-table th,
+.info-table td {
+  border:1px solid var(--border);
+  padding:11px;
+  text-align:left;
+}
+
+.info-table th {
+  background:var(--gold-light);
+  color:var(--gold-dark);
+}
+
+/* QUIZ */
+
+.question-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:17px;
+  margin:13px 0;
+}
+
+.question-card p {
+  color:var(--text);
+  font-weight:bold;
+}
+
+.question-card label {
+  display:block;
+  color:var(--muted);
+  margin:10px 0;
+  cursor:pointer;
+}
+
+.quiz-btn,
+.complete-btn {
+  border:0;
+  background:var(--gold);
+  color:white;
+  padding:11px 19px;
+  border-radius:7px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+.quiz-result {
+  margin-top:12px;
+  font-size:13px;
+  color:var(--gold-dark);
+}
+
+/* NAVIGATION */
+
+.lesson-navigation {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:30px 0;
+}
+
+.nav-card {
+  display:block;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  text-decoration:none;
+  color:var(--text);
+  background:var(--surface);
+}
+
+.nav-card:last-child {
+  text-align:right;
+}
+
+.nav-card span {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.nav-card strong {
+  color:var(--gold-dark);
+  font-size:13px;
+}
+
+/* FOOTER */
+
+footer {
+  background:#171717;
+  color:#eee;
+  text-align:center;
+  padding:25px 15px;
+  font-size:13px;
+}
+
+footer a {
+  color:#e4b84f;
+  text-decoration:none;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+  .header-inner {
+    padding:8px 3%;
+  }
+
+  .brand {
+    font-size:12px;
+    gap:6px;
+  }
+
+  .brand img {
+    width:36px;
+    height:36px;
+  }
+
+  .header-actions button {
+    padding:7px 5px;
+    font-size:12px;
+  }
+
+  .container {
+    width:92%;
+  }
+
+  .lesson-hero {
+    padding-top:22px;
+  }
+
+  .lesson-section h2 {
+    font-size:20px;
+  }
+
+  .lesson-navigation {
+    gap:8px;
+  }
+
+  .nav-card {
+    padding:11px;
+  }
+
+  .info-table {
+    font-size:12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <div class="header-actions">
+      <button id="homeBtn" type="button">Home</button>
+      <button id="fontDecrease" type="button">A−</button>
+      <button id="fontIncrease" type="button">A+</button>
+      <button id="themeToggle" type="button">🌙</button>
+    </div>
+
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="c-programming.html">C Programming</a>
+    <span>›</span>
+    <span>Module 01</span>
+    <span>›</span>
+    <strong>Introduction to C</strong>
+  </div>
+
+  <!-- HERO -->
+  <section class="lesson-hero">
+    <span class="lesson-label">MODULE 01 · BEGINNER</span>
+
+    <h1>Introduction to C Programming</h1>
+
+    <p>
+      Understand the fundamentals of C language,
+      its history, features, applications and importance
+      in the world of programming.
+    </p>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="progress-card">
+
+    <div class="progress-top">
+      <span>Your Course Progress</span>
+      <span class="progress-percent" id="progressPercent">0%</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <p class="progress-caption" id="progressCaption">
+      0 of 12 modules completed
+    </p>
+
+  </section>
+
+  <!-- LESSON CONTENT -->
+  <article class="lesson-content">
+
+    <!-- SECTION 1 -->
+    <section class="lesson-section" id="what-is-c">
+
+      <h2>1. What is Programming?</h2>
+
+      <p>
+        Programming is the process of writing instructions
+        that tell a computer what to do.
+      </p>
+
+      <p>
+        A computer cannot understand our normal language
+        directly. We use programming languages to communicate
+        with computers and solve different problems.
+      </p>
+
+      <div class="highlight-box">
+        <p>
+          <strong>Definition:</strong>
+          Programming is the process of creating a set of
+          instructions that a computer can execute to perform
+          a specific task.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="lesson-section" id="c-language">
+
+      <h2>2. What is C Language?</h2>
+
+      <p>
+        C is a general-purpose, procedural programming
+        language. It is widely used for system programming,
+        embedded systems and application development.
+      </p>
+
+      <p>
+        C is known for its speed, efficiency and ability
+        to work closely with computer memory.
+      </p>
+
+      <h3>Simple Definition</h3>
+
+      <div class="highlight-box">
+        <p>
+          C is a powerful general-purpose programming
+          language used to develop efficient and
+          high-performance software.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="lesson-section" id="history">
+
+      <h2>3. History of C Language</h2>
+
+      <p>
+        C language was developed by Dennis Ritchie at
+        Bell Laboratories in the early 1970s.
+      </p>
+
+      <p>
+        It was developed to support the development of
+        the UNIX operating system and became one of the
+        most influential programming languages.
+      </p>
+
+      <table class="info-table">
+        <tr>
+          <th>Detail</th>
+          <th>Information</th>
+        </tr>
+        <tr>
+          <td>Language</td>
+          <td>C</td>
+        </tr>
+        <tr>
+          <td>Developer</td>
+          <td>Dennis Ritchie</td>
+        </tr>
+        <tr>
+          <td>Organization</td>
+          <td>Bell Laboratories</td>
+        </tr>
+        <tr>
+          <td>Developed</td>
+          <td>Early 1970s</td>
+        </tr>
+      </table>
+
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="lesson-section" id="features">
+
+      <h2>4. Features of C Language</h2>
+
+      <p>
+        C provides several useful features that make it
+        an important programming language.
+      </p>
+
+      <ul>
+        <li><strong>Simple:</strong> C has a relatively small set of core language features.</li>
+        <li><strong>Fast:</strong> C programs can execute efficiently.</li>
+        <li><strong>Portable:</strong> C programs can be adapted to different platforms.</li>
+        <li><strong>Structured:</strong> Programs can be divided into functions.</li>
+        <li><strong>Extensible:</strong> Programmers can create reusable functions.</li>
+        <li><strong>Memory Control:</strong> C provides pointers for working with memory addresses.</li>
+      </ul>
+
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="lesson-section" id="applications">
+
+      <h2>5. Applications of C Language</h2>
+
+      <p>
+        C is used in many areas of software and technology.
+      </p>
+
+      <ul>
+        <li>Operating systems</li>
+        <li>Embedded systems</li>
+        <li>Device drivers</li>
+        <li>Compilers and interpreters</li>
+        <li>Database systems</li>
+        <li>System utilities</li>
+      </ul>
+
+    </section>
+
+    <!-- SECTION 6 -->
+    <section class="lesson-section" id="first-program">
+
+      <h2>6. Your First C Program</h2>
+
+      <p>
+        Let's understand a simple C program that displays
+        the message Hello, World!
+      </p>
+
+      <div class="code-card">
+        <div class="code-heading">
+          <span>hello.c · C Program</span>
+          <button class="copy-btn" type="button">Copy Code</button>
+        </div>
+
+        <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello, World!");
+    return 0;
+}</code></pre>
+      </div>
+
+      <div class="output-box">
+        <strong>Output</strong>
+        <code>Hello, World!</code>
+      </div>
+
+      <h3>Explanation of the Program</h3>
+
+      <table class="info-table">
+        <tr>
+          <th>Code</th>
+          <th>Explanation</th>
+        </tr>
+        <tr>
+          <td>#include</td>
+          <td>Includes a header file.</td>
+        </tr>
+        <tr>
+          <td>stdio.h</td>
+          <td>Provides standard input/output functions.</td>
+        </tr>
+        <tr>
+          <td>int main()</td>
+          <td>Defines the main function where execution begins.</td>
+        </tr>
+        <tr>
+          <td>printf()</td>
+          <td>Displays output on the screen.</td>
+        </tr>
+        <tr>
+          <td>return 0;</td>
+          <td>Indicates successful program completion.</td>
+        </tr>
+      </table>
+
+    </section>
+
+    <!-- SECTION 7 -->
+    <section class="lesson-section" id="revision">
+
+      <h2>7. Quick Revision</h2>
+
+      <ul>
+        <li>C is a general-purpose programming language.</li>
+        <li>Dennis Ritchie developed C at Bell Laboratories.</li>
+        <li>C was developed in the early 1970s.</li>
+        <li>printf() is used to display output.</li>
+        <li>main() is the entry point of a C program.</li>
+      </ul>
+
+    </section>
+
+    <!-- QUIZ -->
+    <section class="lesson-section" id="quiz">
+
+      <h2>8. Test Your Knowledge</h2>
+
+      <div class="question-card">
+
+        <p>Q1. Who developed the C language?</p>
+
+        <label>
+          <input type="radio" name="q1" value="a">
+          Bjarne Stroustrup
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="b">
+          Dennis Ritchie
+        </label>
+
+        <label>
+          <input type="radio" name="q1" value="c">
+          James Gosling
+        </label>
+
+      </div>
+
+      <div class="question-card">
+
+        <p>Q2. Which function displays output in C?</p>
+
+        <label>
+          <input type="radio" name="q2" value="a">
+          scanf()
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="b">
+          main()
+        </label>
+
+        <label>
+          <input type="radio" name="q2" value="c">
+          printf()
+        </label>
+
+      </div>
+
+      <div class="question-card">
+
+        <p>Q3. Which header file provides printf()?</p>
+
+        <label>
+          <input type="radio" name="q3" value="a">
+          stdio.h
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="b">
+          math.h
+        </label>
+
+        <label>
+          <input type="radio" name="q3" value="c">
+          string.h
+        </label>
+
+      </div>
+
+      <button class="quiz-btn" id="checkQuiz" type="button">
+        Check Answers
+      </button>
+
+      <p class="quiz-result" id="quizResult"></p>
+
+    </section>
+
+    <!-- COMPLETION -->
+    <section class="lesson-section">
+
+      <div class="highlight-box">
+        <h3>Congratulations!</h3>
+        <p>
+          You have reached the end of Introduction to C.
+          Review the concepts and test your knowledge
+          before moving to the next module.
+        </p>
+      </div>
+
+      <button class="complete-btn" id="completeBtn" type="button">
+        ✓ Mark as Completed
+      </button>
+
+      <p id="completionMessage" class="progress-caption"></p>
+
+    </section>
+
+    <!-- NEXT / PREVIOUS -->
+    <div class="lesson-navigation">
+
+      <a href="c-programming.html" class="nav-card">
+        <span>← Previous</span>
+        <strong>Course Home</strong>
+      </a>
+
+      <a href="c-getting-started.html" class="nav-card">
+        <span>Next Lesson →</span>
+        <strong>Getting Started</strong>
+      </a>
+
+    </div>
+
+  </article>
+
+</main>
+
+<footer>
+  <p>© 2026 WEBSHIA Pathshala</p>
+  <p>Learn, Explore and Grow.</p>
+  <a href="c-programming.html">Back to C Programming ↑</a>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  // THEME
+  const themeBtn = document.getElementById("themeToggle");
+
+  if (localStorage.getItem("webshia-theme") === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+
+  function updateThemeIcon() {
+    themeBtn.textContent =
+      document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+  }
+
+  updateThemeIcon();
+
+  themeBtn.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+
+    const dark = document.body.classList.contains("dark-mode");
+
+    localStorage.setItem("webshia-theme", dark ? "dark" : "light");
+    updateThemeIcon();
+  });
+
+  // HOME
+  document.getElementById("homeBtn").addEventListener("click", function() {
+    window.location.href = "c-programming.html";
+  });
+
+  // FONT SIZE
+  let fontSize = 15;
+
+  document.getElementById("fontDecrease").addEventListener("click", function() {
+    if (fontSize > 12) {
+      fontSize--;
+      document.documentElement.style.setProperty("--font-size", fontSize + "px");
+    }
+  });
+
+  document.getElementById("fontIncrease").addEventListener("click", function() {
+    if (fontSize < 20) {
+      fontSize++;
+      document.documentElement.style.setProperty("--font-size", fontSize + "px");
+    }
+  });
+
+  // COPY CODE
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    btn.addEventListener("click", async function() {
+      const code = btn.closest(".code-card").querySelector("code").innerText;
+
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = "Copied!";
+      } catch (error) {
+        btn.textContent = "Copy unavailable";
+      }
+
+      setTimeout(function() {
+        btn.textContent = "Copy Code";
+      }, 1800);
+    });
+  });
+
+  // SHARED COURSE PROGRESS
+  const progressKey = "webshia-c-progress";
+
+  function getCompleted() {
+    try {
+      const data = JSON.parse(localStorage.getItem(progressKey) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function updateProgress() {
+    const completed = getCompleted();
+    const percent = Math.round((completed.length / 12) * 100);
+
+    document.getElementById("progressPercent").textContent = percent + "%";
+    document.getElementById("progressFill").style.width = percent + "%";
+    document.getElementById("progressCaption").textContent =
+      completed.length + " of 12 modules completed";
+
+    const isDone = completed.includes("1");
+    const btn = document.getElementById("completeBtn");
+
+    btn.textContent = isDone ? "✓ Completed — Undo" : "✓ Mark as Completed";
+
+    document.getElementById("completionMessage").textContent =
+      isDone ? "Module 01 is completed. Great work!" : "";
+  }
+
+  document.getElementById("completeBtn").addEventListener("click", function() {
+    const completed = getCompleted();
+    const index = completed.indexOf("1");
+
+    if (index === -1) {
+      completed.push("1");
+    } else {
+      completed.splice(index, 1);
+    }
+
+    localStorage.setItem(progressKey, JSON.stringify(completed));
+    updateProgress();
+  });
+
+  updateProgress();
+
+  // QUIZ
+  document.getElementById("checkQuiz").addEventListener("click", function() {
+    const answers = {
+      q1: "b",
+      q2: "c",
+      q3: "a"
+    };
+
+    let score = 0;
+    let attempted = 0;
+
+    Object.keys(answers).forEach(function(question) {
+      const selected = document.querySelector(
+        'input[name="' + question + '"]:checked'
+      );
+
+      if (selected) {
+        attempted++;
+        if (selected.value === answers[question]) {
+          score++;
+        }
+      }
+    });
+
+const result = document.getElementById("quizResult");
+
+if (attempted < 3) {
+  result.textContent = "Please answer all 3 questions first.";
+} else {
+  result.textContent = "Your Score: " + score + " / 3";
+}
+
+  });
+
+});
+</script>
+
+</body>
+</html>
+
+  

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JavaScript Course for Beginners to Advanced | WEBSHIA Pathshala</title>
+
+<meta name="description" content="Learn JavaScript from beginner to advanced with easy lessons, examples, practice and projects at WEBSHIA Pathshala.">
+<meta name="keywords" content="JavaScript course, learn JavaScript, JavaScript tutorial, JavaScript for beginners, WEBSHIA Pathshala">
+<meta name="author" content="WEBSHIA Pathshala">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#c99a32">
+
+<link rel="canonical" href="https://webshiapathshala.github.io/javascript.html">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="JavaScript Course | WEBSHIA Pathshala">
+<meta property="og:description" content="Learn JavaScript from beginner to advanced with practical lessons and projects.">
+<meta property="og:url" content="https://webshiapathshala.github.io/javascript.html">
+<meta property="og:site_name" content="WEBSHIA Pathshala">
+<meta property="og:image" content="https://webshiapathshala.github.io/logo.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JavaScript Course | WEBSHIA Pathshala">
+<meta name="twitter:description" content="Learn JavaScript with easy lessons and practical examples.">
+<meta name="twitter:image" content="https://webshiapathshala.github.io/logo.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "WEBSHIA Pathshala",
+      "url": "https://webshiapathshala.github.io/"
+    },
+    {
+      "@type": "EducationalOrganization",
+      "name": "WEBSHIA Pathshala",
+      "url": "https://webshiapathshala.github.io/",
+      "logo": "https://webshiapathshala.github.io/logo.png"
+    },
+    {
+      "@type": "Course",
+      "name": "JavaScript Course for Beginners to Advanced",
+      "description": "A structured JavaScript course with lessons, examples, practice and projects.",
+      "provider": {
+        "@type": "Organization",
+        "name": "WEBSHIA Pathshala",
+        "sameAs": "https://webshiapathshala.github.io/"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": ["en", "hi"],
+      "educationalLevel": "Beginner to Advanced"
+    },
+    {
+      "@type": "WebPage",
+      "name": "JavaScript Course",
+      "url": "https://webshiapathshala.github.io/javascript.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "url": "https://webshiapathshala.github.io/"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --gold: #c99a32;
+  --gold-dark: #a87916;
+  --gold-light: #fff4d8;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #222222;
+  --muted: #777777;
+  --border: #eeeeee;
+  --header: #ffffff;
+}
+
+body.dark-mode {
+  --bg: #151515;
+  --surface: #202020;
+  --text: #f2f2f2;
+  --muted: #bdbdbd;
+  --border: #383838;
+  --header: #1c1c1c;
+  --gold-light: #382f1d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  transition: background .2s, color .2s;
+}
+
+header {
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  max-width: 1100px;
+  margin: auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brand img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-actions button {
+  border: none;
+  background: var(--gold-light);
+  color: var(--text);
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nav-actions .home-btn {
+  background: var(--gold);
+  color: white;
+}
+
+.container {
+  max-width: 1050px;
+  padding: 22px 16px;
+  margin: auto;
+}
+
+.hero {
+  text-align: center;
+  padding: 28px 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.hero-label {
+  color: var(--gold-dark);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: 27px;
+  line-height: 1.3;
+  margin: 8px 0;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 570px;
+  margin: 0 auto;
+  font-size: 13px;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.stat small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.progress-section {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.progress-track {
+  height: 8px;
+  background: var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.section-heading {
+  margin: 28px 0 13px;
+}
+
+.section-heading small {
+  color: var(--gold-dark);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+  margin-top: 3px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.search-box {
+  margin: 15px 0;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.search-box input:focus {
+  border-color: var(--gold);
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.module-card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+  transition: .2s;
+}
+
+.module-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.module-number {
+  color: var(--gold-dark);
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.module-card h3 {
+  font-size: 14px;
+  margin: 7px 0 4px;
+}
+
+.module-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.module-action {
+  display: inline-block;
+  color: var(--gold-dark);
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.info-box {
+  margin-top: 22px;
+  padding: 15px;
+  background: var(--gold-light);
+  border-radius: 9px;
+}
+
+.info-box h3 {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.info-box p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 22px 12px;
+  margin-top: 30px;
+  background: var(--header);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.no-result {
+  display: none;
+  color: var(--muted);
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+
+@media(max-width: 750px) {
+  .module-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 480px) {
+  .brand {
+    font-size: 13px;
+  }
+
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav-actions {
+    gap: 3px;
+  }
+
+  .nav-actions button {
+    padding: 7px 6px;
+    font-size: 10px;
+  }
+
+  .hero h1 {
+    font-size: 23px;
+  }
+
+  .stats {
+    gap: 17px;
+  }
+
+  .module-grid {
+    gap: 9px;
+  }
+
+  .module-card {
+    padding: 11px;
+  }
+
+  .module-card h3 {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <div>WEBSHIA <span>Pathshala</span></div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="home-btn" onclick="location.href='index.html'">Home</button>
+      <button onclick="changeFont(-1)">A−</button>
+      <button onclick="changeFont(1)">A+</button>
+      <button onclick="toggleTheme()" id="themeBtn">🌙</button>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-label">WEB DEVELOPMENT COURSE</div>
+    <h1>Learn <span>JavaScript</span> From Beginner to Advanced</h1>
+    <p>
+      Learn JavaScript step by step with simple explanations,
+      practical examples, coding exercises and real-world projects.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>12</strong>
+        <small>Modules</small>
+      </div>
+      <div class="stat">
+        <strong>Beginner</strong>
+        <small>To Advanced</small>
+      </div>
+      <div class="stat">
+        <strong>Free</strong>
+        <small>Learning</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="progress-section">
+    <div class="progress-top">
+      <strong>Course Progress</strong>
+      <span id="progressText">0% Completed</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px">
+      Complete lessons to track your learning progress.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <small>YOUR LEARNING JOURNEY</small>
+      <h2>JavaScript Course Modules</h2>
+      <p>Choose a module and start learning step by step.</p>
+    </div>
+
+    <div class="search-box">
+      <input
+        type="search"
+        id="moduleSearch"
+        placeholder="Search JavaScript module..."
+        aria-label="Search JavaScript modules">
+    </div>
+
+    <div class="module-grid" id="moduleGrid">
+
+      <a class="module-card" href="javascript-introduction.html">
+        <span class="module-number">MODULE 01</span>
+        <h3>Introduction to JavaScript</h3>
+        <p>What is JavaScript, its uses and how it works.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+      <a class="module-card" href="javascript-setup.html">
+        <span class="module-number">MODULE 02</span>
+        <h3>Setup & First Program</h3>
+        <p>Set up JavaScript and write your first program.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+      <a class="module-card" href="javascript-variables.html">
+        <span class="module-number">MODULE 03</span>
+        <h3>Variables & Data Types</h3>
+        <p>Learn let, const, var and JavaScript data types.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+      <a class="module-card" href="javascript-operators.html">
+        <span class="module-number">MODULE 04</span>
+        <h3>Operators & Expressions</h3>
+        <p>Arithmetic, comparison, logical and other operators.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+      <a class="module-card" href="javascript-conditions.html">
+        <span class="module-number">MODULE 05</span>
+        <h3>Conditions & Decisions</h3>
+        <p>Learn if, else, else if and switch statements.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+      <a class="module-card" href="javascript-loops.html">
+        <span class="module-number">MODULE 06</span>
+        <h3>Loops</h3>
+        <p>Understand for, while and do...while loops.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+      <a class="module-card" href="javascript-functions.html">
+        <span class="module-number">MODULE 07</span>
+        <h3>Functions</h3>
+        <p>Functions, parameters, return values and arrow functions.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+      <a class="module-card" href="javascript-arrays.html">
+        <span class="module-number">MODULE 08</span>
+        <h3>Arrays & Objects</h3>
+        <p>Store and manage data using arrays and objects.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+      <a class="module-card" href="javascript-dom.html">
+        <span class="module-number">MODULE 09</span>
+        <h3>DOM Manipulation</h3>
+        <p>Interact with HTML elements using JavaScript.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+      <a class="module-card" href="javascript-events.html">
+        <span class="module-number">MODULE 10</span>
+        <h3>Events & Forms</h3>
+        <p>Handle clicks, keyboard events and form inputs.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+      <a class="module-card" href="javascript-advanced.html">
+        <span class="module-number">MODULE 11</span>
+        <h3>Modern JavaScript</h3>
+        <p>Learn ES6+, promises, async and await.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+      <a class="module-card" href="javascript-projects.html">
+        <span class="module-number">MODULE 12</span>
+        <h3>Practical Projects</h3>
+        <p>Build useful projects and apply your knowledge.</p>
+        <span class="module-action">Start Learning →</span>
+      </a>
+
+    </div>
+
+    <div class="no-result" id="noResult">
+      No matching module found.
+    </div>
+  </section>
+
+  <section class="info-box">
+    <h3>Start Your JavaScript Journey</h3>
+    <p>
+      Follow the modules in order, practise the examples
+      and complete the exercises to strengthen your skills.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 WEBSHIA Pathshala. Learn. Explore. Grow.
+</footer>
+
+<script>
+/* FONT SIZE */
+let fontSize = 14;
+
+function changeFont(change) {
+  fontSize += change;
+  fontSize = Math.max(12, Math.min(20, fontSize));
+  document.body.style.fontSize = fontSize + "px";
+}
+
+/* DARK / LIGHT MODE */
+function applyTheme() {
+  const theme = localStorage.getItem("webshia-theme") || "light";
+  document.body.classList.toggle("dark-mode", theme === "dark");
+
+  document.getElementById("themeBtn").textContent =
+    theme === "dark" ? "☀️" : "🌙";
+}
+
+function toggleTheme() {
+  const current = localStorage.getItem("webshia-theme") || "light";
+
+  localStorage.setItem(
+    "webshia-theme",
+    current === "dark" ? "light" : "dark"
+  );
+
+  applyTheme();
+}
+
+/* MODULE SEARCH */
+const searchInput = document.getElementById("moduleSearch");
+const moduleCards = document.querySelectorAll(".module-card");
+const noResult = document.getElementById("noResult");
+
+searchInput.addEventListener("input", function () {
+  const search = this.value.toLowerCase();
+  let visibleCount = 0;
+
+  moduleCards.forEach(card => {
+    const match = card.textContent.toLowerCase().includes(search);
+
+    card.style.display = match ? "block" : "none";
+
+    if (match) visibleCount++;
+  });
+
+  noResult.style.display = visibleCount === 0 ? "block" : "none";
+});
+
+/* COURSE PROGRESS */
+function updateProgress() {
+  const key = "webshia-javascript-progress";
+  let completed = [];
+
+  try {
+    completed = JSON.parse(localStorage.getItem(key)) || [];
+  } catch (error) {
+    completed = [];
+  }
+
+  if (!Array.isArray(completed)) completed = [];
+
+  const total = 12;
+  const count = completed.filter(
+    (value, index, array) =>
+      Number.isInteger(value) &&
+      value >= 1 &&
+      value <= total &&
+      array.indexOf(value) === index
+  ).length;
+
+  const percentage = Math.round((count / total) * 100);
+
+  document.getElementById("progressFill").style.width =
+    percentage + "%";
+
+  document.getElementById("progressText").textContent =
+    percentage + "% Completed";
+}
+
+applyTheme();
+updateProgress();
+</script>
+
+</body>
+</html>
+
