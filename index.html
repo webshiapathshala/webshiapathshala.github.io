@@ -797,6 +797,7 @@ body.dark-mode .library-visual-text {
       <a href="/">Home</a>
       <a href="#classes">Classes</a>
       <a href="#programming">Programming</a>
+      <a href="#student-dashboard">Dashboard</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -1155,6 +1156,300 @@ body.dark-mode .library-visual-text {
 
 </section>
 
+
+
+<!-- =====================================================
+     SECTION 2A: STUDENT DASHBOARD
+     ===================================================== -->
+<style>
+  .wp-dashboard {
+    padding: 70px 7%;
+    background: var(--surface, #fffaf0);
+  }
+  .wp-dashboard-inner {
+    max-width: 1100px;
+    margin: auto;
+  }
+  .wp-dashboard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+  }
+  .wp-dashboard-title {
+    margin: 0 0 8px;
+    color: var(--text, #252525);
+    font-size: clamp(25px, 4vw, 35px);
+  }
+  .wp-dashboard-subtitle {
+    margin: 0;
+    color: var(--muted, #666);
+    line-height: 1.6;
+  }
+  .wp-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid var(--border, #e9e2d4);
+    border-radius: 18px;
+    background: var(--bg, #fff);
+    box-shadow: 0 5px 20px rgba(0,0,0,.045);
+  }
+  .wp-avatar {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold-light, #fff4d8);
+    color: var(--gold-dark, #a87916);
+    font-size: 25px;
+    font-weight: 800;
+  }
+  .wp-profile-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .wp-profile-info h3 {
+    margin: 0 0 6px;
+    color: var(--text, #252525);
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+  .wp-profile-info p {
+    margin: 0;
+    color: var(--muted, #666);
+    font-size: 13px;
+  }
+  .wp-dashboard-btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 16px;
+    background: var(--gold, #c99a32);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .wp-dashboard-btn:hover {
+    background: var(--gold-dark, #a87916);
+  }
+  .wp-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .wp-dashboard-card {
+    padding: 22px;
+    border: 1px solid var(--border, #e9e2d4);
+    border-radius: 16px;
+    background: var(--bg, #fff);
+    color: var(--text, #252525);
+    text-decoration: none;
+    transition: .2s;
+  }
+  .wp-dashboard-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold, #c99a32);
+  }
+  .wp-dashboard-card .wp-card-icon {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 27px;
+  }
+  .wp-dashboard-card strong {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 16px;
+  }
+  .wp-dashboard-card span:last-child {
+    color: var(--muted, #666);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .wp-dashboard-note {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--gold, #c99a32);
+    border-radius: 8px;
+    background: var(--gold-light, #fff4d8);
+    color: #62480e;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .wp-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(0,0,0,.58);
+  }
+  .wp-modal-backdrop.wp-show {
+    display: flex;
+  }
+  .wp-profile-modal {
+    width: 100%;
+    max-width: 430px;
+    padding: 25px;
+    border: 1px solid var(--border, #e9e2d4);
+    border-radius: 18px;
+    background: var(--bg, #fff);
+    color: var(--text, #252525);
+    box-shadow: 0 18px 55px rgba(0,0,0,.25);
+  }
+  .wp-modal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .wp-modal-heading h3 {
+    margin: 0;
+    font-size: 21px;
+  }
+  .wp-modal-close {
+    border: 0;
+    background: transparent;
+    color: var(--text, #252525);
+    font-size: 25px;
+    cursor: pointer;
+  }
+  .wp-form-group {
+    margin-bottom: 16px;
+  }
+  .wp-form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text, #252525);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .wp-form-group input,
+  .wp-form-group select {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--border, #e9e2d4);
+    border-radius: 9px;
+    outline: none;
+    background: var(--surface, #fffaf0);
+    color: var(--text, #252525);
+  }
+  .wp-form-group input:focus,
+  .wp-form-group select:focus {
+    border-color: var(--gold, #c99a32);
+  }
+  .wp-save-message {
+    min-height: 18px;
+    margin: 12px 0 0;
+    color: var(--gold-dark, #a87916);
+    font-size: 13px;
+  }
+  body.dark-mode .wp-dashboard-card,
+  body.dark-mode .wp-profile-card,
+  body.dark-mode .wp-profile-modal {
+    background: #202020;
+  }
+  body.dark-mode .wp-dashboard-note {
+    background: #30291d;
+    color: #e2b957;
+  }
+  @media(max-width: 700px) {
+    .wp-dashboard { padding: 55px 5%; }
+    .wp-dashboard-grid { grid-template-columns: 1fr; }
+    .wp-profile-card { align-items: flex-start; flex-wrap: wrap; }
+    .wp-profile-card .wp-dashboard-btn { width: 100%; }
+  }
+</style>
+
+<section class="wp-dashboard" id="student-dashboard">
+  <div class="wp-dashboard-inner">
+    <div class="wp-dashboard-top">
+      <div>
+        <p class="tagline">YOUR LEARNING SPACE</p>
+        <h2 class="wp-dashboard-title">Student <span style="color:var(--gold)">Dashboard</span></h2>
+        <p class="wp-dashboard-subtitle">Your profile and learning shortcuts in one place.</p>
+      </div>
+    </div>
+
+    <div class="wp-profile-card">
+      <div class="wp-avatar" id="wpStudentAvatar">S</div>
+      <div class="wp-profile-info">
+        <h3 id="wpStudentName">Welcome, Student!</h3>
+        <p id="wpStudentClass">Class not added yet</p>
+      </div>
+      <button class="wp-dashboard-btn" type="button" onclick="wpOpenProfile()">Edit Profile</button>
+    </div>
+
+    <div class="wp-dashboard-grid">
+      <a class="wp-dashboard-card" href="#classes">
+        <span class="wp-card-icon">🎓</span>
+        <strong>School Learning</strong>
+        <span>Explore Classes 6 to 12, subjects and study material.</span>
+      </a>
+
+      <a class="wp-dashboard-card" href="#programming">
+        <span class="wp-card-icon">💻</span>
+        <strong>Programming Courses</strong>
+        <span>Continue exploring Python, C and web development.</span>
+      </a>
+
+      <a class="wp-dashboard-card" href="library.html">
+        <span class="wp-card-icon">📚</span>
+        <strong>Digital Library</strong>
+        <span>Open books, notes, worksheets and learning resources.</span>
+      </a>
+    </div>
+
+    <div class="wp-dashboard-note">
+      <strong>Profile tip:</strong> Add your name and class to personalize this dashboard.
+      Your profile is saved only in this browser on this device. It is not an online account
+      and will not automatically sync to another phone.
+    </div>
+  </div>
+</section>
+
+<div class="wp-modal-backdrop" id="wpProfileModal" role="dialog" aria-modal="true" aria-labelledby="wpProfileModalTitle">
+  <div class="wp-profile-modal">
+    <div class="wp-modal-heading">
+      <h3 id="wpProfileModalTitle">Student Profile</h3>
+      <button class="wp-modal-close" type="button" onclick="wpCloseProfile()" aria-label="Close">×</button>
+    </div>
+
+    <form id="wpProfileForm">
+      <div class="wp-form-group">
+        <label for="wpNameInput">Your Name</label>
+        <input id="wpNameInput" type="text" maxlength="40" placeholder="Enter your name" autocomplete="name">
+      </div>
+
+      <div class="wp-form-group">
+        <label for="wpClassInput">Your Class</label>
+        <select id="wpClassInput">
+          <option value="">Select your class</option>
+          <option value="Class 6">Class 6</option>
+          <option value="Class 7">Class 7</option>
+          <option value="Class 8">Class 8</option>
+          <option value="Class 9">Class 9</option>
+          <option value="Class 10">Class 10</option>
+          <option value="Class 11">Class 11</option>
+          <option value="Class 12">Class 12</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <button class="wp-dashboard-btn" type="submit" style="width:100%">Save Profile</button>
+      <p class="wp-save-message" id="wpProfileMessage" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<!-- END SECTION 2A: STUDENT DASHBOARD -->
 
 
   <!-- FOOTER -->
@@ -2101,6 +2396,108 @@ showClasses();
 
 
   </script>
+
+<!-- =====================================================
+     SECTION 3: STUDENT PROFILE JAVASCRIPT
+     ===================================================== -->
+<script>
+(function () {
+  const modal = document.getElementById("wpProfileModal");
+  const form = document.getElementById("wpProfileForm");
+  const nameInput = document.getElementById("wpNameInput");
+  const classInput = document.getElementById("wpClassInput");
+  const message = document.getElementById("wpProfileMessage");
+
+  function getSavedValue(key) {
+    try {
+      return localStorage.getItem(key) || "";
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function saveValue(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function refreshProfile() {
+    const name = getSavedValue("webshia-student-name");
+    const studentClass = getSavedValue("webshia-student-class");
+    const displayName = name || "Student";
+
+    document.getElementById("wpStudentName").textContent =
+      name ? "Welcome, " + name + "!" : "Welcome, Student!";
+
+    document.getElementById("wpStudentClass").textContent =
+      studentClass || "Class not added yet";
+
+    document.getElementById("wpStudentAvatar").textContent =
+      displayName.charAt(0).toUpperCase();
+
+    nameInput.value = name;
+    classInput.value = studentClass;
+  }
+
+  window.wpOpenProfile = function () {
+    refreshProfile();
+    message.textContent = "";
+    modal.classList.add("wp-show");
+    nameInput.focus();
+  };
+
+  window.wpCloseProfile = function () {
+    modal.classList.remove("wp-show");
+  };
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = nameInput.value.trim();
+    const studentClass = classInput.value;
+
+    if (!name) {
+      message.textContent = "Please enter your name.";
+      nameInput.focus();
+      return;
+    }
+
+    const nameSaved = saveValue("webshia-student-name", name);
+    const classSaved = saveValue("webshia-student-class", studentClass);
+
+    if (!nameSaved || !classSaved) {
+      message.textContent = "This browser could not save the profile. Please check browser storage settings.";
+      return;
+    }
+
+    refreshProfile();
+    message.textContent = "Profile saved successfully!";
+    setTimeout(function () {
+      modal.classList.remove("wp-show");
+    }, 700);
+  });
+
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) {
+      window.wpCloseProfile();
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && modal.classList.contains("wp-show")) {
+      window.wpCloseProfile();
+    }
+  });
+
+  refreshProfile();
+})();
+</script>
+<!-- END SECTION 3 -->
+
 
 </body>
 </html>
