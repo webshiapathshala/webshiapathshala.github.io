@@ -798,6 +798,7 @@ body.dark-mode .library-visual-text {
       <a href="#classes">Classes</a>
       <a href="#programming">Programming</a>
       <a href="#student-dashboard">Dashboard</a>
+      <a href="quiz.html">Quizzes</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -1367,6 +1368,25 @@ body.dark-mode .library-visual-text {
     .wp-profile-card { align-items: flex-start; flex-wrap: wrap; }
     .wp-profile-card .wp-dashboard-btn { width: 100%; }
   }
+
+/* LEARNING PROGRESS TRACKER */
+.wp-progress-panel { margin-top:28px; padding:24px; background:var(--surface); border:1px solid var(--border); border-radius:18px; }
+.wp-progress-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+.wp-progress-heading h3 { margin:0; color:var(--text); font-size:1.25rem; }
+.wp-progress-summary { color:var(--muted); font-size:.92rem; margin:6px 0 12px; }
+.wp-progress-track { width:100%; height:12px; background:var(--border); border-radius:30px; overflow:hidden; }
+.wp-progress-fill { height:100%; width:0; background:linear-gradient(90deg,var(--gold-dark),var(--gold)); border-radius:30px; transition:width .25s ease; }
+.wp-progress-form { display:grid; grid-template-columns:1fr 1fr auto; gap:10px; margin:20px 0; }
+.wp-progress-form input,.wp-progress-form select { min-width:0; width:100%; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--bg); color:var(--text); font:inherit; }
+.wp-progress-list { display:grid; gap:9px; margin-top:14px; }
+.wp-progress-item { display:flex; align-items:center; gap:10px; padding:12px; border:1px solid var(--border); border-radius:11px; color:var(--text); }
+.wp-progress-item input { accent-color:var(--gold-dark); width:18px; height:18px; flex-shrink:0; }
+.wp-progress-item span { flex:1; overflow-wrap:anywhere; }
+.wp-progress-item.is-done span { text-decoration:line-through; color:var(--muted); }
+.wp-progress-delete { border:0; background:transparent; color:var(--muted); font-size:1.15rem; cursor:pointer; padding:4px 8px; }
+.wp-progress-empty { color:var(--muted); text-align:center; padding:18px 8px; border:1px dashed var(--border); border-radius:12px; }
+@media(max-width:650px){ .wp-progress-form { grid-template-columns:1fr; } .wp-progress-form button { width:100%; } .wp-progress-panel { padding:17px; } }
+
 </style>
 
 <section class="wp-dashboard" id="student-dashboard">
@@ -1406,6 +1426,38 @@ body.dark-mode .library-visual-text {
         <strong>Digital Library</strong>
         <span>Open books, notes, worksheets and learning resources.</span>
       </a>
+      <a class="wp-dashboard-card" href="quiz.html">
+        <span class="wp-card-icon">🧠</span>
+        <strong>Interactive Quizzes</strong>
+        <span>Test your knowledge, get instant results and track your best scores.</span>
+      </a>
+    </div>
+
+
+    <div class="wp-progress-panel" id="wpLearningProgress">
+      <div class="wp-progress-heading">
+        <div>
+          <h3>📈 My Learning Progress</h3>
+          <p class="wp-progress-summary" id="wpProgressSummary">0 of 0 learning tasks completed · 0%</p>
+        </div>
+        <strong id="wpProgressPercent" style="color:var(--gold);font-size:1.5rem">0%</strong>
+      </div>
+      <div class="wp-progress-track" role="progressbar" aria-label="Learning progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="wpProgressBar">
+        <div class="wp-progress-fill" id="wpProgressFill"></div>
+      </div>
+      <form class="wp-progress-form" id="wpProgressForm">
+        <input id="wpProgressTitle" type="text" maxlength="90" placeholder="Enter chapter or lesson name" required>
+        <select id="wpProgressCategory" aria-label="Learning category">
+          <option value="School Learning">School Learning</option>
+          <option value="Programming">Programming</option>
+          <option value="Other">Other</option>
+        </select>
+        <button class="wp-dashboard-btn" type="submit">+ Add Task</button>
+      </form>
+      <div class="wp-progress-list" id="wpProgressList" aria-live="polite">
+        <div class="wp-progress-empty">No learning tasks yet. Add your first chapter or lesson above.</div>
+      </div>
+      <p class="wp-dashboard-note" style="margin-top:14px">Your progress is saved in this browser on this device. Clearing browser data may erase it.</p>
     </div>
 
     <div class="wp-dashboard-note">
@@ -2495,6 +2547,83 @@ showClasses();
 
   refreshProfile();
 })();
+
+/* STUDENT LEARNING PROGRESS TRACKER */
+(function () {
+  const storageKey = "webshia-learning-progress-v1";
+  const form = document.getElementById("wpProgressForm");
+  const titleInput = document.getElementById("wpProgressTitle");
+  const categoryInput = document.getElementById("wpProgressCategory");
+  const list = document.getElementById("wpProgressList");
+  const summary = document.getElementById("wpProgressSummary");
+  const percent = document.getElementById("wpProgressPercent");
+  const fill = document.getElementById("wpProgressFill");
+  const bar = document.getElementById("wpProgressBar");
+  let tasks = [];
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    if (Array.isArray(saved)) tasks = saved.filter(t => t && typeof t.title === "string" && typeof t.id === "string");
+  } catch (error) { tasks = []; }
+
+  function saveTasks() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(tasks));
+      return true;
+    } catch (error) {
+      alert("Progress could not be saved in this browser. Check browser storage settings.");
+      return false;
+    }
+  }
+
+  function render() {
+    const done = tasks.filter(t => t.done).length;
+    const total = tasks.length;
+    const value = total ? Math.round(done / total * 100) : 0;
+    summary.textContent = done + " of " + total + " learning tasks completed · " + value + "%";
+    percent.textContent = value + "%";
+    fill.style.width = value + "%";
+    bar.setAttribute("aria-valuenow", String(value));
+    list.innerHTML = "";
+    if (!total) {
+      const empty = document.createElement("div");
+      empty.className = "wp-progress-empty";
+      empty.textContent = "No learning tasks yet. Add your first chapter or lesson above.";
+      list.appendChild(empty);
+      return;
+    }
+    tasks.forEach(task => {
+      const item = document.createElement("div");
+      item.className = "wp-progress-item" + (task.done ? " is-done" : "");
+      const check = document.createElement("input");
+      check.type = "checkbox"; check.checked = !!task.done;
+      check.setAttribute("aria-label", "Mark " + task.title + " completed");
+      check.addEventListener("change", function () { task.done = check.checked; if (saveTasks()) render(); });
+      const label = document.createElement("span");
+      label.textContent = task.title + " · " + task.category;
+      const remove = document.createElement("button");
+      remove.type = "button"; remove.className = "wp-progress-delete"; remove.textContent = "×";
+      remove.setAttribute("aria-label", "Delete " + task.title);
+      remove.addEventListener("click", function () {
+        if (!confirm("Delete this learning task?")) return;
+        tasks = tasks.filter(t => t.id !== task.id);
+        if (saveTasks()) render();
+      });
+      item.append(check, label, remove);
+      list.appendChild(item);
+    });
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const title = titleInput.value.trim();
+    if (!title) return;
+    tasks.push({ id: Date.now().toString() + Math.random().toString(36).slice(2, 7), title, category: categoryInput.value, done: false });
+    if (saveTasks()) { titleInput.value = ""; render(); titleInput.focus(); }
+  });
+  render();
+})();
+
 </script>
 <!-- END SECTION 3 -->
 
