@@ -628,6 +628,160 @@
         font-size: 22px;
       }
     }
+    
+/* DIGITAL LIBRARY SECTION */
+
+.library-section {
+  padding: 65px 20px;
+  background: var(--bg);
+}
+
+.library-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  overflow: hidden;
+}
+
+.library-content {
+  flex: 1;
+}
+
+.library-tag {
+  display: inline-block;
+  color: var(--gold-dark);
+  background: var(--gold-light);
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.library-content h2 {
+  font-size: clamp(27px, 4vw, 38px);
+  margin: 20px 0 12px;
+  color: var(--text);
+}
+
+.library-content p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 520px;
+}
+
+.library-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 28px;
+}
+
+.library-features span {
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.library-btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #fff;
+  padding: 13px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.library-btn:hover {
+  background: var(--gold-dark);
+  transform: translateY(-3px);
+}
+
+.library-visual {
+  flex: 0 0 270px;
+  min-height: 230px;
+  border-radius: 18px;
+  background: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-direction: column;
+}
+
+.library-book {
+  position: absolute;
+  font-size: 52px;
+}
+
+.book-one {
+  transform: translate(-65px, -20px) rotate(-15deg);
+}
+
+.book-two {
+  transform: translate(0, -40px);
+}
+
+.book-three {
+  transform: translate(65px, -20px) rotate(15deg);
+}
+
+.library-icon {
+  font-size: 55px;
+  margin-top: 65px;
+}
+
+.library-visual-text {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--gold-dark);
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .library-container {
+    padding: 25px 20px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .library-visual {
+    flex-basis: auto;
+    min-height: 200px;
+    width: 100%;
+  }
+
+  .library-content h2 {
+    font-size: 28px;
+  }
+}
+
+/* DARK MODE */
+body.dark-mode .library-tag {
+  background: #3a3020;
+  color: #e2b957;
+}
+
+body.dark-mode .library-visual {
+  background: #30291d;
+}
+
+body.dark-mode .library-visual-text {
+  color: #e2b957;
+}
+
   </style>
 </head>
 
@@ -939,9 +1093,14 @@
   <span class="card-action">Explore JavaScript →</span>
 </button>
 
-          </div>
 
-        </div>
+
+ </div>
+
+
+
+ </div>
+ 
 
   
         <div id="programmingMessage"
@@ -954,6 +1113,48 @@
     </section>
 
   </main>
+  
+<!-- DIGITAL LIBRARY SECTION -->
+<section class="library-section" id="digital-library">
+
+  <div class="library-container">
+
+    <div class="library-content">
+
+      <span class="library-tag">📚 LEARNING RESOURCES</span>
+
+      <h2>Explore Our Digital Library</h2>
+
+      <p>
+        Discover a collection of NCERT books, study notes,
+        worksheets and programming resources — all in one place.
+      </p>
+
+      <div class="library-features">
+        <span>📖 NCERT Books</span>
+        <span>📝 Study Notes</span>
+        <span>📄 Worksheets</span>
+        <span>💻 Programming</span>
+      </div>
+
+      <a href="library.html" class="library-btn">
+        Explore Digital Library →
+      </a>
+
+    </div>
+
+    <div class="library-visual">
+      <div class="library-book book-one">📘</div>
+      <div class="library-book book-two">📗</div>
+      <div class="library-book book-three">📙</div>
+      <div class="library-icon">📚</div>
+      <span class="library-visual-text">LEARN • EXPLORE • GROW</span>
+    </div>
+
+  </div>
+
+</section>
+
 
 
   <!-- FOOTER -->
