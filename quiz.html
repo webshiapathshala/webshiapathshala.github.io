@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice chapter-wise school and programming quizzes with instant feedback on WEBSHIA Pathshala.">
+  <title>Interactive Quizzes | WEBSHIA Pathshala</title>
+  <link rel="icon" href="logo.png">
+  <style>
+    :root{--gold:#c99a32;--gold-dark:#a87916;--gold-light:#fff4d8;--bg:#fff;--surface:#fff;--text:#222;--muted:#666;--border:#e8e2d6;--header:#fff;--shadow:0 8px 28px rgba(0,0,0,.07)}
+    body.dark-mode{--bg:#151515;--surface:#202020;--text:#f2f2f2;--muted:#bdbdbd;--border:#383838;--header:#1c1c1c;--gold-light:#332a18;--shadow:0 8px 28px rgba(0,0,0,.22)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+    header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 6%;background:var(--header);border-bottom:1px solid var(--border)}
+    .brand{font-size:1.2rem;font-weight:800;color:var(--text);text-decoration:none}.brand span{color:var(--gold)}
+    nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem}
+    button,select{font:inherit}.theme{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer}
+    .wrap{width:min(920px,90%);margin:42px auto 70px}.eyebrow{color:var(--gold-dark);font-weight:800;letter-spacing:1.5px;font-size:.78rem}
+    h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:8px 0}.intro{color:var(--muted);max-width:680px}
+    .panel{margin-top:24px;padding:clamp(18px,4vw,30px);background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
+    .setup{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-weight:700;margin-bottom:6px}.field select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text)}
+    .btn{border:0;border-radius:10px;background:var(--gold-dark);color:#fff;padding:12px 18px;font-weight:700;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.muted{color:var(--muted)}.hidden{display:none!important}
+    .quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.progress{height:9px;background:var(--border);border-radius:20px;overflow:hidden;margin:12px 0 22px}.progress>div{height:100%;width:0;background:var(--gold);transition:width .2s}
+    .question{font-size:1.2rem;font-weight:800;margin:10px 0 18px}.answers{display:grid;gap:10px}.answer{width:100%;text-align:left;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);cursor:pointer}.answer:hover{border-color:var(--gold)}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:#24834a;background:rgba(36,131,74,.10)}.answer.wrong{border-color:#c34a4a;background:rgba(195,74,74,.10)}
+    .feedback{margin-top:14px;padding:12px;border-radius:10px;background:var(--gold-light);color:var(--text)}.result-score{font-size:2.6rem;font-weight:900;color:var(--gold-dark)}
+    .history-list{padding-left:20px}.history-list li{margin:7px 0}.note{font-size:.88rem;color:var(--muted);margin-top:20px}
+    footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--border)}
+    @media(max-width:620px){header{padding:12px 5%;flex-wrap:wrap}nav{order:3;width:100%;gap:14px}.setup{grid-template-columns:1fr}.wrap{margin-top:28px}}
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">WEBSHIA <span>Pathshala</span></a>
+  <nav><a href="index.html">Home</a><a href="index.html#classes">Classes</a><a href="index.html#student-dashboard">Dashboard</a></nav>
+  <button class="theme" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">LEARN • PRACTISE • IMPROVE</p>
+  <h1>Interactive <span style="color:var(--gold)">Quiz Zone</span></h1>
+  <p class="intro">Choose a topic, answer the questions and check your result instantly. Your quiz history is saved in this browser on this device.</p>
+
+  <section class="panel" id="setupPanel">
+    <h2>Choose Your Quiz</h2>
+    <div class="setup">
+      <div class="field"><label for="course">Learning area</label>
+        <select id="course"><option value="school">School Learning</option><option value="programming">Programming</option></select>
+      </div>
+      <div class="field"><label for="topic">Topic</label><select id="topic"></select></div>
+    </div>
+    <div class="actions"><button class="btn" id="startBtn" type="button">Start Quiz →</button></div>
+    <p class="note">Starter version includes sample quizzes for Class 6 Science (F​​ood: Where Does It Come From?) and C Programming Basics. More class, subject and chapter quizzes can be added next.</p>
+  </section>
+
+  <section class="panel hidden" id="quizPanel" aria-live="polite">
+    <div class="quiz-top"><strong id="quizTitle">Quiz</strong><span class="muted" id="questionCount">Question 1 of 5</span></div>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div class="question" id="questionText"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback hidden" id="feedback"></div>
+    <div class="actions"><button class="btn" id="nextBtn" type="button" disabled>Next Question →</button><button class="btn secondary" id="quitBtn" type="button">Exit Quiz</button></div>
+  </section>
+
+  <section class="panel hidden" id="resultPanel">
+    <p class="eyebrow">QUIZ COMPLETED</p><h2>Your Result</h2>
+    <div class="result-score" id="scoreText">0/5</div><p id="resultMessage"></p>
+    <div class="actions"><button class="btn" id="retryBtn" type="button">Try Again</button><button class="btn secondary" id="chooseBtn" type="button">Choose Another Quiz</button></div>
+  </section>
+
+  <section class="panel" id="historyPanel">
+    <h2>🏆 Your Quiz History</h2><p class="muted" id="historySummary">No quizzes completed yet.</p><ol class="history-list" id="historyList"></ol>
+    <button class="btn secondary" id="clearHistoryBtn" type="button">Clear History</button>
+  </section>
+  <p class="note">Note: Scores are stored locally in this browser. They are not connected to an online student account and will not automatically sync across devices.</p>
+</main>
+<footer>© 2026 WEBSHIA Pathshala. All Rights Reserved.</footer>
+
+<script>
+(function(){
+  const bank = {
+    "class6-science":[
+      {q:"Which of these is a source of plant food?",a:["Leaves","Plastic","Stone","Glass"],c:0,e:"Plants make their food in their leaves by photosynthesis."},
+      {q:"Which nutrient is mainly needed for growth and repair of the body?",a:["Proteins","Fats","Water","Roughage"],c:0,e:"Proteins help the body grow and repair tissues."},
+      {q:"Which of these is an animal product?",a:["Rice","Milk","Wheat","Potato"],c:1,e:"Milk is obtained from animals such as cows and buffaloes."},
+      {q:"What do herbivores mainly eat?",a:["Plants","Meat","Both plants and meat","Only insects"],c:0,e:"Herbivores are animals that mainly eat plants."},
+      {q:"Which process do green plants use to prepare food?",a:["Photosynthesis","Digestion","Respiration only","Evaporation"],c:0,e:"Green plants use sunlight, water and carbon dioxide to prepare food."}
+    ],
+    "c-basics":[
+      {q:"Which function is the usual entry point of a C program?",a:["start()","main()","run()","printf()"],c:1,e:"Execution of a standard C program begins in main()."},
+      {q:"Which symbol ends a typical C statement?",a:[";"," :",".",","],c:0,e:"A semicolon terminates most C statements."},
+      {q:"Which header is commonly used for printf()?",a:["stdlib.h","string.h","stdio.h","math.h"],c:2,e:"printf() is declared in the standard input/output header stdio.h."},
+      {q:"Which format specifier is commonly used for an int in printf()?",a:["%f","%c","%s","%d"],c:3,e:"%d is commonly used to print an int value."},
+      {q:"Which is a valid single-line comment in C?",a:["// comment","<!-- comment -->","** comment","## comment"],c:0,e:"C supports // for a single-line comment."}
+    ]
+  };
+  const topics={school:[{id:"class6-science",name:"Class 6 • Science • Food: Where Does It Come From?"}],programming:[{id:"c-basics",name:"C Programming • Basics"}]};
+  const $=id=>document.getElementById(id);
+  const course=$("course"),topic=$("topic"),setup=$("setupPanel"),quiz=$("quizPanel"),result=$("resultPanel");
+  let current=[],index=0,score=0,answered=false,currentId="";
+  const historyKey="webshia-quiz-history-v1";
+  function refreshTopics(){const list=topics[course.value];topic.innerHTML="";list.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.name;topic.appendChild(o);});}
+  function show(which){[setup,quiz,result].forEach(p=>p.classList.add("hidden"));which.classList.remove("hidden");}
+  function start(){currentId=topic.value;current=bank[currentId];index=0;score=0;show(quiz);renderQuestion();}
+  function renderQuestion(){answered=false;const item=current[index];$("quizTitle").textContent=topics[course.value].find(t=>t.id===currentId).name;$("questionCount").textContent=`Question ${index+1} of ${current.length}`;$("progressFill").style.width=`${index/current.length*100}%`;$("questionText").textContent=item.q;$("answers").innerHTML="";$("feedback").classList.add("hidden");$("nextBtn").disabled=true;$("nextBtn").textContent=index===current.length-1?"See Result →":"Next Question →";
+    item.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.addEventListener("click",()=>selectAnswer(i));$("answers").appendChild(b);});}
+  function selectAnswer(choice){if(answered)return;answered=true;const item=current[index];if(choice===item.c)score++;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add("correct");else if(i===choice)b.classList.add("wrong");});$("feedback").textContent=(choice===item.c?"Correct! ":"Not quite. ")+item.e;$("feedback").classList.remove("hidden");$("nextBtn").disabled=false;}
+  function finish(){show(result);$("scoreText").textContent=`${score}/${current.length}`;$("resultMessage").textContent=score===current.length?"Excellent work! You got every answer correct.":score>=Math.ceil(current.length*.6)?"Good effort! Review the explanations and keep practising.":"Keep learning and try again. Every attempt helps you improve.";
+    let h=[];try{h=JSON.parse(localStorage.getItem(historyKey)||"[]");if(!Array.isArray(h))h=[];}catch(e){h=[];}const name=topics[course.value].find(t=>t.id===currentId).name;h.unshift({name,score,total:current.length,date:new Date().toLocaleDateString()});h=h.slice(0,20);try{localStorage.setItem(historyKey,JSON.stringify(h));}catch(e){}renderHistory();}
+  function renderHistory(){let h=[];try{h=JSON.parse(localStorage.getItem(historyKey)||"[]");if(!Array.isArray(h))h=[];}catch(e){h=[];}$("historySummary").textContent=h.length?`${h.length} recent quiz attempt(s) saved on this device.`:"No quizzes completed yet.";$("historyList").innerHTML="";h.forEach(x=>{const li=document.createElement("li");li.textContent=`${x.name} — ${x.score}/${x.total} (${x.date})`;$("historyList").appendChild(li);});}
+  $("startBtn").addEventListener("click",start);$("nextBtn").addEventListener("click",()=>{if(!answered)return;if(index<current.length-1){index++;renderQuestion();}else{$("progressFill").style.width="100%";finish();}});$("quitBtn").addEventListener("click",()=>show(setup));$("retryBtn").addEventListener("click",start);$("chooseBtn").addEventListener("click",()=>show(setup));$("clearHistoryBtn").addEventListener("click",()=>{if(confirm("Clear quiz history saved on this device?")){localStorage.removeItem(historyKey);renderHistory();}});
+  course.addEventListener("change",refreshTopics);refreshTopics();renderHistory();
+  const toggle=$("themeToggle");function setTheme(dark){document.body.classList.toggle("dark-mode",dark);toggle.textContent=dark?"☀️":"🌙";toggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");}
+  let saved="";try{saved=localStorage.getItem("webshia-theme")||"";}catch(e){}setTheme(saved==="dark");toggle.addEventListener("click",()=>{const dark=!document.body.classList.contains("dark-mode");setTheme(dark);try{localStorage.setItem("webshia-theme",dark?"dark":"light");}catch(e){}});
+})();
+</script>
+</body>
+</html>

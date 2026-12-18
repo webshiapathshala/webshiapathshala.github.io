@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate Generator | WEBSHIA Pathshala</title>
+<meta name="description" content="Create and print your WEBSHIA Pathshala learning completion certificate.">
+<style>
+:root{--gold:#c99a32;--gold-dark:#a87916;--gold-light:#fff4d8;--bg:#f7f7f7;--surface:#fff;--text:#222;--muted:#666;--border:#e8dfca}
+body.dark{--bg:#151515;--surface:#202020;--text:#f2f2f2;--muted:#bdbdbd;--border:#383838;--gold-light:#332b1b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:var(--surface);border-bottom:1px solid var(--border)}.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-weight:800;color:var(--gold-dark);font-size:19px;text-decoration:none}.nav a.home{color:var(--text);text-decoration:none;font-weight:bold}
+button{border:0;border-radius:10px;padding:11px 15px;font-weight:bold;cursor:pointer}.theme,.secondary{background:var(--gold-light);color:var(--gold-dark);border:1px solid var(--border)}.primary{background:var(--gold);color:#17130a}
+main{max-width:1100px;margin:32px auto;padding:0 18px 45px}.intro{text-align:center;margin-bottom:25px}.eyebrow{display:inline-block;background:var(--gold-light);color:var(--gold-dark);padding:6px 12px;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:.5px}
+h1{font-size:clamp(27px,5vw,38px);margin:12px 0 6px}.intro p,.hint,.note{color:var(--muted)}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px}.panel h2{font-size:19px;margin:0 0 15px}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 6px}input{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.hint{font-size:12px}.form-buttons{display:grid;gap:9px;margin-top:20px}
+.certificate{background:#fff;color:#29251c;padding:clamp(18px,4vw,42px);border:10px double #c99a32;outline:1px solid #e6d19b;outline-offset:-17px;text-align:center;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.cert-brand{font-size:clamp(19px,3vw,25px);font-weight:900;letter-spacing:2px;color:#9b711e}.cert-small{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#81724f;margin-top:7px}
+.cert-title{font:700 clamp(29px,5vw,48px) Georgia,serif;color:#40331b;margin:25px 0 8px}.cert-copy{font:16px Georgia,serif;color:#625a49}
+.student-name{font:700 clamp(25px,4vw,38px) Georgia,serif;color:#a87916;border-bottom:1px solid #d9bd79;padding:4px 16px 8px;min-width:60%;overflow-wrap:anywhere;margin:8px 0 12px}
+.course-name{font-size:19px;font-weight:bold;color:#40331b;margin:7px 0}.cert-footer{width:100%;display:flex;justify-content:space-between;gap:15px;margin-top:38px;font-size:12px;color:#6c624e}.cert-footer span{border-top:1px solid #b9a77c;padding-top:8px;min-width:115px}
+.cert-id{margin-top:22px;font-size:10px;color:#8a806d;letter-spacing:1px}.note{font-size:12px;margin:14px 2px 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.certificate{min-height:440px}}@media(max-width:420px){.nav{padding:12px}.brand{font-size:16px}.panel{padding:17px}.certificate{min-height:400px;border-width:7px;outline-offset:-13px}.cert-footer{margin-top:25px}.cert-footer span{min-width:0;flex:1}}
+@media print{@page{size:A4 landscape;margin:8mm}body{background:#fff!important}header,.intro,.panel,.note{display:none!important}main{max-width:none;margin:0;padding:0}.layout{display:block}.certificate{height:190mm;min-height:0;border-width:10px;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="index.html">WEBSHIA Pathshala</a><div><a class="home" href="index.html">Home</a> <button class="theme" id="themeToggle">🌙 Theme</button></div></div></header>
+<main>
+<section class="intro"><span class="eyebrow">STUDENT LEARNING TOOL</span><h1>Certificate Generator</h1><p>Create a certificate to celebrate a learning milestone.</p></section>
+<div class="layout">
+<section class="panel"><h2>Certificate Details</h2>
+<label for="student">Student name</label><input id="student" maxlength="45" placeholder="Enter student name">
+<label for="course">Course / Learning activity</label><input id="course" maxlength="65" placeholder="e.g. HTML Basics">
+<label for="date">Completion date</label><input id="date" type="date">
+<p class="hint">Enter the name and learning activity you want displayed.</p>
+<div class="form-buttons"><button class="primary" id="updateBtn">Update Certificate</button><button class="secondary" id="printBtn">Print / Save as PDF</button><button class="secondary" id="resetBtn">Reset details</button></div>
+</section>
+<section><article class="certificate" id="certificate">
+<div class="cert-brand">WEBSHIA PATHSHALA</div><div class="cert-small">Learn • Explore • Grow</div><div class="cert-title">Certificate of Completion</div>
+<div class="cert-copy">This certificate is presented to</div><div class="student-name" id="previewName">Student Name</div>
+<div class="cert-copy">for completing the learning activity</div><div class="course-name" id="previewCourse">Course / Learning Activity</div>
+<div class="cert-copy">with curiosity, effort and dedication.</div>
+<div class="cert-footer"><span id="previewDate">Date</span><span>WEBSHIA Pathshala</span></div><div class="cert-id" id="certificateId">CERTIFICATE ID: WSP-00000000</div>
+</article><p class="note">This is a self-generated learning milestone certificate. It is not an official academic qualification or proof of independently verified assessment.</p></section>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const now=new Date(),today=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$('date').value=today;
+function updateCertificate(){
+ const student=$('student').value.trim(),course=$('course').value.trim(),date=$('date').value;
+ $('previewName').textContent=student||'Student Name';$('previewCourse').textContent=course||'Course / Learning Activity';
+ $('previewDate').textContent=date?new Date(date+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'Date';
+ let hash=0,seed=(student+'|'+course+'|'+date).toUpperCase();for(let i=0;i<seed.length;i++)hash=(hash*31+seed.charCodeAt(i))>>>0;
+ $('certificateId').textContent='CERTIFICATE ID: WSP-'+String(hash).padStart(8,'0');
+}
+$('updateBtn').onclick=updateCertificate;$('printBtn').onclick=()=>{updateCertificate();window.print()};
+$('resetBtn').onclick=()=>{$('student').value='';$('course').value='';$('date').value=today;updateCertificate()};
+['student','course','date'].forEach(id=>$(id).addEventListener('input',updateCertificate));
+if(localStorage.getItem('webshia-theme')==='dark')document.body.classList.add('dark');
+function themeLabel(){$('themeToggle').textContent=document.body.classList.contains('dark')?'☀️ Theme':'🌙 Theme'}
+themeLabel();$('themeToggle').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('webshia-theme',document.body.classList.contains('dark')?'dark':'light');themeLabel()};
+updateCertificate();
+</script>
+</body></html>

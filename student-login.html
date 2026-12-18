@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Login | WEBSHIA Pathshala</title>
+<meta name="description" content="Student login and registration at WEBSHIA Pathshala.">
+
+<style>
+:root {
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --bg:#f6f3ec;
+  --card:#ffffff;
+  --text:#242424;
+  --muted:#777;
+  --border:#e9e3d7;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+header{
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#202020;
+  color:white;
+}
+.logo{font-size:21px;font-weight:800}
+.logo span{color:var(--gold)}
+header a{color:white;text-decoration:none}
+.container{
+  max-width:1050px;
+  margin:45px auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+}
+.welcome{
+  padding:30px;
+}
+.tag{
+  color:var(--gold-dark);
+  font-weight:bold;
+  letter-spacing:2px;
+  font-size:12px;
+}
+.welcome h1{
+  font-size:clamp(32px,5vw,48px);
+  line-height:1.15;
+  margin:15px 0;
+}
+.welcome h1 span{color:var(--gold-dark)}
+.welcome p{color:var(--muted);line-height:1.8}
+.feature{
+  margin-top:25px;
+  display:grid;
+  gap:13px;
+}
+.feature div{
+  background:white;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid var(--border);
+}
+.auth-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:30px;
+  box-shadow:0 12px 40px #0000000c;
+}
+.tabs{
+  display:flex;
+  gap:10px;
+  background:#f4f0e8;
+  padding:6px;
+  border-radius:12px;
+  margin-bottom:25px;
+}
+.tabs button{
+  flex:1;
+  padding:12px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  font-weight:bold;
+  cursor:pointer;
+}
+.tabs button.active{
+  background:#202020;
+  color:white;
+}
+h2{margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:22px}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:15px 0 7px;
+}
+input,select{
+  width:100%;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-size:15px;
+  outline:none;
+  background:white;
+}
+input:focus,select:focus{border-color:var(--gold)}
+.submit{
+  width:100%;
+  padding:15px;
+  margin-top:22px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.submit:disabled{opacity:.6;cursor:not-allowed}
+.message{
+  margin-top:15px;
+  padding:12px;
+  border-radius:9px;
+  font-size:13px;
+  display:none;
+  line-height:1.6;
+}
+.message.error{display:block;background:#fff0ed;color:#a52b1c}
+.message.success{display:block;background:#eaf8ed;color:#176b32}
+.small{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:20px;
+}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:750px){
+  .container{grid-template-columns:1fr;margin:15px auto;gap:10px}
+  .welcome{padding:15px 10px}
+  .welcome h1{font-size:34px}
+  .feature{display:none}
+  .auth-card{padding:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WEBSHIA <span>Pathshala</span></div>
+  <a href="index.html">← Home</a>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <div class="tag">STUDENT LEARNING PORTAL</div>
+  <h1>Your Learning Journey <span>Starts Here.</span></h1>
+  <p>
+    Sign in to your student account and continue learning,
+    track your progress and explore new opportunities
+    with WEBSHIA Pathshala.
+  </p>
+
+  <div class="feature">
+    <div>📚 Access your learning dashboard</div>
+    <div>🏆 Track achievements and quiz scores</div>
+    <div>📈 Save your learning progress</div>
+  </div>
+</section>
+
+<section class="auth-card">
+
+  <div class="tabs">
+    <button id="loginTab" class="active" type="button">Login</button>
+    <button id="signupTab" type="button">Sign Up</button>
+  </div>
+
+  <h2 id="formTitle">Welcome Back!</h2>
+  <p class="subtitle" id="formSubtitle">
+    Login to continue your learning journey.
+  </p>
+
+  <form id="authForm">
+
+    <div id="profileFields" hidden>
+      <label for="studentName">Student Name</label>
+      <input id="studentName" type="text"
+        placeholder="Enter your display name"
+        maxlength="40" autocomplete="nickname">
+
+      <label for="studentClass">Class</label>
+      <select id="studentClass">
+        <option value="">Select your class</option>
+        <option>Class 6</option>
+        <option>Class 7</option>
+        <option>Class 8</option>
+        <option>Class 9</option>
+        <option>Class 10</option>
+        <option>Class 11</option>
+        <option>Class 12</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <label for="email">Email Address</label>
+    <input id="email" type="email"
+      placeholder="Enter your email"
+      autocomplete="email" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password"
+      placeholder="Enter password"
+      minlength="8" autocomplete="current-password" required>
+
+    <button class="submit" id="submitBtn" type="submit">
+      Login to Account →
+    </button>
+  </form>
+
+  <div id="message" class="message" role="status"></div>
+
+  <div class="small">
+    Your learning account is protected by Supabase authentication.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 WEBSHIA Pathshala. Learn, Explore and Grow.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+
+(() => {
+  const client = window.supabaseClient;
+
+  const loginTab = document.getElementById("loginTab");
+  const signupTab = document.getElementById("signupTab");
+  const form = document.getElementById("authForm");
+  const profileFields = document.getElementById("profileFields");
+  const title = document.getElementById("formTitle");
+  const subtitle = document.getElementById("formSubtitle");
+  const submitBtn = document.getElementById("submitBtn");
+  const message = document.getElementById("message");
+
+  let mode = "login";
+
+  function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    const signup = mode === "signup";
+
+    loginTab.classList.toggle("active", !signup);
+    signupTab.classList.toggle("active", signup);
+    profileFields.hidden = !signup;
+
+    document.getElementById("studentName").required = signup;
+    document.getElementById("studentClass").required = signup;
+    document.getElementById("password").autocomplete =
+      signup ? "new-password" : "current-password";
+
+    title.textContent = signup
+      ? "Create Your Account"
+      : "Welcome Back!";
+
+    subtitle.textContent = signup
+      ? "Join WEBSHIA Pathshala and start learning."
+      : "Login to continue your learning journey.";
+
+    submitBtn.textContent = signup
+      ? "Create Student Account →"
+      : "Login to Account →";
+
+    message.className = "message";
+    message.textContent = "";
+  }
+
+  async function saveStudentProfile(user) {
+    const { data: existing, error: readError } = await client
+      .from("Profiles")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (readError) throw readError;
+
+    if (existing) return;
+
+    const name = user.user_metadata?.display_name || "Student";
+    const studentClass = user.user_metadata?.class_level || "";
+
+    const { error } = await client
+      .from("Profiles")
+      .insert({
+        user_id: user.id,
+        display_name: name,
+        class_level: studentClass
+      });
+
+    if (error) throw error;
+  }
+
+  loginTab.addEventListener("click", () => setMode("login"));
+  signupTab.addEventListener("click", () => setMode("signup"));
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!client) {
+      showMessage(
+        "Connection not ready. Check supabase-config.js.",
+        "error"
+      );
+      return;
+    }
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Please wait...";
+
+    try {
+      if (mode === "signup") {
+        const displayName =
+          document.getElementById("studentName").value.trim();
+
+        const classLevel =
+          document.getElementById("studentClass").value;
+
+        if (!displayName || !classLevel) {
+          throw new Error("Please enter your name and select your class.");
+        }
+
+        const { data, error } = await client.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              display_name: displayName,
+              class_level: classLevel
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session && data.user) {
+          await saveStudentProfile(data.user);
+
+          showMessage(
+            "Account created and student profile saved!",
+            "success"
+          );
+        } else {
+          showMessage(
+            "Signup successful! Please verify your email. After verification, return here and login to complete your student profile.",
+            "success"
+          );
+        }
+
+      } else {
+        const { data, error } =
+          await client.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if (error) throw error;
+
+        await saveStudentProfile(data.user);
+
+        const { data: profile, error: profileError } =
+          await client
+            .from("Profiles")
+            .select("display_name, class_level")
+            .eq("user_id", data.user.id)
+            .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        localStorage.setItem(
+          "webshiaStudent",
+          JSON.stringify({
+            name: profile?.display_name || "Student",
+            class: profile?.class_level || ""
+          })
+        );
+
+        showMessage(
+          "Login successful! Opening dashboard...",
+          "success"
+        );
+
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1200);
+      }
+
+    } catch (error) {
+      showMessage(
+        error.message || "Something went wrong.",
+        "error"
+      );
+    } finally {
+      submitBtn.disabled = false;
+
+      submitBtn.textContent =
+        mode === "signup"
+          ? "Create Student Account →"
+          : "Login to Account →";
+    }
+  });
+
+})();
+
+</script>
+
+</body>
+</html>
