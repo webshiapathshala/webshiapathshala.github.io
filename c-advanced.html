@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Advanced C Programming | WEBSHIA Pathshala</title>
+
+<meta name="description" content="Learn advanced C programming including structures, unions, enums, file handling and dynamic memory allocation with examples and quizzes.">
+
+<link rel="canonical" href="https://webshiapathshala.github.io/c-advanced.html">
+
+<style>
+:root{
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --light:#fff4d8;
+  --bg:#faf8f2;
+  --card:#ffffff;
+  --text:#222222;
+  --muted:#666666;
+  --border:#e4d6b5;
+}
+
+body.dark{
+  --bg:#151515;
+  --card:#202020;
+  --text:#f5f5f5;
+  --muted:#bbbbbb;
+  --border:#48402e;
+  --light:#30291b;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--card);
+  border-bottom:2px solid var(--gold);
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:bold;
+}
+
+.brand img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+
+.brand strong{
+  color:var(--gold-dark);
+}
+
+button,.btn{
+  cursor:pointer;
+  border:none;
+  border-radius:10px;
+  padding:10px 16px;
+  font-weight:bold;
+}
+
+button{
+  background:var(--light);
+  color:var(--text);
+}
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+
+.hero{
+  padding:32px 24px;
+  border:1px solid var(--gold);
+  border-radius:22px;
+  background:var(--light);
+  margin-bottom:24px;
+}
+
+.tag{
+  display:inline-block;
+  background:var(--gold);
+  color:#171717;
+  padding:5px 14px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+h1{
+  font-size:clamp(28px,5vw,44px);
+  line-height:1.2;
+  margin:16px 0;
+}
+
+h2{
+  color:var(--gold-dark);
+  margin-top:0;
+}
+
+body.dark h2{
+  color:var(--gold);
+}
+
+h3{
+  margin-bottom:8px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 4px 15px #00000008;
+}
+
+.note{
+  padding:14px;
+  border-left:4px solid var(--gold);
+  background:var(--light);
+  border-radius:8px;
+  margin:15px 0;
+}
+
+pre{
+  background:#171717;
+  color:#f8f8f2;
+  padding:18px;
+  border-radius:12px;
+  overflow-x:auto;
+  font-size:14px;
+  line-height:1.6;
+}
+
+code{
+  font-family:Consolas,monospace;
+}
+
+.output{
+  background:var(--light);
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+}
+
+.topic-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.topic-grid a{
+  color:var(--text);
+  background:var(--light);
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+section{
+  scroll-margin-top:85px;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:25px 0;
+}
+
+.btn{
+  display:inline-block;
+  background:var(--gold);
+  color:#171717;
+  text-decoration:none;
+}
+
+footer{
+  text-align:center;
+  padding:22px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+}
+
+@media(max-width:600px){
+  main{padding:12px;}
+  .card{padding:16px;}
+  .hero{padding:22px 16px;}
+  .topic-grid{grid-template-columns:1fr;}
+  .brand{font-size:14px;}
+  .brand img{width:34px;height:34px;}
+  pre{font-size:12px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <button id="themeToggle" aria-label="Change theme">🌙</button>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <span class="tag">MODULE 11 • ADVANCED</span>
+  <h1>Advanced C Programming</h1>
+  <p>Master advanced concepts of C with bilingual lessons, practical examples and interactive quizzes.</p>
+  <p><b>Level:</b> Advanced | <b>Topics:</b> 5</p>
+</div>
+
+<div class="card">
+  <h2>📚 Chapter Topics</h2>
+
+  <div class="topic-grid">
+    <a href="#structures">01. Structures</a>
+    <a href="#unions">02. Unions</a>
+    <a href="#enums">03. Enumerations</a>
+    <a href="#files">04. File Handling</a>
+    <a href="#memory">05. Dynamic Memory</a>
+    <a href="#practice">06. Practice Questions</a>
+    <a href="#quiz">07. Chapter Quiz</a>
+  </div>
+</div>
+
+<section class="card" id="structures">
+<h2>01. Structures in C</h2>
+
+<p>A structure is a user-defined data type that groups related variables of different data types.</p>
+
+<div class="note">
+<b>Hindi Explanation:</b> Structure की सहायता से हम अलग-अलग प्रकार की संबंधित जानकारी को एक ही नाम के अंतर्गत रख सकते हैं।
+</div>
+
+<h3>Syntax</h3>
+
+<pre><code>struct Student {
+    int roll;
+    char name[50];
+    float marks;
+};</code></pre>
+
+<h3>Example Program</h3>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+struct Student {
+    int roll;
+    char name[50];
+    float marks;
+};
+
+int main(void) {
+    struct Student s1 = {1, "Aman", 92.5f};
+
+    printf("Roll: %d\n", s1.roll);
+    printf("Name: %s\n", s1.name);
+    printf("Marks: %.1f\n", s1.marks);
+
+    return 0;
+}</code></pre>
+
+<div class="output">
+<b>Output:</b><br>
+Roll: 1<br>
+Name: Aman<br>
+Marks: 92.5
+</div>
+
+<div class="note">
+<b>Key Point:</b> Structure members are accessed using the dot (.) operator.
+</div>
+</section>
+
+<section class="card" id="unions">
+<h2>02. Unions in C</h2>
+
+<p>A union is a user-defined data type in which all members share the same memory storage.</p>
+
+<div class="note">
+<b>Hindi Explanation:</b> Union में सभी members एक ही memory को share करते हैं। सामान्यतः एक समय में एक member की value इस्तेमाल की जाती है।
+</div>
+
+<h3>Example Program</h3>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+union Data {
+    int number;
+    float decimal;
+    char letter;
+};
+
+int main(void) {
+    union Data d;
+
+    d.number = 25;
+    printf("Number: %d\n", d.number);
+
+    d.decimal = 12.5f;
+    printf("Decimal: %.1f\n", d.decimal);
+
+    return 0;
+}</code></pre>
+
+<div class="output">
+<b>Output:</b><br>
+Number: 25<br>
+Decimal: 12.5
+</div>
+
+<h3>Structure vs Union</h3>
+
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;text-align:left">
+<tr>
+<th style="padding:10px;border:1px solid var(--border)">Structure</th>
+<th style="padding:10px;border:1px solid var(--border)">Union</th>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid var(--border)">Separate member storage</td>
+<td style="padding:10px;border:1px solid var(--border)">Shared member storage</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid var(--border)">Multiple values stored together</td>
+<td style="padding:10px;border:1px solid var(--border)">One member value normally used at a time</td>
+</tr>
+<tr>
+<td style="padding:10px;border:1px solid var(--border)">Uses struct</td>
+<td style="padding:10px;border:1px solid var(--border)">Uses union</td>
+</tr>
+</table>
+</div>
+</section>
+
+<section class="card" id="enums">
+<h2>03. Enumerations (enum)</h2>
+
+<p>Enumeration is used to define a set of named integer constants.</p>
+
+<div class="note">
+<b>Hindi Explanation:</b> enum की मदद से हम integer constants को meaningful names दे सकते हैं।
+</div>
+
+<h3>Example Program</h3>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+enum Day {
+    MONDAY,
+    TUESDAY,
+    WEDNESDAY,
+    THURSDAY,
+    FRIDAY
+};
+
+int main(void) {
+    enum Day today = WEDNESDAY;
+
+    printf("Day value: %d\n", today);
+
+    return 0;
+}</code></pre>
+
+<div class="output">
+<b>Output:</b><br>
+Day value: 2
+</div>
+
+<p>By default, the first enumerator starts at 0.</p>
+</section>
+
+<section class="card" id="files">
+<h2>04. File Handling</h2>
+
+<p>File handling allows a C program to store and retrieve information from files.</p>
+
+<div class="note">
+<b>Hindi Explanation:</b> File handling से हम data को file में save कर सकते हैं और बाद में उसे read कर सकते हैं।
+</div>
+
+<h3>Important File Functions</h3>
+
+<ul>
+<li><code>fopen()</code> – Open a file</li>
+<li><code>fclose()</code> – Close a file</li>
+<li><code>fprintf()</code> – Write formatted data</li>
+<li><code>fscanf()</code> – Read formatted data</li>
+<li><code>fgets()</code> – Read a line</li>
+<li><code>fputs()</code> – Write a string</li>
+</ul>
+
+<h3>Writing to a File</h3>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *fp = fopen("student.txt", "w");
+
+    if (fp == NULL) {
+        printf("Unable to open file.\n");
+        return 1;
+    }
+
+    fprintf(fp, "Welcome to WEBSHIA Pathshala!");
+
+    fclose(fp);
+
+    printf("File saved successfully.\n");
+
+    return 0;
+}</code></pre>
+
+<div class="output">
+<b>Output:</b><br>
+File saved successfully.
+</div>
+
+<h3>File Opening Modes</h3>
+
+<ul>
+<li><b>r</b> – Read</li>
+<li><b>w</b> – Write (replaces existing contents)</li>
+<li><b>a</b> – Append</li>
+<li><b>r+</b> – Read and write</li>
+<li><b>w+</b> – Read and write, truncating existing contents</li>
+<li><b>a+</b> – Read and append</li>
+</ul>
+</section>
+
+<section class="card" id="memory">
+<h2>05. Dynamic Memory Allocation</h2>
+
+<p>Dynamic memory allocation allows memory to be requested during program execution.</p>
+
+<div class="note">
+<b>Hindi Explanation:</b> Program चलने के दौरान आवश्यकता के अनुसार memory allocate करना Dynamic Memory Allocation कहलाता है।
+</div>
+
+<h3>Important Functions</h3>
+
+<ul>
+<li><code>malloc()</code> – Allocate memory</li>
+<li><code>calloc()</code> – Allocate zero-initialized storage</li>
+<li><code>realloc()</code> – Resize allocated memory</li>
+<li><code>free()</code> – Release allocated memory</li>
+</ul>
+
+<h3>Example Using malloc()</h3>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int *arr = malloc(3 * sizeof *arr);
+
+    if (arr == NULL) {
+        printf("Memory allocation failed.\n");
+        return 1;
+    }
+
+    for (int i = 0; i &lt; 3; i++) {
+        arr[i] = (i + 1) * 10;
+    }
+
+    for (int i = 0; i &lt; 3; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    free(arr);
+
+    return 0;
+}</code></pre>
+
+<div class="output">
+<b>Output:</b><br>
+10 20 30
+</div>
+
+<div class="note">
+<b>Important:</b> Always check whether memory allocation succeeded and release allocated memory when it is no longer needed.
+</div>
+</section>
+
+<section class="card" id="practice">
+<h2>📝 Practice Questions</h2>
+
+<ol>
+<li>Create a structure to store student details.</li>
+<li>Write a program using union.</li>
+<li>Define months using enum.</li>
+<li>Write student marks into a text file.</li>
+<li>Allocate an integer array using malloc().</li>
+</ol>
+</section>
+
+<section class="card" id="quiz">
+<h2>🎯 Chapter Quiz</h2>
+
+<p>Test your knowledge of Advanced C Programming.</p>
+
+<div id="quizBox"></div>
+
+<button id="nextQuestion" style="margin-top:15px;background:var(--gold);color:#171717">
+Next Question
+</button>
+
+<p id="quizResult" aria-live="polite"></p>
+</section>
+
+<div class="nav">
+  <a class="btn" href="c-pointers.html">← Module 10</a>
+  <a class="btn" href="c-programming.html">Course Home</a>
+  <a class="btn" href="c-projects.html">Module 12 →</a>
+</div>
+
+</main>
+
+<footer>
+© WEBSHIA Pathshala | Learn, Explore and Grow
+</footer>
+
+<script>
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(dark){
+  document.body.classList.toggle("dark", dark);
+  themeToggle.textContent = dark ? "☀️" : "🌙";
+}
+
+applyTheme(localStorage.getItem("courseTheme") === "dark");
+
+themeToggle.addEventListener("click", function(){
+  const dark = !document.body.classList.contains("dark");
+  applyTheme(dark);
+  localStorage.setItem("courseTheme", dark ? "dark" : "light");
+});
+
+const questions = [
+  {
+    q:"Which keyword defines a structure?",
+    options:["class","struct","union","define"],
+    answer:1
+  },
+  {
+    q:"Which data type shares memory among its members?",
+    options:["Array","Structure","Union","Integer"],
+    answer:2
+  },
+  {
+    q:"Which function opens a file?",
+    options:["fopen()","printf()","malloc()","scanf()"],
+    answer:0
+  },
+  {
+    q:"Which function releases dynamically allocated memory?",
+    options:["delete()","remove()","close()","free()"],
+    answer:3
+  },
+  {
+    q:"What is the default value of the first enumerator?",
+    options:["1","0","-1","10"],
+    answer:1
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const quizBox = document.getElementById("quizBox");
+const nextButton = document.getElementById("nextQuestion");
+const result = document.getElementById("quizResult");
+
+function showQuestion(){
+  answered = false;
+  result.textContent = "";
+  nextButton.disabled = true;
+
+  const item = questions[current];
+
+  quizBox.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Q" + (current + 1) + ". " + item.q;
+  quizBox.appendChild(heading);
+
+  item.options.forEach(function(option,index){
+    const btn = document.createElement("button");
+
+    btn.textContent = option;
+    btn.style.display = "block";
+    btn.style.width = "100%";
+    btn.style.textAlign = "left";
+    btn.style.margin = "8px 0";
+    btn.style.border = "1px solid var(--border)";
+
+    btn.addEventListener("click",function(){
+      if(answered) return;
+
+      answered = true;
+      nextButton.disabled = false;
+
+      if(index === item.answer){
+        score++;
+        btn.style.background = "#c8edce";
+        btn.style.color = "#165a24";
+        result.textContent = "✓ Correct answer!";
+      }else{
+        btn.style.background = "#f8cccc";
+        btn.style.color = "#842020";
+        result.textContent = "Correct answer: " +
+          item.options[item.answer];
+      }
+
+      quizBox.querySelectorAll("button").forEach(function(b){
+        b.disabled = true;
+      });
+
+      if(current === questions.length - 1){
+        nextButton.textContent = "See Result";
+      }
+    });
+
+    quizBox.appendChild(btn);
+  });
+}
+
+nextButton.addEventListener("click",function(){
+  if(!answered) return;
+
+  current++;
+
+  if(current < questions.length){
+    showQuestion();
+  }else{
+    quizBox.innerHTML = "<h3>Quiz Completed!</h3>";
+    result.textContent = "Your Score: " + score + " / " + questions.length;
+    nextButton.textContent = "Retry Quiz";
+    answered = false;
+
+    nextButton.onclick = function(){
+      current = 0;
+      score = 0;
+      nextButton.onclick = null;
+      nextButton.textContent = "Next Question";
+      showQuestion();
+    };
+  }
+});
+
+showQuestion();
+</script>
+
+</body>
+</html>

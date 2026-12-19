@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Functions in C | WEBSHIA Pathshala</title>
+
+<meta name="description" content="Learn functions in C programming with Hindi and English explanations, examples, practice questions and interactive quizzes.">
+
+<link rel="canonical" href="https://webshiapathshala.github.io/c-functions.html">
+
+<meta name="theme-color" content="#c99a32">
+
+<style>
+:root {
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --gold-light:#fff4d8;
+  --bg:#faf8f2;
+  --card:#ffffff;
+  --text:#252525;
+  --muted:#666666;
+  --border:#e5d7b6;
+  --header:#ffffff;
+  --code:#18202b;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+}
+
+body.dark-mode {
+  --bg:#151515;
+  --card:#202020;
+  --text:#f2f2f2;
+  --muted:#bcbcbc;
+  --border:#49402e;
+  --header:#1c1c1c;
+  --gold-light:#342b19;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:var(--header);
+  border-bottom:2px solid var(--gold);
+  box-shadow:0 3px 15px #00000012;
+}
+
+.header-inner {
+  max-width:1150px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.brand img {
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+
+.brand strong {
+  color:var(--gold);
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.theme-btn {
+  background:var(--gold-light);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:50%;
+  width:42px;
+  height:42px;
+  font-size:20px;
+}
+
+.course-link {
+  padding:9px 14px;
+  border-radius:10px;
+  background:var(--gold);
+  color:#171717;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.hero {
+  max-width:1150px;
+  margin:25px auto;
+  padding:45px 25px;
+  border-radius:24px;
+  background:linear-gradient(135deg,#30220d,#a87916,#d6ad50);
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-badge {
+  display:inline-block;
+  padding:6px 15px;
+  border-radius:30px;
+  background:#ffffff25;
+  border:1px solid #ffffff50;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.hero h1 {
+  font-size:clamp(30px,6vw,52px);
+  line-height:1.2;
+  margin:16px 0;
+}
+
+.hero p {
+  max-width:700px;
+  font-size:17px;
+}
+
+.hero-meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.hero-meta span {
+  background:#ffffff20;
+  border:1px solid #ffffff40;
+  padding:7px 13px;
+  border-radius:20px;
+  font-size:13px;
+}
+
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:0 16px 35px;
+}
+
+.lesson-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px #00000008;
+  scroll-margin-top:90px;
+}
+
+.lesson-card h2 {
+  color:var(--gold-dark);
+  font-size:25px;
+  margin-bottom:14px;
+  border-bottom:2px solid var(--border);
+  padding-bottom:9px;
+}
+
+.dark-mode .lesson-card h2 {
+  color:var(--gold);
+}
+
+.lesson-card h3 {
+  margin:18px 0 8px;
+  color:var(--gold-dark);
+}
+
+.dark-mode .lesson-card h3 {
+  color:var(--gold);
+}
+
+.lesson-card p {
+  margin:10px 0;
+}
+
+.lesson-card ul,
+.lesson-card ol {
+  padding-left:24px;
+  margin:10px 0;
+}
+
+.note-box {
+  background:var(--gold-light);
+  border-left:5px solid var(--gold);
+  border-radius:10px;
+  padding:15px;
+  margin:16px 0;
+}
+
+.code-box {
+  position:relative;
+  background:var(--code);
+  color:#f1f5f9;
+  border-radius:14px;
+  margin:15px 0;
+  overflow:hidden;
+}
+
+.code-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 14px;
+  background:#253244;
+  font-size:13px;
+  color:#e2e8f0;
+}
+
+.code-box pre {
+  padding:18px;
+  overflow-x:auto;
+  font-size:14px;
+  line-height:1.65;
+}
+
+.copy-btn {
+  border:0;
+  background:var(--gold);
+  color:#111;
+  border-radius:7px;
+  padding:6px 12px;
+  font-weight:bold;
+}
+
+.output-box {
+  background:var(--gold-light);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  margin:12px 0;
+  white-space:pre-wrap;
+  font-family:monospace;
+}
+
+.topic-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:16px;
+}
+
+.topic-link {
+  background:var(--gold-light);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+  font-weight:bold;
+}
+
+.topic-link:hover {
+  border-color:var(--gold);
+}
+
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:10px;
+  margin:8px 0;
+  font-size:15px;
+}
+
+.quiz-option.correct {
+  background:#d5f5df;
+  color:#176534;
+  border-color:#35a65a;
+}
+
+.quiz-option.wrong {
+  background:#ffe0e0;
+  color:#9d2222;
+  border-color:#d44;
+}
+
+.quiz-option:disabled {
+  cursor:default;
+}
+
+.action-btn {
+  background:var(--gold);
+  color:#171717;
+  border:0;
+  padding:12px 20px;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:15px;
+}
+
+.module-nav {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin:25px 0;
+}
+
+.module-nav a {
+  flex:1;
+  padding:14px;
+  text-align:center;
+  border-radius:12px;
+  border:1px solid var(--gold);
+  background:var(--gold-light);
+  font-weight:bold;
+}
+
+footer {
+  background:#1c1c1c;
+  color:#eee;
+  text-align:center;
+  padding:24px 15px;
+  border-top:3px solid var(--gold);
+}
+
+@media(max-width:700px) {
+  .hero {
+    margin:15px 12px;
+    padding:28px 18px;
+    border-radius:18px;
+  }
+
+  .brand {
+    font-size:14px;
+  }
+
+  .brand img {
+    width:34px;
+    height:34px;
+  }
+
+  .lesson-card {
+    padding:17px;
+  }
+
+  .lesson-card h2 {
+    font-size:21px;
+  }
+
+  .topic-grid {
+    grid-template-columns:1fr;
+  }
+
+  .header-inner {
+    padding:9px 10px;
+  }
+
+  .course-link {
+    padding:8px;
+    font-size:12px;
+  }
+
+  .module-nav {
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <div class="header-actions">
+      <button class="theme-btn" id="themeToggle"
+        aria-label="Toggle dark mode">🌙</button>
+
+      <a href="c-programming.html" class="course-link">
+        Course
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="hero-badge">C Programming • Module 08</span>
+
+  <h1>Functions in C</h1>
+
+  <p>
+    Learn how to create reusable functions, pass parameters,
+    return values and solve problems using recursion.
+  </p>
+
+  <div class="hero-meta">
+    <span>📘 Beginner to Intermediate</span>
+    <span>⏱️ 35 Minutes</span>
+    <span>💻 Practical Programs</span>
+    <span>📝 Quiz Included</span>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="lesson-card">
+  <h2>📚 Learning Topics</h2>
+
+  <div class="topic-grid">
+    <a class="topic-link" href="#intro">01. Introduction</a>
+    <a class="topic-link" href="#syntax">02. Function Syntax</a>
+    <a class="topic-link" href="#types">03. Types of Functions</a>
+    <a class="topic-link" href="#parameters">04. Parameters</a>
+    <a class="topic-link" href="#return">05. Return Values</a>
+    <a class="topic-link" href="#recursion">06. Recursion</a>
+    <a class="topic-link" href="#practice">07. Practice</a>
+    <a class="topic-link" href="#quiz">08. Quiz</a>
+  </div>
+</section>
+
+<section class="lesson-card" id="intro">
+  <h2>1. Introduction to Functions</h2>
+
+  <p>
+    A function is a named block of code that performs
+    a specific task. It can be called multiple times
+    throughout a program.
+  </p>
+
+  <div class="note-box">
+    <strong>Hindi Explanation:</strong><br>
+    Function code ka ek aisa block hota hai jo kisi
+    particular task ko perform karta hai. Isse hum
+    baar-baar use kar sakte hain.
+  </div>
+
+  <h3>Advantages of Functions</h3>
+
+  <ul>
+    <li>Code reusability</li>
+    <li>Easy debugging</li>
+    <li>Better program organization</li>
+    <li>Reduced code repetition</li>
+    <li>Easy maintenance</li>
+  </ul>
+</section>
+
+<section class="lesson-card" id="syntax">
+  <h2>2. Function Declaration, Definition and Call</h2>
+
+  <h3>Function Declaration</h3>
+  <p>It informs the compiler about a function.</p>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>C Syntax</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>int add(int a, int b);</code></pre>
+  </div>
+
+  <h3>Function Definition</h3>
+  <p>It contains the actual code of the function.</p>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>C Syntax</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>int add(int a, int b) {
+    return a + b;
+}</code></pre>
+  </div>
+
+  <h3>Function Call</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>C Syntax</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>int result = add(10, 20);</code></pre>
+  </div>
+
+  <h3>Complete Program</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Program 01 — Addition</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int add(int a, int b);
+
+int main(void) {
+    int result = add(10, 20);
+    printf("Sum = %d\n", result);
+    return 0;
+}
+
+int add(int a, int b) {
+    return a + b;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Sum = 30</div>
+</section>
+
+<section class="lesson-card" id="types">
+  <h2>3. Types of Functions</h2>
+
+  <p>
+    C programming mein arguments aur return values ke
+    basis par functions ko four categories mein
+    divide kiya jata hai.
+  </p>
+
+  <h3>Type 1: No Arguments, No Return Value</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Program 02</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+void welcome(void) {
+    printf("Welcome to WEBSHIA Pathshala\n");
+}
+
+int main(void) {
+    welcome();
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Welcome to WEBSHIA Pathshala</div>
+
+  <h3>Type 2: Arguments, No Return Value</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Program 03</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+void sum(int a, int b) {
+    printf("Sum = %d\n", a + b);
+}
+
+int main(void) {
+    sum(15, 25);
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Sum = 40</div>
+
+  <h3>Type 3: No Arguments, Return Value</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Program 04</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int getNumber(void) {
+    return 100;
+}
+
+int main(void) {
+    int number = getNumber();
+    printf("Number = %d\n", number);
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Number = 100</div>
+
+  <h3>Type 4: Arguments and Return Value</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Program 05</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+int main(void) {
+    int result = multiply(5, 6);
+    printf("Product = %d\n", result);
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Product = 30</div>
+</section>
+
+<section class="lesson-card" id="parameters">
+  <h2>4. Parameters and Arguments</h2>
+
+  <p>
+    Parameters are variables written in a function
+    definition. Arguments are the actual values
+    supplied when calling the function.
+  </p>
+
+  <div class="note-box">
+    <strong>Example:</strong><br>
+    In add(10, 20), 10 and 20 are arguments.<br>
+    In int add(int a, int b), a and b are parameters.
+  </div>
+
+  <h3>Pass by Value</h3>
+
+  <p>
+    C passes arguments by value. The function receives
+    a copy of the supplied value.
+  </p>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Program 06 — Pass by Value</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+void change(int x) {
+    x = 50;
+}
+
+int main(void) {
+    int number = 10;
+    change(number);
+
+    printf("%d\n", number);
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">10</div>
+
+  <p>
+    Original variable change nahi hota kyunki function
+    ko uski copy mili thi.
+  </p>
+</section>
+
+<section class="lesson-card" id="return">
+  <h2>5. Return Statement</h2>
+
+  <p>
+    The return statement sends a value back to
+    the calling function.
+  </p>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Program 07 — Square of a Number</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int square(int n) {
+    return n * n;
+}
+
+int main(void) {
+    int result = square(8);
+    printf("Square = %d\n", result);
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Square = 64</div>
+
+  <div class="note-box">
+    <strong>Important:</strong> A void function
+    does not return a value.
+  </div>
+</section>
+
+<section class="lesson-card" id="recursion">
+  <h2>6. Recursion in C</h2>
+
+  <p>
+    Recursion is a technique in which a function
+    calls itself to solve a smaller version of
+    the same problem.
+  </p>
+
+  <div class="note-box">
+    <strong>Hindi Explanation:</strong><br>
+    Jab koi function khud ko call karta hai,
+    use recursion kehte hain. Recursion mein
+    stopping condition hona zaroori hai.
+  </div>
+
+  <h3>Factorial Using Recursion</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Program 08 — Factorial</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int factorial(int n) {
+    if (n == 0 || n == 1) {
+        return 1;
+    }
+
+    return n * factorial(n - 1);
+}
+
+int main(void) {
+    printf("Factorial = %d\n",
+           factorial(5));
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Factorial = 120</div>
+
+  <h3>Working of Recursion</h3>
+
+  <div class="note-box">
+    factorial(5)<br>
+    = 5 × factorial(4)<br>
+    = 5 × 4 × factorial(3)<br>
+    = 5 × 4 × 3 × factorial(2)<br>
+    = 5 × 4 × 3 × 2 × factorial(1)<br>
+    = 120
+  </div>
+
+  <p>
+    This example is intended for small,
+    non-negative integers.
+  </p>
+</section>
+
+<section class="lesson-card" id="practice">
+  <h2>7. Practice Programs</h2>
+
+  <ol>
+    <li>Write a function to subtract two numbers.</li>
+    <li>Write a function to find the largest of two numbers.</li>
+    <li>Write a function to check even or odd.</li>
+    <li>Write a function to calculate the area of a circle.</li>
+    <li>Write a recursive function to calculate the sum of the first N natural numbers.</li>
+    <li>Write a function to check whether a number is prime.</li>
+  </ol>
+
+  <h3>Practice Challenge</h3>
+
+  <div class="note-box">
+    Create a calculator using four separate functions
+    for addition, subtraction, multiplication and
+    division. Handle division by zero.
+  </div>
+</section>
+
+<section class="lesson-card" id="quiz">
+  <h2>📝 Functions in C — Quiz</h2>
+
+  <p>Test your understanding with 5 questions.</p>
+
+  <div class="note-box" id="quizProgress">
+    Question 1 of 5
+  </div>
+
+  <h3 id="questionText"></h3>
+
+  <div id="quizOptions"></div>
+
+  <p id="quizFeedback" aria-live="polite"></p>
+
+  <button class="action-btn" id="nextQuestion"
+    style="display:none">
+    Next Question →
+  </button>
+
+  <div id="quizResult" style="display:none">
+    <h3>🏆 Quiz Completed!</h3>
+    <p id="finalScore"></p>
+
+    <button class="action-btn" id="restartQuiz">
+      Try Again
+    </button>
+  </div>
+</section>
+
+<nav class="module-nav">
+  <a href="c-decision-making.html">
+    ← Decision Making
+  </a>
+
+  <a href="c-loops.html">
+    ← Previous: Loops
+  </a>
+
+  <a href="c-arrays-strings.html">
+    Next: Arrays & Strings →
+  </a>
+</nav>
+
+</main>
+
+<footer>
+  <strong>WEBSHIA Pathshala</strong>
+  <p>Learn, Explore and Grow</p>
+  <p>© 2026 WEBSHIA Pathshala</p>
+</footer>
+
+<script>
+/* DARK MODE */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+  const dark = theme === "dark";
+
+  document.body.classList.toggle("dark-mode", dark);
+  themeToggle.textContent = dark ? "☀️" : "🌙";
+}
+
+try {
+  applyTheme(localStorage.getItem("courseTheme") || "light");
+} catch (error) {
+  applyTheme("light");
+}
+
+themeToggle.addEventListener("click", function() {
+  const theme = document.body.classList.contains("dark-mode")
+    ? "light" : "dark";
+
+  applyTheme(theme);
+
+  try {
+    localStorage.setItem("courseTheme", theme);
+  } catch (error) {}
+});
+
+/* COPY CODE */
+
+document.querySelectorAll(".copy-btn").forEach(function(btn) {
+  btn.addEventListener("click", async function() {
+    const code = btn.closest(".code-box")
+      .querySelector("code").textContent;
+
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = "Copied!";
+    } catch (error) {
+      const temp = document.createElement("textarea");
+      temp.value = code;
+      document.body.appendChild(temp);
+      temp.select();
+
+      const success = document.execCommand("copy");
+      temp.remove();
+
+      btn.textContent = success ? "Copied!" : "Copy failed";
+    }
+
+    setTimeout(function() {
+      btn.textContent = "Copy";
+    }, 1500);
+  });
+});
+
+/* QUIZ SYSTEM */
+
+const questions = [
+  {
+    q:"What is a function in C?",
+    options:[
+      "A reusable block of code",
+      "A data type",
+      "A loop only",
+      "A header file"
+    ],
+    answer:0,
+    explanation:"A function is a reusable block of code."
+  },
+  {
+    q:"Which keyword sends a value back from a function?",
+    options:["break","continue","return","switch"],
+    answer:2,
+    explanation:"The return keyword sends a value back."
+  },
+  {
+    q:"Which return type means no value is returned?",
+    options:["int","float","char","void"],
+    answer:3,
+    explanation:"A void function does not return a value."
+  },
+  {
+    q:"What is the output of square(4) if square returns n*n?",
+    options:["8","16","12","4"],
+    answer:1,
+    explanation:"4 multiplied by 4 equals 16."
+  },
+  {
+    q:"When a function calls itself, it is called:",
+    options:[
+      "Iteration",
+      "Declaration",
+      "Recursion",
+      "Compilation"
+    ],
+    answer:2,
+    explanation:"A function calling itself is recursion."
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+const questionText = document.getElementById("questionText");
+const quizOptions = document.getElementById("quizOptions");
+const feedback = document.getElementById("quizFeedback");
+const nextBtn = document.getElementById("nextQuestion");
+const progress = document.getElementById("quizProgress");
+const result = document.getElementById("quizResult");
+
+function showQuestion() {
+  answered = false;
+  nextBtn.style.display = "none";
+  feedback.textContent = "";
+  quizOptions.innerHTML = "";
+
+  const item = questions[currentQuestion];
+
+  progress.textContent =
+    "Question " + (currentQuestion + 1) +
+    " of " + questions.length;
+
+  questionText.textContent = item.q;
+
+  item.options.forEach(function(option, index) {
+    const btn = document.createElement("button");
+    btn.className = "quiz-option";
+    btn.textContent =
+      String.fromCharCode(65 + index) + ". " + option;
+
+    btn.addEventListener("click", function() {
+      if (answered) return;
+      answered = true;
+
+      const buttons = quizOptions.querySelectorAll("button");
+
+      buttons.forEach(function(b, i) {
+        b.disabled = true;
+
+        if (i === item.answer) {
+          b.classList.add("correct");
+        }
+      });
+
+      if (index === item.answer) {
+        score++;
+        feedback.textContent =
+          "✅ Correct! " + item.explanation;
+      } else {
+        btn.classList.add("wrong");
+        feedback.textContent =
+          "❌ Incorrect. " + item.explanation;
+      }
+
+      nextBtn.style.display = "inline-block";
+
+      nextBtn.textContent =
+        currentQuestion === questions.length - 1
+        ? "See Result"
+        : "Next Question →";
+    });
+
+    quizOptions.appendChild(btn);
+  });
+}
+
+nextBtn.addEventListener("click", function() {
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    questionText.style.display = "none";
+    quizOptions.style.display = "none";
+    feedback.style.display = "none";
+    nextBtn.style.display = "none";
+
+    progress.textContent = "Quiz Completed";
+
+    result.style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+      "Your Score: " + score + " / " +
+      questions.length + " (" +
+      Math.round(score / questions.length * 100) + "%)";
+  }
+});
+
+document.getElementById("restartQuiz")
+  .addEventListener("click", function() {
+    currentQuestion = 0;
+    score = 0;
+
+    result.style.display = "none";
+    questionText.style.display = "block";
+    quizOptions.style.display = "block";
+    feedback.style.display = "block";
+
+    showQuestion();
+  });
+
+showQuestion();
+</script>
+
+</body>
+</html>

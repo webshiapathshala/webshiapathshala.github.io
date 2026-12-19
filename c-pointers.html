@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pointers in C | WEBSHIA Pathshala</title>
+
+<meta name="description" content="Learn pointers in C with bilingual explanations, memory address examples, practical programs and interactive quizzes.">
+
+<link rel="canonical" href="https://webshiapathshala.github.io/c-pointers.html">
+
+<meta name="theme-color" content="#c99a32">
+
+<style>
+:root {
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --gold-light:#fff4d8;
+  --bg:#faf8f2;
+  --card:#ffffff;
+  --text:#252525;
+  --muted:#666666;
+  --border:#e5d7b6;
+  --header:#ffffff;
+  --code:#18202b;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+}
+
+body.dark-mode {
+  --bg:#151515;
+  --card:#202020;
+  --text:#f2f2f2;
+  --muted:#bcbcbc;
+  --border:#49402e;
+  --header:#1c1c1c;
+  --gold-light:#342b19;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:var(--header);
+  border-bottom:2px solid var(--gold);
+  box-shadow:0 3px 15px #00000012;
+}
+
+.header-inner {
+  max-width:1150px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.brand img {
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+
+.brand strong {
+  color:var(--gold);
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.theme-btn {
+  background:var(--gold-light);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:50%;
+  width:42px;
+  height:42px;
+  font-size:20px;
+}
+
+.course-link,.action-btn {
+  background:var(--gold);
+  color:#171717;
+  border:0;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.hero {
+  max-width:1150px;
+  margin:25px auto;
+  padding:45px 25px;
+  border-radius:24px;
+  background:linear-gradient(135deg,#30220d,#a87916,#d6ad50);
+  color:white;
+}
+
+.hero-badge {
+  display:inline-block;
+  padding:6px 15px;
+  border-radius:30px;
+  background:#ffffff25;
+  border:1px solid #ffffff50;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.hero h1 {
+  font-size:clamp(30px,6vw,52px);
+  line-height:1.2;
+  margin:16px 0;
+}
+
+.hero p {
+  max-width:700px;
+  font-size:17px;
+}
+
+.hero-meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.hero-meta span {
+  background:#ffffff20;
+  border:1px solid #ffffff40;
+  padding:7px 13px;
+  border-radius:20px;
+  font-size:13px;
+}
+
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:0 16px 35px;
+}
+
+.lesson-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px #00000008;
+  scroll-margin-top:90px;
+}
+
+.lesson-card h2 {
+  color:var(--gold-dark);
+  font-size:25px;
+  margin-bottom:14px;
+  border-bottom:2px solid var(--border);
+  padding-bottom:9px;
+}
+
+.dark-mode .lesson-card h2,
+.dark-mode .lesson-card h3 {
+  color:var(--gold);
+}
+
+.lesson-card h3 {
+  margin:18px 0 8px;
+  color:var(--gold-dark);
+}
+
+.lesson-card p {
+  margin:10px 0;
+}
+
+.lesson-card ul,.lesson-card ol {
+  padding-left:24px;
+  margin:10px 0;
+}
+
+.note-box {
+  background:var(--gold-light);
+  border-left:5px solid var(--gold);
+  border-radius:10px;
+  padding:15px;
+  margin:16px 0;
+}
+
+.code-box {
+  background:var(--code);
+  color:#f1f5f9;
+  border-radius:14px;
+  margin:15px 0;
+  overflow:hidden;
+}
+
+.code-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 14px;
+  background:#253244;
+  font-size:13px;
+  color:#e2e8f0;
+}
+
+.code-box pre {
+  padding:18px;
+  overflow-x:auto;
+  font-size:14px;
+  line-height:1.65;
+}
+
+.copy-btn {
+  border:0;
+  background:var(--gold);
+  color:#111;
+  border-radius:7px;
+  padding:6px 12px;
+  font-weight:bold;
+}
+
+.output-box {
+  background:var(--gold-light);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  margin:12px 0;
+  white-space:pre-wrap;
+  font-family:monospace;
+}
+
+.topic-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:16px;
+}
+
+.topic-link {
+  background:var(--gold-light);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+  font-weight:bold;
+}
+
+.topic-link:hover {
+  border-color:var(--gold);
+}
+
+.memory-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:16px 0;
+}
+
+.memory-cell {
+  border:2px solid var(--gold);
+  background:var(--gold-light);
+  border-radius:14px;
+  padding:16px;
+  text-align:center;
+}
+
+.memory-cell strong {
+  display:block;
+  font-size:24px;
+}
+
+.memory-cell small {
+  color:var(--muted);
+}
+
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:10px;
+  margin:8px 0;
+  font-size:15px;
+}
+
+.quiz-option.correct {
+  background:#d5f5df;
+  color:#176534;
+  border-color:#35a65a;
+}
+
+.quiz-option.wrong {
+  background:#ffe0e0;
+  color:#9d2222;
+  border-color:#d44;
+}
+
+.module-nav {
+  display:flex;
+  gap:12px;
+  margin:25px 0;
+}
+
+.module-nav a {
+  flex:1;
+  padding:14px;
+  text-align:center;
+  border-radius:12px;
+  border:1px solid var(--gold);
+  background:var(--gold-light);
+  font-weight:bold;
+}
+
+footer {
+  background:#1c1c1c;
+  color:#eee;
+  text-align:center;
+  padding:24px 15px;
+  border-top:3px solid var(--gold);
+}
+
+@media(max-width:700px) {
+  .hero {
+    margin:15px 12px;
+    padding:28px 18px;
+    border-radius:18px;
+  }
+
+  .brand {
+    font-size:14px;
+  }
+
+  .brand img {
+    width:34px;
+    height:34px;
+  }
+
+  .header-inner {
+    padding:9px 10px;
+  }
+
+  .course-link {
+    padding:8px;
+    font-size:12px;
+  }
+
+  .lesson-card {
+    padding:17px;
+  }
+
+  .lesson-card h2 {
+    font-size:21px;
+  }
+
+  .topic-grid {
+    grid-template-columns:1fr;
+  }
+
+  .module-nav {
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <div class="header-actions">
+      <button class="theme-btn" id="themeToggle"
+        aria-label="Toggle dark mode">🌙</button>
+
+      <a href="c-programming.html" class="course-link">
+        Course
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<section class="hero">
+
+  <span class="hero-badge">
+    C Programming • Module 10
+  </span>
+
+  <h1>Pointers in C</h1>
+
+  <p>
+    Master memory addresses, pointer variables,
+    dereferencing, arrays and functions through
+    practical C programming examples.
+  </p>
+
+  <div class="hero-meta">
+    <span>📘 Intermediate</span>
+    <span>⏱️ 45 Minutes</span>
+    <span>💻 10 Programs</span>
+    <span>📝 Interactive Quiz</span>
+  </div>
+
+</section>
+
+<main class="container">
+
+<section class="lesson-card">
+  <h2>📚 Learning Topics</h2>
+
+  <div class="topic-grid">
+    <a class="topic-link" href="#intro">01. Introduction</a>
+    <a class="topic-link" href="#declaration">02. Declaration</a>
+    <a class="topic-link" href="#memory">03. Memory Address</a>
+    <a class="topic-link" href="#operators">04. Pointer Operators</a>
+    <a class="topic-link" href="#functions">05. Pointers with Functions</a>
+    <a class="topic-link" href="#arrays">06. Pointers and Arrays</a>
+    <a class="topic-link" href="#strings">07. Pointers and Strings</a>
+    <a class="topic-link" href="#null">08. NULL Pointer</a>
+    <a class="topic-link" href="#practice">09. Practice</a>
+    <a class="topic-link" href="#quiz">10. Quiz</a>
+  </div>
+</section>
+
+<section class="lesson-card" id="intro">
+  <h2>1. Introduction to Pointers</h2>
+
+  <p>
+    A pointer is a variable that stores the memory
+    address of another object.
+  </p>
+
+  <div class="note-box">
+    <strong>Hindi Explanation:</strong><br>
+    Pointer ek special variable hota hai jo
+    kisi doosre variable ka memory address
+    store karta hai.
+  </div>
+
+  <h3>Why Use Pointers?</h3>
+
+  <ul>
+    <li>Access data through memory addresses.</li>
+    <li>Modify variables through functions.</li>
+    <li>Work with arrays and strings.</li>
+    <li>Support dynamic memory allocation.</li>
+    <li>Build data structures like linked lists.</li>
+  </ul>
+
+</section>
+
+<section class="lesson-card" id="declaration">
+
+  <h2>2. Pointer Declaration</h2>
+
+  <h3>Basic Syntax</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Pointer Syntax</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>data_type *pointer_name;</code></pre>
+  </div>
+
+  <h3>Program 01 – Basic Pointer</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Basic Pointer</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int number = 25;
+    int *ptr = &amp;number;
+
+    printf("Value = %d\n", number);
+    printf("Pointer value = %d\n", *ptr);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Value = 25
+Pointer value = 25</div>
+
+  <div class="note-box">
+    <strong>Explanation:</strong><br>
+    number ek integer variable hai.<br>
+    &amp;number uska address hai.<br>
+    ptr us address ko store karta hai.<br>
+    *ptr address par stored value access karta hai.
+  </div>
+
+</section>
+
+<section class="lesson-card" id="memory">
+
+  <h2>3. Memory Address Visualization</h2>
+
+  <p>
+    Suppose a variable is stored at memory
+    address 1000. This address is illustrative.
+  </p>
+
+  <div class="memory-grid">
+
+    <div class="memory-cell">
+      <small>Variable: number</small>
+      <strong>25</strong>
+      <small>Address: 1000</small>
+    </div>
+
+    <div class="memory-cell">
+      <small>Pointer: ptr</small>
+      <strong>1000</strong>
+      <small>Stores address of number</small>
+    </div>
+
+  </div>
+
+  <h3>Program 02 – Display Address</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Memory Address</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int number = 50;
+    int *ptr = &amp;number;
+
+    printf("Value = %d\n", number);
+    printf("Address = %p\n", (void *)&amp;number);
+    printf("Pointer = %p\n", (void *)ptr);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="note-box">
+    <strong>Note:</strong>
+    Actual memory addresses can change every
+    time the program runs.
+  </div>
+
+</section>
+
+<section class="lesson-card" id="operators">
+
+  <h2>4. Pointer Operators</h2>
+
+  <h3>Address-of Operator (&amp;)</h3>
+
+  <p>
+    The address-of operator returns the address
+    of a variable.
+  </p>
+
+  <h3>Dereference Operator (*)</h3>
+
+  <p>
+    The dereference operator accesses the value
+    stored at a valid memory address.
+  </p>
+
+  <h3>Program 03 – Modify Value Using Pointer</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Modify Value</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int number = 10;
+    int *ptr = &amp;number;
+
+    *ptr = 75;
+
+    printf("New value = %d\n", number);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">New value = 75</div>
+
+  <div class="note-box">
+    Pointer ke through value change karne par
+    original variable ki value bhi change ho gayi.
+  </div>
+
+</section>
+
+<section class="lesson-card" id="functions">
+
+  <h2>5. Pointers with Functions</h2>
+
+  <p>
+    A function can receive a pointer and use
+    it to modify the original variable.
+  </p>
+
+  <h3>Program 04 – Change Value</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Pointer Function</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+void change(int *p) {
+    *p = 100;
+}
+
+int main(void) {
+    int number = 20;
+
+    change(&amp;number);
+
+    printf("Number = %d\n", number);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Number = 100</div>
+
+  <h3>Program 05 – Swap Two Numbers</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Swap Using Pointers</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main(void) {
+    int x = 10;
+    int y = 20;
+
+    swap(&amp;x, &amp;y);
+
+    printf("x = %d\n", x);
+    printf("y = %d\n", y);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">x = 20
+y = 10</div>
+
+</section>
+
+<section class="lesson-card" id="arrays">
+
+  <h2>6. Pointers and Arrays</h2>
+
+  <p>
+    In most expressions, an array name is
+    converted to a pointer to its first element.
+  </p>
+
+  <div class="note-box">
+    <strong>Example:</strong><br>
+    a[0] is equivalent to *a.<br>
+    a[1] is equivalent to *(a + 1).
+  </div>
+
+  <h3>Program 06 – Access Array Using Pointer</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Pointer and Array</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[5] = {10, 20, 30, 40, 50};
+    int *ptr = a;
+
+    for (int i = 0; i &lt; 5; i++) {
+        printf("%d ", *(ptr + i));
+    }
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">10 20 30 40 50</div>
+
+  <h3>Program 07 – Sum Using Pointer</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Array Sum</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[4] = {5, 10, 15, 20};
+    int *p = a;
+    int sum = 0;
+
+    for (int i = 0; i &lt; 4; i++) {
+        sum += *(p + i);
+    }
+
+    printf("Sum = %d\n", sum);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Sum = 50</div>
+
+  <h3>Pointer Arithmetic</h3>
+
+  <ul>
+    <li>ptr + 1 — Next element</li>
+    <li>ptr - 1 — Previous element</li>
+    <li>ptr++ — Move to next element</li>
+    <li>ptr-- — Move to previous element</li>
+  </ul>
+
+  <div class="note-box">
+    Only perform pointer arithmetic within
+    the same array or its one-past-the-end
+    position. Never dereference the
+    one-past-the-end pointer.
+  </div>
+
+</section>
+
+<section class="lesson-card" id="strings">
+
+  <h2>7. Pointers and Strings</h2>
+
+  <p>
+    Character pointers can be used to access
+    characters in a string.
+  </p>
+
+  <h3>Program 08 – Display String</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>String Pointer</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    const char *text = "WEBSHIA";
+
+    printf("%s\n", text);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">WEBSHIA</div>
+
+  <h3>Program 09 – String Length</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>String Length Using Pointer</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    const char *text = "Pathshala";
+    int length = 0;
+
+    while (*text != '\0') {
+        length++;
+        text++;
+    }
+
+    printf("Length = %d\n", length);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Length = 9</div>
+
+</section>
+
+<section class="lesson-card" id="null">
+
+  <h2>8. NULL Pointer</h2>
+
+  <p>
+    A null pointer does not point to a valid
+    object or function.
+  </p>
+
+  <div class="note-box">
+    <strong>Hindi Explanation:</strong><br>
+    NULL pointer ka matlab hai ki pointer
+    filhaal kisi valid object ko point nahi
+    kar raha hai.
+  </div>
+
+  <h3>Program 10 – NULL Pointer Check</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>NULL Pointer</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int *ptr = NULL;
+
+    if (ptr == NULL) {
+        printf("Pointer is NULL\n");
+    }
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Pointer is NULL</div>
+
+  <div class="note-box">
+    <strong>Important:</strong><br>
+    Never dereference a NULL pointer.
+    Always initialize pointers before using them.
+  </div>
+
+  <h3>Common Pointer Mistakes</h3>
+
+  <ul>
+    <li>Using an uninitialized pointer.</li>
+    <li>Dereferencing a NULL pointer.</li>
+    <li>Accessing an array outside its bounds.</li>
+    <li>Returning the address of a local variable that has gone out of scope.</li>
+    <li>Accessing memory after it has been freed.</li>
+  </ul>
+
+</section>
+
+<section class="lesson-card" id="practice">
+
+  <h2>9. Practice Challenges</h2>
+
+  <ol>
+    <li>Print the address of an integer variable.</li>
+    <li>Change a variable using a pointer.</li>
+    <li>Swap two numbers using pointers.</li>
+    <li>Calculate the sum of two numbers using pointers.</li>
+    <li>Find the largest array element using pointers.</li>
+    <li>Reverse an array using pointers.</li>
+    <li>Calculate string length using a pointer.</li>
+    <li>Count vowels using a character pointer.</li>
+    <li>Check whether a pointer is NULL.</li>
+    <li>Calculate the average of array elements using pointers.</li>
+  </ol>
+
+  <div class="note-box">
+    <strong>🏆 Mini Project:</strong><br>
+    Create a Student Marks Calculator using
+    pointers and functions. Calculate total,
+    average, highest and lowest marks.
+  </div>
+
+</section>
+<section class="lesson-card" id="quiz">
+
+  <h2>📝 Pointers in C Quiz</h2>
+
+  <p>Test your knowledge with 5 questions.</p>
+
+  <div class="note-box" id="quizProgress">
+    Question 1 of 5
+  </div>
+
+  <h3 id="questionText"></h3>
+
+  <div id="quizOptions"></div>
+
+  <p id="quizFeedback" aria-live="polite"></p>
+
+  <button class="action-btn" id="nextQuestion"
+    style="display:none">
+    Next Question →
+  </button>
+
+  <div id="quizResult" style="display:none">
+    <h3>🏆 Quiz Completed!</h3>
+    <p id="finalScore"></p>
+
+    <button class="action-btn" id="restartQuiz">
+      Try Again
+    </button>
+  </div>
+
+</section>
+
+<nav class="module-nav">
+
+  <a href="c-arrays-strings.html">
+    ← Previous: Arrays &amp; Strings
+  </a>
+
+  <a href="c-programming.html">
+    📚 Course Home
+  </a>
+
+  <a href="c-advanced.html">
+    Next: Advanced C →
+  </a>
+
+</nav>
+
+</main>
+
+<footer>
+  <strong>WEBSHIA Pathshala</strong>
+  <p>Learn, Explore and Grow</p>
+  <p>© 2026 WEBSHIA Pathshala</p>
+</footer>
+
+<script>
+/* DARK MODE */
+
+const themeToggle =
+  document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+  const dark = theme === "dark";
+
+  document.body.classList.toggle("dark-mode", dark);
+  themeToggle.textContent = dark ? "☀️" : "🌙";
+}
+
+try {
+  applyTheme(localStorage.getItem("courseTheme") || "light");
+} catch (error) {
+  applyTheme("light");
+}
+
+themeToggle.addEventListener("click", function() {
+  const theme =
+    document.body.classList.contains("dark-mode")
+    ? "light" : "dark";
+
+  applyTheme(theme);
+
+  try {
+    localStorage.setItem("courseTheme", theme);
+  } catch (error) {}
+});
+
+/* COPY CODE */
+
+document.querySelectorAll(".copy-btn").forEach(function(btn) {
+
+  btn.addEventListener("click", async function() {
+
+    const code = btn.closest(".code-box")
+      .querySelector("code").textContent;
+
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = "Copied!";
+    } catch (error) {
+
+      const temp = document.createElement("textarea");
+      temp.value = code;
+      document.body.appendChild(temp);
+      temp.select();
+
+      let success = false;
+
+      try {
+        success = document.execCommand("copy");
+      } catch (error) {}
+
+      temp.remove();
+
+      btn.textContent = success ? "Copied!" : "Copy failed";
+    }
+
+    setTimeout(function() {
+      btn.textContent = "Copy";
+    }, 1500);
+
+  });
+
+});
+
+/* INTERACTIVE QUIZ */
+
+const questions = [
+
+  {
+    q:"What does a pointer store?",
+    options:[
+      "Memory address",
+      "Only a decimal number",
+      "A loop",
+      "A header file"
+    ],
+    answer:0,
+    explanation:"A pointer stores a memory address."
+  },
+
+  {
+    q:"Which operator obtains the address of a variable?",
+    options:["*","&","%","+"],
+    answer:1,
+    explanation:"The address-of operator is &."
+  },
+
+  {
+    q:"Which operator dereferences a pointer?",
+    options:["&","%","*","!"],
+    answer:2,
+    explanation:"The * operator accesses the pointed-to value."
+  },
+
+  {
+    q:"Which is a valid integer pointer declaration?",
+    options:[
+      "pointer int p;",
+      "int p*;",
+      "int *p;",
+      "ptr int p;"
+    ],
+    answer:2,
+    explanation:"int *p declares a pointer to int."
+  },
+
+  {
+    q:"What should you check before dereferencing a possibly NULL pointer?",
+    options:[
+      "Whether it is NULL",
+      "Whether it is a loop",
+      "Whether it is a string",
+      "Whether it is a header"
+    ],
+    answer:0,
+    explanation:"A NULL pointer must not be dereferenced."
+  }
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+const questionText =
+  document.getElementById("questionText");
+
+const quizOptions =
+  document.getElementById("quizOptions");
+
+const feedback =
+  document.getElementById("quizFeedback");
+
+const nextBtn =
+  document.getElementById("nextQuestion");
+
+const progress =
+  document.getElementById("quizProgress");
+
+const result =
+  document.getElementById("quizResult");
+
+function showQuestion() {
+
+  answered = false;
+  nextBtn.style.display = "none";
+  feedback.textContent = "";
+  quizOptions.innerHTML = "";
+
+  const item = questions[currentQuestion];
+
+  progress.textContent =
+    "Question " + (currentQuestion + 1) +
+    " of " + questions.length;
+
+  questionText.textContent = item.q;
+
+  item.options.forEach(function(option, index) {
+
+    const btn = document.createElement("button");
+    btn.className = "quiz-option";
+
+    btn.textContent =
+      String.fromCharCode(65 + index) + ". " + option;
+
+    btn.addEventListener("click", function() {
+
+      if (answered) return;
+      answered = true;
+
+      const buttons =
+        quizOptions.querySelectorAll("button");
+
+      buttons.forEach(function(b, i) {
+
+        b.disabled = true;
+
+        if (i === item.answer) {
+          b.classList.add("correct");
+        }
+
+      });
+
+      if (index === item.answer) {
+
+        score++;
+
+        feedback.textContent =
+          "✅ Correct! " + item.explanation;
+
+      } else {
+
+        btn.classList.add("wrong");
+
+        feedback.textContent =
+          "❌ Incorrect. " + item.explanation;
+
+      }
+
+      nextBtn.style.display = "inline-block";
+
+      nextBtn.textContent =
+        currentQuestion === questions.length - 1
+        ? "See Result"
+        : "Next Question →";
+
+    });
+
+    quizOptions.appendChild(btn);
+
+  });
+
+}
+
+nextBtn.addEventListener("click", function() {
+
+  if (!answered) return;
+
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+
+    showQuestion();
+
+  } else {
+
+    questionText.style.display = "none";
+    quizOptions.style.display = "none";
+    feedback.style.display = "none";
+    nextBtn.style.display = "none";
+
+    progress.textContent = "Quiz Completed";
+    result.style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+      "Your Score: " + score + " / " +
+      questions.length + " (" +
+      Math.round(score / questions.length * 100) +
+      "%)";
+
+  }
+
+});
+
+document.getElementById("restartQuiz")
+  .addEventListener("click", function() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    result.style.display = "none";
+    questionText.style.display = "block";
+    quizOptions.style.display = "block";
+    feedback.style.display = "block";
+
+    showQuestion();
+
+  });
+
+showQuestion();
+
+</script>
+
+</body>
+</html>

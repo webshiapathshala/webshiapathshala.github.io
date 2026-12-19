@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Making in C | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn if else, nested if, else if and switch statements in C with programs and quizzes.">
+<link rel="canonical" href="https://webshiapathshala.github.io/c-decision-making.html">
+
+<style>
+:root{
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --soft:#fff4d8;
+  --bg:#faf8f2;
+  --card:#fff;
+  --text:#252525;
+  --muted:#686868;
+  --border:#e6dcc6;
+}
+body.dark{
+  --bg:#151515;
+  --card:#202020;
+  --text:#f4f4f4;
+  --muted:#bcbcbc;
+  --border:#454035;
+  --soft:#302819;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--card);
+  border-bottom:2px solid var(--gold);
+}
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.brand img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+}
+.brand strong{color:var(--gold-dark)}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.header-actions button,.home-btn{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:7px 11px;
+  text-decoration:none;
+}
+.course-container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px 15px 40px;
+}
+.course-hero{
+  text-align:center;
+  padding:32px 18px;
+  border:1px solid var(--gold);
+  border-radius:22px;
+  background:var(--soft);
+}
+.section-tag{
+  display:inline-block;
+  background:var(--gold);
+  color:#241900;
+  padding:5px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+h1,h2,h3{line-height:1.3}
+h1{font-size:clamp(30px,6vw,48px);margin:14px 0}
+h2{margin-top:0}
+.hero-subtitle{
+  font-weight:bold;
+  color:var(--gold-dark);
+}
+.hero-description{color:var(--muted)}
+.lesson-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  margin:20px 0;
+}
+.lesson-card h2{
+  border-left:5px solid var(--gold);
+  padding-left:12px;
+}
+.example{
+  background:var(--soft);
+  border-left:4px solid var(--gold);
+  padding:14px;
+  border-radius:10px;
+}
+pre{
+  background:#191919;
+  color:#f5f5f5;
+  padding:16px;
+  border-radius:12px;
+  overflow-x:auto;
+  line-height:1.5;
+}
+code{font-family:Consolas,monospace}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:var(--soft)}
+.table-wrap{overflow-x:auto}
+.topic-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:16px 0;
+}
+.topic-links a,.lesson-btn{
+  display:inline-block;
+  padding:9px 14px;
+  background:var(--soft);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.lesson-nav{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.site-footer{
+  text-align:center;
+  padding:20px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+}
+.quiz-option{
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  text-align:left;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--card);
+  color:var(--text);
+}
+.quiz-option.correct{
+  background:#d9f5df;
+  color:#155724;
+}
+.quiz-option.wrong{
+  background:#ffe1e1;
+  color:#9b2020;
+}
+[hidden]{display:none!important}
+section[id]{scroll-margin-top:120px}
+summary{cursor:pointer;font-weight:bold}
+@media(max-width:600px){
+  .lesson-card{padding:15px}
+  .header-inner{justify-content:center}
+  th,td{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <div class="header-actions">
+      <a href="c-programming.html" class="home-btn">Course</a>
+      <button id="fontDecrease" type="button">A−</button>
+      <button id="fontIncrease" type="button">A+</button>
+      <button id="themeToggle" type="button">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="course-container">
+
+  <section class="course-hero">
+    <span class="section-tag">MODULE 06 · C PROGRAMMING</span>
+    <h1>Decision Making in C</h1>
+    <p class="hero-subtitle">Think. Decide. Execute.</p>
+    <p class="hero-description">
+      Learn conditional statements, if-else,
+      nested conditions and switch with practical examples.
+    </p>
+  </section>
+    <section class="lesson-card">
+    <h2>📚 Topics in this module</h2>
+    <div class="topic-links">
+      <a href="#intro">Introduction</a>
+      <a href="#if">If</a>
+      <a href="#else">If Else</a>
+      <a href="#ladder">Else If</a>
+      <a href="#nested">Nested If</a>
+      <a href="#switch">Switch</a>
+      <a href="#practice">Practice</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </section>
+
+  <section class="lesson-card" id="intro">
+    <h2>01. Introduction</h2>
+    <p>Decision making statements control the
+    execution of a program based on conditions.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Decision making ka matlab hai
+      condition ke according decide karna ki
+      program ka kaunsa code execute hoga.
+    </div>
+
+    <h3>Types of Decision Statements</h3>
+    <ul>
+      <li>if statement</li>
+      <li>if-else statement</li>
+      <li>else-if ladder</li>
+      <li>nested if statement</li>
+      <li>switch statement</li>
+    </ul>
+  </section>
+
+  <section class="lesson-card" id="if">
+    <h2>02. If Statement</h2>
+    <p>The if statement executes a block
+    when its condition is true.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Agar condition true hai,
+      tabhi if block execute hoga.
+    </div>
+
+    <h3>Syntax</h3>
+    <pre><code>if (condition) {
+    // Code
+}</code></pre>
+
+    <h3>💻 Practical Program</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int age = 18;
+
+    if (age &gt;= 18) {
+        printf("Eligible");
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>Eligible</code></pre>
+  </section>
+
+  <section class="lesson-card" id="else">
+    <h2>03. If-Else Statement</h2>
+    <p>Executes one block when the condition
+    is true and another when it is false.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Condition true hone par if
+      aur false hone par else execute hota hai.
+    </div>
+
+    <h3>Syntax</h3>
+    <pre><code>if (condition) {
+    // True block
+} else {
+    // False block
+}</code></pre>
+
+    <h3>💻 Program — Even or Odd</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int number = 12;
+
+    if (number % 2 == 0) {
+        printf("Even");
+    } else {
+        printf("Odd");
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>Even</code></pre>
+  </section>
+
+  <section class="lesson-card" id="ladder">
+    <h2>04. Else-If Ladder</h2>
+    <p>Used to check multiple conditions
+    in sequence.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Jab multiple conditions
+      check karni ho tab else-if ladder use
+      karte hain.
+    </div>
+
+    <h3>💻 Program — Student Grade</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int marks = 85;
+
+    if (marks &lt; 0 || marks &gt; 100) {
+        printf("Invalid marks");
+    } else if (marks &gt;= 90) {
+        printf("Grade A");
+    } else if (marks &gt;= 75) {
+        printf("Grade B");
+    } else if (marks &gt;= 60) {
+        printf("Grade C");
+    } else {
+        printf("Grade D");
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>Grade B</code></pre>
+  </section>
+
+  <section class="lesson-card" id="nested">
+    <h2>05. Nested If</h2>
+    <p>An if statement inside another if
+    statement is called nested if.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Ek if statement ke andar
+      doosra if statement use karna.
+    </div>
+
+    <h3>💻 Practical Program</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int number = 12;
+
+    if (number &gt; 0) {
+        if (number % 2 == 0) {
+            printf("Positive Even");
+        } else {
+            printf("Positive Odd");
+        }
+    } else {
+        printf("Zero or Negative");
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>Positive Even</code></pre>
+  </section>
+
+  <section class="lesson-card" id="switch">
+    <h2>06. Switch Statement</h2>
+    <p>Switch selects a matching case
+    based on an integer expression.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Switch multiple fixed
+      values mein se matching case ko
+      execute karta hai.
+    </div>
+
+    <h3>Syntax</h3>
+    <pre><code>switch (choice) {
+    case 1:
+        // Code
+        break;
+
+    default:
+        // No matching case
+}</code></pre>
+
+    <h3>💻 Practical Program</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int choice = 2;
+
+    switch (choice) {
+        case 1:
+            printf("Addition");
+            break;
+
+        case 2:
+            printf("Subtraction");
+            break;
+
+        case 3:
+            printf("Multiplication");
+            break;
+
+        default:
+            printf("Invalid choice");
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>Subtraction</code></pre>
+
+    <div class="example">
+      <b>Important:</b> break switch se bahar
+      nikalta hai. Iske bina execution agle
+      case mein bhi continue ho sakta hai.
+    </div>
+  </section>
+
+  <section class="lesson-card">
+    <h2>07. If vs Switch</h2>
+
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>If-Else</th>
+          <th>Switch</th>
+        </tr>
+        <tr>
+          <td>Checks conditions</td>
+          <td>Matches constant cases</td>
+        </tr>
+        <tr>
+          <td>Supports ranges</td>
+          <td>Uses fixed case values</td>
+        </tr>
+        <tr>
+          <td>Uses else</td>
+          <td>Uses default</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="lesson-card">
+    <h2>08. Practical Calculator</h2>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a = 20, b = 5;
+    char op = '+';
+
+    switch (op) {
+        case '+':
+            printf("%d", a + b);
+            break;
+
+        case '-':
+            printf("%d", a - b);
+            break;
+
+        case '*':
+            printf("%d", a * b);
+            break;
+
+        case '/':
+            if (b != 0) {
+                printf("%d", a / b);
+            } else {
+                printf("Division by zero");
+            }
+            break;
+
+        default:
+            printf("Invalid operator");
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>25</code></pre>
+  </section>
+    <section class="lesson-card" id="practice">
+    <h2>📝 Practice Programs</h2>
+
+    <ol>
+      <li>Check positive or negative number.</li>
+      <li>Check even or odd number.</li>
+      <li>Find the largest of three numbers.</li>
+      <li>Calculate student grade.</li>
+      <li>Check leap year.</li>
+      <li>Create a calculator using switch.</li>
+      <li>Check vowel or consonant.</li>
+    </ol>
+
+    <details>
+      <summary>View Solution — Largest Number</summary>
+
+      <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a = 10, b = 25, c = 15;
+
+    if (a &gt;= b &amp;&amp; a &gt;= c) {
+        printf("Largest = %d", a);
+    } else if (b &gt;= c) {
+        printf("Largest = %d", b);
+    } else {
+        printf("Largest = %d", c);
+    }
+
+    return 0;
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="lesson-card" id="quiz">
+    <h2>🎯 Module Quiz</h2>
+    <p>Test your knowledge with 5 MCQs.</p>
+
+    <div style="background:var(--border);
+      height:10px;border-radius:20px;overflow:hidden;">
+      <div id="quizProgress" style="width:0%;
+        height:100%;background:var(--gold);"></div>
+    </div>
+
+    <p id="quizCounter"></p>
+    <h3 id="quizQuestion"></h3>
+    <div id="quizOptions"></div>
+    <p id="quizFeedback" aria-live="polite"></p>
+
+    <button id="quizNext" class="lesson-btn"
+      type="button" hidden>Next Question →</button>
+
+    <button id="quizRestart" class="lesson-btn"
+      type="button" hidden>Restart Quiz</button>
+  </section>
+
+  <section class="lesson-card">
+    <h2>🎓 Module Summary</h2>
+    <p>In this module, you learned if, else,
+    else-if, nested if and switch statements.</p>
+    <p><b>Next Module:</b> Loops in C</p>
+  </section>
+
+  <nav class="lesson-nav">
+    <a class="lesson-btn" href="c-input-output.html">
+      ← Input/Output
+    </a>
+
+    <a class="lesson-btn" href="c-programming.html">
+      Course Menu
+    </a>
+
+    <a class="lesson-btn" href="c-loops.html">
+      Next: Loops →
+    </a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  © WEBSHIA Pathshala
+</footer>
+
+<script>
+const questions = [
+  {
+    q:"Which statement checks a condition?",
+    options:["for","if","printf","scanf"],
+    answer:1
+  },
+  {
+    q:"Which block runs when if is false?",
+    options:["case","break","else","continue"],
+    answer:2
+  },
+  {
+    q:"Which operator checks equality?",
+    options:["=","!=","==","+"],
+    answer:2
+  },
+  {
+    q:"Which statement exits a switch?",
+    options:["stop","break","exit","else"],
+    answer:1
+  },
+  {
+    q:"An if inside another if is called?",
+    options:["Nested if","Loop","Switch","Function"],
+    answer:0
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.getElementById("quizQuestion");
+const optionsEl = document.getElementById("quizOptions");
+const counterEl = document.getElementById("quizCounter");
+const feedbackEl = document.getElementById("quizFeedback");
+const nextBtn = document.getElementById("quizNext");
+const restartBtn = document.getElementById("quizRestart");
+const progressEl = document.getElementById("quizProgress");
+
+function showQuestion(){
+  answered = false;
+  nextBtn.hidden = true;
+  restartBtn.hidden = true;
+  feedbackEl.textContent = "";
+  optionsEl.innerHTML = "";
+
+  const item = questions[current];
+
+  counterEl.textContent =
+    `Question ${current+1} of ${questions.length}`;
+
+  questionEl.textContent = item.q;
+
+  progressEl.style.width =
+    `${current/questions.length*100}%`;
+
+  item.options.forEach((option,index)=>{
+    const btn = document.createElement("button");
+
+    btn.type = "button";
+    btn.className = "quiz-option";
+    btn.textContent = option;
+
+    btn.onclick = ()=>checkAnswer(index);
+    optionsEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(index){
+  if(answered) return;
+  answered = true;
+
+  const correct = questions[current].answer;
+  const buttons = optionsEl.querySelectorAll("button");
+
+  buttons.forEach((btn,i)=>{
+    btn.disabled = true;
+
+    if(i===correct){
+      btn.classList.add("correct");
+    }
+
+    if(i===index && index!==correct){
+      btn.classList.add("wrong");
+    }
+  });
+
+  if(index===correct){
+    score++;
+    feedbackEl.textContent = "✓ Correct Answer!";
+  }else{
+    feedbackEl.textContent =
+      "Correct answer: " +
+      questions[current].options[correct];
+  }
+
+  progressEl.style.width =
+    `${(current+1)/questions.length*100}%`;
+
+  nextBtn.hidden = false;
+
+  nextBtn.textContent =
+    current===questions.length-1
+    ? "View Result"
+    : "Next Question →";
+}
+
+nextBtn.onclick = ()=>{
+  if(!answered) return;
+  current++;
+
+  if(current<questions.length){
+    showQuestion();
+  }else{
+    questionEl.textContent =
+      `Your Score: ${score}/${questions.length}`;
+
+    counterEl.textContent = "Quiz Completed";
+    optionsEl.innerHTML = "";
+
+    feedbackEl.textContent =
+      `Percentage: ${score/questions.length*100}%`;
+
+    nextBtn.hidden = true;
+    restartBtn.hidden = false;
+  }
+};
+
+restartBtn.onclick = ()=>{
+  current = 0;
+  score = 0;
+  showQuestion();
+};
+
+showQuestion();
+
+/* DARK MODE */
+const themeBtn = document.getElementById("themeToggle");
+
+function applyTheme(dark){
+  document.body.classList.toggle("dark",dark);
+  themeBtn.textContent = dark ? "☀️" : "🌙";
+}
+
+try{
+  applyTheme(localStorage.getItem("courseTheme")==="dark");
+}catch(e){
+  applyTheme(false);
+}
+
+themeBtn.onclick = ()=>{
+  const dark = !document.body.classList.contains("dark");
+  applyTheme(dark);
+
+  try{
+    localStorage.setItem("courseTheme",dark?"dark":"light");
+  }catch(e){}
+};
+
+/* FONT SIZE */
+let fontSize = 16;
+
+document.getElementById("fontIncrease").onclick = ()=>{
+  fontSize = Math.min(24,fontSize+1);
+  document.body.style.fontSize = fontSize+"px";
+};
+
+document.getElementById("fontDecrease").onclick = ()=>{
+  fontSize = Math.max(13,fontSize-1);
+  document.body.style.fontSize = fontSize+"px";
+};
+</script>
+
+</body>
+</html>

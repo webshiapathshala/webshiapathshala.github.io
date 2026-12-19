@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arrays &amp; Strings in C | WEBSHIA Pathshala</title>
+
+<meta name="description" content="Learn arrays, matrices, strings, searching and sorting in C with bilingual explanations, practical programs and quizzes.">
+
+<link rel="canonical" href="https://webshiapathshala.github.io/c-arrays-strings.html">
+
+<meta name="theme-color" content="#c99a32">
+
+<style>
+:root {
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --gold-light:#fff4d8;
+  --bg:#faf8f2;
+  --card:#ffffff;
+  --text:#252525;
+  --muted:#666666;
+  --border:#e5d7b6;
+  --header:#ffffff;
+  --code:#18202b;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+}
+
+body.dark-mode {
+  --bg:#151515;
+  --card:#202020;
+  --text:#f2f2f2;
+  --muted:#bcbcbc;
+  --border:#49402e;
+  --header:#1c1c1c;
+  --gold-light:#342b19;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:var(--header);
+  border-bottom:2px solid var(--gold);
+  box-shadow:0 3px 15px #00000012;
+}
+
+.header-inner {
+  max-width:1150px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.brand img {
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+
+.brand strong {
+  color:var(--gold);
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.theme-btn {
+  background:var(--gold-light);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:50%;
+  width:42px;
+  height:42px;
+  font-size:20px;
+}
+
+.course-link,.action-btn {
+  background:var(--gold);
+  color:#171717;
+  border:0;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.hero {
+  max-width:1150px;
+  margin:25px auto;
+  padding:45px 25px;
+  border-radius:24px;
+  background:linear-gradient(135deg,#30220d,#a87916,#d6ad50);
+  color:white;
+}
+
+.hero-badge {
+  display:inline-block;
+  padding:6px 15px;
+  border-radius:30px;
+  background:#ffffff25;
+  border:1px solid #ffffff50;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.hero h1 {
+  font-size:clamp(30px,6vw,52px);
+  line-height:1.2;
+  margin:16px 0;
+}
+
+.hero p {
+  max-width:700px;
+  font-size:17px;
+}
+
+.hero-meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.hero-meta span {
+  background:#ffffff20;
+  border:1px solid #ffffff40;
+  padding:7px 13px;
+  border-radius:20px;
+  font-size:13px;
+}
+
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:0 16px 35px;
+}
+
+.lesson-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 5px 18px #00000008;
+  scroll-margin-top:90px;
+}
+
+.lesson-card h2 {
+  color:var(--gold-dark);
+  font-size:25px;
+  margin-bottom:14px;
+  border-bottom:2px solid var(--border);
+  padding-bottom:9px;
+}
+
+.dark-mode .lesson-card h2,
+.dark-mode .lesson-card h3 {
+  color:var(--gold);
+}
+
+.lesson-card h3 {
+  margin:18px 0 8px;
+  color:var(--gold-dark);
+}
+
+.lesson-card p {
+  margin:10px 0;
+}
+
+.lesson-card ul,.lesson-card ol {
+  padding-left:24px;
+  margin:10px 0;
+}
+
+.note-box {
+  background:var(--gold-light);
+  border-left:5px solid var(--gold);
+  border-radius:10px;
+  padding:15px;
+  margin:16px 0;
+}
+
+.code-box {
+  background:var(--code);
+  color:#f1f5f9;
+  border-radius:14px;
+  margin:15px 0;
+  overflow:hidden;
+}
+
+.code-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 14px;
+  background:#253244;
+  font-size:13px;
+  color:#e2e8f0;
+}
+
+.code-box pre {
+  padding:18px;
+  overflow-x:auto;
+  font-size:14px;
+  line-height:1.65;
+}
+
+.copy-btn {
+  border:0;
+  background:var(--gold);
+  color:#111;
+  border-radius:7px;
+  padding:6px 12px;
+  font-weight:bold;
+}
+
+.output-box {
+  background:var(--gold-light);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  margin:12px 0;
+  white-space:pre-wrap;
+  font-family:monospace;
+}
+
+.topic-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:16px;
+}
+
+.topic-link {
+  background:var(--gold-light);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px;
+  font-weight:bold;
+}
+
+.topic-link:hover {
+  border-color:var(--gold);
+}
+
+.array-visual {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:18px 0;
+}
+
+.array-cell {
+  min-width:52px;
+  text-align:center;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.array-cell strong {
+  display:block;
+  background:var(--gold-light);
+  padding:10px;
+  font-size:20px;
+}
+
+.array-cell small {
+  display:block;
+  padding:5px;
+  color:var(--muted);
+}
+
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:10px;
+  margin:8px 0;
+  font-size:15px;
+}
+
+.quiz-option.correct {
+  background:#d5f5df;
+  color:#176534;
+  border-color:#35a65a;
+}
+
+.quiz-option.wrong {
+  background:#ffe0e0;
+  color:#9d2222;
+  border-color:#d44;
+}
+
+.module-nav {
+  display:flex;
+  gap:12px;
+  margin:25px 0;
+}
+
+.module-nav a {
+  flex:1;
+  padding:14px;
+  text-align:center;
+  border-radius:12px;
+  border:1px solid var(--gold);
+  background:var(--gold-light);
+  font-weight:bold;
+}
+
+footer {
+  background:#1c1c1c;
+  color:#eee;
+  text-align:center;
+  padding:24px 15px;
+  border-top:3px solid var(--gold);
+}
+
+@media(max-width:700px) {
+  .hero {
+    margin:15px 12px;
+    padding:28px 18px;
+    border-radius:18px;
+  }
+
+  .brand {
+    font-size:14px;
+  }
+
+  .brand img {
+    width:34px;
+    height:34px;
+  }
+
+  .header-inner {
+    padding:9px 10px;
+  }
+
+  .course-link {
+    padding:8px;
+    font-size:12px;
+  }
+
+  .lesson-card {
+    padding:17px;
+  }
+
+  .lesson-card h2 {
+    font-size:21px;
+  }
+
+  .topic-grid {
+    grid-template-columns:1fr;
+  }
+
+  .module-nav {
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <div class="header-actions">
+      <button class="theme-btn" id="themeToggle"
+        aria-label="Toggle dark mode">🌙</button>
+
+      <a href="c-programming.html" class="course-link">
+        Course
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<section class="hero">
+
+  <span class="hero-badge">
+    C Programming • Module 09
+  </span>
+
+  <h1>Arrays &amp; Strings in C</h1>
+
+  <p>
+    Learn how to store multiple values, work with
+    matrices, manipulate strings and implement
+    searching and sorting algorithms.
+  </p>
+
+  <div class="hero-meta">
+    <span>📘 Intermediate</span>
+    <span>⏱️ 45 Minutes</span>
+    <span>💻 Practical Programs</span>
+    <span>📝 Interactive Quiz</span>
+  </div>
+
+</section>
+
+<main class="container">
+
+<section class="lesson-card">
+  <h2>📚 Learning Topics</h2>
+
+  <div class="topic-grid">
+    <a class="topic-link" href="#arrays">01. Introduction to Arrays</a>
+    <a class="topic-link" href="#one-dimensional">02. 1D Arrays</a>
+    <a class="topic-link" href="#two-dimensional">03. 2D Arrays</a>
+    <a class="topic-link" href="#searching">04. Searching</a>
+    <a class="topic-link" href="#sorting">05. Sorting</a>
+    <a class="topic-link" href="#strings">06. Introduction to Strings</a>
+    <a class="topic-link" href="#string-functions">07. String Functions</a>
+    <a class="topic-link" href="#practice">08. Practice</a>
+    <a class="topic-link" href="#quiz">09. Quiz</a>
+  </div>
+</section>
+
+<section class="lesson-card" id="arrays">
+  <h2>1. Introduction to Arrays</h2>
+
+  <p>
+    An array is a collection of elements of the
+    same data type stored in contiguous memory
+    locations.
+  </p>
+
+  <div class="note-box">
+    <strong>Hindi Explanation:</strong><br>
+    Array ek aisa structure hai jisme hum same
+    data type ki multiple values ko ek hi naam
+    ke andar store kar sakte hain.
+  </div>
+
+  <h3>Without Array</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>C Syntax</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>int a = 10;
+int b = 20;
+int c = 30;
+int d = 40;
+int e = 50;</code></pre>
+  </div>
+
+  <h3>With Array</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>C Syntax</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>int marks[5] = {10, 20, 30, 40, 50};</code></pre>
+  </div>
+
+  <h3>Array Index Visualization</h3>
+
+  <div class="array-visual">
+    <div class="array-cell">
+      <strong>10</strong><small>Index 0</small>
+    </div>
+    <div class="array-cell">
+      <strong>20</strong><small>Index 1</small>
+    </div>
+    <div class="array-cell">
+      <strong>30</strong><small>Index 2</small>
+    </div>
+    <div class="array-cell">
+      <strong>40</strong><small>Index 3</small>
+    </div>
+    <div class="array-cell">
+      <strong>50</strong><small>Index 4</small>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>Important:</strong>
+    Array indexing starts from 0, not 1.
+    An array of size 5 has valid indexes
+    from 0 to 4.
+  </div>
+
+  <h3>Advantages of Arrays</h3>
+
+  <ul>
+    <li>Stores multiple values under one name.</li>
+    <li>Easy to process data using loops.</li>
+    <li>Fast access using indexes.</li>
+    <li>Useful for searching and sorting.</li>
+    <li>Helps organize related information.</li>
+  </ul>
+</section>
+
+<section class="lesson-card" id="one-dimensional">
+  <h2>2. One-Dimensional Arrays</h2>
+
+  <h3>Declaration Syntax</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Syntax</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>data_type array_name[size];</code></pre>
+  </div>
+
+  <h3>Program 01 – Display Array Elements</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Display Array</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[5] = {10, 20, 30, 40, 50};
+
+    for (int i = 0; i &lt; 5; i++) {
+        printf("%d ", a[i]);
+    }
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">10 20 30 40 50</div>
+
+  <h3>Program 02 – Array Input and Output</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>User Input</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[5];
+
+    printf("Enter 5 numbers:\n");
+
+    for (int i = 0; i &lt; 5; i++) {
+        scanf("%d", &amp;a[i]);
+    }
+
+    printf("Array elements: ");
+
+    for (int i = 0; i &lt; 5; i++) {
+        printf("%d ", a[i]);
+    }
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <h3>Program 03 – Sum of Array Elements</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Array Sum</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[5] = {10, 20, 30, 40, 50};
+    int sum = 0;
+
+    for (int i = 0; i &lt; 5; i++) {
+        sum += a[i];
+    }
+
+    printf("Sum = %d\n", sum);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Sum = 150</div>
+
+  <h3>Program 04 – Largest Element</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Maximum Element</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[5] = {12, 45, 23, 89, 34};
+    int max = a[0];
+
+    for (int i = 1; i &lt; 5; i++) {
+        if (a[i] &gt; max) {
+            max = a[i];
+        }
+    }
+
+    printf("Largest = %d\n", max);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Largest = 89</div>
+</section>
+
+<section class="lesson-card" id="two-dimensional">
+  <h2>3. Two-Dimensional Arrays</h2>
+
+  <p>
+    A two-dimensional array stores data in
+    rows and columns, similar to a matrix.
+  </p>
+
+  <div class="note-box">
+    <strong>Hindi Explanation:</strong><br>
+    2D array mein data rows aur columns ke
+    form mein store hota hai, bilkul table
+    ya matrix ki tarah.
+  </div>
+
+  <h3>Declaration</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>2D Array Syntax</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>int matrix[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};</code></pre>
+  </div>
+
+  <h3>Matrix Representation</h3>
+
+  <div class="array-visual">
+    <div class="array-cell">
+      <strong>1</strong><small>[0][0]</small>
+    </div>
+    <div class="array-cell">
+      <strong>2</strong><small>[0][1]</small>
+    </div>
+    <div class="array-cell">
+      <strong>3</strong><small>[0][2]</small>
+    </div>
+  </div>
+
+  <div class="array-visual">
+    <div class="array-cell">
+      <strong>4</strong><small>[1][0]</small>
+    </div>
+    <div class="array-cell">
+      <strong>5</strong><small>[1][1]</small>
+    </div>
+    <div class="array-cell">
+      <strong>6</strong><small>[1][2]</small>
+    </div>
+  </div>
+
+  <h3>Program 05 – Display Matrix</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>2D Array Program</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[2][3] = {
+        {1, 2, 3},
+        {4, 5, 6}
+    };
+
+    for (int i = 0; i &lt; 2; i++) {
+        for (int j = 0; j &lt; 3; j++) {
+            printf("%d ", a[i][j]);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">1 2 3
+4 5 6</div>
+
+  <h3>Program 06 – Matrix Addition</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Matrix Addition</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[2][2] = {{1, 2}, {3, 4}};
+    int b[2][2] = {{5, 6}, {7, 8}};
+    int sum[2][2];
+
+    for (int i = 0; i &lt; 2; i++) {
+        for (int j = 0; j &lt; 2; j++) {
+            sum[i][j] = a[i][j] + b[i][j];
+            printf("%d ", sum[i][j]);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">6 8
+10 12</div>
+</section>
+
+<section class="lesson-card" id="searching">
+  <h2>4. Linear Searching</h2>
+
+  <p>
+    Linear search checks each element one by
+    one until the target value is found.
+  </p>
+
+  <div class="note-box">
+    <strong>Example:</strong><br>
+    Array: 10, 20, 30, 40, 50<br>
+    Target: 30<br>
+    Result: Found at index 2.
+  </div>
+
+  <h3>Program 07 – Linear Search</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Linear Search</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[5] = {10, 20, 30, 40, 50};
+    int target = 30;
+    int index = -1;
+
+    for (int i = 0; i &lt; 5; i++) {
+        if (a[i] == target) {
+            index = i;
+            break;
+        }
+    }
+
+    if (index != -1) {
+        printf("Found at index %d\n", index);
+    } else {
+        printf("Not found\n");
+    }
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Found at index 2</div>
+</section>
+
+<section class="lesson-card" id="sorting">
+  <h2>5. Bubble Sorting</h2>
+
+  <p>
+    Bubble sort repeatedly compares adjacent
+    elements and swaps them when they are
+    in the wrong order.
+  </p>
+
+  <div class="note-box">
+    <strong>Hindi Explanation:</strong><br>
+    Bubble sort mein paas-paas ke elements
+    ko compare kiya jata hai. Agar order
+    galat ho to unki positions swap hoti hain.
+  </div>
+
+  <h3>Program 08 – Ascending Order</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>Bubble Sort</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a[5] = {40, 10, 50, 20, 30};
+    int temp;
+
+    for (int i = 0; i &lt; 4; i++) {
+        for (int j = 0; j &lt; 4 - i; j++) {
+            if (a[j] &gt; a[j + 1]) {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("Sorted array: ");
+
+    for (int i = 0; i &lt; 5; i++) {
+        printf("%d ", a[i]);
+    }
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Sorted array: 10 20 30 40 50</div>
+</section>
+
+<section class="lesson-card" id="strings">
+  <h2>6. Introduction to Strings</h2>
+
+  <p>
+    In C, a string is a sequence of characters
+    terminated by the null character '\0'.
+  </p>
+
+  <div class="note-box">
+    <strong>Hindi Explanation:</strong><br>
+    String characters ka collection hota hai.
+    C mein string ko character array ke form
+    mein store kiya jata hai.
+  </div>
+
+  <h3>String Declaration</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>String Syntax</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>char name[20] = "WEBSHIA";</code></pre>
+  </div>
+
+  <h3>String Visualization</h3>
+
+  <div class="array-visual">
+    <div class="array-cell"><strong>H</strong><small>0</small></div>
+    <div class="array-cell"><strong>E</strong><small>1</small></div>
+    <div class="array-cell"><strong>L</strong><small>2</small></div>
+    <div class="array-cell"><strong>L</strong><small>3</small></div>
+    <div class="array-cell"><strong>O</strong><small>4</small></div>
+    <div class="array-cell"><strong>\0</strong><small>5</small></div>
+  </div>
+
+  <h3>Program 09 – Display a String</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>String Output</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char name[30] = "WEBSHIA Pathshala";
+
+    printf("%s\n", name);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">WEBSHIA Pathshala</div>
+
+  <h3>Program 10 – String Input</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>String Input using fgets</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char name[100];
+
+    printf("Enter your name: ");
+
+    if (fgets(name, sizeof(name), stdin)) {
+        printf("Hello, %s", name);
+    }
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Enter your name: Alex
+Hello, Alex</div>
+</section>
+
+<section class="lesson-card" id="string-functions">
+  <h2>7. String Functions</h2>
+
+  <p>
+    The C standard library provides useful
+    string functions through the string.h
+    header file.
+  </p>
+
+  <ul>
+    <li><strong>strlen()</strong> — String length</li>
+    <li><strong>strcpy()</strong> — Copy string</li>
+    <li><strong>strcat()</strong> — Join strings</li>
+    <li><strong>strcmp()</strong> — Compare strings</li>
+  </ul>
+
+  <h3>Program 11 – String Length</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>strlen()</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char text[] = "Hello";
+
+    printf("Length = %zu\n", strlen(text));
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Length = 5</div>
+
+  <h3>Program 12 – Copy String</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>strcpy()</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char source[] = "WEBSHIA";
+    char destination[30];
+
+    strcpy(destination, source);
+
+    printf("%s\n", destination);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">WEBSHIA</div>
+
+  <h3>Program 13 – Join Strings</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>strcat()</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char first[50] = "WEBSHIA ";
+    char second[] = "Pathshala";
+
+    strcat(first, second);
+
+    printf("%s\n", first);
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">WEBSHIA Pathshala</div>
+
+  <h3>Program 14 – Compare Strings</h3>
+
+  <div class="code-box">
+    <div class="code-header">
+      <span>strcmp()</span>
+      <button class="copy-btn">Copy</button>
+    </div>
+    <pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char a[] = "Hello";
+    char b[] = "Hello";
+
+    if (strcmp(a, b) == 0) {
+        printf("Strings are equal\n");
+    } else {
+        printf("Strings are different\n");
+    }
+
+    return 0;
+}</code></pre>
+  </div>
+
+  <div class="output-box">Strings are equal</div>
+
+  <div class="note-box">
+    <strong>Important:</strong>
+    When using strcpy() or strcat(), make sure
+    the destination array has enough space
+    for all characters and the final null
+    character.
+  </div>
+</section>
+
+<section class="lesson-card" id="practice">
+  <h2>8. Practice Challenges</h2>
+
+  <ol>
+    <li>Find the smallest element in an array.</li>
+    <li>Calculate the average of five numbers.</li>
+    <li>Reverse an array.</li>
+    <li>Find the second largest element.</li>
+    <li>Search for a number using linear search.</li>
+    <li>Sort an array in descending order.</li>
+    <li>Calculate the sum of diagonal elements.</li>
+    <li>Find string length without strlen().</li>
+    <li>Count vowels in a string.</li>
+    <li>Check whether a string is a palindrome.</li>
+  </ol>
+
+  <div class="note-box">
+    <strong>🏆 Mini Project:</strong><br>
+    Create a Student Marks Management Program
+    using arrays. Store marks of five students
+    and calculate the total, average, highest
+    and lowest marks.
+  </div>
+</section>
+<section class="lesson-card" id="quiz">
+
+  <h2>📝 Arrays &amp; Strings Quiz</h2>
+
+  <p>Test your knowledge with 5 questions.</p>
+
+  <div class="note-box" id="quizProgress">
+    Question 1 of 5
+  </div>
+
+  <h3 id="questionText"></h3>
+
+  <div id="quizOptions"></div>
+
+  <p id="quizFeedback" aria-live="polite"></p>
+
+  <button class="action-btn" id="nextQuestion"
+    style="display:none">
+    Next Question →
+  </button>
+
+  <div id="quizResult" style="display:none">
+    <h3>🏆 Quiz Completed!</h3>
+    <p id="finalScore"></p>
+
+    <button class="action-btn" id="restartQuiz">
+      Try Again
+    </button>
+  </div>
+
+</section>
+
+<nav class="module-nav">
+  <a href="c-functions.html">
+    ← Previous: Functions
+  </a>
+
+  <a href="c-programming.html">
+    📚 Course Home
+  </a>
+
+  <a href="c-pointers.html">
+    Next: Pointers →
+  </a>
+</nav>
+
+</main>
+
+<footer>
+  <strong>WEBSHIA Pathshala</strong>
+  <p>Learn, Explore and Grow</p>
+  <p>© 2026 WEBSHIA Pathshala</p>
+</footer>
+
+<script>
+/* DARK MODE */
+
+const themeToggle =
+  document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+  const dark = theme === "dark";
+
+  document.body.classList.toggle("dark-mode", dark);
+  themeToggle.textContent = dark ? "☀️" : "🌙";
+}
+
+try {
+  applyTheme(localStorage.getItem("courseTheme") || "light");
+} catch (error) {
+  applyTheme("light");
+}
+
+themeToggle.addEventListener("click", function() {
+  const theme =
+    document.body.classList.contains("dark-mode")
+    ? "light" : "dark";
+
+  applyTheme(theme);
+
+  try {
+    localStorage.setItem("courseTheme", theme);
+  } catch (error) {}
+});
+
+/* COPY CODE */
+
+document.querySelectorAll(".copy-btn").forEach(function(btn) {
+
+  btn.addEventListener("click", async function() {
+
+    const code = btn.closest(".code-box")
+      .querySelector("code").textContent;
+
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = "Copied!";
+    } catch (error) {
+
+      const temp = document.createElement("textarea");
+
+      temp.value = code;
+      document.body.appendChild(temp);
+      temp.select();
+
+      const success = document.execCommand("copy");
+
+      temp.remove();
+
+      btn.textContent = success ? "Copied!" : "Copy failed";
+    }
+
+    setTimeout(function() {
+      btn.textContent = "Copy";
+    }, 1500);
+
+  });
+
+});
+
+/* INTERACTIVE QUIZ */
+
+const questions = [
+
+  {
+    q:"What is the first index of an array in C?",
+    options:["1","0","-1","2"],
+    answer:1,
+    explanation:"Array indexing starts from 0."
+  },
+
+  {
+    q:"Which header file contains strlen()?",
+    options:[
+      "stdio.h",
+      "math.h",
+      "string.h",
+      "stdlib.h"
+    ],
+    answer:2,
+    explanation:"strlen() is declared in string.h."
+  },
+
+  {
+    q:"How many elements are in int a[3][4]?",
+    options:["7","12","3","4"],
+    answer:1,
+    explanation:"3 rows multiplied by 4 columns equals 12."
+  },
+
+  {
+    q:"Which character terminates a C string?",
+    options:["\\n","\\t","\\0","\\r"],
+    answer:2,
+    explanation:"A C string ends with the null character."
+  },
+
+  {
+    q:"Which function compares two strings?",
+    options:[
+      "strcpy()",
+      "strlen()",
+      "strcat()",
+      "strcmp()"
+    ],
+    answer:3,
+    explanation:"strcmp() compares two strings."
+  }
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+const questionText =
+  document.getElementById("questionText");
+
+const quizOptions =
+  document.getElementById("quizOptions");
+
+const feedback =
+  document.getElementById("quizFeedback");
+
+const nextBtn =
+  document.getElementById("nextQuestion");
+
+const progress =
+  document.getElementById("quizProgress");
+
+const result =
+  document.getElementById("quizResult");
+
+function showQuestion() {
+
+  answered = false;
+
+  nextBtn.style.display = "none";
+  feedback.textContent = "";
+  quizOptions.innerHTML = "";
+
+  const item = questions[currentQuestion];
+
+  progress.textContent =
+    "Question " + (currentQuestion + 1) +
+    " of " + questions.length;
+
+  questionText.textContent = item.q;
+
+  item.options.forEach(function(option, index) {
+
+    const btn = document.createElement("button");
+
+    btn.className = "quiz-option";
+
+    btn.textContent =
+      String.fromCharCode(65 + index) + ". " + option;
+
+    btn.addEventListener("click", function() {
+
+      if (answered) return;
+
+      answered = true;
+
+      const buttons =
+        quizOptions.querySelectorAll("button");
+
+      buttons.forEach(function(b, i) {
+
+        b.disabled = true;
+
+        if (i === item.answer) {
+          b.classList.add("correct");
+        }
+
+      });
+
+      if (index === item.answer) {
+
+        score++;
+
+        feedback.textContent =
+          "✅ Correct! " + item.explanation;
+
+      } else {
+
+        btn.classList.add("wrong");
+
+        feedback.textContent =
+          "❌ Incorrect. " + item.explanation;
+
+      }
+
+      nextBtn.style.display = "inline-block";
+
+      nextBtn.textContent =
+        currentQuestion === questions.length - 1
+        ? "See Result"
+        : "Next Question →";
+
+    });
+
+    quizOptions.appendChild(btn);
+
+  });
+
+}
+
+nextBtn.addEventListener("click", function() {
+
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+
+    showQuestion();
+
+  } else {
+
+    questionText.style.display = "none";
+    quizOptions.style.display = "none";
+    feedback.style.display = "none";
+    nextBtn.style.display = "none";
+
+    progress.textContent = "Quiz Completed";
+
+    result.style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+      "Your Score: " + score + " / " +
+      questions.length + " (" +
+      Math.round(score / questions.length * 100) +
+      "%)";
+
+  }
+
+});
+
+document.getElementById("restartQuiz")
+  .addEventListener("click", function() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    result.style.display = "none";
+    questionText.style.display = "block";
+    quizOptions.style.display = "block";
+    feedback.style.display = "block";
+
+    showQuestion();
+
+  });
+
+showQuestion();
+
+</script>
+
+</body>
+</html>

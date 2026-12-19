@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Input and Output in C | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn printf, scanf, format specifiers and input output functions in C with examples and quizzes.">
+<link rel="canonical" href="https://webshiapathshala.github.io/c-input-output.html">
+
+<style>
+:root{
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --soft:#fff4d8;
+  --bg:#faf8f2;
+  --card:#ffffff;
+  --text:#252525;
+  --muted:#686868;
+  --border:#e6dcc6;
+}
+
+body.dark{
+  --bg:#151515;
+  --card:#202020;
+  --text:#f4f4f4;
+  --muted:#bcbcbc;
+  --border:#454035;
+  --soft:#302819;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--card);
+  border-bottom:2px solid var(--gold);
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.brand img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+}
+
+.brand strong{color:var(--gold-dark)}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.header-actions button,.home-btn{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:7px 11px;
+  text-decoration:none;
+}
+
+.course-container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px 15px 40px;
+}
+
+.course-hero{
+  text-align:center;
+  padding:32px 18px;
+  border:1px solid var(--gold);
+  border-radius:22px;
+  background:var(--soft);
+}
+
+.section-tag{
+  display:inline-block;
+  background:var(--gold);
+  color:#241900;
+  padding:5px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+h1,h2,h3{line-height:1.3}
+h1{font-size:clamp(30px,6vw,48px);margin:14px 0}
+h2{margin-top:0}
+
+.hero-subtitle{
+  font-weight:bold;
+  color:var(--gold-dark);
+}
+
+.hero-description{color:var(--muted)}
+
+.lesson-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  margin:20px 0;
+}
+
+.lesson-card h2{
+  border-left:5px solid var(--gold);
+  padding-left:12px;
+}
+
+.example{
+  background:var(--soft);
+  border-left:4px solid var(--gold);
+  padding:14px;
+  border-radius:10px;
+}
+
+pre{
+  background:#191919;
+  color:#f5f5f5;
+  padding:16px;
+  border-radius:12px;
+  overflow-x:auto;
+  line-height:1.5;
+}
+
+code{font-family:Consolas,monospace}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+
+th{background:var(--soft)}
+.table-wrap{overflow-x:auto}
+
+.topic-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:16px 0;
+}
+
+.topic-links a,.lesson-btn{
+  display:inline-block;
+  padding:9px 14px;
+  background:var(--soft);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.lesson-nav{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.site-footer{
+  text-align:center;
+  padding:20px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+}
+
+.quiz-option{
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  text-align:left;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--card);
+  color:var(--text);
+}
+
+.quiz-option.correct{
+  background:#d9f5df;
+  color:#155724;
+}
+
+.quiz-option.wrong{
+  background:#ffe1e1;
+  color:#9b2020;
+}
+
+[hidden]{display:none!important}
+section[id]{scroll-margin-top:120px}
+summary{cursor:pointer;font-weight:bold}
+
+@media(max-width:600px){
+  .lesson-card{padding:15px}
+  .header-inner{justify-content:center}
+  th,td{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <div class="header-actions">
+      <a href="c-programming.html" class="home-btn">Course</a>
+      <button id="fontDecrease" type="button">A−</button>
+      <button id="fontIncrease" type="button">A+</button>
+      <button id="themeToggle" type="button">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="course-container">
+
+  <section class="course-hero">
+    <span class="section-tag">MODULE 05 · C PROGRAMMING</span>
+    <h1>Input and Output in C</h1>
+    <p class="hero-subtitle">Read. Display. Interact.</p>
+    <p class="hero-description">
+      Learn how to take input from users and display
+      results using C programming.
+    </p>
+  </section>
+    <section class="lesson-card">
+    <h2>📚 Topics in this module</h2>
+    <div class="topic-links">
+      <a href="#io">Introduction</a>
+      <a href="#printf">printf()</a>
+      <a href="#scanf">scanf()</a>
+      <a href="#formats">Format Specifiers</a>
+      <a href="#characters">Character I/O</a>
+      <a href="#strings">String I/O</a>
+      <a href="#programs">Programs</a>
+      <a href="#practice">Practice</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </section>
+
+  <section class="lesson-card" id="io">
+    <h2>01. Introduction to Input and Output</h2>
+
+    <p>Input is the data entered into a program.
+    Output is the result displayed by the program.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Input ka matlab user se data lena
+      aur output ka matlab result screen par dikhana hai.
+    </div>
+
+    <h3>Standard Header File</h3>
+
+    <pre><code>#include &lt;stdio.h&gt;</code></pre>
+
+    <p>stdio.h provides standard input and output
+    functions in C.</p>
+  </section>
+
+  <section class="lesson-card" id="printf">
+    <h2>02. printf() Function</h2>
+
+    <p>Used to display formatted output on the screen.</p>
+
+    <div class="example">
+      <b>Hindi:</b> printf() ka use screen par
+      message aur values print karne ke liye hota hai.
+    </div>
+
+    <h3>Syntax</h3>
+    <pre><code>printf("format string", values);</code></pre>
+
+    <h3>Practical Program</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int age = 18;
+
+    printf("Hello, Student!\n");
+    printf("Age = %d\n", age);
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>Hello, Student!
+Age = 18</code></pre>
+  </section>
+
+  <section class="lesson-card" id="scanf">
+    <h2>03. scanf() Function</h2>
+
+    <p>Used to read formatted input from the user.</p>
+
+    <div class="example">
+      <b>Hindi:</b> scanf() se user keyboard ke
+      through value enter kar sakta hai.
+    </div>
+
+    <h3>Syntax</h3>
+    <pre><code>scanf("%d", &amp;number);</code></pre>
+
+    <p>The &amp; operator gives the address of the
+    variable so scanf can store the input.</p>
+
+    <h3>Practical Program</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int number;
+
+    printf("Enter a number: ");
+
+    if (scanf("%d", &amp;number) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("You entered: %d\n", number);
+
+    return 0;
+}</code></pre>
+
+    <h3>Sample Output</h3>
+    <pre><code>Enter a number: 25
+You entered: 25</code></pre>
+  </section>
+
+  <section class="lesson-card" id="formats">
+    <h2>04. Format Specifiers</h2>
+
+    <p>Format specifiers tell input and output
+    functions which type of data to handle.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Specifier</th>
+          <th>Data Type</th>
+        </tr>
+        <tr><td>%d</td><td>int</td></tr>
+        <tr><td>%f</td><td>float input</td></tr>
+        <tr><td>%lf</td><td>double input</td></tr>
+        <tr><td>%c</td><td>char</td></tr>
+        <tr><td>%s</td><td>String</td></tr>
+        <tr><td>%u</td><td>unsigned int</td></tr>
+        <tr><td>%ld</td><td>long int</td></tr>
+        <tr><td>%x</td><td>Hexadecimal unsigned int</td></tr>
+      </table>
+    </div>
+
+    <div class="example">
+      <b>Important:</b> scanf() mein float ke liye
+      %f aur double ke liye %lf use karo.
+      printf() mein floating-point values ke liye
+      %f use kar sakte ho.
+    </div>
+  </section>
+
+  <section class="lesson-card">
+    <h2>05. Escape Sequences</h2>
+
+    <p>Escape sequences represent special characters
+    inside strings.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Sequence</th><th>Meaning</th></tr>
+        <tr><td>\n</td><td>New line</td></tr>
+        <tr><td>\t</td><td>Horizontal tab</td></tr>
+        <tr><td>\\</td><td>Backslash</td></tr>
+        <tr><td>\"</td><td>Double quote</td></tr>
+        <tr><td>\r</td><td>Carriage return</td></tr>
+      </table>
+    </div>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Name:\tStudent\n");
+    printf("Course:\tC Programming\n");
+    return 0;
+}</code></pre>
+  </section>
+
+  <section class="lesson-card" id="characters">
+    <h2>06. Character Input and Output</h2>
+
+    <p><b>getchar()</b> reads one character.</p>
+    <p><b>putchar()</b> displays one character.</p>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int ch;
+
+    printf("Enter a character: ");
+    ch = getchar();
+
+    if (ch != EOF) {
+        printf("Character: ");
+        putchar(ch);
+        putchar('\n');
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Sample Output</h3>
+    <pre><code>Enter a character: A
+Character: A</code></pre>
+  </section>
+
+  <section class="lesson-card" id="strings">
+    <h2>07. String Input and Output</h2>
+
+    <p>Use fgets() to read a line of text and
+    puts() to display a string.</p>
+
+    <div class="example">
+      <b>Hindi:</b> fgets() se spaces ke saath
+      poora naam ya sentence input le sakte hain.
+    </div>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char name[50];
+
+    printf("Enter your name: ");
+
+    if (fgets(name, sizeof(name), stdin)) {
+        printf("Welcome, ");
+        puts(name);
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Sample Output</h3>
+    <pre><code>Enter your name: Alex Kumar
+Welcome, Alex Kumar</code></pre>
+
+    <p><b>Note:</b> fgets() may retain the newline
+    character entered by the user.</p>
+  </section>
+
+  <section class="lesson-card" id="programs">
+    <h2>08. Practical Programs</h2>
+
+    <h3>Program 1 — Add Two Numbers</h3>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a, b;
+
+    printf("Enter two integers: ");
+
+    if (scanf("%d %d", &amp;a, &amp;b) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("Sum = %d\n", a + b);
+
+    return 0;
+}</code></pre>
+
+    <h3>Sample Output</h3>
+    <pre><code>Enter two integers: 10 20
+Sum = 30</code></pre>
+
+    <h3>Program 2 — Average of Three Numbers</h3>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    float a, b, c, average;
+
+    printf("Enter three numbers: ");
+
+    if (scanf("%f %f %f", &amp;a, &amp;b, &amp;c) != 3) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    average = (a + b + c) / 3.0f;
+
+    printf("Average = %.2f\n", average);
+
+    return 0;
+}</code></pre>
+
+    <h3>Sample Output</h3>
+    <pre><code>Enter three numbers: 10 20 30
+Average = 20.00</code></pre>
+
+    <h3>Program 3 — Area of Rectangle</h3>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    float length, width;
+
+    printf("Enter length and width: ");
+
+    if (scanf("%f %f", &amp;length, &amp;width) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("Area = %.2f\n", length * width);
+
+    return 0;
+}</code></pre>
+
+    <h3>Sample Output</h3>
+    <pre><code>Enter length and width: 5 4
+Area = 20.00</code></pre>
+  </section>
+    <section class="lesson-card" id="practice">
+    <h2>📝 Practice Questions</h2>
+
+    <ol>
+      <li>Take two integers and print their sum.</li>
+      <li>Take a student's name and age.</li>
+      <li>Calculate the area of a circle.</li>
+      <li>Convert Celsius to Fahrenheit.</li>
+      <li>Take a character and display it.</li>
+      <li>Calculate the average of five marks.</li>
+    </ol>
+
+    <details>
+      <summary>View Solution — Temperature</summary>
+
+      <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    float celsius, fahrenheit;
+
+    printf("Enter Celsius: ");
+
+    if (scanf("%f", &amp;celsius) != 1) {
+        return 1;
+    }
+
+    fahrenheit = celsius * 9 / 5 + 32;
+
+    printf("Fahrenheit = %.2f\n", fahrenheit);
+
+    return 0;
+}</code></pre>
+    </details>
+  </section>
+
+  <section class="lesson-card" id="quiz">
+    <h2>🎯 Module Quiz</h2>
+    <p>Test your knowledge with 5 MCQs.</p>
+
+    <div style="background:var(--border);height:10px;
+      border-radius:20px;overflow:hidden;">
+      <div id="quizProgress" style="width:0%;
+        height:100%;background:var(--gold);"></div>
+    </div>
+
+    <p id="quizCounter"></p>
+    <h3 id="quizQuestion"></h3>
+    <div id="quizOptions"></div>
+    <p id="quizFeedback" aria-live="polite"></p>
+
+    <button id="quizNext" class="lesson-btn"
+      type="button" hidden>Next Question →</button>
+
+    <button id="quizRestart" class="lesson-btn"
+      type="button" hidden>Restart Quiz</button>
+  </section>
+
+  <section class="lesson-card">
+    <h2>🎓 Module Summary</h2>
+    <p>In this module, you learned formatted input
+    and output, escape sequences, character functions
+    and string input.</p>
+
+    <p><b>Next Module:</b> Decision Making in C</p>
+  </section>
+
+  <nav class="lesson-nav">
+    <a class="lesson-btn" href="c-operators.html">
+      ← Operators
+    </a>
+
+    <a class="lesson-btn" href="c-programming.html">
+      Course Menu
+    </a>
+
+    <a class="lesson-btn" href="c-decision-making.html">
+      Next: Decision Making →
+    </a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  © WEBSHIA Pathshala
+</footer>
+
+<script>
+const questions = [
+  {
+    q:"Which function displays formatted output?",
+    options:["scanf()","printf()","getchar()","fgets()"],
+    answer:1
+  },
+  {
+    q:"Which format specifier is used for int?",
+    options:["%d","%c","%s","%f"],
+    answer:0
+  },
+  {
+    q:"Which operator gives a variable's address?",
+    options:["*","%","&","+"],
+    answer:2
+  },
+  {
+    q:"Which escape sequence creates a new line?",
+    options:["\\t","\\n","\\r","\\a"],
+    answer:1
+  },
+  {
+    q:"Which function can read a line with spaces?",
+    options:["putchar()","printf()","fgets()","puts()"],
+    answer:2
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.getElementById("quizQuestion");
+const optionsEl = document.getElementById("quizOptions");
+const counterEl = document.getElementById("quizCounter");
+const feedbackEl = document.getElementById("quizFeedback");
+const nextBtn = document.getElementById("quizNext");
+const restartBtn = document.getElementById("quizRestart");
+const progressEl = document.getElementById("quizProgress");
+
+function showQuestion(){
+  answered = false;
+  nextBtn.hidden = true;
+  restartBtn.hidden = true;
+  feedbackEl.textContent = "";
+  optionsEl.innerHTML = "";
+
+  const item = questions[current];
+
+  counterEl.textContent =
+    `Question ${current+1} of ${questions.length}`;
+
+  questionEl.textContent = item.q;
+
+  progressEl.style.width =
+    `${current/questions.length*100}%`;
+
+  item.options.forEach((option,index)=>{
+    const btn = document.createElement("button");
+
+    btn.type = "button";
+    btn.className = "quiz-option";
+    btn.textContent = option;
+
+    btn.onclick = ()=>checkAnswer(index);
+
+    optionsEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(index){
+  if(answered) return;
+  answered = true;
+
+  const correct = questions[current].answer;
+  const buttons = optionsEl.querySelectorAll("button");
+
+  buttons.forEach((btn,i)=>{
+    btn.disabled = true;
+
+    if(i===correct){
+      btn.classList.add("correct");
+    }
+
+    if(i===index && index!==correct){
+      btn.classList.add("wrong");
+    }
+  });
+
+  if(index===correct){
+    score++;
+    feedbackEl.textContent = "✓ Correct Answer!";
+  }else{
+    feedbackEl.textContent =
+      "Correct answer: " +
+      questions[current].options[correct];
+  }
+
+  progressEl.style.width =
+    `${(current+1)/questions.length*100}%`;
+
+  nextBtn.hidden = false;
+
+  nextBtn.textContent =
+    current===questions.length-1
+    ? "View Result"
+    : "Next Question →";
+}
+
+nextBtn.onclick = ()=>{
+  if(!answered) return;
+
+  current++;
+
+  if(current<questions.length){
+    showQuestion();
+  }else{
+    questionEl.textContent =
+      `Your Score: ${score}/${questions.length}`;
+
+    counterEl.textContent = "Quiz Completed";
+    optionsEl.innerHTML = "";
+
+    feedbackEl.textContent =
+      `Percentage: ${score/questions.length*100}%`;
+
+    nextBtn.hidden = true;
+    restartBtn.hidden = false;
+  }
+};
+
+restartBtn.onclick = ()=>{
+  current = 0;
+  score = 0;
+  showQuestion();
+};
+
+showQuestion();
+
+/* DARK MODE */
+const themeBtn = document.getElementById("themeToggle");
+
+function applyTheme(dark){
+  document.body.classList.toggle("dark",dark);
+  themeBtn.textContent = dark ? "☀️" : "🌙";
+}
+
+try{
+  applyTheme(localStorage.getItem("courseTheme")==="dark");
+}catch(e){
+  applyTheme(false);
+}
+
+themeBtn.onclick = ()=>{
+  const dark = !document.body.classList.contains("dark");
+  applyTheme(dark);
+
+  try{
+    localStorage.setItem("courseTheme",dark?"dark":"light");
+  }catch(e){}
+};
+
+/* FONT SIZE */
+let fontSize = 16;
+
+document.getElementById("fontIncrease").onclick = ()=>{
+  fontSize = Math.min(24,fontSize+1);
+  document.body.style.fontSize = fontSize+"px";
+};
+
+document.getElementById("fontDecrease").onclick = ()=>{
+  fontSize = Math.max(13,fontSize-1);
+  document.body.style.fontSize = fontSize+"px";
+};
+</script>
+
+</body>
+</html>

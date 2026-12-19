@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>C Programming Projects | WEBSHIA Pathshala</title>
+
+<meta name="description" content="Build six practical C programming projects with source code, output and bilingual explanations at WEBSHIA Pathshala.">
+
+<link rel="canonical" href="https://webshiapathshala.github.io/c-projects.html">
+
+<meta property="og:title" content="C Programming Projects | WEBSHIA Pathshala">
+<meta property="og:description" content="Learn C programming through practical projects.">
+<meta property="og:type" content="website">
+
+<style>
+:root{
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --light:#fff4d8;
+  --bg:#faf8f2;
+  --card:#ffffff;
+  --text:#222222;
+  --muted:#666666;
+  --border:#e4d6b5;
+}
+
+body.dark{
+  --bg:#151515;
+  --card:#202020;
+  --text:#f5f5f5;
+  --muted:#bbbbbb;
+  --border:#48402e;
+  --light:#30291b;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--card);
+  border-bottom:2px solid var(--gold);
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:bold;
+}
+
+.brand img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+
+.brand strong{
+  color:var(--gold-dark);
+}
+
+button,.btn{
+  border:none;
+  border-radius:10px;
+  padding:11px 16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button{
+  background:var(--light);
+  color:var(--text);
+}
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+
+.hero{
+  background:var(--light);
+  border:1px solid var(--gold);
+  border-radius:22px;
+  padding:32px 24px;
+  margin-bottom:22px;
+}
+
+.tag{
+  display:inline-block;
+  background:var(--gold);
+  color:#171717;
+  padding:5px 14px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+h1{
+  font-size:clamp(28px,5vw,44px);
+  line-height:1.2;
+  margin:16px 0;
+}
+
+h2{
+  color:var(--gold-dark);
+  margin-top:0;
+  line-height:1.4;
+}
+
+body.dark h2{
+  color:var(--gold);
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 4px 15px #00000008;
+}
+
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.project-link{
+  display:block;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--light);
+  color:var(--text);
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.project-link:hover{
+  border-color:var(--gold);
+}
+
+.project-link small{
+  display:block;
+  color:var(--muted);
+  font-weight:normal;
+}
+
+section{
+  scroll-margin-top:85px;
+}
+
+.note,.output{
+  padding:15px;
+  border-radius:10px;
+  background:var(--light);
+  margin:15px 0;
+}
+
+.note{
+  border-left:4px solid var(--gold);
+}
+
+.output{
+  border:1px solid var(--border);
+}
+
+pre{
+  background:#171717;
+  color:#f8f8f2;
+  padding:18px;
+  border-radius:12px;
+  overflow-x:auto;
+  font-size:14px;
+  line-height:1.6;
+}
+
+code{
+  font-family:Consolas,monospace;
+}
+
+.level{
+  display:inline-block;
+  font-size:12px;
+  font-weight:bold;
+  padding:4px 12px;
+  border-radius:20px;
+  background:var(--light);
+  border:1px solid var(--border);
+  margin-bottom:12px;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:24px 0;
+}
+
+.btn{
+  display:inline-block;
+  background:var(--gold);
+  color:#171717;
+  text-decoration:none;
+}
+
+footer{
+  text-align:center;
+  padding:22px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+}
+
+@media(max-width:600px){
+  main{padding:12px;}
+  .card{padding:16px;}
+  .hero{padding:22px 16px;}
+  .project-grid{grid-template-columns:1fr;}
+  .brand{font-size:14px;}
+  .brand img{width:34px;height:34px;}
+  pre{font-size:12px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <button id="themeToggle" aria-label="Change theme">🌙</button>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <span class="tag">MODULE 12 • PROJECTS</span>
+  <h1>C Programming Projects</h1>
+
+  <p>Apply your C programming knowledge through practical projects, complete source code and step-by-step explanations.</p>
+
+  <p><b>Projects:</b> 6 | <b>Course Final Module</b></p>
+</div>
+
+<div class="card">
+  <h2>📚 Project Directory</h2>
+
+  <div class="project-grid">
+
+    <a class="project-link" href="#calculator">
+      01. Calculator
+      <small>Switch • Arithmetic</small>
+    </a>
+
+    <a class="project-link" href="#student">
+      02. Student Management
+      <small>Structures • Arrays</small>
+    </a>
+
+    <a class="project-link" href="#guess">
+      03. Number Guessing Game
+      <small>Loops • Random Numbers</small>
+    </a>
+
+    <a class="project-link" href="#table">
+      04. Table Generator
+      <small>Loops • Mathematics</small>
+    </a>
+
+    <a class="project-link" href="#quiz">
+      05. Quiz Application
+      <small>Arrays • Conditions</small>
+    </a>
+
+    <a class="project-link" href="#library">
+      06. Library Management
+      <small>Structures • File Handling</small>
+    </a>
+
+    <a class="project-link" href="#challenge">
+      07. Final Challenges
+      <small>Independent Practice</small>
+    </a>
+
+  </div>
+</div>
+
+<!-- PROJECT 1 -->
+
+<section class="card" id="calculator">
+
+<span class="level">BEGINNER</span>
+<h2>01. Simple Calculator</h2>
+
+<p>Build a calculator that performs addition, subtraction, multiplication and division.</p>
+
+<div class="note">
+<b>Hindi Explanation:</b> इस project में switch statement की मदद से calculator बनाएंगे। User अपनी पसंद का operator चुन सकता है।
+</div>
+
+<h3>Source Code</h3>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    double a, b;
+    char op;
+
+    printf("Enter expression (10 + 5): ");
+
+    if (scanf("%lf %c %lf", &amp;a, &amp;op, &amp;b) != 3) {
+        printf("Invalid input\n");
+        return 1;
+    }
+
+    switch (op) {
+        case '+':
+            printf("Result: %.2f\n", a + b);
+            break;
+
+        case '-':
+            printf("Result: %.2f\n", a - b);
+            break;
+
+        case '*':
+            printf("Result: %.2f\n", a * b);
+            break;
+
+        case '/':
+            if (b == 0) {
+                printf("Division by zero is not allowed.\n");
+            } else {
+                printf("Result: %.2f\n", a / b);
+            }
+            break;
+
+        default:
+            printf("Invalid operator.\n");
+    }
+
+    return 0;
+}</code></pre>
+
+<div class="output">
+<b>Sample Output:</b>
+<pre>Enter expression (10 + 5): 10 + 5
+Result: 15.00</pre>
+</div>
+
+<h3>Concepts Used</h3>
+<ul>
+<li>Variables</li>
+<li>Input and output</li>
+<li>Switch statement</li>
+<li>Conditional statements</li>
+</ul>
+
+</section>
+
+<!-- PROJECT 2 -->
+
+<section class="card" id="student">
+
+<span class="level">INTERMEDIATE</span>
+<h2>02. Student Management System</h2>
+
+<p>Store and display student details using structures and arrays.</p>
+
+<div class="note">
+<b>Hindi Explanation:</b> इस project में student का नाम, roll number और marks एक structure में store करेंगे।
+</div>
+
+<h3>Source Code</h3>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+struct Student {
+    int roll;
+    char name[50];
+    float marks;
+};
+
+int main(void) {
+    struct Student s[3] = {
+        {1, "Aman", 85.5f},
+        {2, "Neha", 92.0f},
+        {3, "Rahul", 78.5f}
+    };
+
+    printf("STUDENT RECORDS\n\n");
+
+    for (int i = 0; i &lt; 3; i++) {
+        printf("Roll: %d\n", s[i].roll);
+        printf("Name: %s\n", s[i].name);
+        printf("Marks: %.1f\n\n", s[i].marks);
+    }
+
+    return 0;
+}</code></pre>
+
+<div class="output">
+<b>Sample Output:</b>
+<pre>STUDENT RECORDS
+
+Roll: 1
+Name: Aman
+Marks: 85.5
+
+Roll: 2
+Name: Neha
+Marks: 92.0
+
+Roll: 3
+Name: Rahul
+Marks: 78.5</pre>
+</div>
+
+<h3>Concepts Used</h3>
+<ul>
+<li>Structures</li>
+<li>Arrays</li>
+<li>For loop</li>
+</ul>
+
+</section>
+
+<!-- PROJECT 3 -->
+
+<section class="card" id="guess">
+
+<span class="level">INTERMEDIATE</span>
+<h2>03. Number Guessing Game</h2>
+
+<p>The computer selects a random number between 1 and 100. The player must guess it.</p>
+
+<div class="note">
+<b>Hindi Explanation:</b> Computer 1 से 100 के बीच एक random number चुनेगा। Player को सही number guess करना होगा।
+</div>
+
+<h3>Source Code</h3>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+int main(void) {
+    int guess;
+    int attempts = 0;
+
+    srand((unsigned int)time(NULL));
+
+    int secret = rand() % 100 + 1;
+
+    printf("Guess a number from 1 to 100\n");
+
+    do {
+        printf("Your guess: ");
+
+        if (scanf("%d", &amp;guess) != 1) {
+            printf("Invalid input.\n");
+            return 1;
+        }
+
+        attempts++;
+
+        if (guess &lt; secret) {
+            printf("Too low!\n");
+        } else if (guess &gt; secret) {
+            printf("Too high!\n");
+        } else {
+            printf("Correct!\n");
+        }
+
+    } while (guess != secret);
+
+    printf("Total attempts: %d\n", attempts);
+
+    return 0;
+}</code></pre>
+
+<div class="output">
+<b>Example Output:</b>
+<pre>Guess a number from 1 to 100
+Your guess: 30
+Too low!
+Your guess: 70
+Too high!
+Your guess: 50
+Correct!
+Total attempts: 3</pre>
+</div>
+
+<p>The actual secret number changes each time the program runs.</p>
+
+</section>
+
+<!-- PROJECT 4 -->
+
+<section class="card" id="table">
+
+<span class="level">BEGINNER</span>
+<h2>04. Multiplication Table Generator</h2>
+
+<p>Generate the multiplication table of any integer from 1 to 10.</p>
+
+<div class="note">
+<b>Hindi Explanation:</b> User से एक number लेकर for loop की सहायता से उसका पहाड़ा print करेंगे।
+</div>
+
+<h3>Source Code</h3>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n;
+
+    printf("Enter a number: ");
+
+    if (scanf("%d", &amp;n) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    for (int i = 1; i &lt;= 10; i++) {
+        printf("%d x %d = %lld\n",
+               n, i, (long long)n * i);
+    }
+
+    return 0;
+}</code></pre>
+
+<div class="output">
+<b>Sample Output:</b>
+<pre>Enter a number: 5
+5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50</pre>
+</div>
+
+</section>
+
+<!-- PROJECT 5 -->
+
+<section class="card" id="quiz">
+
+<span class="level">INTERMEDIATE</span>
+<h2>05. Quiz Application</h2>
+
+<p>Create a multiple-choice quiz that calculates the player's score.</p>
+
+<div class="note">
+<b>Hindi Explanation:</b> इस project में questions और answers की मदद से quiz बनाएंगे। हर सही answer पर एक point मिलेगा।
+</div>
+
+<h3>Source Code</h3>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int answer;
+    int score = 0;
+
+    printf("1. Which keyword declares an integer?\n");
+    printf("1. float\n2. int\n3. char\n");
+    printf("Answer: ");
+
+    if (scanf("%d", &amp;answer) != 1)
+        return 1;
+
+    if (answer == 2)
+        score++;
+
+    printf("\n2. Which function prints output?\n");
+    printf("1. scanf\n2. main\n3. printf\n");
+    printf("Answer: ");
+
+    if (scanf("%d", &amp;answer) != 1)
+        return 1;
+
+    if (answer == 3)
+        score++;
+
+    printf("\n3. Which symbol ends a statement?\n");
+    printf("1. ;\n2. :\n3. #\n");
+    printf("Answer: ");
+
+    if (scanf("%d", &amp;answer) != 1)
+        return 1;
+
+    if (answer == 1)
+        score++;
+
+    printf("\nFinal Score: %d / 3\n", score);
+
+    return 0;
+}</code></pre>
+
+<div class="output">
+<b>Sample Result:</b>
+<pre>Final Score: 3 / 3</pre>
+</div>
+
+</section>
+
+<!-- PROJECT 6 -->
+
+<section class="card" id="library">
+
+<span class="level">ADVANCED</span>
+<h2>06. Library Management System</h2>
+
+<p>Build a simple menu-driven library program that saves book records to a file and displays them later.</p>
+
+<div class="note">
+<b>Hindi Explanation:</b> इस project में हम books की जानकारी file में save करेंगे और menu की सहायता से सभी books को देख सकेंगे।
+</div>
+
+<h3>Source Code</h3>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+struct Book {
+    int id;
+    char title[100];
+};
+
+int main(void) {
+    struct Book b;
+    FILE *fp;
+    int choice;
+
+    do {
+        printf("\n--- LIBRARY MENU ---\n");
+        printf("1. Add Book\n");
+        printf("2. View Books\n");
+        printf("3. Exit\n");
+        printf("Enter choice: ");
+
+        if (scanf("%d", &amp;choice) != 1)
+            return 1;
+
+        switch (choice) {
+
+        case 1:
+            printf("Enter Book ID: ");
+
+            if (scanf("%d", &amp;b.id) != 1)
+                return 1;
+
+            printf("Enter Book Title: ");
+
+            if (scanf(" %99[^\n]", b.title) != 1)
+                return 1;
+
+            fp = fopen("books.txt", "a");
+
+            if (fp == NULL) {
+                printf("File could not be opened.\n");
+                break;
+            }
+
+            fprintf(fp, "%d | %s\n", b.id, b.title);
+
+            fclose(fp);
+
+            printf("Book saved successfully.\n");
+            break;
+
+        case 2: {
+            char line[150];
+
+            fp = fopen("books.txt", "r");
+
+            if (fp == NULL) {
+                printf("No book records found.\n");
+                break;
+            }
+
+            printf("\n--- BOOK RECORDS ---\n");
+
+            while (fgets(line, sizeof line, fp)) {
+                printf("%s", line);
+            }
+
+            fclose(fp);
+            break;
+        }
+
+        case 3:
+            printf("Program closed.\n");
+            break;
+
+        default:
+            printf("Invalid choice.\n");
+        }
+
+    } while (choice != 3);
+
+    return 0;
+}</code></pre>
+
+<div class="output">
+<b>Sample Output:</b>
+<pre>--- LIBRARY MENU ---
+1. Add Book
+2. View Books
+3. Exit
+Enter choice: 1
+Enter Book ID: 101
+Enter Book Title: Science
+Book saved successfully.</pre>
+</div>
+
+<h3>Concepts Used</h3>
+
+<ul>
+<li>Structures</li>
+<li>File handling</li>
+<li>Switch statement</li>
+<li>Do-while loop</li>
+<li>Formatted input and output</li>
+</ul>
+
+<div class="note">
+<b>Important:</b> Run this project in a C compiler that supports file storage. The books.txt file is created in the program's working directory.
+</div>
+
+</section>
+
+<!-- FINAL CHALLENGES -->
+
+<section class="card" id="challenge">
+
+<h2>🏆 Final Project Challenges</h2>
+
+<p>Complete these projects independently to improve your programming skills.</p>
+
+<ol>
+<li>Digital Clock</li>
+<li>Student Grade Calculator</li>
+<li>Number Conversion System</li>
+<li>Contact Management System</li>
+<li>Attendance Management System</li>
+<li>Simple Banking Simulation</li>
+<li>Text File Word Counter</li>
+</ol>
+
+<div class="note">
+<b>Hindi Challenge:</b> पहले दिए गए projects को समझकर खुद code लिखने की कोशिश करें। उसके बाद अपने program में नए features जोड़ें।
+</div>
+
+</section>
+
+<div class="card">
+
+<h2>🎓 Course Completion</h2>
+
+<p>Congratulations! You have reached the final module of the C Programming course.</p>
+
+<ul>
+<li>Fundamentals of C</li>
+<li>Variables and operators</li>
+<li>Input and output</li>
+<li>Decision making</li>
+<li>Loops and functions</li>
+<li>Arrays and strings</li>
+<li>Pointers</li>
+<li>Advanced C concepts</li>
+<li>Practical projects</li>
+</ul>
+
+</div>
+
+<div class="nav">
+
+<a class="btn" href="c-advanced.html">
+← Module 11
+</a>
+
+<a class="btn" href="c-programming.html">
+Course Home
+</a>
+
+<a class="btn" href="index.html">
+Website Home
+</a>
+
+</div>
+
+</main>
+
+<footer>
+© WEBSHIA Pathshala | Learn, Explore and Grow
+</footer>
+
+<script>
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(dark){
+  document.body.classList.toggle("dark", dark);
+  themeToggle.textContent = dark ? "☀️" : "🌙";
+}
+
+applyTheme(localStorage.getItem("courseTheme") === "dark");
+
+themeToggle.addEventListener("click", function(){
+  const dark = !document.body.classList.contains("dark");
+
+  applyTheme(dark);
+
+  localStorage.setItem(
+    "courseTheme",
+    dark ? "dark" : "light"
+  );
+});
+</script>
+
+</body>
+</html>

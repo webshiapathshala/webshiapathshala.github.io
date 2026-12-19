@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Operators in C | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn C operators with examples, outputs and practice questions.">
+<link rel="canonical" href="https://webshiapathshala.github.io/c-operators.html">
+
+<style>
+:root{
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --soft:#fff4d8;
+  --bg:#faf8f2;
+  --card:#ffffff;
+  --text:#252525;
+  --muted:#686868;
+  --border:#e6dcc6;
+}
+
+body.dark{
+  --bg:#151515;
+  --card:#202020;
+  --text:#f4f4f4;
+  --muted:#bcbcbc;
+  --border:#454035;
+  --soft:#302819;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--card);
+  border-bottom:2px solid var(--gold);
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.brand img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+}
+
+.brand strong{color:var(--gold-dark)}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.header-actions button,.home-btn{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:7px 11px;
+  text-decoration:none;
+}
+
+.course-container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px 15px 40px;
+}
+
+.course-hero{
+  text-align:center;
+  padding:32px 18px;
+  border:1px solid var(--gold);
+  border-radius:22px;
+  background:var(--soft);
+}
+
+.section-tag{
+  display:inline-block;
+  background:var(--gold);
+  color:#241900;
+  padding:5px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+h1,h2,h3{line-height:1.3}
+h1{font-size:clamp(30px,6vw,48px);margin:14px 0}
+h2{margin-top:0}
+
+.hero-subtitle{
+  font-weight:bold;
+  color:var(--gold-dark);
+}
+
+.hero-description{color:var(--muted)}
+
+.lesson-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  margin:20px 0;
+}
+
+.lesson-card h2{
+  border-left:5px solid var(--gold);
+  padding-left:12px;
+}
+
+.example{
+  background:var(--soft);
+  border-left:4px solid var(--gold);
+  padding:14px;
+  border-radius:10px;
+}
+
+pre{
+  background:#191919;
+  color:#f5f5f5;
+  padding:16px;
+  border-radius:12px;
+  overflow-x:auto;
+  line-height:1.5;
+}
+
+code{font-family:Consolas,monospace}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+
+th{background:var(--soft)}
+
+.table-wrap{overflow-x:auto}
+
+.topic-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:16px 0;
+}
+
+.topic-links a,.lesson-btn{
+  display:inline-block;
+  padding:9px 14px;
+  background:var(--soft);
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.lesson-nav{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.site-footer{
+  text-align:center;
+  padding:20px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+}
+
+@media(max-width:600px){
+  .lesson-card{padding:15px}
+  .header-inner{justify-content:center}
+  th,td{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <div class="header-actions">
+      <a href="c-programming.html" class="home-btn">Course</a>
+      <button id="fontDecrease" type="button" aria-label="Decrease font size">A−</button>
+      <button id="fontIncrease" type="button" aria-label="Increase font size">A+</button>
+      <button id="themeToggle" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="course-container">
+
+  <section class="course-hero">
+    <span class="section-tag">MODULE 04 · C PROGRAMMING</span>
+    <h1>Operators in C</h1>
+    <p class="hero-subtitle">Learn. Calculate. Build.</p>
+    <p class="hero-description">
+      Learn arithmetic, relational, logical, assignment,
+      bitwise and other operators with practical examples.
+    </p>
+  </section>
+    <!-- QUICK TOPIC NAVIGATION -->
+  <section class="lesson-card">
+    <h2>📚 Topics in this module</h2>
+    <div class="topic-links">
+      <a href="#arithmetic">Arithmetic</a>
+      <a href="#relational">Relational</a>
+      <a href="#logical">Logical</a>
+      <a href="#assignment">Assignment</a>
+      <a href="#increment">Increment</a>
+      <a href="#bitwise">Bitwise</a>
+      <a href="#ternary">Ternary</a>
+      <a href="#precedence">Precedence</a>
+      <a href="#practice">Practice</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </section>
+
+  <section class="lesson-card">
+    <h2>What are Operators?</h2>
+    <p><b>English:</b> Operators are symbols used to perform
+    operations on variables and values.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Operators aise symbols hote hain jo
+      variables aur values par calculations ya comparisons
+      karne ke liye use kiye jaate hain.
+    </div>
+
+    <pre><code>int a = 10, b = 5;
+int sum = a + b;</code></pre>
+    <p>Here, <b>+</b> is an operator and
+    <b>a</b> and <b>b</b> are operands.</p>
+  </section>
+
+  <!-- 01 ARITHMETIC -->
+  <section class="lesson-card" id="arithmetic">
+    <h2>01. Arithmetic Operators</h2>
+    <p>Used to perform mathematical calculations.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Addition, subtraction, multiplication
+      aur division jaise calculations ke liye.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Operator</th><th>Operation</th><th>Example</th></tr>
+        <tr><td>+</td><td>Addition</td><td>10 + 5 = 15</td></tr>
+        <tr><td>-</td><td>Subtraction</td><td>10 - 5 = 5</td></tr>
+        <tr><td>*</td><td>Multiplication</td><td>10 * 5 = 50</td></tr>
+        <tr><td>/</td><td>Division</td><td>10 / 5 = 2</td></tr>
+        <tr><td>%</td><td>Modulus</td><td>10 % 3 = 1</td></tr>
+      </table>
+    </div>
+
+    <h3>💻 Practical Program</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a = 10, b = 3;
+
+    printf("Addition = %d\n", a + b);
+    printf("Subtraction = %d\n", a - b);
+    printf("Multiplication = %d\n", a * b);
+    printf("Division = %d\n", a / b);
+    printf("Remainder = %d\n", a % b);
+
+    return 0;
+}</code></pre>
+
+    <h3>📤 Output</h3>
+    <pre><code>Addition = 13
+Subtraction = 7
+Multiplication = 30
+Division = 3
+Remainder = 1</code></pre>
+
+    <div class="example">
+      <b>Important:</b> Integer division mein decimal
+      part remove ho jata hai. Decimal result ke liye
+      float ya double use karo.
+    </div>
+  </section>
+
+  <!-- 02 RELATIONAL -->
+  <section class="lesson-card" id="relational">
+    <h2>02. Relational Operators</h2>
+    <p>Used to compare two values.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Do values ko compare karne ke liye
+      relational operators use hote hain. Result true
+      (1) ya false (0) hota hai.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td>&gt;</td><td>Greater than</td><td>10 &gt; 5</td></tr>
+        <tr><td>&lt;</td><td>Less than</td><td>10 &lt; 5</td></tr>
+        <tr><td>&gt;=</td><td>Greater or equal</td><td>10 &gt;= 5</td></tr>
+        <tr><td>&lt;=</td><td>Less or equal</td><td>10 &lt;= 5</td></tr>
+        <tr><td>==</td><td>Equal</td><td>10 == 5</td></tr>
+        <tr><td>!=</td><td>Not equal</td><td>10 != 5</td></tr>
+      </table>
+    </div>
+
+    <h3>💻 Practical Program</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a = 10, b = 5;
+
+    printf("%d\n", a &gt; b);
+    printf("%d\n", a &lt; b);
+    printf("%d\n", a == b);
+    printf("%d\n", a != b);
+
+    return 0;
+}</code></pre>
+
+    <h3>📤 Output</h3>
+    <pre><code>1
+0
+0
+1</code></pre>
+  </section>
+
+  <!-- 03 LOGICAL -->
+  <section class="lesson-card" id="logical">
+    <h2>03. Logical Operators</h2>
+    <p>Used to combine or reverse conditions.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Multiple conditions ko check karne
+      ke liye logical operators use karte hain.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Operator</th><th>Name</th><th>Working</th></tr>
+        <tr><td>&amp;&amp;</td><td>AND</td><td>Both true</td></tr>
+        <tr><td>||</td><td>OR</td><td>At least one true</td></tr>
+        <tr><td>!</td><td>NOT</td><td>Reverses truth value</td></tr>
+      </table>
+    </div>
+
+    <h3>💻 Practical Program</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a = 10, b = 5;
+
+    printf("AND = %d\n", a &gt; 5 &amp;&amp; b &gt; 2);
+    printf("OR = %d\n", a &lt; 5 || b &gt; 2);
+    printf("NOT = %d\n", !(a &gt; b));
+
+    return 0;
+}</code></pre>
+
+    <h3>📤 Output</h3>
+    <pre><code>AND = 1
+OR = 1
+NOT = 0</code></pre>
+  </section>
+
+  <!-- 04 ASSIGNMENT -->
+  <section class="lesson-card" id="assignment">
+    <h2>04. Assignment Operators</h2>
+    <p>Used to assign or update variable values.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Variable mein value store ya
+      update karne ke liye.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Operator</th><th>Example</th><th>Equivalent</th></tr>
+        <tr><td>=</td><td>a = 10</td><td>Assign 10</td></tr>
+        <tr><td>+=</td><td>a += 5</td><td>a = a + 5</td></tr>
+        <tr><td>-=</td><td>a -= 5</td><td>a = a - 5</td></tr>
+        <tr><td>*=</td><td>a *= 5</td><td>a = a * 5</td></tr>
+        <tr><td>/=</td><td>a /= 5</td><td>a = a / 5</td></tr>
+        <tr><td>%=</td><td>a %= 5</td><td>a = a % 5</td></tr>
+      </table>
+    </div>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a = 10;
+    a += 5;
+    printf("%d\n", a);
+    a *= 2;
+    printf("%d\n", a);
+    return 0;
+}</code></pre>
+
+    <h3>📤 Output</h3>
+    <pre><code>15
+30</code></pre>
+  </section>
+
+  <!-- 05 INCREMENT -->
+  <section class="lesson-card" id="increment">
+    <h2>05. Increment and Decrement</h2>
+    <p><b>++</b> increases a value by 1.</p>
+    <p><b>--</b> decreases a value by 1.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Increment se value 1 badhti hai
+      aur decrement se 1 kam hoti hai.
+    </div>
+
+    <h3>Prefix and Postfix</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a = 5;
+    int b = a++;
+
+    printf("a = %d, b = %d\n", a, b);
+
+    int x = 5;
+    int y = ++x;
+
+    printf("x = %d, y = %d\n", x, y);
+
+    return 0;
+}</code></pre>
+
+    <h3>📤 Output</h3>
+    <pre><code>a = 6, b = 5
+x = 6, y = 6</code></pre>
+
+    <div class="example">
+      <b>Remember:</b> Postfix mein pehle old value
+      use hoti hai, phir increment hota hai.
+      Prefix mein pehle increment hota hai.
+    </div>
+  </section>
+    <!-- 06 BITWISE -->
+  <section class="lesson-card" id="bitwise">
+    <h2>06. Bitwise Operators</h2>
+    <p>Bitwise operators work on the binary bits
+    of integer values.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Ye operators integer values ke
+      binary bits par operation perform karte hain.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Operator</th><th>Meaning</th></tr>
+        <tr><td>&amp;</td><td>Bitwise AND</td></tr>
+        <tr><td>|</td><td>Bitwise OR</td></tr>
+        <tr><td>^</td><td>Bitwise XOR</td></tr>
+        <tr><td>~</td><td>Bitwise NOT</td></tr>
+        <tr><td>&lt;&lt;</td><td>Left Shift</td></tr>
+        <tr><td>&gt;&gt;</td><td>Right Shift</td></tr>
+      </table>
+    </div>
+
+    <h3>💻 Practical Program</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a = 5, b = 3;
+
+    printf("AND = %d\n", a &amp; b);
+    printf("OR = %d\n", a | b);
+    printf("XOR = %d\n", a ^ b);
+    printf("Left Shift = %d\n", a &lt;&lt; 1);
+    printf("Right Shift = %d\n", a &gt;&gt; 1);
+
+    return 0;
+}</code></pre>
+
+    <h3>📤 Output</h3>
+    <pre><code>AND = 1
+OR = 7
+XOR = 6
+Left Shift = 10
+Right Shift = 2</code></pre>
+  </section>
+
+  <!-- 07 TERNARY -->
+  <section class="lesson-card" id="ternary">
+    <h2>07. Ternary Operator</h2>
+    <p>A conditional operator that selects between
+    two expressions.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Condition ke according do
+      values mein se ek value select karta hai.
+    </div>
+
+    <h3>Syntax</h3>
+    <pre><code>condition ? value_if_true : value_if_false;</code></pre>
+
+    <h3>💻 Practical Program</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a = 20, b = 15;
+    int largest = (a &gt; b) ? a : b;
+
+    printf("Largest = %d\n", largest);
+
+    return 0;
+}</code></pre>
+
+    <h3>📤 Output</h3>
+    <pre><code>Largest = 20</code></pre>
+  </section>
+
+  <!-- 08 PRECEDENCE -->
+  <section class="lesson-card" id="precedence">
+    <h2>08. Operator Precedence</h2>
+    <p>Precedence determines how operators are
+    grouped in an expression.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Kaunsa operator pehle group hoga,
+      ye precedence se decide hota hai.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Priority</th><th>Operators</th></tr>
+        <tr><td>High</td><td>Postfix ++, --</td></tr>
+        <tr><td>↓</td><td>Unary !, ~, prefix ++, --</td></tr>
+        <tr><td>↓</td><td>*, /, %</td></tr>
+        <tr><td>↓</td><td>+, -</td></tr>
+        <tr><td>↓</td><td>&lt;&lt;, &gt;&gt;</td></tr>
+        <tr><td>↓</td><td>&lt;, &lt;=, &gt;, &gt;=</td></tr>
+        <tr><td>↓</td><td>==, !=</td></tr>
+        <tr><td>↓</td><td>&amp;</td></tr>
+        <tr><td>↓</td><td>^</td></tr>
+        <tr><td>↓</td><td>|</td></tr>
+        <tr><td>↓</td><td>&amp;&amp;</td></tr>
+        <tr><td>↓</td><td>||</td></tr>
+        <tr><td>↓</td><td>?:</td></tr>
+        <tr><td>Low</td><td>=, +=, -=, *=, /=, %=</td></tr>
+      </table>
+    </div>
+
+    <h3>Example</h3>
+    <pre><code>int result = 10 + 5 * 2;</code></pre>
+    <p>Result: <b>20</b></p>
+
+    <div class="example">
+      Brackets use karke expression ko clearly
+      group kar sakte ho:
+      <br><b>(10 + 5) * 2 = 30</b>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="lesson-card" id="practice">
+    <h2>📝 Practice Programs</h2>
+    <ol>
+      <li>Find the sum of two numbers.</li>
+      <li>Find the remainder of two integers.</li>
+      <li>Compare two numbers using relational operators.</li>
+      <li>Check whether a number is even or odd.</li>
+      <li>Find the largest of two numbers using ternary.</li>
+      <li>Demonstrate prefix and postfix increment.</li>
+      <li>Calculate the area of a rectangle.</li>
+    </ol>
+
+    <details>
+      <summary><b>View solution — Even or Odd</b></summary>
+      <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n = 12;
+
+    if (n % 2 == 0) {
+        printf("Even");
+    } else {
+        printf("Odd");
+    }
+
+    return 0;
+}</code></pre>
+    </details>
+  </section>
+
+  <!-- INTERACTIVE QUIZ -->
+  <section class="lesson-card" id="quiz">
+    <h2>🎯 Module Quiz</h2>
+    <p>Test your knowledge with 5 MCQs.</p>
+
+    <div style="background:var(--border);
+    height:10px;border-radius:20px;overflow:hidden;">
+      <div id="quizProgress" style="width:0%;
+      height:100%;background:var(--gold);"></div>
+    </div>
+
+    <p id="quizCounter">Question 1 of 5</p>
+    <h3 id="quizQuestion"></h3>
+    <div id="quizOptions"></div>
+    <p id="quizFeedback" aria-live="polite"></p>
+
+    <button id="quizNext" type="button"
+      class="lesson-btn" hidden>Next Question →</button>
+
+    <button id="quizRestart" type="button"
+      class="lesson-btn" hidden>Restart Quiz</button>
+  </section>
+
+  <section class="lesson-card">
+    <h2>🎓 Module Summary</h2>
+    <p>You have studied arithmetic, relational,
+    logical, assignment, increment, bitwise and
+    conditional operators in C.</p>
+    <p><b>Next Module:</b> Input and Output in C</p>
+  </section>
+
+  <nav class="lesson-nav">
+    <a class="lesson-btn" href="c-variables.html">
+      ← Previous: Variables
+    </a>
+
+    <a class="lesson-btn" href="c-programming.html">
+      Course Menu
+    </a>
+
+    <a class="lesson-btn" href="c-input-output.html">
+      Next: Input/Output →
+    </a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  © WEBSHIA Pathshala
+</footer>
+
+<script>
+const questions = [
+  {
+    q:"Which operator gives the remainder?",
+    options:["+","%","/","*"],
+    answer:1
+  },
+  {
+    q:"What is the result of 10 > 5?",
+    options:["0","5","1","10"],
+    answer:2
+  },
+  {
+    q:"Which is the logical AND operator?",
+    options:["&","||","&&","!"],
+    answer:2
+  },
+  {
+    q:"What is the value of 10 / 3 in integer division?",
+    options:["3","3.33","4","1"],
+    answer:0
+  },
+  {
+    q:"Which operator increases a value by 1?",
+    options:["--","==","+=","++"],
+    answer:3
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.getElementById("quizQuestion");
+const optionsEl = document.getElementById("quizOptions");
+const counterEl = document.getElementById("quizCounter");
+const feedbackEl = document.getElementById("quizFeedback");
+const nextBtn = document.getElementById("quizNext");
+const restartBtn = document.getElementById("quizRestart");
+const progressEl = document.getElementById("quizProgress");
+
+function showQuestion(){
+  answered = false;
+  nextBtn.hidden = true;
+  restartBtn.hidden = true;
+  feedbackEl.textContent = "";
+  optionsEl.innerHTML = "";
+
+  const item = questions[current];
+
+  counterEl.textContent =
+    `Question ${current+1} of ${questions.length}`;
+
+  questionEl.textContent = item.q;
+  progressEl.style.width =
+    `${current/questions.length*100}%`;
+
+  item.options.forEach((option,index)=>{
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quiz-option";
+    btn.textContent = option;
+    btn.onclick = ()=>checkAnswer(index);
+    optionsEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(index){
+  if(answered) return;
+  answered = true;
+
+  const correct = questions[current].answer;
+  const buttons = optionsEl.querySelectorAll("button");
+
+  buttons.forEach((btn,i)=>{
+    btn.disabled = true;
+
+    if(i===correct){
+      btn.classList.add("correct");
+    }
+
+    if(i===index && index!==correct){
+      btn.classList.add("wrong");
+    }
+  });
+
+  if(index===correct){
+    score++;
+    feedbackEl.textContent = "✓ Correct Answer!";
+  }else{
+    feedbackEl.textContent =
+      "Incorrect. Correct answer: " +
+      questions[current].options[correct];
+  }
+
+  progressEl.style.width =
+    `${(current+1)/questions.length*100}%`;
+
+  nextBtn.hidden = false;
+  nextBtn.textContent =
+    current===questions.length-1
+    ? "View Result"
+    : "Next Question →";
+}
+
+nextBtn.onclick = ()=>{
+  if(!answered) return;
+  current++;
+
+  if(current<questions.length){
+    showQuestion();
+  }else{
+    questionEl.textContent =
+      `Your Score: ${score}/${questions.length}`;
+
+    counterEl.textContent = "Quiz Completed";
+    optionsEl.innerHTML = "";
+
+    feedbackEl.textContent =
+      `Percentage: ${score/questions.length*100}%`;
+
+    nextBtn.hidden = true;
+    restartBtn.hidden = false;
+  }
+};
+
+restartBtn.onclick = ()=>{
+  current = 0;
+  score = 0;
+  showQuestion();
+};
+
+showQuestion();
+
+/* DARK MODE */
+const themeBtn = document.getElementById("themeToggle");
+
+function applyTheme(dark){
+  document.body.classList.toggle("dark",dark);
+  themeBtn.textContent = dark ? "☀️" : "🌙";
+}
+
+try{
+  applyTheme(localStorage.getItem("courseTheme")==="dark");
+}catch(e){
+  applyTheme(false);
+}
+
+themeBtn.onclick = ()=>{
+  const dark = !document.body.classList.contains("dark");
+  applyTheme(dark);
+  try{
+    localStorage.setItem("courseTheme",dark?"dark":"light");
+  }catch(e){}
+};
+
+/* FONT SIZE */
+let fontSize = 16;
+
+document.getElementById("fontIncrease").onclick = ()=>{
+  fontSize = Math.min(24,fontSize+1);
+  document.body.style.fontSize = fontSize+"px";
+};
+
+document.getElementById("fontDecrease").onclick = ()=>{
+  fontSize = Math.max(13,fontSize-1);
+  document.body.style.fontSize = fontSize+"px";
+};
+</script>
+
+<style>
+.quiz-option{
+  display:block;
+  width:100%;
+  padding:12px 15px;
+  margin:9px 0;
+  text-align:left;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--card);
+  color:var(--text);
+}
+
+.quiz-option.correct{
+  background:#d9f5df;
+  color:#155724;
+  border-color:#279447;
+}
+
+.quiz-option.wrong{
+  background:#ffe1e1;
+  color:#9b2020;
+  border-color:#d44343;
+}
+
+#quizFeedback{
+  font-weight:bold;
+}
+
+[hidden]{
+  display:none!important;
+}
+
+section[id]{
+  scroll-margin-top:110px;
+}
+
+details summary{
+  cursor:pointer;
+  color:var(--gold-dark);
+}
+</style>
+
+</body>
+</html>

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Loops in C | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn for, while, do-while and nested loops in C with examples, pattern programs and quizzes.">
+<link rel="canonical" href="https://webshiapathshala.github.io/c-loops.html">
+
+<style>
+:root{
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --soft:#fff4d8;
+  --bg:#faf8f2;
+  --card:#ffffff;
+  --text:#252525;
+  --muted:#686868;
+  --border:#e6dcc6;
+}
+body.dark{
+  --bg:#151515;
+  --card:#202020;
+  --text:#f4f4f4;
+  --muted:#bcbcbc;
+  --border:#454035;
+  --soft:#302819;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--card);
+  border-bottom:2px solid var(--gold);
+}
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.brand img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+}
+.brand strong{color:var(--gold-dark)}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.header-actions button,.home-btn{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:7px 11px;
+  text-decoration:none;
+}
+.course-container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px 15px 40px;
+}
+.course-hero{
+  text-align:center;
+  padding:32px 18px;
+  border:1px solid var(--gold);
+  border-radius:22px;
+  background:var(--soft);
+}
+.section-tag{
+  display:inline-block;
+  background:var(--gold);
+  color:#241900;
+  padding:5px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+h1,h2,h3{line-height:1.3}
+h1{font-size:clamp(30px,6vw,48px);margin:14px 0}
+h2{margin-top:0}
+.hero-subtitle{
+  font-weight:bold;
+  color:var(--gold-dark);
+}
+.hero-description{color:var(--muted)}
+.lesson-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  margin:20px 0;
+}
+.lesson-card h2{
+  border-left:5px solid var(--gold);
+  padding-left:12px;
+}
+.example{
+  background:var(--soft);
+  border-left:4px solid var(--gold);
+  padding:14px;
+  border-radius:10px;
+}
+pre{
+  background:#191919;
+  color:#f5f5f5;
+  padding:16px;
+  border-radius:12px;
+  overflow-x:auto;
+  line-height:1.5;
+}
+code{font-family:Consolas,monospace}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:var(--soft)}
+.table-wrap{overflow-x:auto}
+.topic-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:16px 0;
+}
+.topic-links a,.lesson-btn{
+  display:inline-block;
+  padding:9px 14px;
+  background:var(--soft);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.lesson-nav{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.site-footer{
+  text-align:center;
+  padding:20px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+}
+.quiz-option{
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  text-align:left;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--card);
+  color:var(--text);
+}
+.quiz-option.correct{
+  background:#d9f5df;
+  color:#155724;
+}
+.quiz-option.wrong{
+  background:#ffe1e1;
+  color:#9b2020;
+}
+[hidden]{display:none!important}
+section[id]{scroll-margin-top:130px}
+summary{cursor:pointer;font-weight:bold}
+@media(max-width:600px){
+  .lesson-card{padding:15px}
+  .header-inner{justify-content:center}
+  th,td{padding:8px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <div class="header-actions">
+      <a href="c-programming.html" class="home-btn">Course</a>
+      <button id="fontDecrease" type="button">A−</button>
+      <button id="fontIncrease" type="button">A+</button>
+      <button id="themeToggle" type="button">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="course-container">
+
+  <section class="course-hero">
+    <span class="section-tag">MODULE 07 · C PROGRAMMING</span>
+    <h1>Loops in C</h1>
+    <p class="hero-subtitle">Repeat. Automate. Build.</p>
+    <p class="hero-description">
+      Learn repetition, for loops, while loops,
+      nested loops and pattern programming.
+    </p>
+  </section>
+    <section class="lesson-card">
+    <h2>📚 Topics in this module</h2>
+    <div class="topic-links">
+      <a href="#intro">Introduction</a>
+      <a href="#for">For Loop</a>
+      <a href="#while">While Loop</a>
+      <a href="#dowhile">Do While</a>
+      <a href="#nested">Nested Loops</a>
+      <a href="#control">Break &amp; Continue</a>
+      <a href="#patterns">Patterns</a>
+      <a href="#practice">Practice</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </section>
+
+  <section class="lesson-card" id="intro">
+    <h2>01. Introduction to Loops</h2>
+
+    <p>A loop repeatedly executes a block of code
+    while a specified condition is true.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Loop ka use ek hi code ko baar-baar
+      execute karne ke liye hota hai.
+    </div>
+
+    <h3>Types of Loops</h3>
+    <ul>
+      <li>For Loop</li>
+      <li>While Loop</li>
+      <li>Do-While Loop</li>
+      <li>Nested Loop</li>
+    </ul>
+  </section>
+
+  <section class="lesson-card" id="for">
+    <h2>02. For Loop</h2>
+
+    <p>A for loop is commonly used when the number
+    of repetitions is known.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Jab pata ho ki code ko kitni
+      baar repeat karna hai, tab for loop useful hai.
+    </div>
+
+    <h3>Syntax</h3>
+    <pre><code>for (initialization; condition; update) {
+    // Code
+}</code></pre>
+
+    <h3>💻 Program — Print 1 to 5</h3>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    for (int i = 1; i &lt;= 5; i++) {
+        printf("%d\n", i);
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>1
+2
+3
+4
+5</code></pre>
+
+    <h3>How it works</h3>
+    <ol>
+      <li>Initialize i to 1.</li>
+      <li>Check whether i is less than or equal to 5.</li>
+      <li>Print the value.</li>
+      <li>Increase i by 1.</li>
+      <li>Repeat until the condition becomes false.</li>
+    </ol>
+  </section>
+
+  <section class="lesson-card" id="while">
+    <h2>03. While Loop</h2>
+
+    <p>A while loop checks the condition before
+    executing the loop body.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Jab tak condition true rahegi,
+      tab tak while loop execute hota rahega.
+    </div>
+
+    <h3>Syntax</h3>
+    <pre><code>while (condition) {
+    // Code
+}</code></pre>
+
+    <h3>💻 Program — Countdown</h3>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int i = 5;
+
+    while (i &gt;= 1) {
+        printf("%d\n", i);
+        i--;
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>5
+4
+3
+2
+1</code></pre>
+  </section>
+
+  <section class="lesson-card" id="dowhile">
+    <h2>04. Do-While Loop</h2>
+
+    <p>A do-while loop executes its body at least
+    once before checking the condition.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Is loop mein pehle code execute
+      hota hai aur uske baad condition check hoti hai.
+    </div>
+
+    <h3>Syntax</h3>
+    <pre><code>do {
+    // Code
+} while (condition);</code></pre>
+
+    <h3>💻 Practical Program</h3>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int i = 1;
+
+    do {
+        printf("%d\n", i);
+        i++;
+    } while (i &lt;= 5);
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>1
+2
+3
+4
+5</code></pre>
+
+    <div class="example">
+      <b>Important:</b> do-while ke end mein
+      semicolon (;) lagana zaroori hai.
+    </div>
+  </section>
+
+  <section class="lesson-card">
+    <h2>05. Difference Between Loops</h2>
+
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Feature</th>
+          <th>For</th>
+          <th>While</th>
+          <th>Do-While</th>
+        </tr>
+        <tr>
+          <td>Condition check</td>
+          <td>Before</td>
+          <td>Before</td>
+          <td>After</td>
+        </tr>
+        <tr>
+          <td>Minimum execution</td>
+          <td>0</td>
+          <td>0</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td>Common use</td>
+          <td>Counting</td>
+          <td>Condition</td>
+          <td>Menus</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="lesson-card" id="nested">
+    <h2>06. Nested Loops</h2>
+
+    <p>A loop inside another loop is called
+    a nested loop.</p>
+
+    <div class="example">
+      <b>Hindi:</b> Jab ek loop ke andar doosra
+      loop use hota hai, use nested loop kehte hain.
+    </div>
+
+    <h3>💻 Practical Program</h3>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    for (int i = 1; i &lt;= 3; i++) {
+        for (int j = 1; j &lt;= 3; j++) {
+            printf("%d ", j);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>1 2 3
+1 2 3
+1 2 3</code></pre>
+  </section>
+
+  <section class="lesson-card" id="control">
+    <h2>07. Break and Continue</h2>
+
+    <h3>Break Statement</h3>
+    <p>Terminates the nearest enclosing loop.</p>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    for (int i = 1; i &lt;= 5; i++) {
+        if (i == 4) {
+            break;
+        }
+        printf("%d ", i);
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>1 2 3</code></pre>
+
+    <h3>Continue Statement</h3>
+    <p>Skips the remaining code in the current
+    iteration and proceeds to the next iteration.</p>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    for (int i = 1; i &lt;= 5; i++) {
+        if (i == 3) {
+            continue;
+        }
+        printf("%d ", i);
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>1 2 4 5</code></pre>
+  </section>
+
+  <section class="lesson-card" id="patterns">
+    <h2>08. Pattern Programs</h2>
+
+    <h3>Pattern 1 — Star Triangle</h3>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    for (int i = 1; i &lt;= 4; i++) {
+        for (int j = 1; j &lt;= i; j++) {
+            printf("* ");
+        }
+        printf("\n");
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>*
+* *
+* * *
+* * * *</code></pre>
+
+    <h3>Pattern 2 — Number Triangle</h3>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    for (int i = 1; i &lt;= 4; i++) {
+        for (int j = 1; j &lt;= i; j++) {
+            printf("%d ", j);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>1
+1 2
+1 2 3
+1 2 3 4</code></pre>
+  </section>
+
+  <section class="lesson-card">
+    <h2>09. Multiplication Table</h2>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n = 5;
+
+    for (int i = 1; i &lt;= 10; i++) {
+        printf("%d x %d = %d\n", n, i, n * i);
+    }
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25
+5 x 6 = 30
+5 x 7 = 35
+5 x 8 = 40
+5 x 9 = 45
+5 x 10 = 50</code></pre>
+  </section>
+
+  <section class="lesson-card">
+    <h2>10. Factorial Program</h2>
+
+    <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n = 5;
+    int factorial = 1;
+
+    for (int i = 1; i &lt;= n; i++) {
+        factorial *= i;
+    }
+
+    printf("Factorial = %d\n", factorial);
+
+    return 0;
+}</code></pre>
+
+    <h3>Output</h3>
+    <pre><code>Factorial = 120</code></pre>
+
+    <div class="example">
+      <b>Note:</b> Yeh example 5 ke liye hai.
+      Bade numbers ka factorial int ki range
+      se bahar ja sakta hai.
+    </div>
+  </section>
+    <section class="lesson-card" id="practice">
+    <h2>📝 Practice Programs</h2>
+
+    <ol>
+      <li>Print numbers from 1 to 100.</li>
+      <li>Print all even numbers from 1 to 50.</li>
+      <li>Print all odd numbers from 1 to 50.</li>
+      <li>Calculate the sum of first 10 numbers.</li>
+      <li>Print a multiplication table.</li>
+      <li>Reverse a number.</li>
+      <li>Print an inverted star triangle.</li>
+      <li>Calculate the factorial of a number.</li>
+    </ol>
+
+    <details>
+      <summary>View Solution — Sum of Numbers</summary>
+
+      <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int sum = 0;
+
+    for (int i = 1; i &lt;= 10; i++) {
+        sum += i;
+    }
+
+    printf("Sum = %d\n", sum);
+
+    return 0;
+}</code></pre>
+
+      <h3>Output</h3>
+      <pre><code>Sum = 55</code></pre>
+    </details>
+  </section>
+
+  <section class="lesson-card" id="quiz">
+    <h2>🎯 Module Quiz</h2>
+    <p>Test your knowledge with 5 MCQs.</p>
+
+    <div style="background:var(--border);
+      height:10px;border-radius:20px;overflow:hidden;">
+      <div id="quizProgress" style="width:0%;
+        height:100%;background:var(--gold);"></div>
+    </div>
+
+    <p id="quizCounter"></p>
+    <h3 id="quizQuestion"></h3>
+    <div id="quizOptions"></div>
+    <p id="quizFeedback" aria-live="polite"></p>
+
+    <button id="quizNext" class="lesson-btn"
+      type="button" hidden>Next Question →</button>
+
+    <button id="quizRestart" class="lesson-btn"
+      type="button" hidden>Restart Quiz</button>
+  </section>
+
+  <section class="lesson-card">
+    <h2>🎓 Module Summary</h2>
+
+    <p>You have learned for, while, do-while,
+    nested loops, break, continue and pattern
+    programming in C.</p>
+
+    <p><b>Next Module:</b> Functions in C</p>
+  </section>
+
+  <nav class="lesson-nav">
+    <a class="lesson-btn" href="c-decision-making.html">
+      ← Decision Making
+    </a>
+
+    <a class="lesson-btn" href="c-programming.html">
+      Course Menu
+    </a>
+
+    <a class="lesson-btn" href="c-functions.html">
+      Next: Functions →
+    </a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  © WEBSHIA Pathshala
+</footer>
+
+<script>
+const questions = [
+  {
+    q:"Which loop is commonly used for counting?",
+    options:["if","for","switch","else"],
+    answer:1
+  },
+  {
+    q:"Which loop executes at least once?",
+    options:["for","while","do-while","None"],
+    answer:2
+  },
+  {
+    q:"Which statement terminates a loop?",
+    options:["continue","break","case","if"],
+    answer:1
+  },
+  {
+    q:"Which statement skips the current iteration?",
+    options:["continue","break","return","switch"],
+    answer:0
+  },
+  {
+    q:"How many times does for(int i=1; i<=5; i++) run?",
+    options:["4","6","0","5"],
+    answer:3
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.getElementById("quizQuestion");
+const optionsEl = document.getElementById("quizOptions");
+const counterEl = document.getElementById("quizCounter");
+const feedbackEl = document.getElementById("quizFeedback");
+const nextBtn = document.getElementById("quizNext");
+const restartBtn = document.getElementById("quizRestart");
+const progressEl = document.getElementById("quizProgress");
+
+function showQuestion(){
+  answered = false;
+  nextBtn.hidden = true;
+  restartBtn.hidden = true;
+  feedbackEl.textContent = "";
+  optionsEl.innerHTML = "";
+
+  const item = questions[current];
+
+  counterEl.textContent =
+    `Question ${current+1} of ${questions.length}`;
+
+  questionEl.textContent = item.q;
+
+  progressEl.style.width =
+    `${current/questions.length*100}%`;
+
+  item.options.forEach((option,index)=>{
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quiz-option";
+    btn.textContent = option;
+    btn.onclick = ()=>checkAnswer(index);
+    optionsEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(index){
+  if(answered) return;
+  answered = true;
+
+  const correct = questions[current].answer;
+  const buttons = optionsEl.querySelectorAll("button");
+
+  buttons.forEach((btn,i)=>{
+    btn.disabled = true;
+
+    if(i===correct){
+      btn.classList.add("correct");
+    }
+
+    if(i===index && index!==correct){
+      btn.classList.add("wrong");
+    }
+  });
+
+  if(index===correct){
+    score++;
+    feedbackEl.textContent = "✓ Correct Answer!";
+  }else{
+    feedbackEl.textContent =
+      "Correct answer: " +
+      questions[current].options[correct];
+  }
+
+  progressEl.style.width =
+    `${(current+1)/questions.length*100}%`;
+
+  nextBtn.hidden = false;
+
+  nextBtn.textContent =
+    current===questions.length-1
+    ? "View Result"
+    : "Next Question →";
+}
+
+nextBtn.onclick = ()=>{
+  if(!answered) return;
+  current++;
+
+  if(current<questions.length){
+    showQuestion();
+  }else{
+    questionEl.textContent =
+      `Your Score: ${score}/${questions.length}`;
+
+    counterEl.textContent = "Quiz Completed";
+    optionsEl.innerHTML = "";
+
+    feedbackEl.textContent =
+      `Percentage: ${score/questions.length*100}%`;
+
+    nextBtn.hidden = true;
+    restartBtn.hidden = false;
+  }
+};
+
+restartBtn.onclick = ()=>{
+  current = 0;
+  score = 0;
+  showQuestion();
+};
+
+showQuestion();
+
+/* DARK MODE */
+const themeBtn = document.getElementById("themeToggle");
+
+function applyTheme(dark){
+  document.body.classList.toggle("dark",dark);
+  themeBtn.textContent = dark ? "☀️" : "🌙";
+}
+
+try{
+  applyTheme(localStorage.getItem("courseTheme")==="dark");
+}catch(e){
+  applyTheme(false);
+}
+
+themeBtn.onclick = ()=>{
+  const dark = !document.body.classList.contains("dark");
+  applyTheme(dark);
+
+  try{
+    localStorage.setItem("courseTheme",dark?"dark":"light");
+  }catch(e){}
+};
+
+/* FONT SIZE */
+let fontSize = 16;
+
+document.getElementById("fontIncrease").onclick = ()=>{
+  fontSize = Math.min(24,fontSize+1);
+  document.body.style.fontSize = fontSize+"px";
+};
+
+document.getElementById("fontDecrease").onclick = ()=>{
+  fontSize = Math.max(13,fontSize-1);
+  document.body.style.fontSize = fontSize+"px";
+};
+</script>
+
+</body>
+</html>
