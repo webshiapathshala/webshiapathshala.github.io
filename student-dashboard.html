@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Dashboard | WEBSHIA Pathshala</title>
+<meta name="description" content="Your personal student dashboard at WEBSHIA Pathshala.">
+
+<style>
+:root{
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --bg:#f7f5ef;
+  --card:#ffffff;
+  --text:#242424;
+  --muted:#777;
+  --border:#eee8da;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:#191919;
+  color:white;
+  padding:17px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{font-size:19px;font-weight:bold}
+.brand span{color:var(--gold)}
+.logout{
+  border:1px solid var(--gold);
+  color:white;
+  background:transparent;
+  padding:10px 16px;
+  border-radius:9px;
+  cursor:pointer;
+}
+main{max-width:1100px;margin:auto;padding:28px 18px 50px}
+.welcome{
+  background:linear-gradient(120deg,#202020,#35302a);
+  color:white;
+  border-radius:22px;
+  padding:30px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:24px;
+}
+.welcome:after{
+  content:"🎓";
+  position:absolute;
+  right:35px;
+  top:25px;
+  font-size:75px;
+  opacity:.9;
+}
+.eyebrow{
+  color:#e5bd68;
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.welcome h1{font-size:29px;margin:12px 0}
+.welcome p{color:#ddd;margin:7px 0}
+.profile-line{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+.profile-pill{
+  background:#ffffff18;
+  border:1px solid #ffffff25;
+  padding:9px 13px;
+  border-radius:30px;
+  font-size:13px;
+}
+.section-title{
+  font-size:20px;
+  margin:28px 0 15px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.stat,.feature,.profile-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:19px;
+}
+.stat-icon{font-size:25px}
+.stat h3{font-size:23px;margin:12px 0 5px}
+.stat p,.feature p{font-size:13px;color:var(--muted);line-height:1.5;margin:5px 0}
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.feature{
+  text-decoration:none;
+  color:var(--text);
+  display:block;
+  transition:.2s;
+}
+.feature:hover{
+  transform:translateY(-3px);
+  border-color:var(--gold);
+}
+.feature-icon{
+  width:48px;height:48px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:#fff4d8;
+  font-size:25px;
+  margin-bottom:13px;
+}
+.feature h3{font-size:16px;margin:0 0 7px}
+.open{
+  display:inline-block;
+  color:var(--gold-dark);
+  font-size:13px;
+  font-weight:bold;
+  margin-top:10px;
+}
+.profile-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.avatar{
+  width:55px;height:55px;
+  border-radius:50%;
+  background:#fff0cb;
+  color:#91640d;
+  display:grid;place-items:center;
+  font-size:24px;
+  font-weight:bold;
+}
+.profile-info h3{margin:0 0 6px}
+.profile-info p{margin:0;color:var(--muted);font-size:13px}
+.notice{
+  background:#fff8e8;
+  border:1px solid #f0dfb8;
+  color:#765719;
+  padding:14px;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.5;
+  margin-top:20px;
+}
+#loading{text-align:center;padding:60px 15px;color:var(--muted)}
+#errorBox{
+  display:none;
+  background:#fff0ed;
+  color:#9b3025;
+  padding:18px;
+  border-radius:12px;
+  margin:25px 0;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:22px;
+  font-size:13px;
+}
+@media(max-width:700px){
+  .stats{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .welcome{padding:24px 20px}
+  .welcome:after{font-size:48px;right:18px;top:22px}
+  .welcome h1{font-size:24px;max-width:75%}
+}
+@media(max-width:390px){
+  .feature-grid{grid-template-columns:1fr}
+  header{padding:15px}
+  .brand{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">WEBSHIA <span>Pathshala</span></div>
+  <button class="logout" id="logoutBtn">Logout ↗</button>
+</header>
+
+<main>
+  <div id="loading">Loading your student dashboard...</div>
+  <div id="errorBox"></div>
+
+  <div id="dashboard" hidden>
+
+    <section class="welcome">
+      <div class="eyebrow">STUDENT LEARNING PORTAL</div>
+      <h1>Welcome, <span id="studentName">Student</span>!</h1>
+      <p>Your learning journey continues here.</p>
+      <div class="profile-line">
+        <span class="profile-pill" id="classPill">🎓 Student</span>
+        <span class="profile-pill">✨ Keep Learning</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">Your Learning Overview</h2>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-icon">📚</div>
+        <h3>Explore</h3>
+        <p>Discover lessons, books and study resources.</p>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">🏆</div>
+        <h3>Achieve</h3>
+        <p>Work towards your learning goals.</p>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">💡</div>
+        <h3>Improve</h3>
+        <p>Practise regularly and build new skills.</p>
+      </div>
+    </section>
+
+    <h2 class="section-title">Your Learning Space</h2>
+
+    <section class="feature-grid">
+
+      <a class="feature" href="library.html">
+        <div class="feature-icon">📖</div>
+        <h3>Digital Library</h3>
+        <p>Explore books, notes and worksheets.</p>
+        <span class="open">Open Library →</span>
+      </a>
+
+      <a class="feature" href="certificate.html">
+        <div class="feature-icon">🎓</div>
+        <h3>Certificates</h3>
+        <p>Visit your certificate generator.</p>
+        <span class="open">Open Certificates →</span>
+      </a>
+
+      <a class="feature" href="index.html">
+        <div class="feature-icon">💻</div>
+        <h3>Programming Courses</h3>
+        <p>Continue exploring programming lessons.</p>
+        <span class="open">Start Learning →</span>
+      </a>
+
+      <a class="feature" href="quiz.html">
+        <div class="feature-icon">🧠</div>
+        <h3>Quiz Zone</h3>
+        <p>Visit the homepage to practise quizzes.</p>
+        <span class="open">Explore Quizzes →</span>
+      </a>
+
+      <a class="feature" href="index.html">
+        <div class="feature-icon">📅</div>
+        <h3>Study Planner</h3>
+        <p>Visit your study planning tools.</p>
+        <span class="open">Open Planner →</span>
+      </a>
+
+      <a class="feature" href="index.html">
+        <div class="feature-icon">🌟</div>
+        <h3>Achievements</h3>
+        <p>Explore learning achievements.</p>
+        <span class="open">View Achievements →</span>
+      </a>
+
+    </section>
+
+    <h2 class="section-title">Your Student Profile</h2>
+
+    <section class="profile-card">
+      <div class="avatar" id="avatar">S</div>
+      <div class="profile-info">
+        <h3 id="profileName">Student</h3>
+        <p id="profileClass">Class information</p>
+      </div>
+    </section>
+
+    <div class="notice">
+      🔒 Your account is connected to Supabase. Your profile is loaded from your student account. Learning progress and quiz history will be connected separately.
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 WEBSHIA Pathshala. Learn, Explore and Grow.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+(async function(){
+
+  const client = window.supabaseClient;
+  const loading = document.getElementById("loading");
+  const dashboard = document.getElementById("dashboard");
+  const errorBox = document.getElementById("errorBox");
+
+  function showError(message){
+    loading.hidden = true;
+    errorBox.style.display = "block";
+    errorBox.textContent = message;
+  }
+
+  if(!client){
+    showError("Supabase connection not ready. Please check supabase-config.js.");
+    return;
+  }
+
+  try{
+    const {data,error} = await client.auth.getSession();
+
+    if(error) throw error;
+
+    const session = data.session;
+
+    if(!session){
+      window.location.replace("student-login.html");
+      return;
+    }
+
+    const user = session.user;
+
+    const {data:profile,error:profileError} = await client
+      .from("Profiles")
+      .select("display_name,class_level")
+      .eq("user_id",user.id)
+      .maybeSingle();
+
+    if(profileError) throw profileError;
+
+    const name =
+      profile?.display_name ||
+      user.user_metadata?.display_name ||
+      "Student";
+
+    const studentClass =
+      profile?.class_level ||
+      user.user_metadata?.class_level ||
+      "Not selected";
+
+    document.getElementById("studentName").textContent = name;
+    document.getElementById("profileName").textContent = name;
+    document.getElementById("classPill").textContent = "🎓 " + studentClass;
+    document.getElementById("profileClass").textContent = studentClass;
+    document.getElementById("avatar").textContent =
+      name.trim().charAt(0).toUpperCase();
+
+    loading.hidden = true;
+    dashboard.hidden = false;
+
+  }catch(error){
+    showError(error.message || "Unable to load your dashboard.");
+  }
+
+  document.getElementById("logoutBtn").addEventListener("click",async()=>{
+    const {error} = await client.auth.signOut();
+
+    if(error){
+      showError(error.message);
+      return;
+    }
+
+    localStorage.removeItem("webshiaStudent");
+    window.location.replace("student-login.html");
+  });
+
+})();
+</script>
+
+</body>
+</html>
