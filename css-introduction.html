@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Introduction to CSS | WEBSHIA Pathshala</title>
+
+<meta name="description" content="Learn CSS from scratch with simple Hindi and English explanations, inline CSS, internal CSS, external CSS, examples and interactive quizzes.">
+
+<meta name="keywords" content="Introduction to CSS, CSS basics, CSS tutorial Hindi, CSS beginner, WEBSHIA Pathshala">
+
+<meta name="author" content="WEBSHIA Pathshala">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical"
+href="https://webshiapathshala.github.io/css-introduction.html">
+
+<link rel="icon" href="logo.png">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Introduction to CSS | WEBSHIA Pathshala">
+<meta property="og:description" content="Start learning CSS with simple bilingual lessons and practical examples.">
+<meta property="og:url" content="https://webshiapathshala.github.io/css-introduction.html">
+<meta property="og:image" content="https://webshiapathshala.github.io/logo.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Introduction to CSS",
+  "description": "Beginner lesson covering CSS fundamentals and three ways of applying CSS.",
+  "educationalLevel": "Beginner",
+  "learningResourceType": "Lesson",
+  "inLanguage": ["en", "hi"],
+  "url": "https://webshiapathshala.github.io/css-introduction.html",
+  "isAccessibleForFree": true,
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "WEBSHIA Pathshala",
+    "url": "https://webshiapathshala.github.io/"
+  }
+}
+</script>
+
+<style>
+:root{
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --gold-light:#fff4d8;
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --text:#242424;
+  --muted:#666666;
+  --border:#e5e5e5;
+  --header:#ffffff;
+  --font-size:16px;
+}
+
+body.dark-mode{
+  --bg:#151515;
+  --surface:#202020;
+  --text:#f2f2f2;
+  --muted:#bbbbbb;
+  --border:#383838;
+  --header:#1c1c1c;
+  --gold-light:#382d18;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:var(--font-size);
+  line-height:1.8;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--header);
+  border-bottom:2px solid var(--gold);
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  padding:10px 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:bold;
+}
+
+.brand img{
+  width:40px;
+  height:40px;
+  object-fit:contain;
+}
+
+.brand strong{
+  color:var(--gold);
+}
+
+.header-actions{
+  display:flex;
+  gap:5px;
+}
+
+button{
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.header-actions button{
+  background:var(--gold-light);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:8px 10px;
+  border-radius:7px;
+}
+
+.container{
+  max-width:1000px;
+  width:92%;
+  margin:auto;
+}
+
+.breadcrumb{
+  padding:16px 0;
+  font-size:13px;
+  color:var(--muted);
+}
+
+a{
+  color:var(--gold-dark);
+}
+
+.hero{
+  background:var(--gold-light);
+  border:1px solid var(--gold);
+  border-radius:20px;
+  padding:28px;
+  margin-bottom:22px;
+}
+
+.tag{
+  display:inline-block;
+  background:var(--gold);
+  color:#171717;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+h1{
+  font-size:clamp(30px,5vw,44px);
+  line-height:1.2;
+  margin:15px 0;
+}
+
+h2{
+  color:var(--gold-dark);
+  font-size:25px;
+  line-height:1.4;
+  margin-bottom:12px;
+}
+
+body.dark-mode h2{
+  color:var(--gold);
+}
+
+h3{
+  margin:18px 0 8px;
+}
+
+p{
+  margin:10px 0;
+}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:23px;
+  margin-bottom:20px;
+  box-shadow:0 3px 12px #00000008;
+}
+
+section{
+  scroll-margin-top:85px;
+}
+
+.note{
+  background:var(--gold-light);
+  border-left:4px solid var(--gold);
+  border-radius:8px;
+  padding:15px;
+  margin:15px 0;
+}
+
+.topic-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.topic-grid a{
+  background:var(--gold-light);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:12px;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.topic-grid a:hover{
+  border-color:var(--gold);
+}
+
+pre{
+  background:#171717;
+  color:#f5f5f5;
+  border-radius:12px;
+  padding:16px;
+  overflow-x:auto;
+  font-size:14px;
+  line-height:1.6;
+  margin:12px 0;
+}
+
+code{
+  font-family:Consolas,monospace;
+}
+
+ul,ol{
+  padding-left:24px;
+  margin:10px 0;
+}
+
+li{
+  margin:6px 0;
+}
+
+.example{
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin:12px 0;
+}
+
+.demo-heading{
+  color:blue;
+  text-align:center;
+  font-size:26px;
+}
+
+.output{
+  background:var(--gold-light);
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:10px;
+  margin:12px 0;
+}
+
+.btn{
+  display:inline-block;
+  background:var(--gold);
+  color:#171717;
+  padding:11px 17px;
+  border:0;
+  border-radius:9px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:space-between;
+  margin:25px 0;
+}
+
+.quiz-option{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:var(--gold-light);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px;
+  margin:8px 0;
+  font-size:15px;
+}
+
+.quiz-option:disabled{
+  cursor:default;
+}
+
+#quizFeedback{
+  font-weight:bold;
+  margin:12px 0;
+}
+
+.progress-track{
+  height:9px;
+  background:var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  margin:10px 0;
+}
+
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:var(--gold);
+  transition:width .3s;
+}
+
+footer{
+  text-align:center;
+  background:#171717;
+  color:#eeeeee;
+  padding:24px;
+  margin-top:30px;
+  font-size:13px;
+}
+
+@media(max-width:600px){
+  .brand{font-size:12px;}
+  .brand img{width:32px;height:32px;}
+  .header-actions button{padding:6px;}
+  .hero,.card{padding:16px;}
+  .topic-grid{grid-template-columns:1fr;}
+  h2{font-size:21px;}
+  pre{font-size:12px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="WEBSHIA Logo">
+      <span>WEBSHIA <strong>Pathshala</strong></span>
+    </a>
+
+    <div class="header-actions">
+      <button id="fontMinus" aria-label="Decrease font size">A−</button>
+      <button id="fontPlus" aria-label="Increase font size">A+</button>
+      <button id="themeToggle" aria-label="Change theme">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<div class="breadcrumb">
+  <a href="index.html">Home</a> ›
+  <a href="css.html">CSS Course</a> ›
+  Introduction
+</div>
+
+<div class="hero">
+  <span class="tag">MODULE 01 • BEGINNER</span>
+
+  <h1>Introduction to CSS</h1>
+
+  <p>
+    Learn the fundamentals of CSS and discover how to transform
+    a simple HTML webpage into a beautiful, styled website.
+  </p>
+
+  <p><b>Language:</b> Hindi + English</p>
+  <p><b>Level:</b> Beginner</p>
+
+  <a class="btn" href="#what-is-css">Start Learning →</a>
+</div>
+
+<div class="card">
+  <h2>📚 Lesson Topics</h2>
+
+  <div class="topic-grid">
+    <a href="#what-is-css">01. What is CSS?</a>
+    <a href="#need-css">02. Why CSS?</a>
+    <a href="#history">03. History of CSS</a>
+    <a href="#working">04. How CSS Works</a>
+    <a href="#types">05. Types of CSS</a>
+    <a href="#advantages">06. Advantages</a>
+    <a href="#practical">07. Practical Example</a>
+    <a href="#practice">08. Practice Questions</a>
+    <a href="#quiz">09. Chapter Quiz</a>
+  </div>
+</div>
+
+<section class="card" id="what-is-css">
+
+<h2>01. What is CSS?</h2>
+
+<p>
+CSS stands for <b>Cascading Style Sheets.</b>
+It is a stylesheet language used to control the appearance
+and layout of HTML webpages.
+</p>
+
+<div class="note">
+<b>Hindi Explanation:</b><br>
+CSS एक stylesheet language है, जिसकी सहायता से हम
+वेबसाइट के रंग, आकार, डिजाइन, spacing और layout को
+बदल सकते हैं।
+</div>
+
+<h3>Full Form of CSS</h3>
+
+<ul>
+  <li><b>C</b> – Cascading</li>
+  <li><b>S</b> – Style</li>
+  <li><b>S</b> – Sheets</li>
+</ul>
+
+<h3>What can CSS control?</h3>
+
+<ul>
+  <li>Text colour</li>
+  <li>Background colour</li>
+  <li>Font size and font style</li>
+  <li>Borders and spacing</li>
+  <li>Website layouts</li>
+  <li>Animations and transitions</li>
+  <li>Mobile responsive design</li>
+</ul>
+
+<div class="note">
+<b>Remember:</b> HTML creates the structure of a webpage,
+while CSS controls its presentation.
+</div>
+
+</section>
+
+<section class="card" id="need-css">
+
+<h2>02. Why Do We Need CSS?</h2>
+
+<p>
+HTML alone can create headings, paragraphs, links and images.
+CSS allows us to style these elements.
+</p>
+
+<div class="note">
+<b>Hindi Explanation:</b><br>
+HTML से हम वेबसाइट का ढांचा बनाते हैं।
+CSS की सहायता से उसी ढांचे को सुंदर और व्यवस्थित
+बनाते हैं।
+</div>
+
+<h3>Without CSS</h3>
+
+<pre><code>&lt;h1&gt;Welcome to WEBSHIA&lt;/h1&gt;
+&lt;p&gt;Learn web development.&lt;/p&gt;</code></pre>
+
+<div class="example">
+  <h1>Welcome to WEBSHIA</h1>
+  <p>Learn web development.</p>
+</div>
+
+<h3>With CSS</h3>
+
+<pre><code>&lt;h1 style="color:blue; text-align:center;"&gt;
+  Welcome to WEBSHIA
+&lt;/h1&gt;</code></pre>
+
+<div class="example">
+  <h1 class="demo-heading">Welcome to WEBSHIA</h1>
+</div>
+
+<p>
+CSS changes the visual appearance without changing
+the meaning of the HTML content.
+</p>
+
+</section>
+
+<section class="card" id="history">
+
+<h2>03. History of CSS</h2>
+
+<p>
+CSS was proposed by Håkon Wium Lie in 1994
+to separate webpage content from its presentation.
+</p>
+
+<h3>CSS Evolution</h3>
+
+<ul>
+  <li><b>1996:</b> CSS1 introduced basic styling.</li>
+  <li><b>1998:</b> CSS2 introduced more layout features.</li>
+  <li><b>2011:</b> CSS 2.1 became a W3C Recommendation.</li>
+  <li><b>Modern CSS:</b> Modular features such as Flexbox,
+  Grid, animations and custom properties.</li>
+</ul>
+
+<div class="note">
+<b>Hindi Explanation:</b><br>
+समय के साथ CSS में नए features जोड़े गए।
+आज CSS के अलग-अलग modules के माध्यम से modern
+websites बनाई जाती हैं।
+</div>
+
+</section>
+
+<section class="card" id="working">
+
+<h2>04. How CSS Works</h2>
+
+<p>
+CSS uses rules to select HTML elements and apply styles.
+</p>
+
+<h3>Basic CSS Syntax</h3>
+
+<pre><code>selector {
+  property: value;
+}</code></pre>
+
+<h3>Example</h3>
+
+<pre><code>p {
+  color: blue;
+  font-size: 20px;
+}</code></pre>
+
+<h3>Explanation</h3>
+
+<ul>
+  <li><b>Selector:</b> p — selects paragraph elements.</li>
+  <li><b>Property:</b> color — the style feature to change.</li>
+  <li><b>Value:</b> blue — the assigned colour.</li>
+  <li><b>Declaration:</b> color: blue;</li>
+</ul>
+
+<div class="note">
+<b>Hindi Explanation:</b><br>
+Selector बताता है कि किस HTML element पर style
+लगानी है। Property बताती है कि क्या बदलना है और
+value बताती है कि उसे किस तरह बदलना है।
+</div>
+
+<h3>Live Example</h3>
+
+<div class="example">
+  <p style="color:blue;font-size:20px;">
+    This paragraph is blue and 20px in size.
+  </p>
+</div>
+
+</section>
+
+<section class="card" id="types">
+
+<h2>05. Three Types of CSS</h2>
+
+<p>
+There are three common ways to apply CSS to HTML.
+</p>
+
+<h3>A. Inline CSS</h3>
+
+<p>
+Inline CSS is written directly inside an HTML element
+using the style attribute.
+</p>
+
+<pre><code>&lt;p style="color:red;"&gt;
+  Hello Students!
+&lt;/p&gt;</code></pre>
+
+<div class="example">
+  <p style="color:red;">Hello Students!</p>
+</div>
+
+<div class="note">
+<b>Hindi:</b> Inline CSS में किसी एक HTML element
+के अंदर style attribute का उपयोग किया जाता है।
+</div>
+
+<h3>B. Internal CSS</h3>
+
+<p>
+Internal CSS is written inside a style element,
+usually in the head section of an HTML document.
+</p>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+h1 {
+  color: green;
+  text-align: center;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Internal CSS&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<div class="example">
+  <h2 style="color:green;text-align:center;">
+    Internal CSS
+  </h2>
+</div>
+
+<div class="note">
+<b>Hindi:</b> Internal CSS में HTML के head section
+के अंदर style tag में CSS लिखी जाती है।
+यह उसी webpage पर लागू होती है।
+</div>
+
+<h3>C. External CSS</h3>
+
+<p>
+External CSS is written in a separate .css file
+and connected to an HTML document using a link tag.
+</p>
+
+<h3>File 1: index.html</h3>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;External CSS&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h3>File 2: style.css</h3>
+
+<pre><code>h1 {
+  color: purple;
+  text-align: center;
+}</code></pre>
+
+<div class="example">
+  <h2 style="color:purple;text-align:center;">
+    External CSS
+  </h2>
+</div>
+
+<div class="note">
+<b>Hindi:</b> External CSS में अलग .css file बनाकर
+उसे HTML file से connect करते हैं। एक CSS file
+को कई webpages पर इस्तेमाल कर सकते हैं।
+</div>
+
+<h3>Which type should you use?</h3>
+
+<ul>
+  <li><b>Inline:</b> Styling an individual element.</li>
+  <li><b>Internal:</b> Styling a single webpage.</li>
+  <li><b>External:</b> Reusing styles across multiple pages.</li>
+</ul>
+
+</section>
+
+<section class="card" id="advantages">
+
+<h2>06. Advantages of CSS</h2>
+
+<ul>
+  <li>Creates attractive webpages.</li>
+  <li>Reduces repeated styling code.</li>
+  <li>Separates content from presentation.</li>
+  <li>Makes websites easier to maintain.</li>
+  <li>Supports responsive layouts.</li>
+  <li>Allows animations and visual effects.</li>
+  <li>Provides consistent website design.</li>
+</ul>
+
+<div class="note">
+<b>Hindi Explanation:</b><br>
+CSS से website का design professional बनता है।
+External CSS की सहायता से कई pages का design
+एक साथ बदलना आसान हो जाता है।
+</div>
+
+</section>
+
+<section class="card" id="practical">
+
+<h2>07. Practical Example</h2>
+
+<p>
+Create a simple welcome card using internal CSS.
+</p>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta name="viewport"
+content="width=device-width, initial-scale=1"&gt;
+
+&lt;style&gt;
+body {
+  background-color: #fff4d8;
+  font-family: Arial;
+}
+
+.card {
+  background-color: white;
+  padding: 20px;
+  border: 2px solid #c99a32;
+  border-radius: 15px;
+  text-align: center;
+}
+
+h1 {
+  color: #a87916;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+  &lt;div class="card"&gt;
+    &lt;h1&gt;WEBSHIA Pathshala&lt;/h1&gt;
+    &lt;p&gt;Learn CSS with us!&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h3>Live Preview</h3>
+
+<div style="background:#fff4d8;padding:20px;border-radius:12px;">
+  <div style="background:white;padding:20px;border:2px solid #c99a32;border-radius:15px;text-align:center;color:#222;">
+    <h2 style="color:#a87916;">WEBSHIA Pathshala</h2>
+    <p>Learn CSS with us!</p>
+  </div>
+</div>
+
+<h3>How to practise in SPCK</h3>
+
+<ol>
+  <li>Create a new practice HTML file.</li>
+  <li>Paste the example code into it.</li>
+  <li>Save the file.</li>
+  <li>Open Preview.</li>
+  <li>Change the colours and observe the result.</li>
+</ol>
+
+</section>
+
+<section class="card" id="practice">
+
+<h2>08. Practice Questions</h2>
+
+<ol>
+  <li>What is the full form of CSS?</li>
+  <li>Why is CSS used in web development?</li>
+  <li>What is the difference between HTML and CSS?</li>
+  <li>Explain the three types of CSS.</li>
+  <li>What is a CSS selector?</li>
+  <li>Create a webpage with a red heading.</li>
+  <li>Create an external CSS file and connect it to HTML.</li>
+</ol>
+
+<div class="note">
+<b>Practical Challenge:</b><br>
+अपने नाम का एक webpage बनाओ। उसमें background
+colour, heading colour और font size बदलकर देखो।
+</div>
+
+</section>
+
+<section class="card" id="quiz">
+
+<h2>09. Chapter Quiz</h2>
+
+<p>Test your understanding with 5 questions.</p>
+
+<div class="progress-track">
+  <div class="progress-fill" id="quizProgress"></div>
+</div>
+
+<p id="quizCount">Question 1 of 5</p>
+
+<div id="quizBox"></div>
+
+<p id="quizFeedback" aria-live="polite"></p>
+
+<button class="btn" id="nextQuestion" disabled>
+  Next Question →
+</button>
+
+</section>
+
+<section class="card">
+
+<h2>🎓 Complete Module 01</h2>
+
+<p>
+After reading the lesson and practising the examples,
+mark this module as completed.
+</p>
+
+<button class="btn" id="completeBtn">
+  Mark as Completed ✓
+</button>
+
+<p id="completeMessage" aria-live="polite"></p>
+
+</section>
+
+<div class="nav">
+
+  <a class="btn" href="css.html">
+    ← CSS Course
+  </a>
+
+  <a class="btn" href="css-syntax.html">
+    Module 02 →
+  </a>
+
+</div>
+
+</main>
+
+<footer>
+  <p>© WEBSHIA Pathshala</p>
+  <p>Learn, Explore and Grow.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  // THEME
+
+  const themeBtn = document.getElementById("themeToggle");
+
+  function updateTheme(){
+    themeBtn.textContent =
+      document.body.classList.contains("dark-mode")
+      ? "☀️" : "🌙";
+  }
+
+  if(localStorage.getItem("webshia-theme") === "dark"){
+    document.body.classList.add("dark-mode");
+  }
+
+  updateTheme();
+
+  themeBtn.addEventListener("click", function(){
+    document.body.classList.toggle("dark-mode");
+
+    localStorage.setItem(
+      "webshia-theme",
+      document.body.classList.contains("dark-mode")
+      ? "dark" : "light"
+    );
+
+    updateTheme();
+  });
+
+  // FONT SIZE
+
+  let fontSize = 16;
+
+  document.getElementById("fontPlus")
+  .addEventListener("click", function(){
+    if(fontSize < 22) fontSize++;
+
+    document.documentElement.style.setProperty(
+      "--font-size", fontSize + "px"
+    );
+  });
+
+  document.getElementById("fontMinus")
+  .addEventListener("click", function(){
+    if(fontSize > 12) fontSize--;
+
+    document.documentElement.style.setProperty(
+      "--font-size", fontSize + "px"
+    );
+  });
+
+  // QUIZ
+
+  const questions = [
+    {
+      q:"What is the full form of CSS?",
+      options:[
+        "Computer Style Sheets",
+        "Cascading Style Sheets",
+        "Creative Style System",
+        "Cascading System Software"
+      ],
+      answer:1
+    },
+    {
+      q:"What is CSS mainly used for?",
+      options:[
+        "Styling webpages",
+        "Creating databases",
+        "Sending emails",
+        "Compiling C programs"
+      ],
+      answer:0
+    },
+    {
+      q:"How many common types of CSS are there?",
+      options:["One","Two","Three","Four"],
+      answer:2
+    },
+    {
+      q:"Which attribute is used for inline CSS?",
+      options:["class","src","href","style"],
+      answer:3
+    },
+    {
+      q:"Which extension is used for external CSS?",
+      options:[".html",".js",".css",".txt"],
+      answer:2
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+  let answered = false;
+  let finished = false;
+
+  const quizBox = document.getElementById("quizBox");
+  const nextBtn = document.getElementById("nextQuestion");
+  const feedback = document.getElementById("quizFeedback");
+  const count = document.getElementById("quizCount");
+  const progress = document.getElementById("quizProgress");
+
+  function showQuestion(){
+
+    answered = false;
+    nextBtn.disabled = true;
+    feedback.textContent = "";
+    quizBox.innerHTML = "";
+
+    const item = questions[current];
+
+    count.textContent =
+      "Question " + (current + 1) + " of " + questions.length;
+
+    progress.style.width =
+      (current / questions.length * 100) + "%";
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.q;
+    quizBox.appendChild(heading);
+
+    item.options.forEach(function(option,index){
+
+      const btn = document.createElement("button");
+
+      btn.className = "quiz-option";
+      btn.textContent =
+        String.fromCharCode(65 + index) + ". " + option;
+
+      btn.addEventListener("click", function(){
+
+        if(answered) return;
+
+        answered = true;
+        nextBtn.disabled = false;
+
+        if(index === item.answer){
+          score++;
+          btn.style.background = "#c8edce";
+          btn.style.color = "#165a24";
+          feedback.textContent = "✓ Correct Answer!";
+        }else{
+          
+          btn.style.background = "#f8c7c7";
+btn.style.color = "#8b1a1a";
+
+feedback.textContent = "✘ Incorrect Answer!";
+feedback.style.color = "#dc2626";
+}
+
+        // Disable all options after answering
+        const allButtons =
+          quizBox.querySelectorAll(".quiz-option");
+
+        allButtons.forEach(function(button, i){
+
+          button.disabled = true;
+
+          if(i === item.answer){
+            button.style.background = "#c8edce";
+            button.style.color = "#165a24";
+          }
+
+        });
+
+      });
+
+      quizBox.appendChild(btn);
+
+    });
+
+    nextBtn.textContent =
+      current === questions.length - 1
+      ? "Show Result →"
+      : "Next Question →";
+
+  }
+
+  // NEXT QUESTION
+
+  nextBtn.addEventListener("click", function(){
+
+    if(!answered || finished) return;
+
+    current++;
+
+    if(current < questions.length){
+
+      showQuestion();
+
+    }else{
+
+      showResult();
+
+    }
+
+  });
+
+  // FINAL QUIZ RESULT
+
+  function showResult(){
+
+    finished = true;
+
+    progress.style.width = "100%";
+
+    const percentage = Math.round(
+      (score / questions.length) * 100
+    );
+
+    count.textContent = "Quiz Completed";
+
+    let message = "";
+
+    if(percentage === 100){
+
+      message = "Excellent! Perfect Score!";
+
+    }else if(percentage >= 60){
+
+      message = "Good Job! Keep Learning.";
+
+    }else{
+
+      message = "Keep Practising and Try Again.";
+
+    }
+
+    quizBox.innerHTML = `
+
+      <div class="output">
+
+        <h2>🏆 Quiz Result</h2>
+
+        <h1>${percentage}%</h1>
+
+        <p>
+          Correct Answers:
+          <b>${score} / ${questions.length}</b>
+        </p>
+
+        <p>${message}</p>
+
+        <button class="btn" id="retryQuiz">
+          🔄 Try Again
+        </button>
+
+      </div>
+
+    `;
+
+    feedback.textContent = "";
+
+    nextBtn.style.display = "none";
+
+    document.getElementById("retryQuiz")
+    .addEventListener("click", function(){
+
+      current = 0;
+      score = 0;
+      answered = false;
+      finished = false;
+
+      nextBtn.style.display = "inline-block";
+
+      showQuestion();
+
+    });
+
+  }
+
+  // MODULE 01 COMPLETION
+
+  const completeBtn =
+    document.getElementById("completeBtn");
+
+  const completeMessage =
+    document.getElementById("completeMessage");
+
+  const progressKey = "webshia-css-progress";
+
+  function getProgress(){
+
+    try{
+
+      const saved = JSON.parse(
+        localStorage.getItem(progressKey) || "[]"
+      );
+
+      return Array.isArray(saved) ? saved : [];
+
+    }catch(e){
+
+      return [];
+
+    }
+
+  }
+
+  function updateCompleteButton(){
+
+    const saved = getProgress();
+
+    if(saved.includes("01")){
+
+      completeBtn.textContent =
+        "✓ Module Completed";
+
+      completeMessage.textContent =
+        "Module 01 progress saved successfully.";
+
+    }
+
+  }
+
+  completeBtn.addEventListener("click", function(){
+
+    const saved = getProgress();
+
+    if(!saved.includes("01")){
+
+      saved.push("01");
+
+      try{
+
+        localStorage.setItem(
+          progressKey,
+          JSON.stringify(saved)
+        );
+
+      }catch(e){
+
+        completeMessage.textContent =
+          "Unable to save progress on this device.";
+
+        return;
+
+      }
+
+    }
+
+    updateCompleteButton();
+
+  });
+
+  // INITIALIZE
+
+  updateCompleteButton();
+
+  showQuestion();
+
+});
+
+</script>
+
+</body>
+</html>

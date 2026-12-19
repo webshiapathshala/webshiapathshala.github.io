@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CSS Syntax & Selectors | WEBSHIA Pathshala</title>
+
+<meta name="description"
+content="Learn CSS syntax, properties, values, selectors, class selectors, ID selectors and practical CSS examples in Hindi and English.">
+
+<meta name="keywords"
+content="CSS Syntax, CSS Selectors, CSS Course, CSS Hindi, CSS Tutorial, WEBSHIA Pathshala">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical"
+href="https://webshiapathshala.github.io/css-syntax.html">
+
+<link rel="icon" href="logo.png">
+
+<meta property="og:title"
+content="CSS Syntax & Selectors | WEBSHIA Pathshala">
+
+<meta property="og:description"
+content="Learn CSS syntax and selectors with bilingual explanations and practical examples.">
+
+<meta property="og:type" content="article">
+
+<meta property="og:url"
+content="https://webshiapathshala.github.io/css-syntax.html">
+
+<meta property="og:image"
+content="https://webshiapathshala.github.io/logo.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "CSS Syntax & Selectors",
+  "description": "Learn CSS syntax and selectors with practical examples in Hindi and English.",
+  "educationalLevel": "Beginner",
+  "learningResourceType": "Lesson",
+  "inLanguage": ["en", "hi"],
+  "isPartOf": {
+    "@type": "Course",
+    "name": "CSS Programming Course",
+    "url": "https://webshiapathshala.github.io/css.html"
+  },
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "WEBSHIA Pathshala",
+    "url": "https://webshiapathshala.github.io/"
+  }
+}
+</script>
+
+<style>
+
+:root{
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --gold-light:#fff4d8;
+
+  --bg:#f7f7f5;
+  --surface:#ffffff;
+  --card:#ffffff;
+  --header:#ffffff;
+
+  --text:#202020;
+  --muted:#626262;
+  --border:#e3d6b5;
+
+  --code-bg:#17202b;
+  --code-text:#f5f7fa;
+
+  --success:#15803d;
+  --danger:#dc2626;
+
+  --shadow:0 6px 22px rgba(0,0,0,.07);
+}
+
+body.dark-mode{
+  --bg:#151515;
+  --surface:#202020;
+  --card:#242424;
+  --header:#1c1c1c;
+
+  --text:#f3f3f3;
+  --muted:#c0c0c0;
+  --border:#51442b;
+
+  --gold-light:#352b17;
+  --shadow:0 6px 22px rgba(0,0,0,.25);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  transition:background .25s,color .25s;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button,
+input,
+textarea{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:var(--header);
+  border-bottom:2px solid var(--gold);
+  box-shadow:var(--shadow);
+}
+
+.header-inner{
+  max-width:1150px;
+  margin:auto;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:19px;
+  font-weight:bold;
+}
+
+.brand img{
+  width:44px;
+  height:44px;
+  object-fit:contain;
+  border-radius:50%;
+}
+
+.brand strong{
+  color:var(--gold);
+}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.theme-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:var(--gold-light);
+  color:var(--text);
+  font-size:20px;
+}
+
+.back-link{
+  background:var(--gold);
+  color:#181818;
+  padding:8px 15px;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.container{
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+  padding:25px 18px;
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#211b10,#544018,#a87916);
+  color:white;
+  border:2px solid var(--gold);
+  border-radius:22px;
+  padding:40px 28px;
+  margin-bottom:24px;
+  box-shadow:var(--shadow);
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  right:-60px;
+  bottom:-70px;
+  border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+
+.module-tag{
+  display:inline-block;
+  background:var(--gold);
+  color:#171717;
+  padding:6px 14px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:1px;
+  margin-bottom:14px;
+}
+
+.hero h1{
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+.hero p{
+  font-size:17px;
+  max-width:750px;
+  color:#fff4d8;
+}
+
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.meta-item{
+  padding:7px 12px;
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:8px;
+  background:rgba(255,255,255,.08);
+  font-size:14px;
+}
+
+.breadcrumb{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  align-items:center;
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:16px;
+}
+
+.breadcrumb a{
+  color:var(--gold-dark);
+  font-weight:bold;
+}
+
+.lesson-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+
+.lesson-card h2{
+  font-size:25px;
+  line-height:1.35;
+  color:var(--gold-dark);
+  margin-bottom:15px;
+  border-left:5px solid var(--gold);
+  padding-left:12px;
+}
+
+body.dark-mode .lesson-card h2{
+  color:#e7b94f;
+}
+
+.lesson-card h3{
+  font-size:20px;
+  margin:20px 0 10px;
+}
+
+.lesson-card p{
+  margin-bottom:12px;
+}
+
+.lesson-card ul,
+.lesson-card ol{
+  padding-left:23px;
+  margin:10px 0 15px;
+}
+
+.lesson-card li{
+  margin-bottom:7px;
+}
+
+.hindi{
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.9;
+}
+
+.info-box{
+  background:var(--gold-light);
+  border-left:5px solid var(--gold);
+  padding:16px;
+  border-radius:10px;
+  margin:16px 0;
+}
+
+.tip-box{
+  background:var(--surface);
+  border:1px solid var(--gold);
+  border-radius:12px;
+  padding:16px;
+  margin:16px 0;
+}
+
+.code-box{
+  background:var(--code-bg);
+  color:var(--code-text);
+  border-radius:12px;
+  padding:17px;
+  margin:14px 0;
+  overflow-x:auto;
+  border:1px solid #384657;
+}
+
+.code-box pre{
+  margin:0;
+  white-space:pre;
+  font-family:Consolas,monospace;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.code-title{
+  display:block;
+  font-size:12px;
+  color:#f1c55d;
+  font-weight:bold;
+  letter-spacing:1px;
+  margin-bottom:10px;
+}
+
+.topic-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin:15px 0;
+}
+
+.topic-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px;
+}
+
+.topic-box strong{
+  display:block;
+  color:var(--gold-dark);
+  margin-bottom:5px;
+}
+
+.table-wrap{
+  overflow-x:auto;
+  margin:15px 0;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:440px;
+}
+
+th,td{
+  border:1px solid var(--border);
+  padding:12px;
+  text-align:left;
+}
+
+th{
+  background:var(--gold-light);
+}
+
+.editor-area{
+  width:100%;
+  min-height:220px;
+  resize:vertical;
+  padding:15px;
+  background:var(--code-bg);
+  color:var(--code-text);
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-family:Consolas,monospace;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.preview-frame{
+  width:100%;
+  min-height:180px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-top:12px;
+}
+
+.btn{
+  display:inline-block;
+  border:none;
+  background:var(--gold);
+  color:#171717;
+  padding:11px 20px;
+  border-radius:10px;
+  font-weight:bold;
+  font-size:15px;
+}
+
+.btn:hover{
+  background:var(--gold-dark);
+  color:white;
+}
+
+.btn-secondary{
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+
+.button-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0;
+}
+
+.quiz-option{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:13px 15px;
+  margin:10px 0;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:10px;
+}
+
+.quiz-option:disabled{
+  cursor:default;
+}
+
+.quiz-option:not(:disabled):hover{
+  border-color:var(--gold);
+}
+
+.quiz-progress{
+  height:9px;
+  background:var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+
+#quizProgress{
+  height:100%;
+  width:0;
+  background:var(--gold);
+  transition:width .3s;
+}
+
+.output{
+  text-align:center;
+  padding:20px;
+  background:var(--gold-light);
+  border-radius:14px;
+}
+
+.lesson-nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px;
+  margin:24px 0;
+}
+
+footer{
+  background:var(--header);
+  border-top:2px solid var(--gold);
+  padding:22px;
+  text-align:center;
+  color:var(--muted);
+}
+
+@media(max-width:600px){
+
+  .header-inner{
+    padding:9px 12px;
+  }
+
+  .brand{
+    font-size:15px;
+    gap:6px;
+  }
+
+  .brand img{
+    width:36px;
+    height:36px;
+  }
+
+  .back-link{
+    font-size:12px;
+    padding:7px 9px;
+  }
+
+  .container{
+    padding:15px 12px;
+  }
+
+  .hero{
+    padding:27px 18px;
+    border-radius:16px;
+  }
+
+  .hero p{
+    font-size:15px;
+  }
+
+  .lesson-card{
+    padding:17px;
+    border-radius:14px;
+  }
+
+  .lesson-card h2{
+    font-size:21px;
+  }
+
+  .topic-grid{
+    grid-template-columns:1fr;
+  }
+
+  .code-box pre{
+    font-size:12px;
+  }
+
+  .lesson-nav .btn{
+    flex:1;
+    text-align:center;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+  <div class="header-inner">
+
+    <a href="index.html" class="brand">
+
+      <img src="logo.png" alt="WEBSHIA Logo">
+
+      <span>
+        WEBSHIA <strong>Pathshala</strong>
+      </span>
+
+    </a>
+
+    <div class="header-actions">
+
+      <button
+        class="theme-btn"
+        id="themeToggle"
+        aria-label="Toggle dark mode">
+        🌙
+      </button>
+
+      <a href="css.html" class="back-link">
+        CSS Course
+      </a>
+
+    </div>
+
+  </div>
+
+</header>
+
+<main class="container">
+
+<!-- BREADCRUMB -->
+
+<nav class="breadcrumb">
+
+  <a href="index.html">Home</a>
+
+  <span>›</span>
+
+  <a href="css.html">CSS Course</a>
+
+  <span>›</span>
+
+  <span>Module 02</span>
+
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+  <span class="module-tag">
+    MODULE 02
+  </span>
+
+  <h1>CSS Syntax & Selectors</h1>
+
+  <p>
+    Learn how CSS rules are written, how selectors
+    target HTML elements, and how properties and
+    values control website design.
+  </p>
+
+  <div class="hero-meta">
+
+    <span class="meta-item">
+      📚 Beginner Level
+    </span>
+
+    <span class="meta-item">
+      🌐 Hindi + English
+    </span>
+
+    <span class="meta-item">
+      💻 Practical Examples
+    </span>
+
+    <span class="meta-item">
+      📝 Quiz
+    </span>
+
+  </div>
+
+</section>
+
+<!-- SECTION 1 END -->
+<!-- TOPIC 01 -->
+
+<section class="lesson-card">
+
+  <h2>1. Introduction to CSS Syntax</h2>
+
+  <p>
+    CSS syntax is the set of rules used to write
+    CSS code. Every CSS rule contains a selector
+    and a declaration block.
+  </p>
+
+  <p class="hindi">
+    CSS syntax ka matlab hai CSS code likhne ka
+    sahi tarika. CSS mein hum selector ki madad
+    se HTML element ko select karte hain aur
+    property aur value se uska design change karte hain.
+  </p>
+
+  <div class="code-box">
+
+    <span class="code-title">CSS SYNTAX</span>
+
+<pre>selector {
+  property: value;
+}</pre>
+
+  </div>
+
+  <h3>Example</h3>
+
+  <div class="code-box">
+
+    <span class="code-title">CSS</span>
+
+<pre>h1 {
+  color: blue;
+  font-size: 32px;
+}</pre>
+
+  </div>
+
+  <div class="topic-grid">
+
+    <div class="topic-box">
+
+      <strong>Selector</strong>
+
+      h1
+
+      <p>
+        Selects the HTML element.
+      </p>
+
+    </div>
+
+    <div class="topic-box">
+
+      <strong>Property</strong>
+
+      color
+
+      <p>
+        Specifies which style to change.
+      </p>
+
+    </div>
+
+    <div class="topic-box">
+
+      <strong>Value</strong>
+
+      blue
+
+      <p>
+        Specifies the style setting.
+      </p>
+
+    </div>
+
+    <div class="topic-box">
+
+      <strong>Declaration</strong>
+
+      color: blue;
+
+      <p>
+        A property and its value together.
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="info-box">
+
+    <strong>Important Rule</strong>
+
+    <p>
+      CSS properties and values are separated
+      by a colon (:). Declarations are normally
+      separated by a semicolon (;).
+    </p>
+
+    <p class="hindi">
+      Property ke baad colon aur value ke baad
+      semicolon lagaya jata hai.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- TOPIC 02 -->
+
+<section class="lesson-card">
+
+  <h2>2. CSS Declaration Block</h2>
+
+  <p>
+    A declaration block contains one or more
+    CSS declarations inside curly braces.
+  </p>
+
+  <p class="hindi">
+    Curly brackets ke andar likhi gayi CSS
+    declarations ko declaration block kehte hain.
+  </p>
+
+  <div class="code-box">
+
+    <span class="code-title">EXAMPLE</span>
+
+<pre>p {
+  color: green;
+  font-size: 18px;
+  background-color: white;
+  text-align: center;
+}</pre>
+
+  </div>
+
+  <p>
+    In this example, all four declarations
+    are applied to paragraph elements.
+  </p>
+
+  <h3>Understanding the symbols</h3>
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Name</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>{ }</td>
+          <td>Curly braces</td>
+          <td>Declaration block</td>
+        </tr>
+
+        <tr>
+          <td>:</td>
+          <td>Colon</td>
+          <td>Separates property and value</td>
+        </tr>
+
+        <tr>
+          <td>;</td>
+          <td>Semicolon</td>
+          <td>Ends a declaration</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+<!-- TOPIC 03 -->
+
+<section class="lesson-card">
+
+  <h2>3. CSS Comments</h2>
+
+  <p>
+    Comments are notes written inside CSS code.
+    They are ignored by the browser when
+    applying styles.
+  </p>
+
+  <p class="hindi">
+    Comments code ko samajhne ke liye likhe jate
+    hain. Browser inhe design ke roop mein
+    display nahi karta.
+  </p>
+
+  <div class="code-box">
+
+    <span class="code-title">CSS COMMENT</span>
+
+<pre>/* This is a CSS comment */
+
+h1 {
+  color: red;
+}</pre>
+
+  </div>
+
+  <h3>Multi-line Comments</h3>
+
+  <div class="code-box">
+
+<pre>/*
+  This is a multi-line comment.
+  It explains the heading design.
+*/
+
+h2 {
+  color: purple;
+}</pre>
+
+  </div>
+
+  <div class="tip-box">
+
+    <strong>💡 Professional Tip</strong>
+
+    <p>
+      Use comments to separate header, footer,
+      navigation, cards and other sections
+      in large CSS files.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- TOPIC 04 -->
+
+<section class="lesson-card">
+
+  <h2>4. What are CSS Selectors?</h2>
+
+  <p>
+    A CSS selector identifies the HTML elements
+    that should receive a particular style.
+  </p>
+
+  <p class="hindi">
+    CSS selector ka kaam HTML ke kisi element
+    ko select karna hota hai, jiske upar hum
+    CSS design apply karna chahte hain.
+  </p>
+
+  <div class="topic-grid">
+
+    <div class="topic-box">
+      <strong>Element Selector</strong>
+      p, h1, div
+    </div>
+
+    <div class="topic-box">
+      <strong>Class Selector</strong>
+      .card, .title
+    </div>
+
+    <div class="topic-box">
+      <strong>ID Selector</strong>
+      #header, #logo
+    </div>
+
+    <div class="topic-box">
+      <strong>Universal Selector</strong>
+      *
+    </div>
+
+    <div class="topic-box">
+      <strong>Grouping Selector</strong>
+      h1, h2, h3
+    </div>
+
+    <div class="topic-box">
+      <strong>Descendant Selector</strong>
+      div p
+    </div>
+
+  </div>
+
+</section>
+
+<!-- TOPIC 05 -->
+
+<section class="lesson-card">
+
+  <h2>5. Element Selector</h2>
+
+  <p>
+    The element selector selects HTML elements
+    using their tag name.
+  </p>
+
+  <p class="hindi">
+    Jab kisi HTML tag ke naam se CSS apply
+    karte hain, use element selector kehte hain.
+  </p>
+
+  <h3>HTML Code</h3>
+
+  <div class="code-box">
+
+<pre>&lt;h1&gt;Welcome to WEBSHIA&lt;/h1&gt;
+
+&lt;p&gt;Learn CSS easily.&lt;/p&gt;</pre>
+
+  </div>
+
+  <h3>CSS Code</h3>
+
+  <div class="code-box">
+
+<pre>h1 {
+  color: gold;
+}
+
+p {
+  color: blue;
+  font-size: 20px;
+}</pre>
+
+  </div>
+
+  <div class="info-box">
+
+    <strong>Output</strong>
+
+    <h2 style="color:#c99a32;border:0;padding:0;">
+      Welcome to WEBSHIA
+    </h2>
+
+    <p style="color:#2563eb;font-size:20px;">
+      Learn CSS easily.
+    </p>
+
+  </div>
+
+  <p class="hindi">
+    Is example mein sabhi h1 elements gold
+    aur sabhi p elements blue ho jayenge.
+  </p>
+
+</section>
+
+<!-- TOPIC 06 -->
+
+<section class="lesson-card">
+
+  <h2>6. Class Selector</h2>
+
+  <p>
+    A class selector selects HTML elements
+    that have a matching class attribute.
+  </p>
+
+  <p class="hindi">
+    Class selector ko use karne ke liye
+    CSS mein class ke naam se pehle dot (.)
+    lagaya jata hai.
+  </p>
+
+  <h3>HTML Code</h3>
+
+  <div class="code-box">
+
+<pre>&lt;h2 class="title"&gt;CSS Course&lt;/h2&gt;
+
+&lt;p class="title"&gt;Learn CSS&lt;/p&gt;</pre>
+
+  </div>
+
+  <h3>CSS Code</h3>
+
+  <div class="code-box">
+
+<pre>.title {
+  color: purple;
+  text-align: center;
+  font-weight: bold;
+}</pre>
+
+  </div>
+
+  <div class="info-box">
+
+    <strong>Key Point</strong>
+
+    <p>
+      A class can be used on multiple
+      HTML elements.
+    </p>
+
+    <p class="hindi">
+      Ek hi class ko multiple elements par
+      use kar sakte hain.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- TOPIC 07 -->
+
+<section class="lesson-card">
+
+  <h2>7. ID Selector</h2>
+
+  <p>
+    An ID selector selects an element
+    using its unique ID attribute.
+  </p>
+
+  <p class="hindi">
+    ID selector ke liye CSS mein hash (#)
+    symbol ka use kiya jata hai.
+  </p>
+
+  <h3>HTML Code</h3>
+
+  <div class="code-box">
+
+<pre>&lt;h1 id="mainTitle"&gt;
+  WEBSHIA Pathshala
+&lt;/h1&gt;</pre>
+
+  </div>
+
+  <h3>CSS Code</h3>
+
+  <div class="code-box">
+
+<pre>#mainTitle {
+  color: orange;
+  font-size: 36px;
+  text-align: center;
+}</pre>
+
+  </div>
+
+  <div class="tip-box">
+
+    <strong>Remember</strong>
+
+    <p>
+      An ID should be unique within
+      an HTML document.
+    </p>
+
+    <p class="hindi">
+      Ek HTML page mein same ID ko
+      multiple elements par repeat nahi
+      karna chahiye.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- TOPIC 08 -->
+
+<section class="lesson-card">
+
+  <h2>8. Class vs ID Selector</h2>
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Feature</th>
+          <th>Class</th>
+          <th>ID</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Symbol</td>
+          <td>.</td>
+          <td>#</td>
+        </tr>
+
+        <tr>
+          <td>Example</td>
+          <td>.card</td>
+          <td>#header</td>
+        </tr>
+
+        <tr>
+          <td>Reuse</td>
+          <td>Multiple elements</td>
+          <td>Unique per page</td>
+        </tr>
+
+        <tr>
+          <td>Specificity</td>
+          <td>Lower than ID</td>
+          <td>Higher than class</td>
+        </tr>
+
+        <tr>
+          <td>HTML</td>
+          <td>class="card"</td>
+          <td>id="header"</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+<!-- TOPIC 09 -->
+
+<section class="lesson-card">
+
+  <h2>9. Universal Selector</h2>
+
+  <p>
+    The universal selector uses an asterisk
+    (*) to select all elements in its scope.
+  </p>
+
+  <div class="code-box">
+
+<pre>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}</pre>
+
+  </div>
+
+  <p class="hindi">
+    Universal selector sabhi HTML elements
+    ko select karne ke liye use hota hai.
+    Iska use website ka default margin
+    aur padding reset karne mein bhi hota hai.
+  </p>
+
+  <div class="info-box">
+
+    <strong>Real Website Use</strong>
+
+    <p>
+      This selector is commonly used at the
+      beginning of a stylesheet.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- TOPIC 10 -->
+
+<section class="lesson-card">
+
+  <h2>10. Grouping Selector</h2>
+
+  <p>
+    Grouping selectors allow multiple
+    selectors to share the same CSS rules.
+  </p>
+
+  <div class="code-box">
+
+<pre>h1, h2, h3 {
+  color: #c99a32;
+  font-family: Arial, sans-serif;
+}</pre>
+
+  </div>
+
+  <p class="hindi">
+    Jab multiple elements par same design
+    apply karna ho, tab comma laga kar
+    selectors ko group kar sakte hain.
+  </p>
+
+  <div class="tip-box">
+
+    <strong>Benefit</strong>
+
+    <p>
+      Grouping reduces repeated CSS code
+      and makes stylesheets easier to maintain.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- TOPIC 11 -->
+
+<section class="lesson-card">
+
+  <h2>11. Descendant Selector</h2>
+
+  <p>
+    A descendant selector selects elements
+    located inside another element.
+  </p>
+
+  <div class="code-box">
+
+    <span class="code-title">HTML</span>
+
+<pre>&lt;div class="card"&gt;
+
+  &lt;p&gt;Inside the card&lt;/p&gt;
+
+&lt;/div&gt;
+
+&lt;p&gt;Outside the card&lt;/p&gt;</pre>
+
+  </div>
+
+  <div class="code-box">
+
+    <span class="code-title">CSS</span>
+
+<pre>.card p {
+  color: green;
+}</pre>
+
+  </div>
+
+  <p class="hindi">
+    Is code mein sirf card ke andar wale
+    paragraph par green color apply hoga.
+    Bahar wale paragraph par nahi.
+  </p>
+
+</section>
+
+<!-- TOPIC 12 -->
+
+<section class="lesson-card">
+
+  <h2>12. Child Selector</h2>
+
+  <p>
+    The child selector (>) selects elements
+    that are direct children of another element.
+  </p>
+
+  <div class="code-box">
+
+<pre>.card > p {
+  color: blue;
+}</pre>
+
+  </div>
+
+  <p class="hindi">
+    Child selector sirf direct child
+    element ko select karta hai.
+  </p>
+
+  <div class="code-box">
+
+<pre>&lt;div class="card"&gt;
+
+  &lt;p&gt;Direct child&lt;/p&gt;
+
+  &lt;div&gt;
+
+    &lt;p&gt;Nested paragraph&lt;/p&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;</pre>
+
+  </div>
+
+  <p>
+    Only the direct child paragraph receives
+    the blue color from this rule.
+  </p>
+
+</section>
+
+<!-- TOPIC 13 -->
+
+<section class="lesson-card">
+
+  <h2>13. Pseudo-class Selector</h2>
+
+  <p>
+    A pseudo-class selects an element
+    when it is in a particular state.
+  </p>
+
+  <p class="hindi">
+    Pseudo-class element ki special
+    condition ya state par design
+    apply karne ke liye use hoti hai.
+  </p>
+
+  <div class="code-box">
+
+<pre>button {
+  background: gold;
+  color: black;
+}
+
+button:hover {
+  background: orange;
+}</pre>
+
+  </div>
+
+  <h3>Common Pseudo-classes</h3>
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Pseudo-class</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>:hover</td>
+          <td>Pointer over element</td>
+        </tr>
+
+        <tr>
+          <td>:focus</td>
+          <td>Focused element</td>
+        </tr>
+
+        <tr>
+          <td>:active</td>
+          <td>Element being activated</td>
+        </tr>
+
+        <tr>
+          <td>:first-child</td>
+          <td>First child element</td>
+        </tr>
+
+        <tr>
+          <td>:last-child</td>
+          <td>Last child element</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+<!-- TOPIC 14 -->
+
+<section class="lesson-card">
+
+  <h2>14. Pseudo-element Selector</h2>
+
+  <p>
+    Pseudo-elements allow us to style
+    a specific part of an element.
+  </p>
+
+  <div class="code-box">
+
+<pre>p::first-letter {
+  font-size: 35px;
+  color: red;
+}</pre>
+
+  </div>
+
+  <p class="hindi">
+    Is example mein paragraph ka pehla
+    letter bada aur red ho jayega.
+  </p>
+
+  <div class="code-box">
+
+<pre>h2::before {
+  content: "★ ";
+  color: gold;
+}</pre>
+
+  </div>
+
+  <p>
+    The ::before pseudo-element can
+    generate decorative content before
+    the heading text.
+  </p>
+
+</section>
+
+<!-- TOPIC 15 -->
+
+<section class="lesson-card">
+
+  <h2>15. Attribute Selector</h2>
+
+  <p>
+    An attribute selector selects elements
+    based on their HTML attributes.
+  </p>
+
+  <div class="code-box">
+
+    <span class="code-title">HTML</span>
+
+<pre>&lt;input type="text"&gt;
+
+&lt;input type="email"&gt;</pre>
+
+  </div>
+
+  <div class="code-box">
+
+    <span class="code-title">CSS</span>
+
+<pre>input[type="email"] {
+  border: 2px solid blue;
+}</pre>
+
+  </div>
+
+  <p class="hindi">
+    Is selector se sirf email type
+    ke input par CSS apply hogi.
+  </p>
+
+</section>
+
+<!-- TOPIC 16 -->
+
+<section class="lesson-card">
+
+  <h2>16. CSS Specificity</h2>
+
+  <p>
+    Specificity helps the browser decide
+    which competing CSS selector wins
+    when other cascade priorities are equal.
+  </p>
+
+  <div class="code-box">
+
+<pre>p {
+  color: blue;
+}
+
+.text {
+  color: green;
+}
+
+#message {
+  color: red;
+}</pre>
+
+  </div>
+
+  <h3>HTML</h3>
+
+  <div class="code-box">
+
+<pre>&lt;p class="text" id="message"&gt;
+  Hello Student!
+&lt;/p&gt;</pre>
+
+  </div>
+
+  <div class="info-box">
+
+    <strong>Result: Red</strong>
+
+    <p>
+      In this example, the ID selector
+      has the highest specificity.
+    </p>
+
+  </div>
+
+  <h3>Basic Specificity Order</h3>
+
+  <ol>
+
+    <li>Inline styles</li>
+
+    <li>ID selectors</li>
+
+    <li>Class, attribute and pseudo-class selectors</li>
+
+    <li>Element and pseudo-element selectors</li>
+
+  </ol>
+
+  <p class="hindi">
+    Jab normal author styles same cascade
+    priority par hote hain, tab specificity
+    decide karti hai ki kaunsi CSS apply hogi.
+  </p>
+
+</section>
+
+<!-- TOPIC 17 -->
+
+<section class="lesson-card">
+
+  <h2>17. Common CSS Syntax Errors</h2>
+
+  <h3>❌ Incorrect Code</h3>
+
+  <div class="code-box">
+
+<pre>h1 {
+  color = red;
+}</pre>
+
+  </div>
+
+  <h3>✅ Correct Code</h3>
+
+  <div class="code-box">
+
+<pre>h1 {
+  color: red;
+}</pre>
+
+  </div>
+
+  <h3>❌ Incorrect Class Selector</h3>
+
+  <div class="code-box">
+
+<pre>card {
+  color: blue;
+}</pre>
+
+  </div>
+
+  <h3>✅ Correct Class Selector</h3>
+
+  <div class="code-box">
+
+<pre>.card {
+  color: blue;
+}</pre>
+
+  </div>
+
+  <div class="tip-box">
+
+    <strong>Practice Tip</strong>
+
+    <p>
+      Always check selector names,
+      brackets, colons and semicolons
+      when your CSS is not working.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- PRACTICAL EDITOR -->
+
+<section class="lesson-card">
+
+  <h2>18. CSS Practical Lab</h2>
+
+  <p>
+    Edit the CSS code below and press
+    Run Code to see the output.
+  </p>
+
+  <p class="hindi">
+    Neeche CSS code change karke
+    khud practice karo. Run Code
+    dabane par result preview mein dikhega.
+  </p>
+
+  <textarea
+    class="editor-area"
+    id="cssEditor"
+    spellcheck="false"
+  >h1 {
+  color: #c99a32;
+  text-align: center;
+}
+
+.card {
+  background: #fff4d8;
+  padding: 20px;
+  border-radius: 15px;
+  color: #222;
+}
+
+#message {
+  color: blue;
+  font-size: 20px;
+}
+
+button {
+  background: #c99a32;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+button:hover {
+  background: orange;
+}</textarea>
+
+  <div class="button-row">
+
+    <button class="btn" id="runCode">
+      ▶ Run Code
+    </button>
+
+    <button class="btn btn-secondary"
+      id="resetCode">
+      ↻ Reset
+    </button>
+
+  </div>
+
+  <h3>Live Output</h3>
+
+  <iframe
+    class="preview-frame"
+    id="preview"
+    title="CSS practical output"
+    sandbox=""
+  ></iframe>
+
+</section>
+
+<!-- REVISION -->
+
+<section class="lesson-card">
+
+  <h2>19. Quick Revision</h2>
+
+  <ul>
+
+    <li>CSS rules contain selectors and declarations.</li>
+
+    <li>Properties define what to style.</li>
+
+    <li>Values define the style setting.</li>
+
+    <li>Class selectors use a dot (.).</li>
+
+    <li>ID selectors use a hash (#).</li>
+
+    <li>Universal selector uses an asterisk (*).</li>
+
+    <li>Grouping selectors use commas.</li>
+
+    <li>Child selectors use the greater-than symbol.</li>
+
+    <li>CSS comments use /* and */.</li>
+
+  </ul>
+
+</section>
+
+<!-- SECTION 2 END -->
+<!-- MODULE QUIZ -->
+
+<section class="lesson-card" id="quizSection">
+
+  <h2>20. Module 02 Quiz</h2>
+
+  <p>
+    Test your knowledge of CSS syntax
+    and selectors.
+  </p>
+
+  <div class="quiz-progress">
+
+    <div id="quizProgress"></div>
+
+  </div>
+
+  <p id="quizCount"></p>
+
+  <div id="quizBox"></div>
+
+  <p id="quizFeedback"
+    aria-live="polite"></p>
+
+  <button class="btn"
+    id="nextQuestion"
+    disabled>
+    Next Question →
+  </button>
+
+</section>
+
+<!-- MODULE COMPLETION -->
+
+<section class="lesson-card">
+
+  <h2>21. Complete Module</h2>
+
+  <p>
+    After studying this lesson, mark
+    the module as completed to save
+    your course progress on this device.
+  </p>
+
+  <button class="btn" id="completeBtn">
+    ✓ Mark as Completed
+  </button>
+
+  <p id="completeMessage"
+    aria-live="polite"
+    style="margin-top:12px;"></p>
+
+</section>
+
+<!-- LESSON NAVIGATION -->
+
+<nav class="lesson-nav">
+
+  <a href="css-introduction.html"
+    class="btn btn-secondary">
+
+    ← Previous Module
+
+  </a>
+
+  <a href="css.html" class="btn">
+
+    CSS Course
+
+  </a>
+
+  <a href="css-colors-backgrounds.html"
+    class="btn">
+
+    Next Module →
+
+  </a>
+
+</nav>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <strong>WEBSHIA Pathshala</strong>
+
+  <p>Learn, Explore and Grow</p>
+
+  <p>CSS Programming Course</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.addEventListener(
+  "DOMContentLoaded",
+  function(){
+
+  // DARK MODE
+
+  const themeToggle =
+    document.getElementById("themeToggle");
+
+  function applyTheme(theme){
+
+    const dark = theme === "dark";
+
+    document.body.classList.toggle(
+      "dark-mode",
+      dark
+    );
+
+    themeToggle.textContent =
+      dark ? "☀️" : "🌙";
+
+  }
+
+  let savedTheme = "light";
+
+  try{
+
+    savedTheme =
+      localStorage.getItem(
+        "webshia-theme"
+      ) || "light";
+
+  }catch(e){}
+
+  applyTheme(savedTheme);
+
+  themeToggle.addEventListener(
+    "click",
+    function(){
+
+    const theme =
+      document.body.classList.contains(
+        "dark-mode"
+      ) ? "light" : "dark";
+
+    applyTheme(theme);
+
+    try{
+
+      localStorage.setItem(
+        "webshia-theme",
+        theme
+      );
+
+    }catch(e){}
+
+  });
+
+  // LIVE CSS EDITOR
+
+  const editor =
+    document.getElementById("cssEditor");
+
+  const preview =
+    document.getElementById("preview");
+
+  const runBtn =
+    document.getElementById("runCode");
+
+  const resetBtn =
+    document.getElementById("resetCode");
+
+  const originalCode = editor.value;
+
+  function runCSS(){
+
+    const css = editor.value.replace(
+      /<\/style/gi,
+      "<\\/style"
+    );
+
+    preview.srcdoc = `
+
+      <!DOCTYPE html>
+
+      <html>
+
+      <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+        <style>
+
+          body{
+            font-family:Arial,sans-serif;
+            padding:15px;
+          }
+
+          ${css}
+
+        </style>
+
+      </head>
+
+      <body>
+
+        <h1>WEBSHIA Pathshala</h1>
+
+        <div class="card">
+
+          <h2>CSS Practical Lab</h2>
+
+          <p id="message">
+            Welcome Student!
+          </p>
+
+          <button>Practice CSS</button>
+
+        </div>
+
+      </body>
+
+      </html>
+
+    `;
+
+  }
+
+  runBtn.addEventListener(
+    "click",
+    runCSS
+  );
+
+  resetBtn.addEventListener(
+    "click",
+    function(){
+
+    editor.value = originalCode;
+
+    runCSS();
+
+  });
+
+  runCSS();
+
+  // QUIZ QUESTIONS
+
+  const questions = [
+
+    {
+      question:
+        "1. What is the correct CSS syntax?",
+
+      options:[
+        "h1 (color = red)",
+        "h1 { color: red; }",
+        "h1 [color: red]",
+        "h1 <color red>"
+      ],
+
+      answer:1
+    },
+
+    {
+      question:
+        "2. Which symbol is used for a class selector?",
+
+      options:[
+        "#",
+        "*",
+        ".",
+        "@"
+      ],
+
+      answer:2
+    },
+
+    {
+      question:
+        "3. Which symbol is used for an ID selector?",
+
+      options:[
+        ".",
+        "#",
+        "%",
+        "&"
+      ],
+
+      answer:1
+    },
+
+    {
+      question:
+        "4. Which selector selects all elements?",
+
+      options:[
+        "*",
+        "#",
+        ".",
+        ">"
+      ],
+
+      answer:0
+    },
+
+    {
+      question:
+        "5. Which is a correct CSS comment?",
+
+      options:[
+        "// Comment",
+        "<!-- Comment -->",
+        "/* Comment */",
+        "** Comment **"
+      ],
+
+      answer:2
+    },
+
+    {
+      question:
+        "6. What is the value in color: blue;?",
+
+      options:[
+        "color",
+        "blue",
+        "selector",
+        "property"
+      ],
+
+      answer:1
+    },
+
+    {
+      question:
+        "7. Which symbol groups multiple selectors?",
+
+      options:[
+        ":",
+        ";",
+        ",",
+        "#"
+      ],
+
+      answer:2
+    },
+
+    {
+      question:
+        "8. Which pseudo-class applies when a pointer is over an element?",
+
+      options:[
+        ":focus",
+        ":hover",
+        ":first-child",
+        "::before"
+      ],
+
+      answer:1
+    },
+
+    {
+      question:
+        "9. Which selector targets direct children?",
+
+      options:[
+        ".card p",
+        ".card > p",
+        "#card",
+        "*"
+      ],
+
+      answer:1
+    },
+
+    {
+      question:
+        "10. Which selector has the highest specificity among these?",
+
+      options:[
+        "p",
+        ".card",
+        "*",
+        "#title"
+      ],
+
+      answer:3
+    }
+
+  ];
+
+  // QUIZ VARIABLES
+
+  const quizBox =
+    document.getElementById("quizBox");
+
+  const count =
+    document.getElementById("quizCount");
+
+  const feedback =
+    document.getElementById("quizFeedback");
+
+  const nextBtn =
+    document.getElementById("nextQuestion");
+
+  const progress =
+    document.getElementById("quizProgress");
+
+  let current = 0;
+
+  let score = 0;
+
+  let answered = false;
+
+  let finished = false;
+
+  // DISPLAY QUESTION
+
+  function showQuestion(){
+
+    answered = false;
+
+    feedback.textContent = "";
+
+    nextBtn.disabled = true;
+
+    nextBtn.style.display = "inline-block";
+
+    quizBox.innerHTML = "";
+
+    const item = questions[current];
+
+    count.textContent =
+      "Question " +
+      (current + 1) +
+      " of " +
+      questions.length;
+
+    progress.style.width =
+      ((current / questions.length) * 100)
+      + "%";
+
+    const heading =
+      document.createElement("h3");
+
+    heading.textContent = item.question;
+
+    quizBox.appendChild(heading);
+
+    item.options.forEach(
+      function(option, index){
+
+      const btn =
+        document.createElement("button");
+
+      btn.className = "quiz-option";
+
+      btn.textContent =
+        String.fromCharCode(65 + index)
+        + ". " + option;
+
+      btn.addEventListener(
+        "click",
+        function(){
+
+        if(answered) return;
+
+        answered = true;
+
+        if(index === item.answer){
+
+          score++;
+
+          btn.style.background = "#c8edce";
+
+          btn.style.color = "#165a24";
+
+          feedback.textContent =
+            "✔ Correct Answer!";
+
+          feedback.style.color = "#15803d";
+
+        }else{
+
+          btn.style.background = "#f8c7c7";
+
+          btn.style.color = "#8b1a1a";
+
+          feedback.textContent =
+            "✘ Incorrect Answer!";
+
+          feedback.style.color = "#dc2626";
+
+        }
+
+        const allButtons =
+          quizBox.querySelectorAll(
+            ".quiz-option"
+          );
+
+        allButtons.forEach(
+          function(button, i){
+
+          button.disabled = true;
+
+          if(i === item.answer){
+
+            button.style.background =
+              "#c8edce";
+
+            button.style.color =
+              "#165a24";
+
+          }
+
+        });
+
+        nextBtn.disabled = false;
+
+        progress.style.width =
+          (((current + 1) /
+          questions.length) * 100) + "%";
+
+      });
+
+      quizBox.appendChild(btn);
+
+    });
+
+    nextBtn.textContent =
+      current === questions.length - 1
+      ? "Show Result →"
+      : "Next Question →";
+
+  }
+
+  // NEXT QUESTION
+
+  nextBtn.addEventListener(
+    "click",
+    function(){
+
+    if(!answered || finished) return;
+
+    current++;
+
+    if(current < questions.length){
+
+      showQuestion();
+
+    }else{
+
+      showResult();
+
+    }
+
+  });
+
+  // FINAL RESULT
+
+  function showResult(){
+
+    finished = true;
+
+    progress.style.width = "100%";
+
+    count.textContent = "Quiz Completed";
+
+    const percentage = Math.round(
+      score / questions.length * 100
+    );
+
+    let message = "";
+
+    if(percentage === 100){
+
+      message = "Excellent! Perfect Score!";
+
+    }else if(percentage >= 60){
+
+      message = "Good Job! Keep Learning.";
+
+    }else{
+
+      message =
+        "Keep Practising and Try Again.";
+
+    }
+
+    quizBox.innerHTML = `
+
+      <div class="output">
+
+        <h2>🏆 Quiz Result</h2>
+
+        <h1 style="color:#c99a32;">
+          ${percentage}%
+        </h1>
+
+        <p>
+          Correct Answers:
+          <strong>
+            ${score} / ${questions.length}
+          </strong>
+        </p>
+
+        <p>${message}</p>
+
+        <button class="btn" id="retryQuiz">
+          🔄 Try Again
+        </button>
+
+      </div>
+
+    `;
+
+    feedback.textContent = "";
+
+    nextBtn.style.display = "none";
+
+    document.getElementById("retryQuiz")
+    .addEventListener(
+      "click",
+      function(){
+
+      current = 0;
+
+      score = 0;
+
+      answered = false;
+
+      finished = false;
+
+      showQuestion();
+
+    });
+
+  }
+
+  // MODULE COMPLETION
+
+  const completeBtn =
+    document.getElementById("completeBtn");
+
+  const completeMessage =
+    document.getElementById(
+      "completeMessage"
+    );
+
+  const progressKey =
+    "webshia-css-progress";
+
+  function getProgress(){
+
+    try{
+
+      const saved = JSON.parse(
+        localStorage.getItem(progressKey)
+        || "[]"
+      );
+
+      return Array.isArray(saved)
+        ? saved : [];
+
+    }catch(e){
+
+      return [];
+
+    }
+
+  }
+
+  function updateCompleteButton(){
+
+    const saved = getProgress();
+
+    if(saved.includes("02")){
+
+      completeBtn.textContent =
+        "✓ Module Completed";
+
+      completeMessage.textContent =
+        "Module 02 progress saved successfully.";
+
+      completeMessage.style.color =
+        "#15803d";
+
+    }
+
+  }
+
+  completeBtn.addEventListener(
+    "click",
+    function(){
+
+    const saved = getProgress();
+
+    if(!saved.includes("02")){
+
+      saved.push("02");
+
+      try{
+
+        localStorage.setItem(
+          progressKey,
+          JSON.stringify(saved)
+        );
+
+      }catch(e){
+
+        completeMessage.textContent =
+          "Unable to save progress on this device.";
+
+        return;
+
+      }
+
+    }
+
+    updateCompleteButton();
+
+  });
+
+  // INITIALIZE
+
+  updateCompleteButton();
+
+  showQuestion();
+
+});
+
+</script>
+
+</body>
+</html>
