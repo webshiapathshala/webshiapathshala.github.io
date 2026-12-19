@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Achievements | WEBSHIA Pathshala</title>
+<meta name="description" content="Celebrate your learning milestones, achievements and certificates at WEBSHIA Pathshala.">
+
+<style>
+:root {
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --gold-light:#fff4d8;
+  --bg:#f7f5ef;
+  --card:#fff;
+  --text:#252525;
+  --muted:#777;
+  --border:#eee6d5;
+  --green:#258653;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  background:#202020;color:white;padding:17px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;
+}
+.brand {font-size:19px;font-weight:bold}
+.brand span {color:var(--gold)}
+header a {
+  color:white;text-decoration:none;border:1px solid #777;
+  padding:9px 14px;border-radius:9px;font-size:13px;
+}
+.container {max-width:1050px;margin:30px auto;padding:0 16px}
+.hero {
+  background:linear-gradient(120deg,#29251d,#514126);
+  color:white;padding:30px;border-radius:18px;margin-bottom:22px;
+}
+.hero small {color:#e8c779;font-weight:bold;letter-spacing:1px}
+.hero h1 {font-size:28px;margin:10px 0}
+.hero p {color:#e5dfd3;line-height:1.6}
+.summary {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:13px;margin-bottom:22px;
+}
+.stat,.section {
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;padding:20px;
+}
+.stat span {font-size:13px;color:var(--muted)}
+.stat h2 {font-size:27px;color:var(--gold-dark);margin-top:9px}
+.section {margin-bottom:20px}
+.section h2 {font-size:19px;margin-bottom:17px}
+.badge-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
+}
+.badge-card {
+  text-align:center;border:1px solid var(--border);
+  border-radius:14px;padding:20px 12px;background:#fff;
+}
+.badge-icon {
+  width:65px;height:65px;border-radius:50%;
+  background:var(--gold-light);display:grid;
+  place-items:center;font-size:30px;margin:0 auto 12px;
+}
+.badge-card h3 {font-size:15px;margin-bottom:7px}
+.badge-card p {font-size:12px;color:var(--muted);line-height:1.5}
+.badge-card.earned {border-color:var(--gold)}
+.badge-card.locked {opacity:.58}
+.status {
+  display:inline-block;margin-top:12px;padding:6px 10px;
+  border-radius:20px;font-size:11px;font-weight:bold;
+  background:#eee;color:#666;
+}
+.earned .status {background:#e3f5e9;color:var(--green)}
+.achievement-list {display:grid;gap:12px}
+.achievement-row {
+  display:flex;align-items:center;gap:13px;
+  padding:14px;border:1px solid var(--border);
+  border-radius:12px;
+}
+.achievement-row .emoji {font-size:26px}
+.achievement-row div {flex:1}
+.achievement-row strong {font-size:14px}
+.achievement-row small {
+  display:block;color:var(--muted);margin-top:5px;
+}
+.action-btn {
+  display:inline-block;text-decoration:none;
+  background:var(--gold);color:white;padding:12px 17px;
+  border-radius:9px;font-size:14px;font-weight:bold;
+}
+.action-area {display:flex;gap:12px;flex-wrap:wrap}
+.action-btn.secondary {background:#29251d}
+.footer {text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:650px) {
+  .summary {grid-template-columns:1fr 1fr}
+  .badge-grid {grid-template-columns:repeat(2,1fr)}
+  .hero h1 {font-size:23px}
+}
+@media(max-width:380px) {
+  .badge-grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">WEBSHIA <span>Pathshala</span></div>
+  <a href="student-dashboard.html">← Dashboard</a>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <small>YOUR LEARNING JOURNEY</small>
+    <h1>My Achievements 🏆</h1>
+    <p>Every lesson completed is a step forward. Celebrate your progress and keep learning!</p>
+  </section>
+
+  <section class="summary">
+    <div class="stat">
+      <span>Badges Earned</span>
+      <h2 id="earnedCount">0</h2>
+    </div>
+    <div class="stat">
+      <span>Total Badges</span>
+      <h2 id="totalCount">6</h2>
+    </div>
+    <div class="stat">
+      <span>Achievement Rate</span>
+      <h2 id="rate">0%</h2>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🎖️ Achievement Badges</h2>
+    <div class="badge-grid" id="badgeGrid"></div>
+  </section>
+
+  <section class="section">
+    <h2>🌟 Learning Milestones</h2>
+    <div class="achievement-list" id="milestones"></div>
+  </section>
+
+  <section class="section">
+    <h2>🚀 Keep Learning</h2>
+    <p style="color:#777;line-height:1.6;margin-bottom:16px">
+      Continue your learning journey to unlock more achievements.
+    </p>
+    <div class="action-area">
+      <a class="action-btn" href="library.html">Explore Library</a>
+      <a class="action-btn secondary" href="certificate.html">My Certificates</a>
+    </div>
+  </section>
+
+</main>
+
+<div class="footer">
+  © 2026 WEBSHIA Pathshala · Learn, Explore and Grow
+</div>
+
+<script>
+const badges = [
+  {
+    id:"first_task",
+    icon:"🚀",
+    name:"First Step",
+    desc:"Complete your first study planner task."
+  },
+  {
+    id:"five_tasks",
+    icon:"📚",
+    name:"Focused Learner",
+    desc:"Complete 5 study planner tasks."
+  },
+  {
+    id:"ten_tasks",
+    icon:"⭐",
+    name:"Dedicated Student",
+    desc:"Complete 10 study planner tasks."
+  },
+  {
+    id:"twenty_tasks",
+    icon:"🏅",
+    name:"Learning Champion",
+    desc:"Complete 20 study planner tasks."
+  },
+  {
+    id:"fifty_tasks",
+    icon:"👑",
+    name:"Master Learner",
+    desc:"Complete 50 study planner tasks."
+  },
+  {
+    id:"all_tasks",
+    icon:"🎯",
+    name:"Goal Achiever",
+    desc:"Complete all your current study tasks."
+  }
+];
+
+const PLANNER_KEY = "webshia_study_planner_v1";
+
+function getCompletedTasks() {
+  try {
+    const tasks = JSON.parse(localStorage.getItem(PLANNER_KEY) || "[]");
+    return Array.isArray(tasks) ? tasks.filter(t => t.done).length : 0;
+  } catch(error) {
+    return 0;
+  }
+}
+
+function getEarnedBadges() {
+  const completed = getCompletedTasks();
+
+  let earned = [];
+
+  if(completed >= 1) earned.push("first_task");
+  if(completed >= 5) earned.push("five_tasks");
+  if(completed >= 10) earned.push("ten_tasks");
+  if(completed >= 20) earned.push("twenty_tasks");
+  if(completed >= 50) earned.push("fifty_tasks");
+
+  let tasks = [];
+  try {
+    tasks = JSON.parse(localStorage.getItem(PLANNER_KEY) || "[]");
+  } catch(error) {}
+
+  if(Array.isArray(tasks) && tasks.length > 0 &&
+     tasks.every(t => t.done)) {
+    earned.push("all_tasks");
+  }
+
+  return earned;
+}
+
+function renderAchievements() {
+  const earned = getEarnedBadges();
+  const completed = getCompletedTasks();
+
+  document.getElementById("earnedCount").textContent = earned.length;
+  document.getElementById("totalCount").textContent = badges.length;
+  document.getElementById("rate").textContent =
+    Math.round(earned.length / badges.length * 100) + "%";
+
+  const grid = document.getElementById("badgeGrid");
+  grid.innerHTML = "";
+
+  badges.forEach(badge => {
+    const unlocked = earned.includes(badge.id);
+
+    const card = document.createElement("div");
+    card.className = "badge-card " + (unlocked ? "earned" : "locked");
+
+    const icon = document.createElement("div");
+    icon.className = "badge-icon";
+    icon.textContent = unlocked ? badge.icon : "🔒";
+
+    const name = document.createElement("h3");
+    name.textContent = badge.name;
+
+    const desc = document.createElement("p");
+    desc.textContent = badge.desc;
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = unlocked ? "✓ UNLOCKED" : "LOCKED";
+
+    card.append(icon,name,desc,status);
+    grid.appendChild(card);
+  });
+
+  const milestones = document.getElementById("milestones");
+  milestones.innerHTML = "";
+
+  const items = [
+    ["📖","Started Learning","Your learning journey begins here.",true],
+    ["🚀","First Task Completed","Complete your first planner task.",completed >= 1],
+    ["⭐","5 Tasks Completed","Build a consistent study habit.",completed >= 5],
+    ["🏅","10 Tasks Completed","You're making great progress!",completed >= 10],
+    ["👑","50 Tasks Completed","A major learning milestone.",completed >= 50]
+  ];
+
+  items.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "achievement-row";
+
+    const emoji = document.createElement("span");
+    emoji.className = "emoji";
+    emoji.textContent = item[3] ? item[0] : "🔒";
+
+    const info = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = item[1];
+
+    const desc = document.createElement("small");
+    desc.textContent = item[2];
+
+    info.append(title,desc);
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = item[3] ? "COMPLETED" : "IN PROGRESS";
+
+    row.append(emoji,info,status);
+    milestones.appendChild(row);
+  });
+}
+
+renderAchievements();
+</script>
+
+</body>
+</html>

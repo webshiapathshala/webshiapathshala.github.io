@@ -1,20 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Student Dashboard | WEBSHIA Pathshala</title>
-<meta name="description" content="Your personal student dashboard at WEBSHIA Pathshala.">
+<meta name="description" content="Your personal learning dashboard at WEBSHIA Pathshala.">
 
 <style>
 :root{
   --gold:#c99a32;
   --gold-dark:#a87916;
+  --gold-light:#fff4d8;
   --bg:#f7f5ef;
-  --card:#ffffff;
+  --card:#fff;
   --text:#242424;
   --muted:#777;
-  --border:#eee8da;
+  --border:#eee6d5;
+  --green:#258653;
 }
 *{box-sizing:border-box}
 body{
@@ -26,7 +30,7 @@ body{
 header{
   background:#191919;
   color:white;
-  padding:17px 5%;
+  padding:15px 5%;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -34,129 +38,237 @@ header{
 }
 .brand{font-size:19px;font-weight:bold}
 .brand span{color:var(--gold)}
-.logout{
-  border:1px solid var(--gold);
+.header-right{display:flex;gap:9px;align-items:center}
+.header-btn{
+  border:1px solid #777;
   color:white;
   background:transparent;
-  padding:10px 16px;
+  padding:9px 13px;
   border-radius:9px;
   cursor:pointer;
+  text-decoration:none;
+  font-size:13px;
 }
-main{max-width:1100px;margin:auto;padding:28px 18px 50px}
+.logout{border-color:var(--gold)}
+main{max-width:1120px;margin:auto;padding:28px 18px 50px}
 .welcome{
-  background:linear-gradient(120deg,#202020,#35302a);
+  background:linear-gradient(115deg,#1d1b18,#413421);
   color:white;
   border-radius:22px;
   padding:30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
   position:relative;
   overflow:hidden;
-  margin-bottom:24px;
+  margin-bottom:22px;
 }
 .welcome:after{
-  content:"🎓";
+  content:"✦";
   position:absolute;
-  right:35px;
-  top:25px;
-  font-size:75px;
-  opacity:.9;
+  right:30%;
+  top:-65px;
+  font-size:220px;
+  color:#ffffff08;
+  pointer-events:none;
 }
+.welcome-content{position:relative;z-index:1}
 .eyebrow{
   color:#e5bd68;
-  font-size:12px;
+  font-size:11px;
   letter-spacing:2px;
   font-weight:bold;
 }
-.welcome h1{font-size:29px;margin:12px 0}
-.welcome p{color:#ddd;margin:7px 0}
-.profile-line{
+.welcome h1{font-size:29px;margin:13px 0 8px}
+.welcome p{color:#ddd;font-size:14px;line-height:1.6;margin:0}
+.profile-mini{
+  position:relative;
+  z-index:1;
   display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:18px;
-}
-.profile-pill{
-  background:#ffffff18;
+  align-items:center;
+  gap:12px;
+  background:#ffffff12;
   border:1px solid #ffffff25;
-  padding:9px 13px;
-  border-radius:30px;
-  font-size:13px;
+  padding:10px 15px 10px 10px;
+  border-radius:50px;
+  min-width:160px;
 }
-.section-title{
-  font-size:20px;
-  margin:28px 0 15px;
+.profile-mini img{
+  width:48px;height:48px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--gold);
 }
+.profile-mini strong{font-size:13px;display:block}
+.profile-mini small{color:#e4d3ae;font-size:11px}
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:29px 0 14px;
+}
+.section-heading h2{font-size:19px;margin:0}
+.section-heading span{font-size:12px;color:var(--muted)}
 .stats{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:15px;
+  gap:14px;
 }
-.stat,.feature,.profile-card{
+.stat{
   background:var(--card);
   border:1px solid var(--border);
   border-radius:16px;
   padding:19px;
+  position:relative;
+  overflow:hidden;
 }
-.stat-icon{font-size:25px}
-.stat h3{font-size:23px;margin:12px 0 5px}
-.stat p,.feature p{font-size:13px;color:var(--muted);line-height:1.5;margin:5px 0}
+.stat-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.stat-icon{
+  width:43px;height:43px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:var(--gold-light);
+  font-size:22px;
+}
+.stat h3{font-size:20px;margin:14px 0 5px}
+.stat p{font-size:12px;color:var(--muted);margin:0}
+.stat-tag{
+  font-size:10px;
+  color:var(--gold-dark);
+  background:#fff7e6;
+  padding:6px 9px;
+  border-radius:20px;
+}
 .feature-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:15px;
+  gap:14px;
 }
 .feature{
-  text-decoration:none;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
   color:var(--text);
+  text-decoration:none;
   display:block;
   transition:.2s;
+  position:relative;
 }
 .feature:hover{
-  transform:translateY(-3px);
+  transform:translateY(-4px);
   border-color:var(--gold);
+  box-shadow:0 9px 22px #0000000b;
 }
 .feature-icon{
   width:48px;height:48px;
   display:grid;place-items:center;
-  border-radius:13px;
-  background:#fff4d8;
-  font-size:25px;
-  margin-bottom:13px;
+  border-radius:14px;
+  background:var(--gold-light);
+  font-size:24px;
+  margin-bottom:14px;
 }
-.feature h3{font-size:16px;margin:0 0 7px}
-.open{
-  display:inline-block;
+.feature h3{font-size:15px;margin:0 0 8px}
+.feature p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.feature .open{
+  display:block;
   color:var(--gold-dark);
-  font-size:13px;
+  font-size:12px;
   font-weight:bold;
-  margin-top:10px;
+  margin-top:15px;
 }
 .profile-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+}
+.profile-main{
   display:flex;
   align-items:center;
-  gap:16px;
+  gap:17px;
 }
+.avatar-wrap{position:relative;flex-shrink:0}
 .avatar{
-  width:55px;height:55px;
+  width:76px;height:76px;
   border-radius:50%;
-  background:#fff0cb;
-  color:#91640d;
+  background:var(--gold-light);
+  border:3px solid #e8c779;
   display:grid;place-items:center;
-  font-size:24px;
-  font-weight:bold;
+  font-size:27px;font-weight:bold;
+  color:var(--gold-dark);
+  object-fit:cover;
 }
-.profile-info h3{margin:0 0 6px}
+.camera-btn{
+  position:absolute;
+  bottom:0;right:-3px;
+  width:27px;height:27px;
+  border-radius:50%;
+  border:2px solid white;
+  background:var(--gold);
+  color:white;
+  display:grid;place-items:center;
+  cursor:pointer;
+  font-size:13px;
+}
+.profile-info{flex:1;min-width:0}
+.profile-info h3{margin:0 0 6px;font-size:17px}
 .profile-info p{margin:0;color:var(--muted);font-size:13px}
+.profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px}
+.primary-btn,.secondary-btn{
+  border:0;
+  padding:11px 15px;
+  border-radius:9px;
+  font-weight:bold;
+  font-size:12px;
+  cursor:pointer;
+}
+.primary-btn{background:var(--gold);color:white}
+.secondary-btn{background:#f4f0e7;color:#5b4b2c}
+.profile-form{
+  display:none;
+  margin-top:20px;
+  border-top:1px solid var(--border);
+  padding-top:18px;
+}
+.profile-form.show{display:block}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.form-group label{
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+.form-group input,.form-group select{
+  width:100%;
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:9px;
+  font-size:14px;
+  background:white;
+}
+.form-actions{display:flex;gap:9px;margin-top:14px}
 .notice{
   background:#fff8e8;
   border:1px solid #f0dfb8;
   color:#765719;
   padding:14px;
   border-radius:12px;
-  font-size:13px;
-  line-height:1.5;
+  font-size:12px;
+  line-height:1.6;
   margin-top:20px;
 }
-#loading{text-align:center;padding:60px 15px;color:var(--muted)}
+#loading{text-align:center;padding:65px 15px;color:var(--muted)}
 #errorBox{
   display:none;
   background:#fff0ed;
@@ -164,25 +276,55 @@ main{max-width:1100px;margin:auto;padding:28px 18px 50px}
   padding:18px;
   border-radius:12px;
   margin:25px 0;
+  line-height:1.5;
 }
 footer{
   text-align:center;
   color:var(--muted);
   padding:22px;
-  font-size:13px;
+  font-size:12px;
 }
-@media(max-width:700px){
-  .stats{grid-template-columns:1fr}
+@media(max-width:750px){
   .feature-grid{grid-template-columns:repeat(2,1fr)}
-  .welcome{padding:24px 20px}
-  .welcome:after{font-size:48px;right:18px;top:22px}
-  .welcome h1{font-size:24px;max-width:75%}
+  .welcome{padding:23px;align-items:flex-start}
+  .welcome h1{font-size:24px}
+  .welcome:after{right:20%;font-size:150px}
+  .profile-mini{min-width:unset;padding:7px}
+  .profile-mini img{width:42px;height:42px}
+  .profile-mini strong,.profile-mini small{display:none}
 }
-@media(max-width:390px){
-  .feature-grid{grid-template-columns:1fr}
-  header{padding:15px}
+@media(max-width:520px){
+  main{padding:20px 13px 40px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats .stat:last-child{grid-column:span 2}
+  .feature-grid{gap:10px}
+  .feature{padding:15px}
+  .welcome{display:block}
+  .profile-mini{display:inline-flex;margin-top:18px}
+  .profile-mini strong,.profile-mini small{display:block}
+  .form-grid{grid-template-columns:1fr}
+  .header-btn{padding:8px 10px;font-size:12px}
   .brand{font-size:16px}
 }
+
+/* Profile photo crop editor */
+.crop-modal{display:none;position:fixed;inset:0;z-index:9999;background:#0009;align-items:center;justify-content:center;padding:16px}
+.crop-modal.show{display:flex}
+.crop-panel{width:min(100%,430px);background:#fff;border-radius:20px;padding:20px;box-shadow:0 20px 60px #0005}
+.crop-panel h2{margin:0 0 7px;font-size:20px}
+.crop-panel p{margin:0 0 16px;color:#777;font-size:13px;line-height:1.5}
+.crop-stage{width:280px;height:280px;max-width:100%;margin:0 auto 18px;position:relative;overflow:hidden;border-radius:50%;background:#eee;touch-action:none;border:3px solid var(--gold)}
+.crop-stage img{position:absolute;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.crop-controls{display:grid;gap:8px}
+.crop-controls label{font-size:12px;font-weight:bold;display:flex;justify-content:space-between}
+.crop-controls input{width:100%;accent-color:var(--gold)}
+.crop-hint{text-align:center;color:#777;font-size:11px;margin:12px 0}
+.crop-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:16px}
+.crop-actions button{border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.crop-cancel{background:#f1eee8;color:#55472d}
+.crop-save{background:var(--gold);color:white}
+@media(max-width:380px){.crop-stage{width:250px;height:250px}}
+
 </style>
 </head>
 
@@ -190,7 +332,10 @@ footer{
 
 <header>
   <div class="brand">WEBSHIA <span>Pathshala</span></div>
-  <button class="logout" id="logoutBtn">Logout ↗</button>
+  <div class="header-right">
+    <a href="index.html" class="header-btn">Home</a>
+    <button class="header-btn logout" id="logoutBtn">Logout ↗</button>
+  </div>
 </header>
 
 <main>
@@ -200,102 +345,189 @@ footer{
   <div id="dashboard" hidden>
 
     <section class="welcome">
-      <div class="eyebrow">STUDENT LEARNING PORTAL</div>
-      <h1>Welcome, <span id="studentName">Student</span>!</h1>
-      <p>Your learning journey continues here.</p>
-      <div class="profile-line">
-        <span class="profile-pill" id="classPill">🎓 Student</span>
-        <span class="profile-pill">✨ Keep Learning</span>
+      <div class="welcome-content">
+        <div class="eyebrow">STUDENT LEARNING PORTAL</div>
+        <h1>Welcome, <span id="studentName">Student</span>!</h1>
+        <p>Your goals. Your progress. Your learning journey.</p>
+      </div>
+
+      <div class="profile-mini">
+        <img id="miniPhoto" alt="Student profile photo">
+        <div>
+          <strong id="miniName">Student</strong>
+          <small id="miniClass">Student</small>
+        </div>
       </div>
     </section>
 
-    <h2 class="section-title">Your Learning Overview</h2>
+    <div class="section-heading">
+      <h2>Your Learning Overview</h2>
+      <span>Keep moving forward ✨</span>
+    </div>
 
     <section class="stats">
       <div class="stat">
-        <div class="stat-icon">📚</div>
-        <h3>Explore</h3>
-        <p>Discover lessons, books and study resources.</p>
+        <div class="stat-top">
+          <div class="stat-icon">📚</div>
+          <span class="stat-tag">Explore</span>
+        </div>
+        <h3>Learn More</h3>
+        <p>Discover lessons and study resources.</p>
       </div>
+
       <div class="stat">
-        <div class="stat-icon">🏆</div>
-        <h3>Achieve</h3>
-        <p>Work towards your learning goals.</p>
+        <div class="stat-top">
+          <div class="stat-icon">🏆</div>
+          <span class="stat-tag">Achieve</span>
+        </div>
+        <h3>Dream Big</h3>
+        <p>Unlock achievements and milestones.</p>
       </div>
+
       <div class="stat">
-        <div class="stat-icon">💡</div>
-        <h3>Improve</h3>
-        <p>Practise regularly and build new skills.</p>
+        <div class="stat-top">
+          <div class="stat-icon">💡</div>
+          <span class="stat-tag">Improve</span>
+        </div>
+        <h3>Grow Daily</h3>
+        <p>Practise and build new skills.</p>
       </div>
     </section>
 
-    <h2 class="section-title">Your Learning Space</h2>
+    <div class="section-heading">
+      <h2>Your Learning Space</h2>
+      <span>Choose your destination</span>
+    </div>
 
     <section class="feature-grid">
 
       <a class="feature" href="library.html">
         <div class="feature-icon">📖</div>
         <h3>Digital Library</h3>
-        <p>Explore books, notes and worksheets.</p>
-        <span class="open">Open Library →</span>
+        <p>Books, notes and worksheets in one place.</p>
+        <span class="open">Explore Library →</span>
       </a>
 
       <a class="feature" href="certificate.html">
         <div class="feature-icon">🎓</div>
         <h3>Certificates</h3>
         <p>Visit your certificate generator.</p>
-        <span class="open">Open Certificates →</span>
+        <span class="open">View Certificates →</span>
       </a>
 
       <a class="feature" href="index.html">
         <div class="feature-icon">💻</div>
         <h3>Programming Courses</h3>
-        <p>Continue exploring programming lessons.</p>
+        <p>Explore coding lessons and practical skills.</p>
         <span class="open">Start Learning →</span>
       </a>
 
       <a class="feature" href="quiz.html">
         <div class="feature-icon">🧠</div>
         <h3>Quiz Zone</h3>
-        <p>Visit the homepage to practise quizzes.</p>
+        <p>Challenge your knowledge and practise.</p>
         <span class="open">Explore Quizzes →</span>
       </a>
 
-      <a class="feature" href="index.html">
+      <a class="feature" href="study-planner.html">
         <div class="feature-icon">📅</div>
         <h3>Study Planner</h3>
-        <p>Visit your study planning tools.</p>
+        <p>Organise tasks and plan your study time.</p>
         <span class="open">Open Planner →</span>
       </a>
 
-      <a class="feature" href="index.html">
+      <a class="feature" href="achievements.html">
         <div class="feature-icon">🌟</div>
         <h3>Achievements</h3>
-        <p>Explore learning achievements.</p>
+        <p>Unlock badges and celebrate milestones.</p>
         <span class="open">View Achievements →</span>
       </a>
 
     </section>
 
-    <h2 class="section-title">Your Student Profile</h2>
+    <div class="section-heading">
+      <h2>Your Student Profile</h2>
+      <span>Personalise your space</span>
+    </div>
 
     <section class="profile-card">
-      <div class="avatar" id="avatar">S</div>
-      <div class="profile-info">
-        <h3 id="profileName">Student</h3>
-        <p id="profileClass">Class information</p>
+
+      <div class="profile-main">
+        <div class="avatar-wrap">
+          <img class="avatar" id="profilePhoto" alt="Student profile photo">
+          <button class="camera-btn" id="photoBtn" type="button" title="Change photo">✎</button>
+        </div>
+
+        <div class="profile-info">
+          <h3 id="profileName">Student</h3>
+          <p id="profileClass">Class information</p>
+        </div>
       </div>
+
+      <input type="file" id="photoInput" accept="image/*" hidden>
+
+      <div class="profile-actions">
+        <button class="primary-btn" id="editBtn" type="button">✎ Edit Profile</button>
+        <button class="secondary-btn" id="changePhotoBtn" type="button">📷 Change Photo</button>
+      </div>
+
+      <div class="profile-form" id="profileForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="editName">Display Name</label>
+            <input id="editName" type="text" maxlength="60" placeholder="Your name">
+          </div>
+
+          <div class="form-group">
+            <label for="editClass">Your Class</label>
+            <select id="editClass">
+              <option value="">Select Class</option>
+              <option>Class 6</option>
+              <option>Class 7</option>
+              <option>Class 8</option>
+              <option>Class 9</option>
+              <option>Class 10</option>
+              <option>Class 11</option>
+              <option>Class 12</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="primary-btn" id="saveProfileBtn" type="button">Save Changes</button>
+          <button class="secondary-btn" id="cancelEditBtn" type="button">Cancel</button>
+        </div>
+      </div>
+
     </section>
 
     <div class="notice">
-      🔒 Your account is connected to Supabase. Your profile is loaded from your student account. Learning progress and quiz history will be connected separately.
+      🔒 Your student account is protected by Supabase. Your profile details are saved to your account. Profile photos in this version are saved on this browser and device only.
     </div>
 
   </div>
 </main>
 
+
+  <div class="crop-modal" id="cropModal" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+    <div class="crop-panel">
+      <h2 id="cropTitle">Adjust Profile Photo</h2>
+      <p>Drag the photo to move it. Use the zoom slider to adjust the square crop.</p>
+      <div class="crop-stage" id="cropStage"><img id="cropImage" alt="Photo crop preview"></div>
+      <div class="crop-controls">
+        <label for="cropZoom"><span>Zoom</span><span id="zoomValue">1.0×</span></label>
+        <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1">
+      </div>
+      <div class="crop-hint">The circular frame shows how your profile photo will appear.</div>
+      <div class="crop-actions">
+        <button class="crop-cancel" id="cropCancel" type="button">Cancel</button>
+        <button class="crop-save" id="cropSave" type="button">Save Photo</button>
+      </div>
+    </div>
+  </div>
 <footer>
-  © 2026 WEBSHIA Pathshala. Learn, Explore and Grow.
+  © 2026 WEBSHIA Pathshala · Learn, Explore and Grow
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -309,10 +541,49 @@ footer{
   const dashboard = document.getElementById("dashboard");
   const errorBox = document.getElementById("errorBox");
 
+  let currentUser = null;
+  let currentName = "";
+  let currentClass = "";
+
   function showError(message){
     loading.hidden = true;
+    dashboard.hidden = true;
     errorBox.style.display = "block";
     errorBox.textContent = message;
+  }
+
+  function photoKey(){
+    return "webshia_profile_photo_" + currentUser.id;
+  }
+
+  function initials(name){
+    return (name || "S").trim().charAt(0).toUpperCase();
+  }
+
+  function defaultAvatar(name){
+    const letter = initials(name);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+      <rect width="100%" height="100%" rx="80" fill="#fff0cb"/>
+      <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle"
+      font-family="Arial" font-size="76" font-weight="bold" fill="#a87916">${letter}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  function updateProfileDisplay(){
+    const photo = localStorage.getItem(photoKey()) || defaultAvatar(currentName);
+
+    document.getElementById("studentName").textContent = currentName;
+    document.getElementById("profileName").textContent = currentName;
+    document.getElementById("profileClass").textContent = currentClass;
+    document.getElementById("miniName").textContent = currentName;
+    document.getElementById("miniClass").textContent = currentClass;
+
+    document.getElementById("profilePhoto").src = photo;
+    document.getElementById("miniPhoto").src = photo;
+
+    document.getElementById("editName").value = currentName;
+    document.getElementById("editClass").value = currentClass;
   }
 
   if(!client){
@@ -322,7 +593,6 @@ footer{
 
   try{
     const {data,error} = await client.auth.getSession();
-
     if(error) throw error;
 
     const session = data.session;
@@ -332,45 +602,269 @@ footer{
       return;
     }
 
-    const user = session.user;
+    currentUser = session.user;
 
     const {data:profile,error:profileError} = await client
       .from("Profiles")
       .select("display_name,class_level")
-      .eq("user_id",user.id)
+      .eq("user_id",currentUser.id)
       .maybeSingle();
 
     if(profileError) throw profileError;
 
-    const name =
+    currentName =
       profile?.display_name ||
-      user.user_metadata?.display_name ||
+      currentUser.user_metadata?.display_name ||
       "Student";
 
-    const studentClass =
+    currentClass =
       profile?.class_level ||
-      user.user_metadata?.class_level ||
+      currentUser.user_metadata?.class_level ||
       "Not selected";
 
-    document.getElementById("studentName").textContent = name;
-    document.getElementById("profileName").textContent = name;
-    document.getElementById("classPill").textContent = "🎓 " + studentClass;
-    document.getElementById("profileClass").textContent = studentClass;
-    document.getElementById("avatar").textContent =
-      name.trim().charAt(0).toUpperCase();
+    updateProfileDisplay();
 
     loading.hidden = true;
     dashboard.hidden = false;
 
   }catch(error){
     showError(error.message || "Unable to load your dashboard.");
+    return;
   }
 
+
+  // Profile photo crop editor
+  const photoInput = document.getElementById("photoInput");
+  const cropModal = document.getElementById("cropModal");
+  const cropStage = document.getElementById("cropStage");
+  const cropImage = document.getElementById("cropImage");
+  const cropZoom = document.getElementById("cropZoom");
+  const zoomValue = document.getElementById("zoomValue");
+  let cropSource = null;
+  let baseWidth = 0, baseHeight = 0, imageLeft = 0, imageTop = 0;
+  let dragStart = null;
+  let previousZoom = 1;
+
+  function drawCropPosition(){
+    const z = Number(cropZoom.value);
+    const w = baseWidth * z, h = baseHeight * z;
+    cropImage.style.width = w + "px";
+    cropImage.style.height = h + "px";
+    cropImage.style.left = imageLeft + "px";
+    cropImage.style.top = imageTop + "px";
+    zoomValue.textContent = z.toFixed(1) + "×";
+  }
+
+  function openCropper(file){
+    if(!file) return;
+    if(!file.type || !file.type.startsWith("image/")){
+      alert("Please select a valid image.");
+      return;
+    }
+    if(file.size > 8 * 1024 * 1024){
+      alert("Please choose an image smaller than 8 MB.");
+      return;
+    }
+
+    const objectURL = URL.createObjectURL(file);
+    const image = new Image();
+
+    image.onload = () => {
+      cropSource = image;
+      cropModal.classList.add("show");
+
+      // Measure the crop area only AFTER the hidden modal becomes visible.
+      requestAnimationFrame(() => {
+        const size = cropStage.getBoundingClientRect().width || 280;
+        const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight);
+
+        baseWidth = image.naturalWidth * scale;
+        baseHeight = image.naturalHeight * scale;
+        cropZoom.value = "1";
+        previousZoom = 1;
+        imageLeft = (size - baseWidth) / 2;
+        imageTop = (size - baseHeight) / 2;
+
+        cropImage.src = objectURL;
+        drawCropPosition();
+      });
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(objectURL);
+      alert("Unable to open this image. Please try another photo.");
+    };
+
+    image.src = objectURL;
+  }
+
+  function closeCropper(){
+    cropModal.classList.remove("show");
+    if(cropImage.src.startsWith("blob:")) URL.revokeObjectURL(cropImage.src);
+    cropImage.removeAttribute("src");
+    cropSource = null;
+  }
+
+  function chooseProfilePhoto(){
+    photoInput.click();
+  }
+
+  document.getElementById("photoBtn").addEventListener("click",chooseProfilePhoto);
+  document.getElementById("changePhotoBtn").addEventListener("click",chooseProfilePhoto);
+
+  photoInput.addEventListener("change",(event)=>{
+    const selectedFile = event.target.files && event.target.files[0];
+    if(selectedFile) openCropper(selectedFile);
+    event.target.value = "";
+  });
+
+  cropZoom.addEventListener("input",()=>{
+    const cx = imageLeft + baseWidth*previousZoom/2;
+    const cy = imageTop + baseHeight*previousZoom/2;
+    const z = Number(cropZoom.value);
+    imageLeft = cx - baseWidth*z/2;
+    imageTop = cy - baseHeight*z/2;
+    previousZoom = z;
+    drawCropPosition();
+  });
+
+  cropStage.addEventListener("pointerdown",e=>{
+    if(!cropSource) return;
+    dragStart = {x:e.clientX,y:e.clientY,left:imageLeft,top:imageTop};
+    cropStage.setPointerCapture(e.pointerId);
+  });
+  cropStage.addEventListener("pointermove",e=>{
+    if(!dragStart) return;
+    imageLeft = dragStart.left + e.clientX - dragStart.x;
+    imageTop = dragStart.top + e.clientY - dragStart.y;
+    drawCropPosition();
+  });
+  cropStage.addEventListener("pointerup",()=>dragStart=null);
+  cropStage.addEventListener("pointercancel",()=>dragStart=null);
+  document.getElementById("cropCancel").addEventListener("click",closeCropper);
+
+  document.getElementById("cropSave").addEventListener("click",()=>{
+    if(!cropSource) return;
+    const size = cropStage.clientWidth;
+    const z = Number(cropZoom.value);
+    const displayedWidth = baseWidth*z, displayedHeight = baseHeight*z;
+    const sourceScaleX = cropSource.naturalWidth/displayedWidth;
+    const sourceScaleY = cropSource.naturalHeight/displayedHeight;
+    const sx = Math.max(0,Math.min(cropSource.naturalWidth-size*sourceScaleX,-imageLeft*sourceScaleX));
+    const sy = Math.max(0,Math.min(cropSource.naturalHeight-size*sourceScaleY,-imageTop*sourceScaleY));
+    const sw = Math.min(cropSource.naturalWidth-sx,size*sourceScaleX);
+    const sh = Math.min(cropSource.naturalHeight-sy,size*sourceScaleY);
+    const canvas = document.createElement("canvas");
+    canvas.width = 500; canvas.height = 500;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(cropSource,sx,sy,sw,sh,0,0,500,500);
+    canvas.toBlob(blob=>{
+      if(!blob){alert("Could not process this photo.");return;}
+      const reader = new FileReader();
+      reader.onload = ()=>{
+        try{
+          localStorage.setItem(photoKey(),reader.result);
+          updateProfileDisplay();
+          closeCropper();
+          alert("Profile photo updated!");
+        }catch(error){
+          alert("Browser storage is full. Please choose a smaller image.");
+        }
+      };
+      reader.readAsDataURL(blob);
+    },"image/jpeg",0.82);
+  });
+
+  // Edit profile
+  const profileForm = document.getElementById("profileForm");
+
+  document.getElementById("editBtn").addEventListener("click",()=>{
+    profileForm.classList.toggle("show");
+  });
+
+  document.getElementById("cancelEditBtn").addEventListener("click",()=>{
+    updateProfileDisplay();
+    profileForm.classList.remove("show");
+  });
+
+  document.getElementById("saveProfileBtn").addEventListener("click",async()=>{
+    const name = document.getElementById("editName").value.trim();
+    const studentClass = document.getElementById("editClass").value;
+
+    if(!name){
+      alert("Please enter your display name.");
+      return;
+    }
+
+    if(!studentClass){
+      alert("Please select your class.");
+      return;
+    }
+
+    const saveBtn = document.getElementById("saveProfileBtn");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+
+    try{
+      const {error:authError} = await client.auth.updateUser({
+        data:{
+          display_name:name,
+          class_level:studentClass
+        }
+      });
+
+      if(authError) throw authError;
+
+      const {data:updatedProfile,error:updateError} = await client
+        .from("Profiles")
+        .update({
+          display_name:name,
+          class_level:studentClass
+        })
+        .eq("user_id",currentUser.id)
+        .select("user_id")
+        .maybeSingle();
+
+      if(updateError) throw updateError;
+
+      if(!updatedProfile){
+        const {error:insertError} = await client
+          .from("Profiles")
+          .insert({
+            user_id:currentUser.id,
+            display_name:name,
+            class_level:studentClass
+          });
+
+        if(insertError) throw insertError;
+      }
+
+      currentName = name;
+      currentClass = studentClass;
+      updateProfileDisplay();
+      profileForm.classList.remove("show");
+      alert("Profile updated successfully!");
+
+    }catch(error){
+      alert("Could not save profile: " + (error.message || "Please try again."));
+    }finally{
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save Changes";
+    }
+  });
+
+  // Logout
   document.getElementById("logoutBtn").addEventListener("click",async()=>{
+    const logoutBtn = document.getElementById("logoutBtn");
+    logoutBtn.disabled = true;
+    logoutBtn.textContent = "Logging out...";
+
     const {error} = await client.auth.signOut();
 
     if(error){
-      showError(error.message);
+      logoutBtn.disabled = false;
+      logoutBtn.textContent = "Logout ↗";
+      alert(error.message);
       return;
     }
 
