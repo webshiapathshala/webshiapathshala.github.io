@@ -1,0 +1,1491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AI Study Mode | WEBSHIA Pathshala</title>
+
+<meta name="description" content="Learn smarter with WEBSHIA AI Study Mode. Explore explanations, notes, quizzes and study assistance.">
+
+<meta name="theme-color" content="#c99a32">
+
+<link rel="icon" href="logo.png">
+
+<style>
+:root{
+  --gold:#c99a32;
+  --gold-dark:#a87916;
+  --gold-light:#fff4d8;
+  --bg:#f7f6f2;
+  --surface:#ffffff;
+  --text:#242424;
+  --muted:#777;
+  --border:#e9e5dc;
+  --sidebar:#ffffff;
+}
+
+body.dark{
+  --bg:#151515;
+  --surface:#202020;
+  --text:#f5f5f5;
+  --muted:#aaa;
+  --border:#333;
+  --sidebar:#1c1c1c;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:.25s;
+}
+
+button,input,textarea,select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.ai-header{
+  height:68px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:18px;
+  font-weight:800;
+}
+
+.brand img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+}
+
+.brand strong{
+  color:var(--gold);
+}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.icon-btn{
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  font-size:18px;
+}
+
+.ai-layout{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  min-height:calc(100vh - 68px);
+}
+
+.sidebar{
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  padding:20px 15px;
+  display:flex;
+  flex-direction:column;
+}
+
+.new-chat{
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:12px;
+  background:var(--gold);
+  color:#171717;
+  font-weight:800;
+  margin-bottom:25px;
+}
+
+.side-label{
+  font-size:11px;
+  font-weight:800;
+  color:var(--muted);
+  letter-spacing:1px;
+  margin:12px 8px;
+}
+
+.side-link{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:12px;
+  border-radius:10px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+  margin-bottom:4px;
+  border:0;
+  background:transparent;
+  text-align:left;
+  width:100%;
+}
+
+.side-link:hover,
+.side-link.active{
+  background:var(--gold-light);
+  color:#8a6410;
+}
+
+body.dark .side-link:hover,
+body.dark .side-link.active{
+  background:#39301d;
+  color:#f0c45d;
+}
+
+.history-area{
+  margin-top:15px;
+}
+
+.history-item{
+  color:var(--muted);
+  font-size:13px;
+  padding:11px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  border-radius:9px;
+}
+
+.history-item:hover{
+  background:var(--bg);
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+
+.main{
+  padding:30px 22px;
+  min-width:0;
+}
+
+.main-inner{
+  max-width:950px;
+  margin:auto;
+}
+
+.welcome{
+  text-align:center;
+  padding:28px 10px 20px;
+}
+
+.ai-logo{
+  width:66px;
+  height:66px;
+  margin:0 auto 18px;
+  display:grid;
+  place-items:center;
+  border-radius:22px;
+  background:linear-gradient(135deg,#fff1c7,#d5a638);
+  font-size:32px;
+  box-shadow:0 8px 25px #c99a3230;
+}
+
+.welcome h1{
+  font-size:clamp(25px,4vw,36px);
+  margin-bottom:10px;
+}
+
+.welcome h1 span{
+  color:var(--gold);
+}
+
+.welcome p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.status{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  color:#23834c;
+  background:#e9f8ee;
+  padding:7px 12px;
+  border-radius:30px;
+  margin-top:15px;
+}
+
+.status-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#25a45b;
+}
+
+.tool-heading{
+  font-size:17px;
+  margin:25px 0 14px;
+}
+
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.tool-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px;
+  cursor:pointer;
+  transition:.2s;
+  text-align:left;
+  color:var(--text);
+}
+
+.tool-card:hover{
+  border-color:var(--gold);
+  transform:translateY(-3px);
+  box-shadow:0 8px 22px #0000000b;
+}
+
+.tool-icon{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:var(--gold-light);
+  font-size:21px;
+  margin-bottom:12px;
+}
+
+.tool-card h3{
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+.tool-card p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+
+.chat-section{
+  margin-top:28px;
+}
+
+.chat-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:15px;
+  box-shadow:0 5px 20px #00000008;
+}
+
+.chat-box textarea{
+  width:100%;
+  min-height:85px;
+  resize:vertical;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--text);
+  font-size:15px;
+  line-height:1.6;
+}
+
+.chat-box textarea::placeholder{
+  color:var(--muted);
+}
+
+.chat-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-top:1px solid var(--border);
+  padding-top:12px;
+}
+
+.chat-controls select{
+  max-width:145px;
+  padding:9px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface);
+  color:var(--text);
+  font-size:12px;
+}
+
+.send-btn{
+  border:0;
+  background:var(--gold);
+  color:#171717;
+  border-radius:10px;
+  padding:11px 20px;
+  font-weight:800;
+}
+
+.disclaimer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  margin-top:13px;
+}
+
+@media(max-width:800px){
+  .ai-layout{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    display:none;
+  }
+
+  .main{
+    padding:18px 13px;
+  }
+
+  .tools-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .welcome{
+    padding-top:20px;
+  }
+}
+
+@media(max-width:390px){
+  .tools-grid{
+    gap:9px;
+  }
+
+  .tool-card{
+    padding:12px;
+  }
+
+  .brand{
+    font-size:15px;
+  }
+}
+</style>
+
+<style>
+/* CHATGPT STYLE INTERFACE */
+
+.chat-app{
+  display:flex;
+  min-height:calc(100vh - 68px);
+}
+
+.chat-sidebar{
+  width:265px;
+  flex-shrink:0;
+  background:var(--sidebar);
+  border-right:1px solid var(--border);
+  padding:18px 13px;
+  display:flex;
+  flex-direction:column;
+}
+
+.sidebar-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.sidebar-top strong{
+  font-size:17px;
+}
+
+.sidebar-action{
+  width:39px;
+  height:39px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--surface);
+  color:var(--text);
+  font-size:18px;
+}
+
+.sidebar-new{
+  width:100%;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  padding:13px;
+  border-radius:12px;
+  text-align:left;
+  margin-bottom:12px;
+}
+
+.sidebar-new:hover{
+  border-color:var(--gold);
+}
+
+.sidebar-search{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--bg);
+  color:var(--text);
+  padding:12px;
+  outline:none;
+  margin-bottom:23px;
+}
+
+.sidebar-heading{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:800;
+  letter-spacing:1px;
+  margin:15px 8px 9px;
+}
+
+.sidebar-link{
+  display:flex;
+  gap:11px;
+  align-items:center;
+  width:100%;
+  padding:11px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:var(--text);
+  text-align:left;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.sidebar-link:hover{
+  background:var(--bg);
+}
+
+.sidebar-history{
+  overflow:auto;
+  flex:1;
+}
+
+.sidebar-footer{
+  border-top:1px solid var(--border);
+  padding-top:12px;
+}
+
+.chat-main{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  min-height:calc(100vh - 68px);
+}
+
+.chat-topbar{
+  height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+
+.chat-model{
+  border:0;
+  background:transparent;
+  color:var(--text);
+  font-size:14px;
+  font-weight:700;
+}
+
+.chat-area{
+  width:100%;
+  max-width:850px;
+  margin:0 auto;
+  flex:1;
+  padding:25px 25px 160px;
+}
+
+.chat-welcome{
+  text-align:center;
+  padding:100px 10px 30px;
+}
+
+.chat-welcome-icon{
+  font-size:37px;
+  margin-bottom:18px;
+  color:var(--gold);
+}
+
+.chat-welcome h1{
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.chat-welcome p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.chat-suggestions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  max-width:570px;
+  margin:30px auto;
+}
+
+.suggestion{
+  text-align:left;
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:15px;
+  cursor:pointer;
+}
+
+.suggestion:hover{
+  border-color:var(--gold);
+}
+
+.suggestion strong{
+  display:block;
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+.suggestion span{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.conversation{
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+}
+
+.message-row{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+
+.message-avatar{
+  width:34px;
+  height:34px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--gold-light);
+  color:#76530d;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.message-content{
+  flex:1;
+  min-width:0;
+  font-size:14px;
+  line-height:1.8;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  padding-top:5px;
+}
+
+.message-name{
+  font-weight:700;
+  font-size:12px;
+  margin-bottom:5px;
+  color:var(--muted);
+}
+
+.composer-wrap{
+  position:fixed;
+  bottom:0;
+  left:265px;
+  right:0;
+  padding:20px 20px 14px;
+  background:linear-gradient(
+    transparent,
+    var(--bg) 22%
+  );
+  z-index:10;
+}
+
+.composer-inner{
+  max-width:790px;
+  margin:auto;
+}
+
+.composer{
+  border:1px solid var(--border);
+  background:var(--surface);
+  border-radius:23px;
+  padding:12px 14px;
+  box-shadow:0 4px 25px #0000000c;
+}
+
+.composer textarea{
+  width:100%;
+  min-height:50px;
+  max-height:160px;
+  resize:none;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--text);
+  font-size:14px;
+  line-height:1.6;
+  padding:5px;
+}
+
+.composer-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.composer-options{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.composer-options select{
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:9px;
+  padding:8px;
+  font-size:11px;
+  max-width:105px;
+}
+
+.attach-btn{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:19px;
+}
+
+.chat-send{
+  width:39px;
+  height:39px;
+  border:0;
+  border-radius:13px;
+  background:var(--gold);
+  color:#171717;
+  font-size:19px;
+  font-weight:bold;
+}
+
+.composer-note{
+  text-align:center;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:10px;
+}
+
+.mobile-sidebar-btn{
+  display:none;
+}
+
+@media(max-width:800px){
+  .chat-sidebar{
+    display:none;
+    position:fixed;
+    left:0;
+    top:68px;
+    bottom:0;
+    z-index:50;
+    width:275px;
+    box-shadow:8px 0 30px #0002;
+  }
+
+  .chat-sidebar.open{
+    display:flex;
+  }
+
+  .mobile-sidebar-btn{
+    display:inline-block;
+  }
+
+  .chat-main{
+    min-height:calc(100vh - 68px);
+  }
+
+  .composer-wrap{
+    left:0;
+    padding:12px 10px;
+  }
+
+  .chat-area{
+    padding:15px 13px 155px;
+  }
+
+  .chat-welcome{
+    padding-top:75px;
+  }
+
+  .chat-welcome h1{
+    font-size:25px;
+  }
+
+  .chat-suggestions{
+    grid-template-columns:1fr;
+  }
+
+  .chat-topbar{
+    padding:0 13px;
+  }
+}
+</style>
+</head>
+<body>
+
+<style>
+html,body{width:100%;height:100%;margin:0}
+body{overflow:hidden}
+.chat-app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.chat-sidebar{height:100%;min-height:0;overflow-y:auto;flex-shrink:0}
+.sidebar-history{min-height:60px;flex:1;overflow-y:auto}
+.chat-main{height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.chat-topbar{flex-shrink:0;gap:10px;min-height:62px}
+.chat-model{min-width:0;white-space:normal;text-align:center}
+.chat-area{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:24px 24px 28px;max-width:900px}
+.chat-welcome{padding:clamp(24px,8vh,95px) 0 20px}
+.composer-wrap{position:relative;left:auto;right:auto;bottom:auto;flex-shrink:0;padding:8px 18px max(10px,env(safe-area-inset-bottom));background:var(--bg)}
+.composer{border-radius:20px;padding:12px 14px}
+.composer textarea{display:block;font-size:16px;min-height:46px;max-height:140px}
+.composer-bottom{gap:8px}
+.composer-options{min-width:0;gap:6px}
+.composer-options select{max-width:110px;font-size:12px}
+.chat-send{flex-shrink:0}
+.chat-send:disabled{opacity:.55;cursor:wait}
+.message-row{gap:12px}
+.message-content{font-size:15px;line-height:1.65}
+.message-avatar,.chat-welcome-icon{overflow:hidden;flex-shrink:0}
+.message-avatar img,.chat-welcome-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-welcome-icon{width:68px;height:68px;border-radius:20px;margin:0 auto 18px;display:grid;place-items:center;background:var(--gold-light)}
+.history-item,.sidebar-link{overflow-wrap:anywhere}
+.sidebar-history .sidebar-link{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#avatarOverlay{position:fixed;inset:0;z-index:100;background:#0009;display:none;align-items:center;justify-content:center;padding:16px}
+#avatarOverlay.show{display:flex}
+.avatar-dialog{width:min(100%,390px);max-height:90vh;overflow:auto;background:var(--surface);color:var(--text);padding:20px;border:1px solid var(--border);border-radius:20px;box-shadow:0 12px 45px #0004}
+.avatar-dialog h2{font-size:20px;margin-bottom:8px}
+.avatar-dialog p{font-size:13px;color:var(--muted);line-height:1.5}
+#cropCanvas{display:block;width:min(100%,280px);aspect-ratio:1;margin:15px auto;border-radius:50%;background:var(--bg);touch-action:none;cursor:grab;border:2px solid var(--gold)}
+#cropZoom{width:100%;accent-color:var(--gold);margin:10px 0}
+.avatar-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.avatar-actions button,.avatar-pick{border:1px solid var(--border);border-radius:10px;padding:10px 13px;background:var(--surface);color:var(--text)}
+.avatar-actions .primary{background:var(--gold);color:#171717;border:0;font-weight:bold}
+.avatar-pick{display:block;width:100%;margin-top:10px}
+@media(max-width:800px){
+ .chat-sidebar{position:fixed;top:0;bottom:0;left:0;height:100vh;height:100dvh;width:min(285px,85vw);z-index:60;display:none}
+ .chat-sidebar.open{display:flex}
+ .chat-main{width:100%}
+ .chat-topbar{padding:8px 12px;min-height:58px}
+ .chat-model{font-size:13px}
+ .chat-area{padding:15px 14px 20px}
+ .chat-welcome{padding:24px 0 12px}
+ .chat-welcome h1{font-size:25px}
+ .chat-suggestions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px auto}
+ .suggestion{padding:11px;min-width:0}
+ .composer-wrap{padding:6px 10px max(8px,env(safe-area-inset-bottom))}
+ .composer{padding:9px 10px}
+ .composer-note{font-size:10px;margin-top:5px}
+ .message-row{gap:8px}
+ .message-content{font-size:14px}
+}
+@media(max-width:360px){.chat-suggestions{grid-template-columns:1fr}.composer-options select{max-width:90px}.chat-model{font-size:12px}}
+</style>
+
+<div class="chat-app">
+
+  <aside class="chat-sidebar" id="chatSidebar">
+
+    <div class="sidebar-top">
+      <strong>WEBSHIA AI</strong>
+      <button class="sidebar-action" type="button" aria-label="Close menu" onclick="toggleSidebar()">×</button>
+      
+    </div>
+
+    <button class="sidebar-new" onclick="newChat()">
+      ＋ New Chat
+    </button>
+
+    <input
+      class="sidebar-search"
+      id="historySearch"
+      placeholder="Search conversations..."
+      oninput="filterHistory()"
+    >
+
+    <div class="sidebar-heading">STUDY TOOLS</div>
+
+    <button class="sidebar-link" onclick="selectTool('Explain Simply')">📖 Explain Simply</button>
+    <button class="sidebar-link" onclick="selectTool('Notes Generator')">📝 Notes Generator</button>
+    <button class="sidebar-link" onclick="selectTool('Quiz Generator')">🧠 Quiz Generator</button>
+    <button class="sidebar-link" onclick="selectTool('Flashcards')">🎴 Flashcards</button>
+    <button class="sidebar-link" onclick="selectTool('Code Assistant')">💻 Code Assistant</button>
+    <button class="sidebar-link" onclick="selectTool('Study Planner')">📅 Study Planner</button>
+
+    <div class="sidebar-heading">RECENT CHATS</div>
+
+    <div class="sidebar-history" id="historyList"></div>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-link" type="button" onclick="chooseAvatar('user')">👤 Change your photo</button>
+      <button class="sidebar-link" type="button" onclick="chooseAvatar('ai')">✦ Change AI logo</button>
+      <a class="sidebar-link" href="index.html">← Back to Website</a>
+      <button class="sidebar-link" onclick="clearHistory()">🗑 Clear History</button>
+    </div>
+
+  </aside>
+
+  <main class="chat-main">
+
+    <div class="chat-topbar">
+
+      <button
+        class="sidebar-action mobile-sidebar-btn"
+        onclick="toggleSidebar()" aria-label="Open chat menu"
+      >☰</button>
+
+      <button class="chat-model">
+        ✦ WEBSHIA AI Study Mode
+      </button>
+
+      <button class="icon-btn" id="themeBtn">🌙</button>
+
+    </div>
+
+    <div class="chat-area">
+
+      <section class="chat-welcome" id="welcome">
+
+        <div class="chat-welcome-icon" id="welcomeAvatar">✦</div>
+
+        <h1>What would you like to learn?</h1>
+
+        <p>
+          Ask questions, explore concepts and improve your knowledge.
+        </p>
+
+        <div class="chat-suggestions">
+
+          <button class="suggestion" onclick="selectTool('Explain Simply')">
+            <strong>📖 Explain a topic</strong>
+            <span>Understand difficult concepts easily</span>
+          </button>
+
+          <button class="suggestion" onclick="selectTool('Notes Generator')">
+            <strong>📝 Create study notes</strong>
+            <span>Make structured revision notes</span>
+          </button>
+
+          <button class="suggestion" onclick="selectTool('Quiz Generator')">
+            <strong>🧠 Practice a quiz</strong>
+            <span>Test your understanding</span>
+          </button>
+
+          <button class="suggestion" onclick="selectTool('Code Assistant')">
+            <strong>💻 Learn programming</strong>
+            <span>Explore C, CSS and JavaScript</span>
+          </button>
+
+        </div>
+
+      </section>
+
+      <div class="conversation" id="chatMessages"></div>
+
+    </div>
+
+    <div class="composer-wrap">
+
+      <div class="composer-inner">
+
+        <div class="composer">
+
+          <textarea
+            id="userInput"
+            rows="1"
+            placeholder="Message WEBSHIA AI..."
+          ></textarea>
+
+          <div class="composer-bottom">
+
+            <div class="composer-options">
+
+              <select id="language">
+                <option value="Hinglish">Hinglish</option>
+                <option value="Hindi">Hindi</option>
+                <option value="English">English</option>
+              </select>
+
+              <select id="level">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+
+            </div>
+
+            <button class="chat-send" aria-label="Send message" onclick="sendMessage()">↑</button>
+
+          </div>
+
+        </div>
+
+        <p class="composer-note">
+          WEBSHIA AI can make mistakes. Verify important information.
+        </p>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<div id="avatarOverlay" role="dialog" aria-modal="true" aria-labelledby="avatarTitle">
+  <div class="avatar-dialog">
+    <h2 id="avatarTitle">Profile image</h2>
+    <p>Choose a photo, drag to position and adjust the zoom. The circular preview is saved on this device.</p>
+    <input id="avatarFile" class="avatar-pick" type="file" accept="image/*">
+    <canvas id="cropCanvas" width="400" height="400" aria-label="Image crop preview"></canvas>
+    <label for="cropZoom">Zoom</label>
+    <input id="cropZoom" type="range" min="1" max="4" step="0.01" value="1">
+    <p id="cropStatus" role="status"></p>
+    <div class="avatar-actions">
+      <button type="button" class="primary" id="saveAvatar">Save photo</button>
+      <button type="button" id="resetAvatar">Reset</button>
+      <button type="button" id="cancelAvatar">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+
+const input = document.getElementById("userInput");
+const messages = document.getElementById("chatMessages");
+const historyList = document.getElementById("historyList");
+const welcome = document.getElementById("welcome");
+const sidebar = document.getElementById("chatSidebar");
+const themeBtn = document.getElementById("themeBtn");
+
+// SUPABASE CONNECTION
+const AI_URL =
+  "https://padkhwdkyvasfyqtmkxg.supabase.co/functions/v1/webshia-ai";
+
+const PUBLIC_KEY = "sb_publishable_1lpox6skXTVB99qFmJVN5A_UXRLGBjw";
+
+let conversations = [];
+
+try {
+  conversations = JSON.parse(
+    localStorage.getItem("webshia-ai-history") || "[]"
+  );
+
+  if (!Array.isArray(conversations)) conversations = [];
+} catch {
+  conversations = [];
+}
+
+let currentChat = [];
+let currentTool = "";
+let activeChatId = null;
+let isGenerating = false;
+
+function saveHistory() {
+  try {
+    localStorage.setItem(
+      "webshia-ai-history",
+      JSON.stringify(conversations)
+    );
+  } catch {
+    console.warn("Chat history could not be saved.");
+  }
+
+  renderHistory();
+}
+
+function renderHistory() {
+  historyList.innerHTML = "";
+
+  if (!conversations.length) {
+    const empty = document.createElement("div");
+    empty.className = "history-item";
+    empty.textContent = "No recent chats";
+    historyList.appendChild(empty);
+    return;
+  }
+
+  conversations.slice().reverse().forEach(chat => {
+    const item = document.createElement("button");
+
+    item.className = "sidebar-link";
+    item.textContent = "💬 " + (chat.title || "New Chat");
+    item.onclick = () => openHistory(chat.id);
+
+    historyList.appendChild(item);
+  });
+}
+
+function updateWelcome() {
+  welcome.style.display = currentChat.length ? "none" : "";
+}
+
+function newChat() {
+  if (isGenerating) return;
+
+  currentChat = [];
+  currentTool = "";
+  activeChatId = null;
+
+  messages.innerHTML = "";
+  input.value = "";
+  input.style.height = "auto";
+
+  updateWelcome();
+
+  sidebar.classList.remove("open");
+  input.focus();
+}
+
+function openHistory(id) {
+  if (isGenerating) return;
+
+  const chat = conversations.find(item => item.id === id);
+
+  if (!chat) return;
+
+  activeChatId = id;
+  currentChat = Array.isArray(chat.messages)
+    ? chat.messages.slice()
+    : [];
+
+  messages.innerHTML = "";
+
+  currentChat.forEach(message => {
+    addMessage(message.role, message.text);
+  });
+
+  updateWelcome();
+  sidebar.classList.remove("open");
+}
+
+function selectTool(tool) {
+  currentTool = tool;
+
+  const prompts = {
+    "Explain Simply":
+      "Explain this topic in simple language: ",
+
+    "Notes Generator":
+      "Create detailed and organised study notes about: ",
+
+    "Quiz Generator":
+      "Create a practice quiz about: ",
+
+    "Flashcards":
+      "Create revision flashcards about: ",
+
+    "Study Planner":
+      "Help me create a study plan for: ",
+
+    "Code Assistant":
+      "Help me understand this programming concept: "
+  };
+
+  input.value = prompts[tool] || "";
+
+  sidebar.classList.remove("open");
+  input.focus();
+}
+
+function showHome() {
+  newChat();
+}
+
+function addMessage(role, text) {
+  const row = document.createElement("div");
+  row.className = "message-row";
+
+  const avatar = document.createElement("div");
+  avatar.className = "message-avatar";
+  avatar.dataset.role = role === "user" ? "user" : "ai";
+  paintAvatar(avatar, role === "user" ? "user" : "ai");
+
+  const content = document.createElement("div");
+  content.className = "message-content";
+
+  const name = document.createElement("div");
+  name.className = "message-name";
+  name.textContent = role === "user" ? "You" : "WEBSHIA AI";
+
+  const body = document.createElement("div");
+  body.textContent = text;
+  body.style.whiteSpace = "pre-wrap";
+  body.style.overflowWrap = "anywhere";
+
+  content.append(name, body);
+  row.append(avatar, content);
+
+  messages.appendChild(row);
+  row.scrollIntoView({ behavior: "smooth", block: "end" });
+
+  return row;
+}
+
+function saveCurrentConversation() {
+  if (!currentChat.length) return;
+
+  let chat = conversations.find(
+    item => item.id === activeChatId
+  );
+
+  if (!chat) {
+    chat = {
+      id: Date.now().toString(),
+      title: currentChat.find(m => m.role === "user")
+        ?.text.slice(0, 45) || "New Chat",
+      messages: []
+    };
+
+    activeChatId = chat.id;
+    conversations.push(chat);
+  }
+
+  chat.messages = currentChat.slice();
+
+  saveHistory();
+}
+
+// REAL GEMINI AI RESPONSE
+
+async function sendMessage() {
+  const question = input.value.trim();
+
+  if (!question || isGenerating) return;
+
+  const language =
+    document.getElementById("language").value;
+
+  const level =
+    document.getElementById("level").value;
+
+  const sendButton =
+    document.querySelector(".chat-send");
+
+  const history = currentChat.slice(-10).map(m => ({
+    role: m.role === "ai" ? "model" : "user",
+    text: m.text
+  }));
+
+  const tool = currentTool || "AI Chat";
+
+  isGenerating = true;
+  sendButton.disabled = true;
+
+  input.value = "";
+  input.style.height = "auto";
+
+  welcome.style.display = "none";
+
+  addMessage("user", question);
+
+  currentChat.push({
+    role: "user",
+    text: question
+  });
+
+  saveCurrentConversation();
+
+  const waiting = addMessage("ai", "Thinking...");
+
+  try {
+    const response = await fetch(AI_URL, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": PUBLIC_KEY
+      },
+
+      body: JSON.stringify({
+        question: question,
+        language: language,
+        level: level,
+        tool: tool,
+        history: history
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Server error: " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (!data.answer) {
+      throw new Error(data.error || "Empty AI response.");
+    }
+
+    waiting.remove();
+
+    addMessage("ai", data.answer);
+
+    currentChat.push({
+      role: "ai",
+      text: data.answer
+    });
+
+    saveCurrentConversation();
+
+    currentTool = "";
+
+  } catch (error) {
+    waiting.remove();
+
+    addMessage(
+      "ai",
+      "AI connection failed.\n" + error.message
+    );
+
+  } finally {
+    isGenerating = false;
+    sendButton.disabled = false;
+    if (window.matchMedia("(min-width: 801px)").matches) input.focus();
+  }
+}
+
+function clearHistory() {
+  if (isGenerating) return;
+
+  if (!confirm("Are you sure you want to clear all chat history?")) {
+    return;
+  }
+
+  conversations = [];
+  currentChat = [];
+  activeChatId = null;
+  currentTool = "";
+
+  localStorage.removeItem("webshia-ai-history");
+
+  messages.innerHTML = "";
+
+  updateWelcome();
+  renderHistory();
+}
+
+function filterHistory() {
+  const search = document.getElementById("historySearch")
+    .value.toLowerCase();
+
+  historyList.querySelectorAll("button").forEach(item => {
+    item.style.display = item.textContent.toLowerCase()
+      .includes(search) ? "flex" : "none";
+  });
+}
+
+function toggleSidebar() {
+  sidebar.classList.toggle("open");
+}
+
+function setTheme() {
+  const dark =
+    localStorage.getItem("webshia-ai-theme") === "dark";
+
+  document.body.classList.toggle("dark", dark);
+  themeBtn.textContent = dark ? "☀️" : "🌙";
+}
+
+themeBtn.addEventListener("click", () => {
+  const dark = !document.body.classList.contains("dark");
+
+  localStorage.setItem(
+    "webshia-ai-theme",
+    dark ? "dark" : "light"
+  );
+
+  setTheme();
+});
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+
+input.addEventListener("input", () => {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 160) + "px";
+});
+
+
+// Avatar images are stored locally on this browser. The site-wide AI logo
+// is webshia-ai.png (fallback: logo.png). Replace that file in the repository
+// to change the logo for every visitor.
+const avatarOverlay = document.getElementById("avatarOverlay");
+const avatarFile = document.getElementById("avatarFile");
+const cropCanvas = document.getElementById("cropCanvas");
+const cropCtx = cropCanvas.getContext("2d");
+const cropZoom = document.getElementById("cropZoom");
+const cropStatus = document.getElementById("cropStatus");
+const avatarKeys = {user:"webshia-ai-user-avatar", ai:"webshia-ai-logo-avatar"};
+let avatarTarget = "user", cropImage = null, cropX = 0, cropY = 0;
+let dragPoint = null, imageLoadId = 0, previousFocus = null;
+function readAvatar(role){
+  try{return localStorage.getItem(avatarKeys[role]) || "";}catch{return "";}
+}
+function paintAvatar(el, role){
+  el.replaceChildren();
+  const img = document.createElement("img");
+  img.alt = role === "user" ? "Your photo" : "WEBSHIA AI logo";
+  const saved = readAvatar(role);
+  const fallback = role === "user" ? "Y" : "✦";
+  let triedLogo = false;
+  img.onerror = () => {
+    if(role === "ai" && !triedLogo){
+      triedLogo = true; img.src = "logo.png"; return;
+    }
+    el.textContent = fallback;
+  };
+  if(role === "user" && !saved){el.textContent = fallback; return;}
+  img.src = saved || "webshia-ai.png";
+  el.appendChild(img);
+}
+function refreshAvatars(){
+  paintAvatar(document.getElementById("welcomeAvatar"),"ai");
+  document.querySelectorAll(".message-avatar").forEach(el =>
+    paintAvatar(el,el.dataset.role || "ai"));
+}
+function chooseAvatar(role){
+  avatarTarget = role === "ai" ? "ai" : "user";
+  previousFocus = document.activeElement;
+  cropImage = null; cropX = 0; cropY = 0; dragPoint = null; imageLoadId++;
+  avatarFile.value = ""; cropZoom.value = "1";
+  cropCtx.clearRect(0,0,400,400);
+  cropStatus.textContent = avatarTarget === "ai"
+    ? "This override is only saved on this browser. For everyone, replace webshia-ai.png in the website repository."
+    : "Select an image to start.";
+  document.getElementById("avatarTitle").textContent =
+    avatarTarget === "ai" ? "Change AI logo" : "Your profile photo";
+  document.getElementById("saveAvatar").disabled = true;
+  avatarOverlay.classList.add("show");
+  avatarFile.focus();
+}
+function closeAvatar(){
+  imageLoadId++; cropImage = null; dragPoint = null;
+  avatarOverlay.classList.remove("show");
+  if(previousFocus && previousFocus.focus) previousFocus.focus();
+}
+function drawCrop(){
+  if(!cropImage) return;
+  const n = 400, z = Number(cropZoom.value);
+  const scale = Math.max(n/cropImage.width,n/cropImage.height)*z;
+  const w = cropImage.width*scale, h = cropImage.height*scale;
+  const maxX = (w-n)/2, maxY = (h-n)/2;
+  cropX = Math.max(-maxX,Math.min(maxX,cropX));
+  cropY = Math.max(-maxY,Math.min(maxY,cropY));
+  cropCtx.clearRect(0,0,n,n);
+  cropCtx.drawImage(cropImage,(n-w)/2+cropX,(n-h)/2+cropY,w,h);
+}
+avatarFile.addEventListener("change",() => {
+  const file = avatarFile.files[0];
+  if(!file) return;
+  if(!file.type.startsWith("image/")){cropStatus.textContent="Please select an image.";return;}
+  const id = ++imageLoadId, url = URL.createObjectURL(file), img = new Image();
+  cropImage = null; document.getElementById("saveAvatar").disabled = true;
+  img.onload = () => {
+    URL.revokeObjectURL(url); if(id !== imageLoadId) return;
+    cropImage = img; cropX=0; cropY=0; cropZoom.value="1";
+    drawCrop(); cropStatus.textContent="Drag the image or adjust zoom.";
+    document.getElementById("saveAvatar").disabled=false;
+  };
+  img.onerror = () => {URL.revokeObjectURL(url); if(id===imageLoadId) cropStatus.textContent="Could not open this image. Try JPG or PNG.";};
+  img.src=url;
+});
+cropZoom.addEventListener("input",drawCrop);
+cropCanvas.addEventListener("pointerdown",e=>{
+  if(!cropImage)return;
+  dragPoint={x:e.clientX,y:e.clientY};
+  cropCanvas.setPointerCapture(e.pointerId);
+});
+cropCanvas.addEventListener("pointermove",e=>{
+  if(!dragPoint)return;
+  const factor=400/cropCanvas.getBoundingClientRect().width;
+  cropX+=(e.clientX-dragPoint.x)*factor; cropY+=(e.clientY-dragPoint.y)*factor;
+  dragPoint={x:e.clientX,y:e.clientY}; drawCrop();
+});
+cropCanvas.addEventListener("pointerup",()=>dragPoint=null);
+cropCanvas.addEventListener("pointercancel",()=>dragPoint=null);
+document.getElementById("saveAvatar").addEventListener("click",()=>{
+  if(!cropImage)return;
+  try{
+    localStorage.setItem(avatarKeys[avatarTarget],cropCanvas.toDataURL("image/jpeg",0.88));
+    refreshAvatars(); closeAvatar();
+  }catch{cropStatus.textContent="Could not save. Browser storage may be full.";}
+});
+document.getElementById("resetAvatar").addEventListener("click",()=>{
+  try{localStorage.removeItem(avatarKeys[avatarTarget]);refreshAvatars();closeAvatar();}
+  catch{cropStatus.textContent="Could not access browser storage.";}
+});
+document.getElementById("cancelAvatar").addEventListener("click",closeAvatar);
+avatarOverlay.addEventListener("click",e=>{if(e.target===avatarOverlay)closeAvatar();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape" && avatarOverlay.classList.contains("show"))closeAvatar();});
+refreshAvatars();
+
+setTheme();
+renderHistory();
+updateWelcome();
+
+
+</script>
+</body>
+</html>
