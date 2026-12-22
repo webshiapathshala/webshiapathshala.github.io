@@ -893,6 +893,41 @@ body.dark-mode .ai-entry .ai-label{color:#e2b957}
 @media(max-width:600px){.ai-entry{padding:20px 5% 36px}.ai-entry-inner{padding:20px;gap:13px;flex-wrap:wrap}.ai-entry img{width:52px;height:52px}.ai-entry-copy{flex:1;min-width:140px}.ai-entry a{width:100%;margin:4px 0 0}.header{padding:10px 4%}.brand{font-size:17px}.student-login-link{font-size:12px;gap:5px;padding:9px 11px}.theme-toggle{width:36px;height:36px}}
 
 </style>
+<style>
+
+/* Knowledge Galaxy */
+.kg-section{max-width:1100px;margin:0 auto;padding:38px 16px 55px;font-family:Arial,Helvetica,sans-serif}
+.kg-space{position:relative;overflow:hidden;padding:28px 10px 16px;border:1px solid #c99a32;border-radius:24px;background:radial-gradient(ellipse at 50% 42%,#41305f 0%,#191a36 48%,#080e20 100%);color:#fff4d8;text-align:center;isolation:isolate}
+.kg-space::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 75% 14%,#fff,transparent),radial-gradient(2px 2px at 32% 70%,#fff,transparent),radial-gradient(1px 1px at 88% 62%,#fff,transparent);background-size:173px 157px;opacity:.75}
+.kg-heading{margin:0 0 8px;font-size:clamp(24px,5vw,38px);color:#f7cf70}
+.kg-desc{margin:0;color:#e1dff0;font-size:14px;line-height:1.5}
+.kg-system{position:relative;width:min(100%,540px);aspect-ratio:1;margin:12px auto 0}
+.kg-orbit{position:absolute;top:50%;left:50%;border:1px solid #ffffff35;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.kg-orbit.inner{width:44%;height:44%}.kg-orbit.outer{width:74%;height:74%}
+.kg-sun{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff4ad,#e9a51b 55%,#a85c0b);box-shadow:0 0 28px #e9a51b99;color:#392000;font-size:clamp(9px,2.6vw,18px);font-weight:900;z-index:2}
+.kg-planet{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:21%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:white;font-size:clamp(9px,2.3vw,15px);font-weight:700;box-shadow:inset -7px -7px 12px #0005,0 0 15px var(--glow);z-index:3;transition:filter .2s,box-shadow .2s}
+.kg-planet span{font-size:clamp(18px,4.8vw,30px);line-height:1.1}
+.kg-planet:hover,.kg-planet:focus-visible{outline:2px solid #fff4d8;outline-offset:3px;filter:brightness(1.15)}
+.kg-hint{font-size:12px;color:#e1dff0;margin:0 0 6px}
+@media(max-width:480px){.kg-section{padding:25px 8px 35px}.kg-space{padding:20px 5px 10px}.kg-planet{width:23%}}
+
+</style>
+<style>
+.kg-sun{background:#fff4d8!important;overflow:hidden;border:3px solid #f7cf70;box-shadow:0 0 12px #ffd66b,0 0 35px #d8a63599!important;z-index:4}
+.kg-sun img{width:88%;height:88%;object-fit:contain}
+.kg-space{background:radial-gradient(ellipse at 50% 45%,#493064 0%,#1b2041 40%,#080e20 85%);}
+.kg-orbit{border:1px dashed #c5b7ff55!important;box-shadow:0 0 12px #b3a4ff22}
+.kg-planet{border:1px solid #ffffff55;transition:filter .2s,box-shadow .2s;}
+.kg-planet:hover{box-shadow:0 0 25px var(--glow),inset -7px -7px 12px #0005}
+.kg-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:550px;margin:16px auto 4px}
+.kg-tool{border:1px solid #b99bff66;border-radius:16px;background:#ffffff12;color:#fff4d8;padding:14px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit}
+.kg-tool span{font-size:28px}.kg-tool small{font-size:11px;color:#e4dff7}.kg-tool:hover,.kg-tool:focus-visible{background:#ffffff24}
+.kg-panel{position:relative;max-width:550px;margin:14px auto 0;padding:18px;border:1px solid #c99a32;border-radius:16px;background:#20203c;color:#fff4d8;text-align:left}
+.kg-panel[hidden],.kg-next[hidden]{display:none!important}.kg-panel h3{margin:0 28px 8px 0;color:#f7cf70}.kg-panel p{line-height:1.5}.kg-close{position:absolute;right:12px;top:10px;border:0;background:transparent;color:white;font-size:18px;cursor:pointer}
+.kg-options{display:flex;flex-wrap:wrap;gap:7px}.kg-options button,.kg-next{border:1px solid #c9a75c;border-radius:9px;padding:9px 12px;background:#ffffff12;color:#fff4d8;cursor:pointer;font:inherit}.kg-options button[aria-pressed=true],.kg-next{background:#f2c45e;color:#211b0c}.kg-next{margin-top:12px}.kg-options button:disabled{opacity:.65;cursor:default}
+@media(prefers-reduced-motion:reduce){.kg-planet{transition:none}}
+</style>
+
 </head>
 
 <body>
@@ -1280,6 +1315,52 @@ body.dark-mode .ai-entry .ai-label{color:#e2b957}
 
 
 
+
+<!-- KNOWLEDGE GALAXY START -->
+<section class="kg-section" id="knowledge-galaxy" aria-labelledby="kg-title">
+<div class="kg-space">
+<h2 class="kg-heading" id="kg-title">🌌 Knowledge Galaxy</h2>
+<p class="kg-desc">Explore the WEBSHIA universe · Choose a planet</p>
+<div class="kg-system">
+<div class="kg-orbit inner"></div><div class="kg-orbit outer"></div>
+<a class="kg-sun" href="index.html" aria-label="WEBSHIA home"><img src="logo.png" alt="WEBSHIA logo"></a>
+<a class="kg-planet" href="class-6-science.html" style="--x:50%;--y:13%;--glow:#42baff;background:linear-gradient(135deg,#2588cf,#124780)"><span>🔬</span>Science</a>
+<a class="kg-planet" href="html.html" style="--x:82%;--y:31.5%;--glow:#a78bfa;background:linear-gradient(135deg,#8b65d4,#512990)"><span>💻</span>Coding</a>
+<a class="kg-planet" href="library.html" style="--x:82%;--y:68.5%;--glow:#e5ad42;background:linear-gradient(135deg,#b77b18,#754407)"><span>📚</span>Library</a>
+<a class="kg-planet" href="ai-mode.html" style="--x:50%;--y:87%;--glow:#ed70d4;background:linear-gradient(135deg,#b849a6,#79216e)"><span>🤖</span>AI Mode</a>
+<a class="kg-planet" href="c-programming.html" style="--x:18%;--y:68.5%;--glow:#42d6a4;background:linear-gradient(135deg,#218b70,#075943)"><span>⚙️</span>C Lang</a>
+<a class="kg-planet" href="student-dashboard.html" style="--x:18%;--y:31.5%;--glow:#ff8066;background:linear-gradient(135deg,#c35b45,#922c28)"><span>🎓</span>Dashboard</a>
+</div>
+<p class="kg-hint">Tap a planet to explore.</p>
+<div class="kg-extras">
+<button type="button" class="kg-tool" id="kg-mystery"><span>🎁</span><b>Mystery Box</b><small>Unlock a surprise question</small></button>
+<button type="button" class="kg-tool" id="kg-globe"><span>🌍</span><b>Virtual Globe</b><small>Explore world facts</small></button>
+</div>
+<div id="kg-panel" class="kg-panel" hidden aria-live="polite">
+<button type="button" id="kg-close" class="kg-close" aria-label="Close explorer">✕</button>
+<h3 id="kg-panel-title"></h3><p id="kg-panel-text"></p>
+<div id="kg-options" class="kg-options"></div>
+<button type="button" id="kg-next" class="kg-next">Next</button>
+</div>
+</div></section>
+<!-- KNOWLEDGE GALAXY END -->
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const questions=[['Which planet is known as the Red Planet?',['Mars','Venus','Jupiter'],0],['What does HTML stand for?',['HyperText Markup Language','High Text Machine Language','Home Tool Markup Language'],0],['Which gas do plants absorb during photosynthesis?',['Oxygen','Carbon dioxide','Nitrogen'],1],['What is 7 × 8?',['54','56','64'],1],['Which is the largest ocean?',['Atlantic','Indian','Pacific'],2],['Which language uses printf in its standard library?',['C','HTML','CSS'],0]];
+const facts=[['Asia','Asia is the largest continent by area.'],['Africa','The Sahara is a vast hot desert in northern Africa.'],['Europe','The Danube flows through several European countries.'],['North America','The Great Lakes lie along the US–Canada border.'],['South America','The Amazon River flows through South America.'],['Australia','The Great Barrier Reef lies off Australia’s coast.'],['Antarctica','Antarctica is the coldest continent.']];
+let mode='', qi=-1, gi=0, order=[];
+const panel=$('kg-panel'), opts=$('kg-options'), next=$('kg-next');
+function show(){panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function option(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);opts.appendChild(b);return b;}
+function question(){mode='m'; if(!order.length)order=questions.map((_,i)=>i).sort(()=>Math.random()-.5);const q=questions[order.pop()];$('kg-panel-title').textContent='🎁 Mystery Challenge';$('kg-panel-text').textContent=q[0];opts.replaceChildren();next.hidden=true;
+q[1].forEach((a,i)=>option(a,()=>{Array.from(opts.children).forEach(b=>b.disabled=true);$('kg-panel-text').textContent=(i===q[2]?'✨ Correct! ':'💡 Correct answer: ')+q[1][q[2]];next.hidden=false;next.textContent='Open another box';}));}
+function globe(){mode='g';$('kg-panel-title').textContent='🌍 Virtual Globe';$('kg-panel-text').textContent=facts[gi][0]+' — '+facts[gi][1];opts.replaceChildren();facts.forEach((f,i)=>{const b=option(f[0],()=>{gi=i;globe();});b.setAttribute('aria-pressed',String(i===gi));});next.hidden=false;next.textContent='Next continent →';}
+$('kg-mystery').onclick=()=>{question();show();};$('kg-globe').onclick=()=>{globe();show();};$('kg-close').onclick=()=>{panel.hidden=true;};next.onclick=()=>{if(mode==='m')question();else{gi=(gi+1)%facts.length;globe();}};
+})();
+</script>
+
+
   <!-- FOOTER -->
   <footer class="footer">
 
@@ -1487,6 +1568,11 @@ const bookData = {
           name: "Cell : The building block of life",
           type: "Chapter 02",
           file: "ch-2-science-class-9.html"
+        },
+          {
+          name: "Tissues in Action",
+          type: "Chapter 03",
+          file: "ch-3-science-class-9.html"
         }
         
       ]
