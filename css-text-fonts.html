@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Text & Fonts | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn CSS typography, font properties, text alignment and spacing with practical examples and a quiz.">
+<link rel="canonical" href="https://webshiapathshala.github.io/css-text-fonts.html">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f8f6ef;--card:#fff;--ink:#242424;--muted:#625d53;--gold:#c99a32;--border:#e5d7b5;--soft:#fff4d8;--code:#19202a}
+body.dark{--bg:#151515;--card:#202020;--ink:#f5f5f5;--muted:#c4c0b8;--border:#51442b;--soft:#332b1b}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,sans-serif}
+a{color:inherit}button,select,input{font:inherit}button,a{touch-action:manipulation}
+button,.btn{cursor:pointer;border:1px solid var(--border);border-radius:12px;padding:9px 15px;background:var(--card);color:var(--ink);text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--gold)}
+.bar{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none}.brand img{width:38px;height:38px;object-fit:contain}
+.tools{display:flex;gap:5px}.tools button{padding:6px 10px}
+main{max-width:1000px;margin:auto;padding:18px 14px 36px}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:12px}
+.hero{background:linear-gradient(125deg,#a87916,#e8c46b);color:#171717;padding:clamp(22px,5vw,44px);border-radius:22px}
+.tag{font-size:12px;letter-spacing:1.3px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.15;margin:10px 0}h2{line-height:1.3;margin:0 0 12px;font-size:clamp(22px,4vw,30px)}h3{margin:12px 0 6px}
+section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:clamp(16px,3vw,26px);margin-top:18px}
+p{margin:8px 0 14px}.muted{color:var(--muted)}.note{background:var(--soft);padding:14px;border-radius:12px;border-left:4px solid var(--gold)}
+pre{background:var(--code);color:#f3e7c9;padding:16px;border-radius:12px;overflow:auto;line-height:1.6;font-size:14px}code{font-family:monospace}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--soft)}
+.scroll{overflow-x:auto}.sample{padding:16px;border:1px dashed var(--border);border-radius:12px;background:var(--soft);overflow-wrap:anywhere}
+label{display:block;margin:10px 0 4px}select,input[type=range]{width:100%;accent-color:var(--gold)}select{padding:8px;border-radius:8px;background:var(--card);color:var(--ink);border:1px solid var(--border)}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.primary{background:var(--gold);color:#171717;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:20px;border-top:1px solid var(--border)}
+#feedback{font-weight:600}button:focus-visible,a:focus-visible{outline:3px solid #a87916;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="index.html"><img src="logo.png" alt="WEBSHIA logo">WEBSHIA Pathshala</a><div class="tools"><button id="smaller" aria-label="Decrease text size">A−</button><button id="larger" aria-label="Increase text size">A+</button><button id="theme" aria-label="Toggle dark mode">🌙</button></div></div></header>
+<main>
+<div class="crumb"><a href="index.html">Home</a> › <a href="css.html">CSS Course</a> › Text & Fonts</div>
+<div class="hero"><div class="tag">CSS Course · Module 04 · Beginner</div><h1>CSS Text & Fonts</h1><p>Make web pages readable and visually appealing with typography, alignment and spacing.</p></div>
+<section><h2>01. Understanding CSS typography</h2>
+<p>Typography is the art and technique of arranging text so that it is readable, clear and visually consistent. In a website, typography creates a visual hierarchy: visitors notice a heading first, then a subheading, and finally the body text.</p>
+<p>HTML gives text its meaning (for example, a heading or paragraph). CSS controls its appearance. Changing a font does not change the semantic meaning of the HTML element.</p>
+<h3>Learning objectives</h3><ul><li>Choose suitable font families and fallback fonts.</li><li>Control size, weight, style and line spacing.</li><li>Align, transform and decorate text.</li><li>Use relative units and responsive typography.</li><li>Build an accessible, consistent article design.</li></ul>
+<pre><code>&lt;h1 class="title"&gt;Welcome to WEBSHIA&lt;/h1&gt;
+&lt;p class="intro"&gt;Learn CSS step by step.&lt;/p&gt;</code></pre>
+<pre><code>.title {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+.intro {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}</code></pre>
+<p class="note">The selector chooses an element; the declarations inside the braces describe its appearance.</p></section>
+<section><h2>02. Font family and fallback fonts</h2>
+<p>The <b>font-family</b> property specifies a prioritized list of fonts. The browser tries the first available font and moves to the next when necessary. End the list with a generic family such as serif or sans-serif.</p>
+<pre><code>body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+blockquote {
+  font-family: Georgia, "Times New Roman", serif;
+}
+code {
+  font-family: Consolas, monospace;
+}</code></pre>
+<div class="scroll"><table><tr><th>Generic family</th><th>Appearance and use</th></tr><tr><td>serif</td><td>Small finishing strokes; articles and editorial headings.</td></tr><tr><td>sans-serif</td><td>Clean letterforms; interfaces and body text.</td></tr><tr><td>monospace</td><td>Usually equal character widths; code examples.</td></tr><tr><td>cursive</td><td>Handwriting-like styles; decorative accents.</td></tr><tr><td>fantasy</td><td>Decorative display fonts; use sparingly.</td></tr><tr><td>system-ui</td><td>Native interface font for the operating system.</td></tr></table></div>
+<h3>Font stacks</h3><p>Font availability differs between phones and computers. A stack makes the page usable even if the preferred font is missing. Quote multiword font names, but do not quote generic family names.</p>
+<pre><code>h1 { font-family: Georgia, serif; }
+p  { font-family: system-ui, sans-serif; }</code></pre></section>
+<section><h2>03. Font size and units</h2>
+<p>The <b>font-size</b> property controls the size of text. The actual visible letter height depends on the font. Avoid using fixed sizes for every element; let the user zoom and use relative units where appropriate.</p>
+<div class="scroll"><table><tr><th>Unit</th><th>Meaning</th><th>Example</th></tr><tr><td>px</td><td>CSS pixels, not necessarily device pixels</td><td>18px</td></tr><tr><td>rem</td><td>Relative to root font size</td><td>1.25rem</td></tr><tr><td>em</td><td>For font-size, relative to parent font size</td><td>1.2em</td></tr><tr><td>%</td><td>For font-size, percentage of parent size</td><td>120%</td></tr><tr><td>vw</td><td>1% of viewport width</td><td>4vw</td></tr></table></div>
+<p>Suppose the root font size is 16px. Then 1rem is 16px, 1.5rem is 24px, and 0.875rem is 14px. If a parent is 20px, a child with font-size: 1.2em is 24px. Nested em sizes can compound.</p>
+<pre><code>html { font-size: 100%; }
+body { font-size: 1rem; }
+h1 { font-size: 2.25rem; }
+small { font-size: 0.875rem; }</code></pre>
+<h3>Responsive font sizes with clamp()</h3><p>clamp(minimum, preferred, maximum) limits a value to a range. A preferred value combining rem and vw can scale with the viewport while respecting limits.</p>
+<pre><code>h1 {
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+}</code></pre><p class="note">Do not rely on viewport units alone for body text. Check the page at narrow widths and with browser zoom.</p></section>
+<section><h2>04. Font weight and style</h2>
+<p><b>font-weight</b> controls the thickness of characters. Common values are 400 (normal) and 700 (bold). Many fonts also provide 300 (light), 500 (medium) and 600 (semibold). The available weights depend on the font.</p>
+<pre><code>.light { font-weight: 300; }
+.normal { font-weight: 400; }
+.medium { font-weight: 500; }
+.bold { font-weight: 700; }
+.italic { font-style: italic; }</code></pre>
+<div class="sample"><div style="font-weight:300">Light text — 300</div><div style="font-weight:400">Normal text — 400</div><div style="font-weight:700">Bold text — 700</div><div style="font-style:italic">Italic text — font-style: italic</div></div>
+<p><b>font-style</b> commonly uses normal, italic or oblique. Italic and oblique are not always identical: the font may provide a distinct italic design or a slanted face. Browsers may synthesize styles when a face is missing.</p>
+<h3>Font shorthand</h3><p>The font shorthand combines several properties. It requires font-size and font-family in ordinary shorthand usage; omitted components reset to their initial values.</p>
+<pre><code>p {
+  font: italic 400 1.125rem/1.6 Georgia, serif;
+}</code></pre><p>Here italic is the style, 400 is the weight, 1.125rem is the size, 1.6 is the line height, and Georgia is the preferred family.</p></section>
+<section><h2>05. Line height and readable spacing</h2>
+<p>The <b>line-height</b> property controls the height of each line box. Tight line spacing can make paragraphs difficult to read, while excessive spacing can break the visual connection between lines.</p>
+<pre><code>.article {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.heading {
+  line-height: 1.2;
+}</code></pre>
+<div class="sample"><p style="line-height:1.1">Tight spacing: a paragraph can become difficult to read when the lines are too close together.</p><p style="line-height:1.7">Comfortable spacing: a paragraph is easier to follow when there is enough room between its lines.</p></div>
+<p>A unitless line-height is inherited as a multiplier. For a 20px font, 1.5 gives a 30px line height. A unitless value is often useful because descendants can scale it with their own font sizes.</p>
+<h3>Letter and word spacing</h3><p><b>letter-spacing</b> adjusts spacing between characters; <b>word-spacing</b> adjusts spacing between words. Small adjustments can improve short headings, but large values can reduce readability.</p>
+<pre><code>.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.spaced { word-spacing: 0.15em; }</code></pre>
+<div class="sample" style="letter-spacing:.08em">WEBSHIA PATHSHALA</div></section>
+<section><h2>06. Text alignment</h2>
+<p>The <b>text-align</b> property aligns inline content within a block container. It does not center the block itself. For centering a block, use layout properties such as margin: auto with an appropriate width.</p>
+<div class="scroll"><table><tr><th>Value</th><th>Effect</th></tr><tr><td>start</td><td>Align to the start of the writing direction.</td></tr><tr><td>end</td><td>Align to the end of the writing direction.</td></tr><tr><td>left / right</td><td>Align to the physical left or right.</td></tr><tr><td>center</td><td>Center each line.</td></tr><tr><td>justify</td><td>Distribute space to align lines to both edges, usually except the last line.</td></tr></table></div>
+<pre><code>.article { text-align: start; }
+.title { text-align: center; }
+.caption { text-align: end; }</code></pre>
+<div class="sample" style="text-align:center">Centered lesson heading</div><p class="note">For long paragraphs, start alignment is generally easier to read, especially on narrow screens.</p></section>
+<section><h2>07. Text decoration and transformation</h2>
+<p><b>text-decoration</b> adds lines to text. Common values include underline, overline, line-through and none. Use a visible focus indicator for links and buttons even when changing their decoration.</p>
+<pre><code>a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.old-price { text-decoration: line-through; }
+.label { text-transform: uppercase; }</code></pre>
+<p><b>text-transform</b> changes the displayed capitalization without editing the underlying HTML. Values include uppercase, lowercase, capitalize and none. Capitalize changes the first letter of each word; it does not automatically lowercase the remaining letters.</p>
+<div class="sample"><div style="text-transform:uppercase">css learning guide</div><div style="text-transform:lowercase">CSS LEARNING GUIDE</div><div style="text-transform:capitalize">css learning guide</div></div>
+<h3>Text shadow</h3><p>Text shadows can add subtle depth. The values below are horizontal offset, vertical offset, blur radius and color. Avoid heavy shadows that make letters hard to read.</p>
+<pre><code>h1 {
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.2);
+}</code></pre></section>
+<section><h2>08. Long text and overflow</h2>
+<p>Long words, URLs and narrow screens can cause text to overflow. Use <b>overflow-wrap: anywhere</b> when long unbroken strings should be allowed to wrap. Use ellipsis only when the full text remains available to the reader.</p>
+<pre><code>.description { overflow-wrap: anywhere; }
+.single-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}</code></pre>
+<p>Ellipsis requires a constrained width and hidden overflow. The nowrap rule prevents wrapping. The white-space property also controls how spaces and line breaks are handled.</p>
+<pre><code>.poem { white-space: pre-line; }
+.code { white-space: pre; overflow-x: auto; }</code></pre></section>
+<section><h2>09. Accessibility and typography</h2>
+<ul><li>Maintain strong contrast between text and background.</li><li>Use meaningful headings in a logical order.</li><li>Keep paragraph lines reasonably short, for example around 45–75 characters on wide screens.</li><li>Allow browser zoom and user font preferences.</li><li>Do not communicate important information using color alone.</li><li>Test Hindi and English text with suitable font fallbacks.</li></ul>
+<pre><code>.article {
+  max-width: 65ch;
+  margin-inline: auto;
+  padding: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.article h2 { line-height: 1.25; }</code></pre>
+<p>The ch unit is based on the advance width of the zero character in the current font; it is an approximate measure, not an exact character count.</p></section>
+<section><h2>10. Interactive typography lab</h2><p class="muted">Change the controls to see the text update instantly.</p>
+<label for="family">Font family</label><select id="family"><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="monospace">Monospace</option><option value="system-ui">System UI</option></select>
+<label for="size">Font size: <span id="sizeVal">20</span>px</label><input id="size" type="range" min="12" max="48" value="20">
+<label for="weight">Font weight</label><select id="weight"><option value="400">Normal (400)</option><option value="700">Bold (700)</option></select>
+<label for="align">Alignment</label><select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
+<label for="line">Line height: <span id="lineVal">1.6</span></label><input id="line" type="range" min="1" max="2.5" step=".1" value="1.6">
+<div id="preview" class="sample">Learn, Explore and Grow with WEBSHIA Pathshala. Good typography makes every lesson easier to read.</div>
+<pre id="generated"></pre></section>
+<section><h2>11. Practical project</h2><p>Style a simple article heading and paragraph.</p><pre><code>&lt;article class="lesson"&gt;
+  &lt;h2&gt;My First CSS Lesson&lt;/h2&gt;
+  &lt;p&gt;Typography improves readability.&lt;/p&gt;
+&lt;/article&gt;
+
+&lt;style&gt;
+.lesson h2 {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  color: #a87916;
+}
+.lesson p {
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+&lt;/style&gt;</code></pre></section>
+<section><h2>11B. Practice exercises</h2><h3>Exercise 1: Style a heading</h3><p>Create a centered heading with a serif font, a size of 2rem and a weight of 700. Try it yourself before checking the example.</p><details><summary>Show example solution</summary><pre><code>.heading {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+}</code></pre></details>
+<h3>Exercise 2: Readable paragraph</h3><p>Set a paragraph to 1.125rem with a line height of 1.7 and a maximum width of 65ch.</p><details><summary>Show example solution</summary><pre><code>.paragraph {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  max-width: 65ch;
+}</code></pre></details>
+<h3>Exercise 3: Responsive title</h3><p>Make a title that scales with the viewport but stays between 1.8rem and 3rem.</p><details><summary>Show example solution</summary><pre><code>.title {
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem);
+}</code></pre></details></section>
+<section><h2>11C. Common mistakes and fixes</h2><ul><li><b>Missing fallback:</b> include a generic family after the preferred font.</li><li><b>Using text-align to center a card:</b> it centers inline content, not the card itself.</li><li><b>Using font-weight: bold on every element:</b> use a clear hierarchy instead.</li><li><b>Overly tight line-height:</b> increase it and test with longer paragraphs.</li><li><b>Fixed-width text containers:</b> use responsive widths and test on mobile.</li><li><b>Confusing em and rem:</b> em in font-size uses the parent size; rem uses the root size.</li></ul></section>
+<section><h2>11D. Quick revision sheet</h2><div class="scroll"><table><tr><th>Property</th><th>Example</th></tr><tr><td>font-family</td><td>Arial, sans-serif</td></tr><tr><td>font-size</td><td>1.125rem</td></tr><tr><td>font-weight</td><td>700</td></tr><tr><td>font-style</td><td>italic</td></tr><tr><td>line-height</td><td>1.6</td></tr><tr><td>text-align</td><td>center</td></tr><tr><td>text-decoration</td><td>underline</td></tr><tr><td>text-transform</td><td>uppercase</td></tr><tr><td>letter-spacing</td><td>0.08em</td></tr><tr><td>word-spacing</td><td>0.15em</td></tr></table></div></section>
+<section><h2>12. Practice quiz</h2><form id="quiz">
+<p>1. Which property changes the typeface?</p><select required name="q1"><option value="">Select answer</option><option>font-family</option><option>text-align</option><option>margin</option></select>
+<p>2. Which value makes text bold?</p><select required name="q2"><option value="">Select answer</option><option>font-weight: 700</option><option>font-size: 700</option><option>line-height: 700</option></select>
+<p>3. Which property controls line spacing?</p><select required name="q3"><option value="">Select answer</option><option>color</option><option>line-height</option><option>border</option></select>
+<p>4. How do you center text?</p><select required name="q4"><option value="">Select answer</option><option>text-align: center</option><option>font-style: center</option><option>padding: center</option></select>
+<p><button class="primary" type="submit">Check answers</button> <button type="reset">Reset</button></p><div id="feedback" role="status"></div></form></section>
+<section><h2>13. Complete this lesson</h2><p>After reading and practising, mark this module as completed.</p><button id="complete" class="primary">Mark as completed</button><p id="status" role="status"></p></section>
+<nav><a class="btn" href="css-color-background.html">← Previous: Colors & Backgrounds</a><a class="btn" href="css.html">Course modules</a><a class="btn primary" href="css-box-model.html">Next: Box Model →</a></nav>
+</main><footer>© 2026 WEBSHIA Pathshala · Learn, Explore and Grow.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let scale=16;
+function resize(){document.body.style.fontSize=scale+'px'}
+$('smaller').onclick=()=>{scale=Math.max(14,scale-1);resize()};
+$('larger').onclick=()=>{scale=Math.min(22,scale+1);resize()};
+$('theme').onclick=()=>{document.body.classList.toggle('dark');$('theme').textContent=document.body.classList.contains('dark')?'☀️':'🌙'};
+function update(){
+const f=$('family').value,s=$('size').value,w=$('weight').value,a=$('align').value,l=$('line').value;
+Object.assign($('preview').style,{fontFamily:f,fontSize:s+'px',fontWeight:w,textAlign:a,lineHeight:l});
+$('sizeVal').textContent=s;$('lineVal').textContent=l;
+$('generated').textContent='.text {\n  font-family: '+f+';\n  font-size: '+s+'px;\n  font-weight: '+w+';\n  text-align: '+a+';\n  line-height: '+l+';\n}';
+}
+['family','size','weight','align','line'].forEach(id=>$(id).addEventListener('input',update));update();
+$('quiz').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const answers=['font-family','font-weight: 700','line-height','text-align: center'];const n=answers.filter((v,i)=>f.get('q'+(i+1))===v).length;$('feedback').textContent='Score: '+n+'/4. '+(n===4?'Excellent!':'Review the lesson and try again.')};
+$('quiz').onreset=()=>{$('feedback').textContent=''};
+const key='webshia-css-module-04';
+function status(){let done=false;try{done=localStorage.getItem(key)==='done'}catch(e){}$('status').textContent=done?'Module 04 completed.':'';$('complete').textContent=done?'Completed ✓':'Mark as completed'}
+$('complete').onclick=()=>{try{localStorage.setItem(key,'done');status()}catch(e){$('status').textContent='Progress could not be saved in this browser.'}};status();
+</script>
+</body></html>
