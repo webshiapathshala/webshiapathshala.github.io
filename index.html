@@ -954,6 +954,7 @@ html,body{width:100%;margin:0;padding:0}
 
 <body>
 
+
   <!-- HEADER -->
   <header class="header">
     <a href="/" class="brand">
@@ -1010,8 +1011,652 @@ html,body{width:100%;margin:0;padding:0}
 
       </div>
     </section>
+<!-- =====================================
+     WEBSHIA PATHSHALA ANNOUNCEMENTS
+====================================== -->
+
+<section id="wp-announcements">
+
+  <div class="wp-ann-container">
+
+    <!-- Section Heading -->
+    <div class="wp-ann-header">
+
+      <div class="wp-ann-icon">
+        📢
+      </div>
+
+      <div class="wp-ann-heading">
+
+        <span class="wp-ann-label">
+          OFFICIAL UPDATES
+        </span>
+
+        <h2>Announcements</h2>
+
+        <p>
+          Latest news, launches and updates
+          from WEBSHIA Pathshala.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Automatic Announcement Cards -->
+    <div id="wp-ann-list"></div>
+
+  </div>
+
+</section>
 
 
+<style>
+
+/* =====================================
+   ANNOUNCEMENT THEME
+===================================== */
+
+#wp-announcements {
+
+  --ann-bg: #fff9ec;
+  --ann-card: #ffffff;
+  --ann-text: #302719;
+  --ann-muted: #665b48;
+  --ann-border: #e3cb91;
+  --ann-gold: #c99a32;
+  --ann-accent: #a87916;
+  --ann-badge: #fff0c5;
+  --ann-badge-text: #805600;
+
+  padding: 40px 16px;
+  font-family: inherit;
+
+}
+
+#wp-announcements[hidden] {
+  display: none !important;
+}
+
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.wp-ann-container {
+
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px;
+
+  background: var(--ann-bg);
+  color: var(--ann-text);
+
+  border: 1px solid var(--ann-border);
+  border-radius: 24px;
+
+  box-shadow:
+    0 8px 30px rgba(0,0,0,0.06);
+
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+
+}
+
+
+/* =====================================
+   SECTION HEADER
+===================================== */
+
+.wp-ann-header {
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-bottom: 25px;
+
+}
+
+.wp-ann-icon {
+
+  display: grid;
+  place-items: center;
+
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+
+  border-radius: 18px;
+
+  background: linear-gradient(
+    135deg,
+    #f4d47d,
+    #c99a32,
+    #a87916
+  );
+
+  font-size: 29px;
+
+  box-shadow:
+    0 5px 15px rgba(201,154,50,0.25);
+
+}
+
+.wp-ann-label {
+
+  display: inline-block;
+
+  color: var(--ann-accent);
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+}
+
+.wp-ann-heading h2 {
+
+  margin: 5px 0;
+  color: var(--ann-text);
+
+  font-size: 30px;
+  font-weight: 800;
+
+}
+
+.wp-ann-heading p {
+
+  margin: 5px 0 0;
+  color: var(--ann-muted);
+
+  font-size: 15px;
+  line-height: 1.6;
+
+}
+
+
+/* =====================================
+   ANNOUNCEMENT CARDS
+===================================== */
+
+#wp-ann-list {
+
+  display: grid;
+  gap: 16px;
+
+}
+
+.wp-ann-card {
+
+  position: relative;
+
+  background: var(--ann-card);
+  color: var(--ann-text);
+
+  border: 1px solid var(--ann-border);
+  border-left: 5px solid var(--ann-gold);
+
+  border-radius: 17px;
+  padding: 22px;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.25s,
+    background 0.3s,
+    box-shadow 0.25s;
+
+}
+
+.wp-ann-card:hover {
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 20px rgba(0,0,0,0.09);
+
+}
+
+
+/* =====================================
+   SPECIAL LAUNCH CARD
+===================================== */
+
+.wp-ann-card.special {
+
+  border: 1px solid #c99a32;
+  border-left: 6px solid #c99a32;
+
+  background: linear-gradient(
+    135deg,
+    var(--ann-card),
+    var(--ann-bg)
+  );
+
+}
+
+.wp-ann-badge {
+
+  display: inline-block;
+
+  background: linear-gradient(
+    135deg,
+    #e5bd59,
+    #a87916
+  );
+
+  color: #ffffff;
+
+  padding: 7px 13px;
+
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+
+  margin-bottom: 12px;
+
+}
+
+
+/* =====================================
+   DATE AND CONTENT
+===================================== */
+
+.wp-ann-date {
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  background: var(--ann-badge);
+  color: var(--ann-badge-text);
+
+  border-radius: 20px;
+  padding: 6px 12px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+}
+
+.wp-ann-card h3 {
+
+  margin: 14px 0 9px;
+
+  color: var(--ann-text);
+
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.35;
+
+}
+
+.wp-ann-card p {
+
+  margin: 0;
+
+  color: var(--ann-muted);
+
+  font-size: 16px;
+  line-height: 1.7;
+
+}
+
+
+/* =====================================
+   EXPLORE BUTTON
+===================================== */
+
+.wp-ann-link {
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 16px;
+  padding: 10px 17px;
+
+  background: var(--ann-badge);
+  color: var(--ann-badge-text);
+
+  border-radius: 10px;
+
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+
+  transition: 0.25s;
+
+}
+
+.wp-ann-link:hover {
+
+  background: #c99a32;
+  color: #ffffff;
+
+}
+
+
+/* =====================================
+   DARK MODE
+===================================== */
+
+body.dark #wp-announcements,
+body.dark-mode #wp-announcements,
+html.dark #wp-announcements,
+html.dark-mode #wp-announcements,
+[data-theme="dark"] #wp-announcements,
+[data-mode="dark"] #wp-announcements {
+
+  --ann-bg: #202020;
+  --ann-card: #292929;
+  --ann-text: #f5f5f5;
+  --ann-muted: #d1d1d1;
+  --ann-border: #705b2d;
+  --ann-gold: #c99a32;
+  --ann-accent: #e8bb56;
+  --ann-badge: #493817;
+  --ann-badge-text: #ffdb80;
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+  #wp-announcements {
+    padding: 25px 12px;
+  }
+
+  .wp-ann-container {
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .wp-ann-header {
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .wp-ann-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 23px;
+    border-radius: 13px;
+  }
+
+  .wp-ann-heading h2 {
+    font-size: 23px;
+  }
+
+  .wp-ann-heading p {
+    font-size: 13px;
+  }
+
+  .wp-ann-card {
+    padding: 16px;
+  }
+
+  .wp-ann-card h3 {
+    font-size: 19px;
+  }
+
+  .wp-ann-card p {
+    font-size: 14px;
+  }
+
+}
+
+</style>
+
+
+<script>
+
+(function () {
+
+  /* ===================================
+     ADD YOUR ANNOUNCEMENTS HERE
+  =================================== */
+
+  const announcements = [
+
+    {
+      title: "Special Coding Tools Coming Soon",
+
+      message:
+        "This Republic Day, WEBSHIA Pathshala is bringing something special for coding enthusiasts! Get ready for exciting new coding tools designed to make learning and programming more interactive.",
+
+      start: "2026-12-27",
+
+      end: "2027-01-26",
+
+      special: true,
+
+      badge: "26 JANUARY • SPECIAL LAUNCH",
+
+      link: ""
+
+    },
+
+    {
+      title: "Republic Day Coding Tools Launch",
+
+      message:
+        "Celebrate Republic Day with WEBSHIA Pathshala! Our special coding tools are scheduled to launch on 26 January 2027. Stay tuned for the official release.",
+
+      start: "2027-01-26",
+
+      end: "2027-01-31",
+
+      special: true,
+
+      badge: "REPUBLIC DAY",
+
+      link: ""
+
+    }
+
+  ];
+
+
+  /* ===================================
+     GET CURRENT DATE
+  =================================== */
+
+  function getToday() {
+
+    const parts = new Intl.DateTimeFormat(
+      "en-CA",
+      {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }
+    ).formatToParts(new Date());
+
+    const date = {};
+
+    parts.forEach(function (part) {
+      date[part.type] = part.value;
+    });
+
+    return (
+      date.year + "-" +
+      date.month + "-" +
+      date.day
+    );
+
+  }
+
+
+  /* ===================================
+     FORMAT DATE
+  =================================== */
+
+  function formatDate(value) {
+
+    return new Date(
+      value + "T12:00:00+05:30"
+    ).toLocaleDateString(
+      "en-IN",
+      {
+        timeZone: "Asia/Kolkata",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }
+    );
+
+  }
+
+
+  /* ===================================
+     DISPLAY ANNOUNCEMENTS
+  =================================== */
+
+  function showAnnouncements() {
+
+    const today = getToday();
+
+    const section = document.getElementById(
+      "wp-announcements"
+    );
+
+    const list = document.getElementById(
+      "wp-ann-list"
+    );
+
+    if (!section || !list) return;
+
+    const active = announcements
+
+      .filter(function (item) {
+
+        return (
+          today >= item.start &&
+          today <= item.end
+        );
+
+      })
+
+      .sort(function (a, b) {
+
+        return b.start.localeCompare(a.start);
+
+      });
+
+
+    list.replaceChildren();
+
+    section.hidden = active.length === 0;
+
+
+    active.forEach(function (item) {
+
+      const card = document.createElement(
+        "article"
+      );
+
+      card.className = "wp-ann-card";
+
+      if (item.special) {
+
+        card.classList.add("special");
+
+        const badge = document.createElement(
+          "span"
+        );
+
+        badge.className = "wp-ann-badge";
+
+        badge.textContent =
+          item.badge || "SPECIAL UPDATE";
+
+        card.appendChild(badge);
+
+      }
+
+
+      const date = document.createElement(
+        "div"
+      );
+
+      date.className = "wp-ann-date";
+
+      date.textContent =
+        "📅 " + formatDate(item.start);
+
+
+      const title = document.createElement(
+        "h3"
+      );
+
+      title.textContent = item.title;
+
+
+      const message = document.createElement(
+        "p"
+      );
+
+      message.textContent = item.message;
+
+
+      card.append(
+        date,
+        title,
+        message
+      );
+
+
+      if (item.link) {
+
+        const link = document.createElement(
+          "a"
+        );
+
+        link.className = "wp-ann-link";
+
+        link.href = item.link;
+
+        link.textContent = "Explore More →";
+
+        card.appendChild(link);
+
+      }
+
+
+      list.appendChild(card);
+
+    });
+
+  }
+
+
+  /* ===================================
+     INITIALIZE
+  =================================== */
+
+  showAnnouncements();
+
+  setInterval(
+    showAnnouncements,
+    60000
+  );
+
+})();
+
+</script>
+
+<!-- END WEBSHIA ANNOUNCEMENTS -->
     <!-- SCHOOL LEARNING SECTION -->
     <section class="learning-section" id="classes">
 
@@ -2430,5 +3075,32 @@ showClasses();
 @media(max-width:600px){.ai-floating{width:58px;height:58px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom, 0px));}}
 @media(prefers-reduced-motion:reduce){.ai-floating{animation:none;}}
 </style>
+
+<!-- Layout alignment fix -->
+<style>
+html, body {
+  max-width: 100%;
+  margin: 0;
+}
+body {
+  overflow-x: clip;
+}
+#wp-announcements {
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(12px, 4%, 48px);
+}
+#wp-announcements .wp-ann-container {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+@media (max-width: 600px) {
+  #wp-announcements {
+    padding-inline: 12px;
+  }
+}
+</style>
+
 </body>
 </html>
