@@ -993,6 +993,15 @@ html,body{width:100%;margin:0;padding:0}
 }
 </style>
 
+<style id="kg-motion">
+/* Orbit the planets around the central logo; keep labels upright. */
+.kg-rotor{position:absolute;inset:0;animation:kg-orbit-turn 90s linear infinite;pointer-events:none}
+.kg-rotor .kg-planet{pointer-events:auto;animation:kg-label-turn 90s linear infinite}
+@keyframes kg-orbit-turn{to{transform:rotate(360deg)}}
+@keyframes kg-label-turn{from{rotate:0deg}to{rotate:-360deg}}
+.kg-rotor:hover,.kg-rotor:hover .kg-planet,.kg-rotor:focus-within,.kg-rotor:focus-within .kg-planet{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.kg-rotor,.kg-rotor .kg-planet{animation:none}}
+</style>
 </head>
 
 <body>
@@ -1473,7 +1482,7 @@ html.dark-mode #wp-announcements,
   const announcements = [
 
     {
-      title: "Special Coding Tools Coming Soon",
+      title: "Special Coding Tools",
 
       message:
         "This Republic Day, WEBSHIA Pathshala is bringing something special for coding enthusiasts! Get ready for exciting new coding tools designed to make learning and programming more interactive.",
@@ -1794,7 +1803,7 @@ html.dark-mode #wp-announcements,
 
             <button class="learning-card"
               onclick="openClass(9)">
-              <span class="card-label">AVAILABLE</span>
+              
               <span class="card-icon">🎓</span>
               <span class="card-title">Class 9</span>
               <span class="card-description">
@@ -1866,7 +1875,7 @@ html.dark-mode #wp-announcements,
             class="learning-card"
             style="text-decoration:none;">
 
-            <span class="card-label">AVAILABLE</span>
+            
             <span class="card-icon">🐍</span>
 
             <span class="card-title">Python Programming</span>
@@ -2050,12 +2059,14 @@ html.dark-mode #wp-announcements,
 <div class="kg-system">
 <div class="kg-orbit inner"></div><div class="kg-orbit outer"></div>
 <a class="kg-sun" href="index.html" aria-label="WEBSHIA home"><img src="logo.png" alt="WEBSHIA logo"></a>
+<div class="kg-rotor">
 <a class="kg-planet" href="class-6-science.html" style="--x:50%;--y:13%;--glow:#42baff;background:linear-gradient(135deg,#2588cf,#124780)"><span>🔬</span>Science</a>
 <a class="kg-planet" href="html.html" style="--x:82%;--y:31.5%;--glow:#a78bfa;background:linear-gradient(135deg,#8b65d4,#512990)"><span>💻</span>Coding</a>
 <a class="kg-planet" href="library.html" style="--x:82%;--y:68.5%;--glow:#e5ad42;background:linear-gradient(135deg,#b77b18,#754407)"><span>📚</span>Library</a>
 <a class="kg-planet" href="ai-mode.html" style="--x:50%;--y:87%;--glow:#ed70d4;background:linear-gradient(135deg,#b849a6,#79216e)"><span>🤖</span>AI Mode</a>
 <a class="kg-planet" href="c-programming.html" style="--x:18%;--y:68.5%;--glow:#42d6a4;background:linear-gradient(135deg,#218b70,#075943)"><span>⚙️</span>C Lang</a>
 <a class="kg-planet" href="student-dashboard.html" style="--x:18%;--y:31.5%;--glow:#ff8066;background:linear-gradient(135deg,#c35b45,#922c28)"><span>🎓</span>Dashboard</a>
+</div>
 </div>
 <p class="kg-hint">Tap a planet to explore.</p>
 <div class="kg-extras">
@@ -2510,7 +2521,7 @@ function showEmpty(message) {
 
   const title = document.createElement("strong");
 
-  title.textContent = "Learning material coming soon";
+  title.textContent = "Learning material";
 
   const paragraph = document.createElement("span");
 
@@ -3024,7 +3035,7 @@ function openProgrammingCourse(course) {
 
     paragraph.textContent =
       "The " + name +
-      " learning lessons are coming soon to WEBSHIA Pathshala.";
+      " learning lessons are not currently listed here.";
 
     message.append(heading, paragraph);
 
