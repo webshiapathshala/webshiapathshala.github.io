@@ -7,7 +7,7 @@
   <title>WEBSHIA Pathshala | Learn, Explore and Grow</title>
   <meta name="description" content="Learn NCERT Classes 6 to 12 and programming with easy lessons, books, chapter solutions and practical courses of programming languages.">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:image" content=" logo.png">
+  <meta property="og:image" content="https://webshiapathshala.github.io/logo.png">
   <link rel="icon" type="image/png" href="https://webshiapathshala.github.io/logo.png">
   <link rel="apple-touch-icon" href="https://webshiapathshala.github.io/logo.png">
 
@@ -1002,6 +1002,48 @@ html,body{width:100%;margin:0;padding:0}
 .kg-rotor:hover,.kg-rotor:hover .kg-planet,.kg-rotor:focus-within,.kg-rotor:focus-within .kg-planet{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.kg-rotor,.kg-rotor .kg-planet{animation:none}}
 </style>
+
+<style>
+/* WEBSHIA quick actions */
+.ws-actions{max-width:1100px;margin:18px auto 28px;padding:0 16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ws-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid #c99a32;background:#fff4d8;color:#33260d;box-shadow:0 3px 0 #a87916;transition:transform .18s}
+.ws-action:hover{transform:translateY(-2px)}
+.ws-action:focus-visible,.ws-order:focus-visible{outline:3px solid #e3a926;outline-offset:4px}
+.ws-action svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ws-shop{max-width:1068px;margin:30px auto;padding:28px;border-radius:24px;background:linear-gradient(135deg,#171717,#302719);color:#fff;border:1px solid #c99a32;box-shadow:0 10px 28px #0003;scroll-margin-top:100px}
+.ws-shop h2{margin:6px 0 18px;color:#fff}
+.ws-shop .ws-kicker{color:#f1c866;font-size:12px;letter-spacing:2px;font-weight:bold}
+.ws-book{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ws-book-icon{display:grid;place-items:center;width:70px;height:82px;background:linear-gradient(145deg,#ffe09a,#b7831b);border-radius:12px;font-size:36px;box-shadow:0 5px 0 #795712}
+.ws-book-info{flex:1;min-width:180px}
+.ws-book-info h3{margin:0 0 8px;color:white;font-size:23px}
+.ws-book-info p{color:#e8dfd0;line-height:1.5;margin:4px 0}
+.ws-price{font-size:30px;font-weight:800;color:#ffdb75}
+.ws-order{display:inline-block;background:#f3c44e;color:#241b09;text-decoration:none;border-radius:12px;padding:12px 18px;font-weight:800}
+@media(max-width:600px){.ws-actions{gap:9px;margin:12px auto 22px}.ws-action{padding:11px 15px;font-size:14px}.ws-shop{margin:20px 12px;padding:19px}.ws-book{gap:12px}}
+</style>
+
+<style id="ws-bottom-style">
+:root{--ws-gold:#e5b849;--ws-bar-height:72px}
+body{padding-bottom:calc(var(--ws-bar-height) + env(safe-area-inset-bottom,0px) + 12px)!important}
+.ws-bottom{position:fixed;bottom:0;left:0;right:0;z-index:9998;display:flex;justify-content:center;background:linear-gradient(180deg,#22201c,#101010);border-top:1px solid #ad873b;box-shadow:0 -5px 24px #0004;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.ws-bottom-inner{display:flex;width:100%;max-width:620px;gap:6px;align-items:stretch}
+.ws-bottom a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;border-radius:12px;text-decoration:none;color:#eee4d2;font:600 12px/1.2 system-ui,sans-serif;transition:background .2s,color .2s;box-sizing:border-box}
+.ws-bottom a:hover,.ws-bottom a[aria-current="page"]{background:#42351e;color:#ffe29a}
+.ws-bottom svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ws-bottom a:focus-visible{outline:2px solid #ffcf60;outline-offset:1px}
+#ws-ebook-store{scroll-margin-top:100px}
+.ai-floating{bottom:calc(var(--ws-bar-height) + 20px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:420px){.ws-bottom a{font-size:11px}.ws-bottom-inner{gap:2px}}
+@media(prefers-reduced-motion:reduce){.ws-bottom a{transition:none}}
+</style>
+<style>
+.ws-bottom{background:var(--header,#fff);border-color:var(--border,#e9e2d4);box-shadow:0 -4px 18px #0002}
+.ws-bottom a{color:var(--text,#252525)}
+.ws-bottom a:hover,.ws-bottom a[aria-current="page"]{background:#c99a3225;color:var(--gold-dark,#a87916)}
+body.dark-mode .ws-bottom,[data-theme="dark"] .ws-bottom{background:#202020;border-color:#65502b}
+body.dark-mode .ws-bottom a,[data-theme="dark"] .ws-bottom a{color:#fff4d8}
+</style>
 </head>
 
 <body>
@@ -1064,6 +1106,8 @@ html,body{width:100%;margin:0;padding:0}
 
       </div>
     </section>
+
+
 <!-- =====================================
      WEBSHIA PATHSHALA ANNOUNCEMENTS
 ====================================== -->
@@ -3215,6 +3259,13 @@ body > main, body > .header, body > .footer {
   .header .theme-toggle { width: 34px; height: 34px; }
 }
 </style>
+
+<nav class="ws-bottom" aria-label="Bottom navigation"><div class="ws-bottom-inner">
+<a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg><span>Home</span></a>
+<a href="student-dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Dashboard</span></a>
+<a href="books.html" id="ws-books-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zm0 0v14"/></svg><span>Books</span></a>
+</div></nav>
+
 
 </body>
 <style>
