@@ -6,7 +6,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Introduction to Python | WEBSHIA Pathshala</title>
+<title>Python Introduction for Beginners | Examples, Quiz & Practice | WEBSHIA Pathshala</title>
 <meta name="description" content="Learn Python introduction, history, features, working, interpreter and first Python program in Hindi and English.">
 
 <style>
@@ -248,6 +248,35 @@ footer span {color:var(--primary);font-weight:bold}
   .sidebar-links {grid-template-columns:1fr}
   pre {font-size:12px}
 }
+
+/* Premium learning studio */
+:root{--primary:#b77c15;--primary-dark:#865708;--surface:#fff8e8;--border:#e7d9bb}
+body.dark-mode{--primary:#efbd59;--primary-dark:#ffd989}
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{box-shadow:0 6px 24px #00000012;background:var(--header)}
+.navbar{min-height:72px}
+.logo{font-weight:850;letter-spacing:-.8px;line-height:1.2}
+.nav-links a{padding:9px 12px;border-radius:12px;font-weight:650}
+.nav-links a:hover{background:var(--surface)}
+.theme-toggle{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff3b5,#e5a83b);color:#573500;box-shadow:0 4px 0 #ad781e,0 7px 14px #0002;border:1px solid #d69e39;font-size:23px}
+.dark-mode .theme-toggle{background:linear-gradient(145deg,#49567b,#222b48);color:#fff;box-shadow:0 4px 0 #171c30}
+.hero{background:radial-gradient(ellipse at 15% 10%,#e9b94b35,transparent 50%),var(--surface);padding:36px 0}
+.hero .container{border:1px solid var(--border);border-radius:26px;background:var(--card);padding:clamp(22px,5vw,55px);box-shadow:0 9px 0 #c99a3222,0 18px 40px #00000013;position:relative;overflow:hidden}
+.hero h1{letter-spacing:-.045em}
+.btn-primary,.quiz-submit,.complete-btn{background:linear-gradient(145deg,#dba83d,#a66e0c);color:#fff;box-shadow:0 4px 0 #79500b; border:0}
+.lesson-card{border-radius:20px;box-shadow:0 5px 0 #c99a3218,0 12px 28px #0000000c}
+.lesson-number{display:inline-block;background:var(--surface);border:1px solid var(--border);padding:4px 12px;border-radius:20px}
+.deep-dive{border-top:1px solid var(--border);margin-top:25px;padding-top:12px}
+.visual-flow{display:flex;align-items:stretch;gap:12px;margin:14px 0;flex-wrap:wrap}
+.flow-node{flex:1;min-width:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:16px 8px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(150deg,var(--surface),var(--card));box-shadow:0 4px 0 #c99a3226}
+.flow-node small{color:var(--primary);font-weight:800}
+.code-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+pre.output{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.practice-reveal{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:12px;margin-top:12px}
+summary{cursor:pointer;font-weight:650}
+.sidebar{box-shadow:var(--shadow)}
+.hero-art{max-width:440px;width:100%;margin:18px auto 0;display:block}
+@media(max-width:600px){.nav-links{gap:2px}.nav-links a{padding:6px;font-size:12px}.navbar{gap:5px;flex-wrap:wrap;padding:8px 0}.logo{font-size:19px}.nav-right{gap:5px}.theme-toggle{width:40px;height:40px}.code-pair{grid-template-columns:1fr}.hero .container{width:94%}.lesson-card{padding:17px}.sidebar-links{grid-template-columns:1fr 1fr}.container{width:94%}}
 </style>
 </head>
 
@@ -265,7 +294,7 @@ footer span {color:var(--primary);font-weight:bold}
         <a href="python.html">Python Course</a>
         <a href="#lessonStart">Lesson</a>
       </nav>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode" title="Toggle light and dark mode">🌙</button>
     </div>
   </div>
 </header>
@@ -278,6 +307,7 @@ footer span {color:var(--primary);font-weight:bold}
       Python ko bilkul zero se samjho. Is lesson mein Python ka introduction,
       history, features, working aur first program seekhenge.
     </p>
+    <svg class="hero-art" viewBox="0 0 440 120" role="img" aria-label="Python code to output learning diagram" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="8" width="132" height="94" rx="16" fill="#203a59"/><text x="69" y="42" fill="#fff" font-size="15" text-anchor="middle">Python code</text><text x="69" y="68" fill="#ffd76a" font-size="13" text-anchor="middle">print("Hi")</text><path d="M140 55 H159 M153 49 L160 55 153 61 M279 55 H298 M292 49 L299 55 292 61" stroke="#b77c15" stroke-width="3" fill="none"/><rect x="164" y="8" width="110" height="94" rx="16" fill="#d49b2f"/><text x="219" y="52" fill="#241800" font-size="14" text-anchor="middle">Python</text><text x="219" y="72" fill="#241800" font-size="14" text-anchor="middle">runtime</text><rect x="303" y="8" width="134" height="94" rx="16" fill="#245f50"/><text x="370" y="42" fill="#fff" font-size="15" text-anchor="middle">Output</text><text x="370" y="70" fill="#c5ffdc" font-size="20" text-anchor="middle">Hi</text></svg>
     <div class="hero-actions">
       <a href="#lessonStart" class="btn btn-primary">Start Lesson ↓</a>
       <a href="python.html" class="btn btn-secondary">Back to Course</a>
@@ -308,6 +338,7 @@ footer span {color:var(--primary);font-weight:bold}
       <a href="#s16">16. Practice</a>
       <a href="#s17">17. MCQ Quiz</a>
       <a href="#s18">18. Mini Project</a>
+      <a href="#extra-practice">19. Practice Bank</a>
     </div>
   </aside>
 
@@ -335,7 +366,9 @@ footer span {color:var(--primary);font-weight:bold}
 
       <pre><code>print("Hello, Python!")</code></pre>
       <div class="example-output">Output: Hello, Python!</div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Source to result</h3><div class="visual-flow" role="img" aria-label="Source to result: Write instructions → Python runtime → See output"><div class="flow-node"><small>01</small><strong>Write instructions</strong></div><div class="flow-node"><small>02</small><strong>Python runtime</strong></div><div class="flow-node"><small>03</small><strong>See output</strong></div></div>
+<p>Python lets you express an idea as a sequence of instructions. A program can calculate, display information or process data. Start with small programs and observe their output.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;Welcome to WEBSHIA&quot;)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Welcome to WEBSHIA</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: What is a programming language?</summary><p><strong>Answer:</strong> A language used to express instructions for a computer.</p></details></div></section>
 
     <!-- 02 -->
     <section class="lesson-card" id="s2">
@@ -355,7 +388,9 @@ footer span {color:var(--primary);font-weight:bold}
       <div class="note">
         Python ka naam snake se inspired nahi tha. Iska naam British comedy group "Monty Python" se inspired tha.
       </div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Python timeline</h3><div class="visual-flow" role="img" aria-label="Python timeline: 1991 · Public release → 2000 · Python 2.0 → 2008 · Python 3.0"><div class="flow-node"><small>01</small><strong>1991 · Public release</strong></div><div class="flow-node"><small>02</small><strong>2000 · Python 2.0</strong></div><div class="flow-node"><small>03</small><strong>2008 · Python 3.0</strong></div></div>
+<p>Python has evolved over decades. Python 3 introduced changes that were not fully compatible with Python 2. Use Python 3 for new beginner projects and check the version used by your learning environment.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;Python 3&quot;)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Python 3</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: When was Python first publicly released?</summary><p><strong>Answer:</strong> 1991.</p></details></div></section>
 
     <!-- 03 -->
     <section class="lesson-card" id="s3">
@@ -370,7 +405,9 @@ footer span {color:var(--primary);font-weight:bold}
         <p>First public release: 1991</p>
         <p>Language: Python</p>
       </div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Creator profile</h3><div class="visual-flow" role="img" aria-label="Creator profile: Guido van Rossum → Python language → First release · 1991"><div class="flow-node"><small>01</small><strong>Guido van Rossum</strong></div><div class="flow-node"><small>02</small><strong>Python language</strong></div><div class="flow-node"><small>03</small><strong>First release · 1991</strong></div></div>
+<p>Guido van Rossum began Python as a language focused on readability. The name refers to Monty Python, a British comedy group. The language is now developed by a wider community.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;Guido van Rossum&quot;)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Guido van Rossum</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: Who created Python?</summary><p><strong>Answer:</strong> Guido van Rossum.</p></details></div></section>
 
     <!-- 04 -->
     <section class="lesson-card" id="s4">
@@ -390,7 +427,9 @@ footer span {color:var(--primary);font-weight:bold}
       <div class="note">
         <strong>Learning Tip:</strong> Sirf code yaad mat karo. Code ko samjho, khud type karo aur output observe karo.
       </div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Learning pathway</h3><div class="visual-flow" role="img" aria-label="Learning pathway: Read code → Write code → Test and improve"><div class="flow-node"><small>01</small><strong>Read code</strong></div><div class="flow-node"><small>02</small><strong>Write code</strong></div><div class="flow-node"><small>03</small><strong>Test and improve</strong></div></div>
+<p>Learning programming means learning to break problems into steps. Python&#x27;s readable syntax lets beginners focus on logic, but regular practice and debugging are still essential.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(7 * 6)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>42</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: Why is Python useful for beginners?</summary><p><strong>Answer:</strong> Its syntax is relatively readable.</p></details></div></section>
 
     <!-- 05 -->
     <section class="lesson-card" id="s5">
@@ -424,7 +463,9 @@ footer span {color:var(--primary);font-weight:bold}
           <p>Python freely available hai aur open-source hai.</p>
         </div>
       </div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Feature map</h3><div class="visual-flow" role="img" aria-label="Feature map: Readable syntax → Standard library → Cross-platform"><div class="flow-node"><small>01</small><strong>Readable syntax</strong></div><div class="flow-node"><small>02</small><strong>Standard library</strong></div><div class="flow-node"><small>03</small><strong>Cross-platform</strong></div></div>
+<p>Python supports different programming styles and provides a standard library. Indentation groups statements into blocks. Availability of external libraries and operating-system features can vary.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;Readable code&quot;)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Readable code</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: What does general-purpose mean?</summary><p><strong>Answer:</strong> It can be used for many kinds of tasks.</p></details></div></section>
 
     <!-- 06 -->
     <section class="lesson-card" id="s6">
@@ -444,7 +485,9 @@ footer span {color:var(--primary);font-weight:bold}
       <div class="note">
         Python ek versatile language hai, lekin har project ke liye automatically best choice nahi hoti.
       </div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Application map</h3><div class="visual-flow" role="img" aria-label="Application map: Web services → Data analysis → Automation"><div class="flow-node"><small>01</small><strong>Web services</strong></div><div class="flow-node"><small>02</small><strong>Data analysis</strong></div><div class="flow-node"><small>03</small><strong>Automation</strong></div></div>
+<p>A web backend can process requests; a data program can summarize measurements; an automation script can organize files. Different tasks require different libraries and design choices.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;Total:&quot;, 12 + 8)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Total: 20</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: Give one use of Python.</summary><p><strong>Answer:</strong> Automation, data analysis or web development.</p></details></div></section>
 
     <!-- 07 -->
     <section class="lesson-card" id="s7">
@@ -470,7 +513,9 @@ footer span {color:var(--primary);font-weight:bold}
           <p>Files aur repetitive computer tasks.</p>
         </div>
       </div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Real-world workflow</h3><div class="visual-flow" role="img" aria-label="Real-world workflow: Collect data → Process data → Generate report"><div class="flow-node"><small>01</small><strong>Collect data</strong></div><div class="flow-node"><small>02</small><strong>Process data</strong></div><div class="flow-node"><small>03</small><strong>Generate report</strong></div></div>
+<p>Imagine a school collecting quiz scores. A program can calculate totals and prepare a report. In real projects, validate inputs and protect students&#x27; personal information.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;Students:&quot;, 32)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Students: 32</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: How can Python help with reports?</summary><p><strong>Answer:</strong> It can process data and generate summaries.</p></details></div></section>
 
     <!-- 08 -->
     <section class="lesson-card" id="s8">
@@ -491,7 +536,9 @@ Output</code></pre>
       <div class="note">
         Different Python implementations internally code ko different ways mein process kar sakte hain. CPython mein bytecode aur Python Virtual Machine ka role hota hai.
       </div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Execution pipeline</h3><div class="visual-flow" role="img" aria-label="Execution pipeline: Source code → Python runtime → Output"><div class="flow-node"><small>01</small><strong>Source code</strong></div><div class="flow-node"><small>02</small><strong>Python runtime</strong></div><div class="flow-node"><small>03</small><strong>Output</strong></div></div>
+<p>The source file contains instructions. In CPython, the code is parsed and compiled into bytecode before execution. Syntax errors may prevent execution; runtime errors can occur while instructions run.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(5 + 3)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>8</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: What does a runtime do?</summary><p><strong>Answer:</strong> It provides the environment that executes a program.</p></details></div></section>
 
     <!-- 09 -->
     <section class="lesson-card" id="s9">
@@ -508,7 +555,9 @@ Output</code></pre>
       <div class="note">
         Note: Python execution ko sirf "har line ko directly machine code mein convert karna" samajhna sahi nahi hai. CPython mein compilation to bytecode bhi hoti hai.
       </div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Interpreter workflow</h3><div class="visual-flow" role="img" aria-label="Interpreter workflow: Read source → Process instructions → Execute"><div class="flow-node"><small>01</small><strong>Read source</strong></div><div class="flow-node"><small>02</small><strong>Process instructions</strong></div><div class="flow-node"><small>03</small><strong>Execute</strong></div></div>
+<p>The Python implementation manages parsing and execution. CPython compiles to bytecode, while other implementations may use different strategies. An interpreter is not simply a text editor.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;Interpreter demo&quot;)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Interpreter demo</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: What is an interpreter?</summary><p><strong>Answer:</strong> Software that processes and executes program instructions.</p></details></div></section>
 
     <!-- 10 -->
     <section class="lesson-card" id="s10">
@@ -536,7 +585,9 @@ Result</code></pre>
       <div class="note">
         Bytecode aur PVM ko abhi basic level par samajhna enough hai. Inki advanced details baad mein seekh sakte ho.
       </div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · CPython execution</h3><div class="visual-flow" role="img" aria-label="CPython execution: Source → Bytecode → Virtual machine"><div class="flow-node"><small>01</small><strong>Source</strong></div><div class="flow-node"><small>02</small><strong>Bytecode</strong></div><div class="flow-node"><small>03</small><strong>Virtual machine</strong></div></div>
+<p>Bytecode is an intermediate representation, not ordinary Python source. CPython&#x27;s virtual machine executes bytecode instructions. The exact bytecode can change between Python versions.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(4 * 5)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>20</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: What does PVM stand for?</summary><p><strong>Answer:</strong> Python Virtual Machine.</p></details></div></section>
 
     <!-- 11 -->
     <section class="lesson-card" id="s11">
@@ -560,7 +611,9 @@ Result</code></pre>
         <strong>Try It:</strong> Text ko "I am learning Python" se replace karo aur output dekho.
       </div>
       <a href="python.html" class="btn btn-primary">Open Python Practice Lab</a>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · First program</h3><div class="visual-flow" role="img" aria-label="First program: Type print() → Run program → Read output"><div class="flow-node"><small>01</small><strong>Type print()</strong></div><div class="flow-node"><small>02</small><strong>Run program</strong></div><div class="flow-node"><small>03</small><strong>Read output</strong></div></div>
+<p>Save a Python program with a .py extension. Run it using a Python 3 environment. Text inside matching quotation marks is a string; print displays it without those quotes.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;Hello, Python!&quot;)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Hello, Python!</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: What is the output of print(&quot;Hi&quot;)?</summary><p><strong>Answer:</strong> Hi</p></details></div></section>
 
     <!-- 12 -->
     <section class="lesson-card" id="s12">
@@ -581,7 +634,9 @@ print("Score:", 95)</code></pre>
       <div class="example-output">Output:<br>My age is 16<br>Score: 95</div>
 
       <p>print() multiple values ko comma se separate karke display kar sakta hai.</p>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Output anatomy</h3><div class="visual-flow" role="img" aria-label="Output anatomy: Function name → Argument → Displayed output"><div class="flow-node"><small>01</small><strong>Function name</strong></div><div class="flow-node"><small>02</small><strong>Argument</strong></div><div class="flow-node"><small>03</small><strong>Displayed output</strong></div></div>
+<p>The print function accepts multiple values and normally inserts a space between them. It ends with a newline by default. You can explore sep and end after mastering basic output.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;Score:&quot;, 95)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Score: 95</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: What separates multiple print arguments?</summary><p><strong>Answer:</strong> A comma.</p></details></div></section>
 
     <!-- 13 -->
     <section class="lesson-card" id="s13">
@@ -609,7 +664,9 @@ print(10 + 20)</code></pre>
       <pre><code>print("Total:", 10 + 20)
 print("My marks:", 95)</code></pre>
       <div class="example-output">Output:<br>Total: 30<br>My marks: 95</div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Data types</h3><div class="visual-flow" role="img" aria-label="Data types: String · &quot;100&quot; → Integer · 100 → Float · 25.5"><div class="flow-node"><small>01</small><strong>String · &quot;100&quot;</strong></div><div class="flow-node"><small>02</small><strong>Integer · 100</strong></div><div class="flow-node"><small>03</small><strong>Float · 25.5</strong></div></div>
+<p>Quotation marks create text values. Integers represent whole numbers and floats represent approximate decimal values. Adding two strings joins them, whereas adding two numbers performs arithmetic.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;Total:&quot;, 10 + 20)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Total: 30</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: Is &quot;100&quot; a number or a string?</summary><p><strong>Answer:</strong> A string.</p></details></div></section>
 
     <!-- 14 -->
     <section class="lesson-card" id="s14">
@@ -631,7 +688,10 @@ print("Class: 11")</code></pre>
       <div class="note">
         Python mein single-line comment ke liye <span class="inline-code">#</span> use hota hai.
       </div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Comment anatomy</h3><div class="visual-flow" role="img" aria-label="Comment anatomy: # comment → Python statement → Program output"><div class="flow-node"><small>01</small><strong># comment</strong></div><div class="flow-node"><small>02</small><strong>Python statement</strong></div><div class="flow-node"><small>03</small><strong>Program output</strong></div></div>
+<p>Comments explain intent and help readers understand code. Outside a string, # begins a comment that continues to the end of the line. Avoid comments that merely repeat obvious code.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code># Display a greeting
+print(&quot;Hello&quot;)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Hello</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: Which symbol starts a comment?</summary><p><strong>Answer:</strong> #</p></details></div></section>
 
     <!-- 15 -->
     <section class="lesson-card" id="s15">
@@ -670,7 +730,9 @@ print("Hello")</code></pre>
       <div class="note">
         <strong>Tip:</strong> Error message ko dhyan se read karo. Ye aksar batata hai ki problem kis line par hai.
       </div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Debugging cycle</h3><div class="visual-flow" role="img" aria-label="Debugging cycle: Read error → Find cause → Fix and rerun"><div class="flow-node"><small>01</small><strong>Read error</strong></div><div class="flow-node"><small>02</small><strong>Find cause</strong></div><div class="flow-node"><small>03</small><strong>Fix and rerun</strong></div></div>
+<p>Check the exact error message and line number. A missing quote or bracket can cause a SyntaxError. A misspelled function name may cause a NameError. Fix one issue at a time.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;Correct spelling&quot;)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>Correct spelling</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: Why does PRINT fail?</summary><p><strong>Answer:</strong> Python names are case-sensitive; use print.</p></details></div></section>
 
     <!-- 16 -->
     <section class="lesson-card" id="s16">
@@ -690,7 +752,9 @@ print("Hello")</code></pre>
         <strong>Practice Rule:</strong> Har question ko khud type karo. Copy-paste karne ke bajay code ko samajhne ki koshish karo.
       </div>
       <a href="python.html" class="btn btn-primary">Practice in Python Lab</a>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Practice cycle</h3><div class="visual-flow" role="img" aria-label="Practice cycle: Predict → Write → Verify"><div class="flow-node"><small>01</small><strong>Predict</strong></div><div class="flow-node"><small>02</small><strong>Write</strong></div><div class="flow-node"><small>03</small><strong>Verify</strong></div></div>
+<p>Try predicting the output before running each program. Change one value at a time and compare the result. Practice both text and arithmetic so that you can recognize the difference.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(25 + 15)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>40</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: Write code to display 12 + 8.</summary><p><strong>Answer:</strong> print(12 + 8)</p></details></div></section>
 
     <!-- 17 -->
     <section class="lesson-card" id="s17">
@@ -768,7 +832,9 @@ print("Hello")</code></pre>
       </form>
 
       <div id="quizResult" aria-live="polite"></div>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Quiz strategy</h3><div class="visual-flow" role="img" aria-label="Quiz strategy: Read question → Trace code → Check answer"><div class="flow-node"><small>01</small><strong>Read question</strong></div><div class="flow-node"><small>02</small><strong>Trace code</strong></div><div class="flow-node"><small>03</small><strong>Check answer</strong></div></div>
+<p>Read quotation marks carefully in output questions. Determine whether values are strings or numbers before evaluating an expression. If unsure, revisit the example and try a similar program.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;3&quot; + &quot;4&quot;)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>34</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: What does print(2 + 3) display?</summary><p><strong>Answer:</strong> 5</p></details></div></section>
 
 <!-- 18 -->
     <section class="lesson-card" id="s18">
@@ -809,8 +875,14 @@ print("Thank you!")</code></pre>
       </ul>
 
       <a href="python.html" class="btn btn-primary">Open Python Practice Lab</a>
-    </section>
+    <div class="deep-dive"><h3>Visual guide · Project blueprint</h3><div class="visual-flow" role="img" aria-label="Project blueprint: Plan output → Write statements → Test result"><div class="flow-node"><small>01</small><strong>Plan output</strong></div><div class="flow-node"><small>02</small><strong>Write statements</strong></div><div class="flow-node"><small>03</small><strong>Test result</strong></div></div>
+<p>Build a simple introduction with a title, class, favourite subject and learning goal. Run the program and compare the output with your plan. Improve readability by adding a heading and a blank line.</p><h3>Worked example</h3><div class="code-pair"><div><div class="code-label">PYTHON CODE</div><pre><code>print(&quot;My learning goal&quot;)
+print(&quot;Learn Python&quot;)</code></pre></div><div><div class="code-label">EXPECTED OUTPUT</div><pre class="output"><code>My learning goal
+Learn Python</code></pre></div></div>
+<details class="practice-reveal"><summary>Practice question: How can you display two lines?</summary><p><strong>Answer:</strong> Use two print() statements.</p></details></div></section>
 
+<section class="lesson-card" id="extra-practice"><div class="lesson-number">PRACTICE BANK</div><h2>30 additional practice questions</h2><p>Try each question first, then open the answer to check your work.</p><details class="practice-reveal"><summary>1. What is the output of print(8 + 4)?</summary><pre class="output"><code>12</code></pre></details><details class="practice-reveal"><summary>2. What is the output of print(&quot;8 + 4&quot;)?</summary><pre class="output"><code>8 + 4</code></pre></details><details class="practice-reveal"><summary>3. Write a statement to print your name.</summary><pre class="output"><code>print(&quot;Your Name&quot;)</code></pre></details><details class="practice-reveal"><summary>4. What is the output of print(9 * 3)?</summary><pre class="output"><code>27</code></pre></details><details class="practice-reveal"><summary>5. What is the output of print(&quot;Py&quot; + &quot;thon&quot;)?</summary><pre class="output"><code>Python</code></pre></details><details class="practice-reveal"><summary>6. Write a single-line comment.</summary><pre class="output"><code># My first program</code></pre></details><details class="practice-reveal"><summary>7. What is the output of print(20 - 7)?</summary><pre class="output"><code>13</code></pre></details><details class="practice-reveal"><summary>8. What is the output of print(10 / 2)?</summary><pre class="output"><code>5.0</code></pre></details><details class="practice-reveal"><summary>9. Which quotes can enclose a string?</summary><pre class="output"><code>Matching single or double quotes.</code></pre></details><details class="practice-reveal"><summary>10. What is the output of print(&quot;A&quot;, &quot;B&quot;)?</summary><pre class="output"><code>A B</code></pre></details><details class="practice-reveal"><summary>11. What is the output of print(2 ** 3)?</summary><pre class="output"><code>8</code></pre></details><details class="practice-reveal"><summary>12. What is the output of print(11 % 3)?</summary><pre class="output"><code>2</code></pre></details><details class="practice-reveal"><summary>13. Correct: PRINT(&quot;Hi&quot;)</summary><pre class="output"><code>print(&quot;Hi&quot;)</code></pre></details><details class="practice-reveal"><summary>14. Correct: print(&quot;Hi&quot;</summary><pre class="output"><code>print(&quot;Hi&quot;)</code></pre></details><details class="practice-reveal"><summary>15. What is the output of print(&quot;100&quot;)?</summary><pre class="output"><code>100 (text)</code></pre></details><details class="practice-reveal"><summary>16. What is the output of print(&quot;Hi&quot; * 3)?</summary><pre class="output"><code>HiHiHi</code></pre></details><details class="practice-reveal"><summary>17. Write code to display two lines.</summary><pre class="output"><code>print(&quot;First&quot;)
+print(&quot;Second&quot;)</code></pre></details><details class="practice-reveal"><summary>18. What is the output of print(3 + 4 * 2)?</summary><pre class="output"><code>11</code></pre></details><details class="practice-reveal"><summary>19. What is the output of print(7 // 2)?</summary><pre class="output"><code>3</code></pre></details><details class="practice-reveal"><summary>20. What is the output of print(&quot;Score:&quot;, 90)?</summary><pre class="output"><code>Score: 90</code></pre></details><details class="practice-reveal"><summary>21. What is the file extension for Python source?</summary><pre class="output"><code>.py</code></pre></details><details class="practice-reveal"><summary>22. Who created Python?</summary><pre class="output"><code>Guido van Rossum</code></pre></details><details class="practice-reveal"><summary>23. When was Python first publicly released?</summary><pre class="output"><code>1991</code></pre></details><details class="practice-reveal"><summary>24. What does PVM mean?</summary><pre class="output"><code>Python Virtual Machine</code></pre></details><details class="practice-reveal"><summary>25. What is the output of print(1.5 + 2.5)?</summary><pre class="output"><code>4.0</code></pre></details><details class="practice-reveal"><summary>26. What is the output of print(&quot;2&quot; + &quot;5&quot;)?</summary><pre class="output"><code>25</code></pre></details><details class="practice-reveal"><summary>27. What is the output of print(2 + 5)?</summary><pre class="output"><code>7</code></pre></details><details class="practice-reveal"><summary>28. Why does print(Hello) usually fail?</summary><pre class="output"><code>Hello is treated as a name; quote it to print text.</code></pre></details><details class="practice-reveal"><summary>29. What does # do outside a string?</summary><pre class="output"><code>Starts a comment to the end of the line.</code></pre></details><details class="practice-reveal"><summary>30. Write code to print the result of 25 + 15.</summary><pre class="output"><code>print(25 + 15)</code></pre></details></section>
     <!-- COMPLETION -->
     <div class="completion-box">
       <h2>🎉 Topic 01 Completed?</h2>
