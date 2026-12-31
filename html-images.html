@@ -6,13 +6,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>HTML Image Tag (&lt;img&gt;) Complete Guide with Examples &amp; Quiz | WEBSHIA Pathshala</title>
-<meta name="description" content="Learn how to add images in HTML using the &lt;img&gt; tag. Step-by-step guide with src, alt, width, height attributes, copy-paste code examples, and practice MCQs.">
+  <title>HTML Images &amp; Multimedia: img, Audio, Video &amp; Quiz | WEBSHIA Pathshala</title>
+<meta name="description" content="Learn HTML images and multimedia with illustrated examples of img, src, alt, responsive picture, audio, video, iframe, accessibility, practice MCQs and a mini project.">
 
 
   <link rel="icon" type="image/png" href="logo.png">
     <meta name="theme-color" content="#ffffff">
-  <meta property="og:image" content=" logo.png">
+  <meta property="og:image" content="https://webshiapathshala.github.io/logo.png">
   <link rel="icon" type="image/png" href="https://webshiapathshala.github.io/logo.png">
   <link rel="apple-touch-icon" href="https://webshiapathshala.github.io/logo.png">
 
@@ -40,7 +40,7 @@
   </script>
 
   <!-- Google Analytics 4 -->
-  <script async src="https://googletagmanager.com"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H2CFPZ8Q5G"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -398,37 +398,58 @@
         padding: 17px;
       }
     }
-  </style>
+  
+    .extended {margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
+    .lesson-visual {margin:16px 0;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+    .lesson-visual svg {display:block;width:100%;height:auto}
+    .lesson-visual figcaption {font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+    .dark-mode .lesson-section h2,.dark-mode .sidebar h3 {color:#e7bb60}
+    .code-heading button {border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);padding:4px 10px;cursor:pointer}
+    @media(max-width:600px){.navbar{padding:8px 3%;gap:5px}.logo{font-size:14px;gap:5px}.logo img{width:30px;height:30px}.nav-actions{gap:4px}.nav-btn{padding:6px;font-size:11px}.progress-track{top:48px}}
+    </style>
+<style>
+.lesson-nav.navbar {position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(4%,calc((100% - 1150px)/2));background:var(--header);border:0;box-shadow:0 3px 16px rgba(0,0,0,.10)}
+.lesson-nav .brand-link {display:flex;align-items:center;gap:10px;flex-shrink:0;color:var(--text);text-decoration:none}
+.lesson-nav .brand-link img {width:44px;height:44px;object-fit:contain}
+.brand-text {display:flex;flex-direction:column;line-height:1.12}
+.brand-text strong {font-size:19px;letter-spacing:.065em;color:var(--text)}
+.brand-text small {font-size:12px;letter-spacing:.09em;color:var(--primary-dark)}
+.lesson-nav .nav-actions {display:flex;align-items:center;gap:9px}
+.lesson-nav .course-link,.lesson-nav .theme-switch,.contents-menu summary {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 13px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font:600 13px/1.3 Arial,sans-serif;cursor:pointer;text-decoration:none}
+.lesson-nav .course-link {background:#a87916;color:#fff;border-color:#a87916}
+.lesson-nav .theme-switch {white-space:nowrap}
+.contents-menu {position:relative}
+.contents-menu summary {list-style:none}
+.contents-menu summary::-webkit-details-marker {display:none}
+.contents-menu[open] summary {border-color:var(--primary)}
+.contents-panel {position:absolute;right:0;top:calc(100% + 10px);width:min(320px,85vw);max-height:min(65vh,520px);overflow:auto;background:var(--header);border:1px solid var(--border);border-radius:15px;padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.19);color:var(--text)}
+.contents-panel strong {display:block;padding:5px 8px 10px;color:var(--primary-dark)}
+.contents-panel a {display:block;padding:9px 10px;border-radius:8px;color:var(--text);font-size:14px}
+.contents-panel a:hover,.contents-panel a:focus-visible {background:var(--surface);color:var(--primary-dark)}
+.contents-links {border-top:1px solid var(--border);margin-top:5px;padding-top:5px}
+.lesson-nav .progress-track {position:absolute;bottom:0;left:0;top:auto;width:100%;height:3px;z-index:1}
+.lesson-nav #readingProgress {height:3px;background:linear-gradient(90deg,#a87916,#e6b94f)}
+.lesson-nav a:focus-visible,.lesson-nav button:focus-visible,.contents-menu summary:focus-visible {outline:3px solid var(--primary);outline-offset:3px}
+.dark-mode .brand-text small,.dark-mode .contents-panel strong {color:#e7bb60}
+.lesson-section,.sidebar {scroll-margin-top:85px}
+@media(max-width:800px){.container .sidebar{display:none}}
+@media(max-width:600px){.lesson-nav.navbar{padding:8px 10px;gap:5px}.lesson-nav .brand-link{gap:6px}.lesson-nav .brand-link img{width:34px;height:34px}.brand-text strong{font-size:14px}.brand-text small{font-size:10px}.lesson-nav .nav-actions{gap:5px}.lesson-nav .course-link{display:none}.lesson-nav .theme-switch,.contents-menu summary{min-height:38px;padding:6px 8px;font-size:11px}.lesson-nav .theme-switch{max-width:100px}.contents-panel{right:-70px;max-width:calc(100vw - 20px)}}
+@media(max-width:360px){.brand-text strong{font-size:12px}.lesson-nav .brand-link img{width:28px;height:28px}}
+</style>
 </head>
 
 <body>
 
   <!-- HEADER -->
 
-  <header class="navbar">
-
-    <a href="index.html" class="logo">
-      <img src="logo.png" alt="WEBSHIA Pathshala Logo">
-      <span>WEBSHIA Pathshala</span>
-    </a>
-
-    <div class="nav-actions">
-      <a href="html.html" class="nav-btn">
-        HTML Course
-      </a>
-
-      <button class="nav-btn" id="themeToggle"
-        type="button" onclick="toggleDarkMode()">
-        🌙 Dark Mode
-      </button>
-    </div>
-
-  </header>
-
-  <div class="progress-track">
-    <div id="readingProgress"></div>
-  </div>
-
+<header class="navbar lesson-nav">
+<a href="index.html" class="logo brand-link" aria-label="WEBSHIA Pathshala home"><img src="logo.png" alt="" width="44" height="44"><span class="brand-text"><strong>WEBSHIA</strong><small>Pathshala</small></span></a>
+<nav class="nav-actions" aria-label="Lesson navigation">
+<a href="html.html" class="course-link">HTML Course</a>
+<details class="contents-menu" id="contentsMenu"><summary><span aria-hidden="true">☰</span> Contents</summary>
+<div class="contents-panel"><strong>Topic 06 · Contents</strong><a href="html.html">← HTML Course</a><div class="contents-links"><a href="#s1">01. Introduction</a><a href="#s2">02. Image Tag</a><a href="#s3">03. Image Source</a><a href="#s4">04. Alt Attribute</a><a href="#s5">05. Width and Height</a><a href="#s6">06. Image Paths</a><a href="#s7">07. Image Formats</a><a href="#s8">08. Figure and Caption</a><a href="#s9">09. Image Links</a><a href="#s10">10. Responsive Images</a><a href="#s11">11. Picture Element</a><a href="#s12">12. Audio Element</a><a href="#s13">13. Video Element</a><a href="#s14">14. Video Attributes</a><a href="#s15">15. YouTube Embed</a><a href="#s16">16. Iframe</a><a href="#s17">17. Accessibility</a><a href="#s18">18. Common Mistakes</a><a href="#s19">19. Practice Questions</a><a href="#s20">20. MCQ Quiz</a><a href="#s21">21. Mini Project</a></div></div></details>
+<button class="nav-btn theme-switch" id="themeToggle" type="button" onclick="toggleDarkMode()" aria-label="Toggle color theme">🌙 Dark Mode</button>
+</nav><div class="progress-track" aria-hidden="true"><div id="readingProgress"></div></div></header>
   <!-- HERO -->
 
   <section class="hero">
@@ -521,7 +542,8 @@
           content on a webpage. CSS can be used to style it.
         </div>
 
-      </section>
+      <div class="extended"><h3>Where multimedia is used</h3><p>A school lesson can combine a labelled diagram, a spoken explanation and a demonstration video. Text should still explain the main idea when media is unavailable.</p><figure class="lesson-visual"><svg viewBox="0 0 600 180" role="img" aria-label="Multimedia combines images, audio and video"><rect width="600" height="180" rx="16" fill="#fff4d8"/><g fill="#fff" stroke="#a87916" stroke-width="2"><rect x="20" y="25" width="170" height="130" rx="12"/><rect x="215" y="25" width="170" height="130" rx="12"/><rect x="410" y="25" width="170" height="130" rx="12"/></g><g fill="#a87916"><path d="M42 103l38-43 30 31 22-24 36 36z"/><circle cx="145" cy="53" r="12"/><path d="M245 75h12v28h-12zm20-15h12v58h-12zm20 9h12v40h-12zm20-16h12v72h-12zm20 22h12v28h-12z"/><path d="M470 48l55 36-55 36z"/></g><g font-size="18" font-family="Arial" text-anchor="middle" fill="#523900"><text x="105" y="140">Image</text><text x="300" y="140">Audio</text><text x="495" y="140">Video</text></g></svg><figcaption>WEBSHIA visual guide · Where multimedia is used</figcaption></figure><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;p&gt;Watch the demonstration, then read the steps below.&lt;/p&gt;</code></pre></div></div>
+</section>
 
       <!-- SECTION 2 -->
 
@@ -574,7 +596,8 @@
           specified in the src attribute.
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: school logo</h3><p>The browser loads the image from src and uses alt as its text alternative. The img element is a void element: do not add a closing img tag.</p><figure class="lesson-visual"><svg viewBox="0 0 600 155" role="img" aria-label="An image tag with source and alternative text"><rect width="600" height="155" rx="16" fill="#fff4d8"/><rect x="18" y="20" width="564" height="48" rx="8" fill="#fff"/><g font-family="monospace" font-size="20" fill="#392900"><text x="30" y="51">&lt;img src="flower.jpg" alt="Pink flower"&gt;</text></g><g stroke="#a87916" stroke-width="2" fill="none"><path d="M130 69v25h-45v15"/><path d="M385 69v25h65v15"/></g><g font-family="Arial" font-size="17" text-anchor="middle" fill="#523900"><text x="100" y="132">src: file path</text><text x="440" y="132">alt: text alternative</text></g></svg><figcaption>WEBSHIA visual guide · Try it: school logo</figcaption></figure><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;img src=&quot;logo.png&quot; alt=&quot;WEBSHIA Pathshala logo&quot;&gt;</code></pre></div></div>
+</section>
 
       <!-- SECTION 3 -->
 
@@ -626,7 +649,9 @@
           image file or a valid image resource.
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: three source types</h3><p>Relative paths are resolved from the current page URL. A full HTTPS URL can point to a hosted image; use an image you have permission to display.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;img src=&quot;images/flower.jpg&quot; alt=&quot;Pink flower&quot;&gt;
+&lt;img src=&quot;https://example.com/images/flower.jpg&quot; alt=&quot;Pink flower&quot;&gt;</code></pre></div></div>
+</section>
 
       <!-- SECTION 4 -->
 
@@ -670,7 +695,9 @@
           decorative images, use alt="".
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: informative vs decorative</h3><p>Describe the purpose of the image in context. A decorative image should have an empty alt attribute so screen readers can skip it.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;img src=&quot;chart.png&quot; alt=&quot;Sales increased from January to March&quot;&gt;
+&lt;img src=&quot;divider.png&quot; alt=&quot;&quot;&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 5 -->
@@ -719,7 +746,8 @@
           original proportions when its width changes.
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: reserve space</h3><p>Width and height attributes help the browser reserve space before an image loads. Use dimensions matching the image aspect ratio; CSS can scale it down.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;img src=&quot;flower.jpg&quot; alt=&quot;Pink flower&quot; width=&quot;600&quot; height=&quot;400&quot; style=&quot;max-width:100%;height:auto&quot;&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 6 -->
@@ -800,7 +828,8 @@
           lowercase letters too.
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: nested lesson folder</h3><p>If the page is inside lessons/ and the image is inside images/ at the project root, go up one folder first. Paths and file names are case-sensitive on GitHub Pages.</p><figure class="lesson-visual"><svg viewBox="0 0 600 190" role="img" aria-label="Project folder with HTML file and images subfolder"><rect width="600" height="190" rx="16" fill="#fff4d8"/><g font-family="monospace" font-size="20" fill="#523900"><text x="25" y="35">my-website/</text><text x="55" y="70">├── index.html</text><text x="55" y="105">└── images/</text><text x="105" y="140">├── logo.png</text><text x="105" y="170">└── flower.jpg</text></g></svg><figcaption>WEBSHIA visual guide · Try it: nested lesson folder</figcaption></figure><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;img src=&quot;../images/logo.png&quot; alt=&quot;WEBSHIA logo&quot;&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 7 -->
@@ -869,7 +898,11 @@
           image and the needs of your website.
         </div>
 
-      </section>
+      <div class="extended"><h3>Choosing a format</h3><p>Use JPEG or WebP for photos, PNG for lossless graphics with transparency, and SVG for scalable logos. AVIF can offer efficient compression; test compatibility with your audience.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;picture&gt;
+  &lt;source srcset=&quot;photo.avif&quot; type=&quot;image/avif&quot;&gt;
+  &lt;img src=&quot;photo.jpg&quot; alt=&quot;Mountain landscape&quot;&gt;
+&lt;/picture&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 8 -->
@@ -914,7 +947,11 @@
           a visible caption.
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: labelled diagram</h3><p>A caption gives visible context; alt text should convey the image&#x27;s relevant information without needlessly repeating the caption.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;figure&gt;
+  &lt;img src=&quot;plant.png&quot; alt=&quot;Plant roots, stem and leaves labelled&quot;&gt;
+  &lt;figcaption&gt;Figure 1: Parts of a plant.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 9 -->
@@ -967,7 +1004,8 @@
 &lt;/a&gt;</code></pre>
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: linked logo</h3><p>A linked image needs an accessible name that describes the destination. Use a meaningful alt attribute rather than a filename.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;a href=&quot;index.html&quot;&gt;&lt;img src=&quot;logo.png&quot; alt=&quot;WEBSHIA home&quot; width=&quot;120&quot;&gt;&lt;/a&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 10 -->
@@ -1016,7 +1054,11 @@
           wider than its container.
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: flexible image</h3><p>The image stays within its parent container. For images that are naturally small, max-width avoids enlarging them unnecessarily.</p><figure class="lesson-visual"><svg viewBox="0 0 600 190" role="img" aria-label="Responsive image fits a desktop and mobile screen"><rect width="600" height="190" rx="16" fill="#fff4d8"/><g fill="#fff" stroke="#a87916" stroke-width="3"><rect x="25" y="20" width="330" height="125" rx="8"/><rect x="410" y="12" width="115" height="145" rx="12"/></g><g fill="#e5bd60"><rect x="40" y="36" width="300" height="90" rx="5"/><rect x="420" y="48" width="95" height="60" rx="5"/></g><g fill="#a87916"><path d="M45 120l65-65 55 55 45-40 85 50z"/><path d="M424 103l25-38 22 27 15-19 25 30z"/></g><g font-family="Arial" font-size="17" text-anchor="middle" fill="#523900"><text x="190" y="173">Desktop container</text><text x="468" y="180">Mobile</text></g></svg><figcaption>WEBSHIA visual guide · Try it: flexible image</figcaption></figure><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;style&gt;
+  .lesson-photo { max-width: 100%; height: auto; }
+&lt;/style&gt;
+&lt;img class=&quot;lesson-photo&quot; src=&quot;nature.jpg&quot; alt=&quot;Forest landscape&quot;&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 11 -->
@@ -1066,7 +1108,11 @@
           screen sizes.
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: art direction</h3><p>The first matching source is selected. Keep the img fallback and its alt text inside picture. Supply both image files in your project.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;picture&gt;
+  &lt;source media=&quot;(max-width: 600px)&quot; srcset=&quot;small.jpg&quot;&gt;
+  &lt;img src=&quot;large.jpg&quot; alt=&quot;Mountain landscape&quot;&gt;
+&lt;/picture&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 12 -->
@@ -1132,7 +1178,12 @@
           pause and adjust the audio.
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: accessible audio</h3><p>Provide a transcript near important spoken audio. Preload metadata is a hint, not a guarantee. Replace the sample filename with your own audio file.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;audio controls preload=&quot;metadata&quot;&gt;
+  &lt;source src=&quot;lesson.mp3&quot; type=&quot;audio/mpeg&quot;&gt;
+  Your browser does not support audio.
+&lt;/audio&gt;
+&lt;p&gt;&lt;a href=&quot;transcript.html&quot;&gt;Read the transcript&lt;/a&gt;&lt;/p&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 13 -->
@@ -1188,7 +1239,11 @@
           and uses a format it supports.
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: captioned video</h3><p>Provide a caption track for spoken content. The WebVTT file must exist at the given path and begin with the WEBVTT header.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;video controls width=&quot;640&quot; style=&quot;max-width:100%;height:auto&quot;&gt;
+  &lt;source src=&quot;lesson.mp4&quot; type=&quot;video/mp4&quot;&gt;
+  &lt;track src=&quot;captions-en.vtt&quot; kind=&quot;captions&quot; srclang=&quot;en&quot; label=&quot;English&quot;&gt;
+&lt;/video&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 14 -->
@@ -1277,7 +1332,10 @@
           more likely to work. Always provide controls.
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: poster and preload</h3><p>A poster appears before playback. Autoplay may be blocked, especially with sound; avoid unexpected playback and provide controls.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;video controls preload=&quot;none&quot; poster=&quot;thumbnail.jpg&quot; width=&quot;640&quot; style=&quot;max-width:100%;height:auto&quot;&gt;
+  &lt;source src=&quot;lesson.mp4&quot; type=&quot;video/mp4&quot;&gt;
+&lt;/video&gt;</code></pre></div></div>
+</section>
 
       <!-- SECTION 15 -->
 
@@ -1316,7 +1374,10 @@
           Some videos may not allow embedding.
         </div>
 
-      </section>
+      <div class="extended"><h3>Responsive YouTube embed</h3><p>Replace VIDEO_ID with the ID of a video that permits embedding. The wrapper maintains a 16:9 aspect ratio on small screens.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;div style=&quot;aspect-ratio:16/9&quot;&gt;
+  &lt;iframe src=&quot;https://www.youtube.com/embed/VIDEO_ID&quot; title=&quot;HTML lesson video&quot; style=&quot;width:100%;height:100%;border:0&quot; loading=&quot;lazy&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 16 -->
@@ -1379,7 +1440,8 @@
           by the website's security settings.
         </div>
 
-      </section>
+      <div class="extended"><h3>Try it: local iframe</h3><p>An iframe creates a separate browsing context. Use a descriptive title. Some external sites disallow embedding; use a page you control for this example.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;iframe src=&quot;about.html&quot; title=&quot;About WEBSHIA&quot; width=&quot;100%&quot; height=&quot;300&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 17 -->
@@ -1439,7 +1501,9 @@
           professional website development.
         </div>
 
-      </section>
+      <div class="extended"><h3>Accessibility checklist</h3><p>Check keyboard access to media controls, meaningful image alternatives, captions for spoken video, and transcripts for audio. Test with a screen reader when possible.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;img src=&quot;diagram.png&quot; alt=&quot;Water cycle: evaporation, condensation and precipitation&quot;&gt;
+&lt;iframe src=&quot;about.html&quot; title=&quot;About the course&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 18 -->
@@ -1490,7 +1554,8 @@
           adding images, audio or video.
         </div>
 
-      </section>
+      <div class="extended"><h3>Debugging checklist</h3><p>Check the browser developer tools Network panel for missing files. Verify the URL, filename capitalization and file format. Test the page on a narrow screen and with images disabled.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;img src=&quot;images/flower.jpg&quot; alt=&quot;Pink flower&quot; style=&quot;max-width:100%;height:auto&quot;&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 19 -->
@@ -1560,7 +1625,11 @@
 &lt;/video&gt;</code></pre>
         </div>
 
-      </section>
+      <div class="extended"><h3>Practice with answers</h3><p>Task: add a responsive image with a caption. Compare your result with this sample. Then change the filename and alt text to match your own image.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;figure&gt;
+  &lt;img src=&quot;flower.jpg&quot; alt=&quot;Pink flower&quot; style=&quot;max-width:100%;height:auto&quot;&gt;
+  &lt;figcaption&gt;Flower in the garden.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre></div></div>
+</section>
 
 
       <!-- SECTION 20 -->
@@ -1701,7 +1770,8 @@
           class="note" style="display:none;">
         </div>
 
-      </section>
+      <div class="extended"><h3>Before you take the quiz</h3><p>Review src for the resource location, alt for the text alternative, controls for playback controls and iframe for embedded pages. Try the quiz below without looking at the examples.</p></div>
+</section>
 
 
       <!-- SECTION 21 -->
@@ -1787,7 +1857,11 @@
           embed a YouTube video at the bottom of the page.
         </div>
 
-      </section>
+      <div class="extended"><h3>Project extension</h3><p>Add a caption and a transcript link to your multimedia page. Verify every file path and test the layout on both phone and desktop. Use media you created or have permission to use.</p><div class="code-box"><div class="code-heading"><span>Practical example</span></div><pre><code>&lt;figure&gt;
+  &lt;img src=&quot;nature.jpg&quot; alt=&quot;Forest landscape&quot; style=&quot;max-width:100%;height:auto&quot;&gt;
+  &lt;figcaption&gt;Forest landscape&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre></div></div>
+</section>
 
 
       <!-- TOPIC COMPLETION -->
@@ -2047,5 +2121,24 @@
 
   </script>
 
+<script>
+document.querySelectorAll('.code-box').forEach(function(box){
+  const heading=box.querySelector('.code-heading'), code=box.querySelector('code');
+  if(!heading || !code) return;
+  const button=document.createElement('button'); button.type='button'; button.textContent='Copy';
+  button.addEventListener('click',async function(){
+    try { await navigator.clipboard.writeText(code.textContent); button.textContent='Copied'; }
+    catch(e){button.textContent='Select code to copy';}
+    setTimeout(function(){button.textContent='Copy';},2000);
+  }); heading.appendChild(button);
+});
+</script>
+<script>
+(function(){const menu=document.getElementById('contentsMenu');if(!menu)return;
+document.addEventListener('click',function(e){if(!menu.contains(e.target))menu.open=false;});
+menu.addEventListener('click',function(e){if(e.target.closest('a'))menu.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
+})();
+</script>
 </body>
 </html>
